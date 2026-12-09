@@ -3,7 +3,7 @@
 **在边缘世界，从第一辆赛车到世界冠军。**  
 **From your first race car to a world championship.**
 
-[简体中文](#简体中文) · [English](#english) · [下载 / Downloads](https://github.com/z-whan/RimRacing/releases) · [反馈 / Feedback](https://github.com/z-whan/RimRacing/issues)
+[简体中文](#简体中文) · [English](#english) · [Q&A](#qa) · [下载 / Downloads](https://github.com/z-whan/RimRacing/releases) · [反馈 / Feedback](https://github.com/z-whan/RimRacing/issues)
 
 ---
 
@@ -52,6 +52,124 @@ v0.1 是早期公开试玩版本，主要用于验证玩法、操作体验、平
 同样欢迎分享你觉得好玩的部分、不容易理解的操作，以及希望未来加入的内容。
 
 下一次主要更新（计划 v0.2）将重点改善赛道规划与建设体验，包括赛道文件导入导出、蓝图与设施布置辅助，以及核心赛场资产完善。具体范围将根据实际开发和试玩反馈调整。
+
+### Q&A
+
+<details>
+<summary><strong>Q：对原版游戏进程影响大吗？</strong></summary>
+
+A：设计上尽量减少影响。赛车运动是一条独立的可选发展路线，你可以经营一支职业车队，也可以继续种田、挖矿、打海盗。即使你完全不参与赛车，世界锦标赛也会在后台独立运行。
+
+</details>
+
+<details>
+<summary><strong>Q：我不看 F1，也不懂赛车，能玩明白吗？</strong></summary>
+
+A：可以。模组内置了中英文玩法介绍，赛车默认由 AI 驾驶，换胎策略也可以交给 AI。你甚至可以只负责造车，然后看着自己培养的殖民者在赛道上大杀四方。
+
+</details>
+
+<details>
+<summary><strong>Q：需要自己操控赛车吗？</strong></summary>
+
+A：不需要。你的身份更接近车队领队，而非车手。赛车的驾驶、攻防、超车均由程序控制，你负责车辆研发、车手培养、赛道建设和比赛策略。
+
+</details>
+
+<details>
+<summary><strong>Q：比赛结果是随机生成的吗？</strong></summary>
+
+A：不是。模组拥有独立的车辆动力学和竞速模拟系统。赛车动力、空气阻力、下压力、轮胎磨损、赛道布局、车手能力和交通状况都会实际影响比赛表现，而不是先抽一个名次，再让赛车按照结果表演。
+
+</details>
+
+<details>
+<summary><strong>Q：必须建一条很大的赛道才能体验吗？</strong></summary>
+
+A：不需要。你可以直接派殖民者前往世界地图上的地方赛事参赛。如果想自己建设赛道，也可以使用内置的预设赛道蓝图库。更完善的赛道规划工具将在后续版本中推出。
+
+</details>
+
+<details>
+<summary><strong>Q：我能不能直接体验职业比赛，不想慢慢解锁科技？</strong></summary>
+
+A：可以。在创建新游戏前，从模组设置开启「快速体验模式」。你将直接获得两辆赛车、职业参赛席位和持照车手，并解锁全部赛车相关科技，使用紧凑赛历。
+
+</details>
+
+<details>
+<summary><strong>Q：赛车能赚钱吗？</strong></summary>
+
+A：参加符合条件的赛事并取得好成绩可以获得奖金。不过现阶段赛车更偏向需要持续投入的娱乐及经营活动，而不是一种高效率的赚钱手段。未来会进一步完善车队经济与赞助机制。
+
+</details>
+
+<details>
+<summary><strong>Q：殖民者的身体状况会影响驾驶吗？仿生眼有用吗？</strong></summary>
+
+A：会。意识、视力、操作能力等身体条件均会影响驾驶表现，身体状况过差甚至无法参赛。身体强化可以带来一定优势，但不意味着装上几个仿生器官就能成为世界冠军。
+
+</details>
+
+<details>
+<summary><strong>Q：比赛期间殖民者还能正常工作吗？</strong></summary>
+
+A：可以。只有参与比赛的车手需要离开原有工作岗位，观众则可以根据娱乐需求自主前往观赛。比赛期间赛道会实施交通管制，也可以建设地下通道供殖民者跨越赛道。
+
+</details>
+
+<details>
+<summary><strong>Q：会不会很吃性能？</strong></summary>
+
+A：模组采用独立、轻量化的竞速模拟核心，而不是让二十辆赛车使用原版殖民者的寻路和行为系统。目前已经完成多次20车实机比赛测试，但大型模组整合包、超大殖民地及长期存档的性能表现仍需进一步验证。
+
+</details>
+
+<details>
+<summary><strong>Q：需要购买 DLC 吗？</strong></summary>
+
+A：不需要。Harmony 是目前唯一的必要前置模组。安装官方 DLC 后，部分原版势力也可能拥有自己的职业车队，但现阶段尚未完成所有 DLC 组合的完整兼容性测试。
+
+</details>
+
+<details>
+<summary><strong>Q：支持 RimWorld 1.6 吗？</strong></summary>
+
+A：目前仅支持 RimWorld 1.7，暂无向旧版本移植的计划。
+
+</details>
+
+<details>
+<summary><strong>Q：可以中途加入旧存档吗？</strong></summary>
+
+A：当前为 Alpha 测试版本，建议使用新存档体验。暂不保证所有旧存档、第三方模组组合及未来大版本之间的兼容性。
+
+</details>
+
+<details>
+<summary><strong>Q：为什么还没有上 Steam 创意工坊？</strong></summary>
+
+A：目前希望先通过 GitHub 发布公开试玩版本，收集玩家反馈。计划在 v0.2 完善赛道建设体验、相关美术素材及必要的兼容性问题后，再考虑登陆创意工坊。
+
+</details>
+
+<details>
+<summary><strong>Q：这个模组收费吗？</strong></summary>
+
+A：免费。暂时也没有收费计划。
+
+</details>
+
+<details>
+<summary><strong>Q：主播主播什么是undercut什么是overcut</strong></summary>
+
+A：Undercut 就是比对手更早进站换胎，利用新胎带来的速度优势，在对手完成进站后反超他。
+
+Overcut 则是比对手更晚进站，利用留在赛道上的速度优势或对手出站后的交通损失，在自己完成进站后取得领先。
+
+当然，如果策略没算好，两种战术最后都可能变成 Ferrari Master Plan。
+
+</details>
 
 ---
 
