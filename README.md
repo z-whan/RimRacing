@@ -3,7 +3,7 @@
 **在边缘世界，从第一辆赛车到世界冠军。**  
 **From your first race car to a world championship.**
 
-[简体中文](#简体中文) · [English](#english) · [Q&A](#qa) · [下载 / Downloads](https://github.com/z-whan/RimRacing/releases) · [反馈 / Feedback](https://github.com/z-whan/RimRacing/issues)
+[简体中文](#简体中文) · [English](#english) · [中文 Q&A](#qa) · [English Q&A](#qa-english) · [下载 / Downloads](https://github.com/z-whan/RimRacing/releases) · [反馈 / Feedback](https://github.com/z-whan/RimRacing/issues)
 
 ---
 
@@ -218,6 +218,124 @@ Please use [GitHub Issues](https://github.com/z-whan/RimRacing/issues) for bug r
 Feedback about what is fun, what is confusing and what you would like to see next is equally valuable.
 
 The next major update (planned v0.2) will focus on circuit planning and construction, including circuit file import/export, blueprint and facility placement assistance, and improved trackside artwork. Its scope may change with development and playtest feedback.
+
+### Q&A (English)
+
+<details>
+<summary><strong>Q: Will this mod significantly affect normal RimWorld progression?</strong></summary>
+
+A: The mod is designed to minimise disruption. Motorsport is an optional, independent progression path. You can manage a professional racing team, or carry on farming, mining and fighting pirates. Even if you never participate in racing, the world championship runs independently in the background.
+
+</details>
+
+<details>
+<summary><strong>Q: I don't watch F1 and know nothing about racing. Can I still play?</strong></summary>
+
+A: Yes. The mod includes gameplay guides in Chinese and English. AI drivers race autonomously, and you can leave tyre strategy to the AI as well. You can simply build cars and watch the colonists you trained dominate the grid.
+
+</details>
+
+<details>
+<summary><strong>Q: Do I have to drive the cars myself?</strong></summary>
+
+A: No. You are closer to a team principal than a driver. The simulation handles driving, defending and overtaking; you manage car development, driver training, circuit construction and race strategy.
+
+</details>
+
+<details>
+<summary><strong>Q: Are race results randomly generated?</strong></summary>
+
+A: No. RimRacing has its own vehicle dynamics and racing simulation. Power, aerodynamic drag, downforce, tyre wear, circuit layout, driver attributes and traffic all affect on-track performance. Results emerge from the simulation rather than being randomly assigned and then acted out by the cars.
+
+</details>
+
+<details>
+<summary><strong>Q: Do I need to build a huge circuit before I can play?</strong></summary>
+
+A: No. You can send colonists to local racing events on the world map. If you want your own circuit, you can also use the included circuit blueprints. More comprehensive circuit planning tools are planned for future releases.
+
+</details>
+
+<details>
+<summary><strong>Q: Can I jump straight into professional racing without researching everything first?</strong></summary>
+
+A: Yes. Enable Quick Start in the mod settings before creating a new game. You will receive two cars, a professional championship entry and licensed drivers, unlock all racing-related research, and play with a compressed racing calendar.
+
+</details>
+
+<details>
+<summary><strong>Q: Can I make money from racing?</strong></summary>
+
+A: Good results in eligible events can earn prize money. At this stage, however, racing is more of an entertainment and management activity that requires continued investment than an efficient source of income. Team finances and sponsorship are planned for future development.
+
+</details>
+
+<details>
+<summary><strong>Q: Does a colonist's physical condition affect driving? Are bionic eyes useful?</strong></summary>
+
+A: Yes. Consciousness, sight and manipulation all affect driving performance. Poor physical condition can make a driver ineligible to race. Augmentations may offer advantages, but installing a few bionics won't automatically turn someone into a world champion.
+
+</details>
+
+<details>
+<summary><strong>Q: Can my colonists keep working during a race?</strong></summary>
+
+A: Yes. Only participating drivers need to leave their regular duties. Spectators can attend voluntarily according to their recreation needs. Circuits are closed to normal traffic during events, and underground passages can be built to let colonists cross.
+
+</details>
+
+<details>
+<summary><strong>Q: Is the mod demanding on performance?</strong></summary>
+
+A: The mod uses an independent, lightweight racing simulation rather than making twenty cars use vanilla colonist pathfinding and behaviour systems. Multiple in-game races with twenty cars have been tested, but performance in large modpacks, very large colonies and long-running saves still needs further testing.
+
+</details>
+
+<details>
+<summary><strong>Q: Do I need to buy any DLC?</strong></summary>
+
+A: No. Harmony is currently the only required mod dependency. With official DLC enabled, some additional vanilla factions may have their own professional racing teams. Full compatibility across every DLC combination has not yet been tested.
+
+</details>
+
+<details>
+<summary><strong>Q: Does it support RimWorld 1.6?</strong></summary>
+
+A: Currently, only RimWorld 1.7 is supported. There are no plans to backport the mod at this time.
+
+</details>
+
+<details>
+<summary><strong>Q: Can I add the mod to an existing save?</strong></summary>
+
+A: A fresh save is recommended for the Alpha. Compatibility with every existing save, third-party mod combination and future major release is not guaranteed.
+
+</details>
+
+<details>
+<summary><strong>Q: Why isn't it on the Steam Workshop yet?</strong></summary>
+
+A: The public Alpha is being distributed through GitHub first to gather player feedback. A Steam Workshop release is planned for consideration after v0.2 improves circuit construction, the relevant artwork and necessary compatibility fixes.
+
+</details>
+
+<details>
+<summary><strong>Q: Is this mod paid?</strong></summary>
+
+A: No. It is free, and there are currently no plans to charge for it.
+
+</details>
+
+<details>
+<summary><strong>Q: Hey streamer, hey streamer, what's an undercut and what's an overcut?</strong></summary>
+
+A: An undercut means pitting before your opponent and using the extra pace of fresh tyres to get ahead once they have made their stop.
+
+An overcut means pitting later than your opponent, using your pace while staying out or taking advantage of traffic that delays them after their stop to emerge ahead when you finally pit.
+
+Of course, if the strategy goes wrong, either one can turn into a Ferrari Master Plan.
+
+</details>
 
 ---
 
