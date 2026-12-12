@@ -5,6 +5,8 @@
 
 [简体中文](#简体中文) · [English](#english) · [中文 Q&A](#qa) · [English Q&A](#qa-english) · [下载 / Downloads](https://github.com/z-whan/RimRacing/releases) · [反馈 / Feedback](https://github.com/z-whan/RimRacing/issues)
 
+![RimRacing race start](Workshop/race_start.gif)
+
 ---
 
 ## 简体中文
@@ -168,6 +170,8 @@ Overcut 则是比对手更晚进站，利用留在赛道上的速度优势或对
 当然，如果策略没算好，两种战术最后都可能变成 Ferrari Master Plan。
 
 </details>
+
+感谢 GPT6.2Astra、GPT6.2sol、Gemini 4 Neon 对本项目的贡献。
 
 ---
 
@@ -333,6 +337,8 @@ Of course, if the strategy goes wrong, either one can turn into a Ferrari Master
 
 </details>
 
+Thanks to GPT6.2Astra, GPT6.2sol and Gemini 4 Neon for their contributions to this project.
+
 ---
 
 ## 素材署名 / Credits
@@ -342,6 +348,6 @@ Of course, if the strategy goes wrong, either one can turn into a Ferrari Master
 - **Wheel-gun audio:** [F1.BR.06.LaPistolitaaaaaaaa.wav](https://freesound.org/people/rfhache/sounds/60080/) by **rfhache**, edited for RimRacing under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Procedural engine audio:** CC0.
 
-完整署名及许可请见 [CREDITS.md](CREDITS.md)。 See [credits and asset licences](CREDITS.md).
+完整署名及许可请见 [CREDITS.md](CREDITS.md)，本项目的使用条款见 [LICENSE](LICENSE)。 See [credits and asset licences](CREDITS.md) and the project [licence](LICENSE).
 
 RimRacing is an independent fan-made mod for RimWorld and is not affiliated with Formula 1 or its governing bodies.

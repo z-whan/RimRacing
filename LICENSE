@@ -1,0 +1,46 @@
+RimRacing
+Copyright (c) 2026 ΔG. All rights reserved.
+
+简体中文
+
+本仓库中的源代码、模组定义、翻译文本、图片、贴图、模型改编、音频改编及其他原创内容（以下简称“本项目”）均由作者保留全部权利。除下列明确许可外，未经作者书面同意，不得使用、复制、修改、合并、发布、分发、再授权或出售本项目的任何部分。
+
+允许：
+1. 浏览、下载本项目，并为个人游玩在本地编译和使用。
+2. 为个人学习目的阅读和研究源代码。
+3. 在 GitHub 上 fork 本仓库，仅用于向本仓库提交问题报告或改动请求（Pull Request）。
+4. 制作兼容补丁或附属模组，前提是其中不包含、不复制本项目的任何文件、代码或素材，并以 RimRacing 作为前置依赖。
+5. 录制和发布包含本模组的游戏视频、直播和截图。
+
+不允许：
+1. 在 Steam 创意工坊或任何其他平台重新上传、搬运、镜像或分发本模组或其任何部分，包括翻译版、合集包和修改版。
+2. 将本项目的代码或素材用于其他模组、游戏或项目。
+3. 将本项目或其任何部分用于商业用途。
+
+第三方素材不适用本许可，而是分别遵循其原有许可，详见 CREDITS.md 及各素材目录中的许可文件。
+
+本项目按“原样”提供，不附带任何明示或暗示的担保。作者不对因使用本项目而产生的任何损失承担责任。
+
+如需上述范围以外的授权（例如翻译、整合或转载），请通过 https://github.com/z-whan/RimRacing/issues 联系作者。
+
+English
+
+The source code, mod definitions, translations, images, textures, adapted models, adapted audio and other original content in this repository (the "Project") are copyright of the author, with all rights reserved. Except as expressly permitted below, no part of the Project may be used, copied, modified, merged, published, distributed, sublicensed or sold without the author's prior written permission.
+
+You may:
+1. View and download the Project, and build and use it locally for personal play.
+2. Read and study the source code for personal learning.
+3. Fork this repository on GitHub solely to submit issues or pull requests to this repository.
+4. Create compatibility patches or add-on mods, provided they do not include or copy any file, code or asset from the Project and list RimRacing as a dependency.
+5. Record and publish gameplay videos, streams and screenshots featuring the mod.
+
+You may not:
+1. Re-upload, mirror or distribute the mod or any part of it on the Steam Workshop or any other platform, including translated, bundled or modified versions.
+2. Use the Project's code or assets in other mods, games or projects.
+3. Use the Project or any part of it for commercial purposes.
+
+Third-party assets are not covered by this licence and remain under their own licences. See CREDITS.md and the licence files in the relevant asset folders.
+
+The Project is provided "as is", without warranty of any kind, express or implied. The author is not liable for any damages arising from its use.
+
+For permissions beyond this scope, such as translations, modpacks or reposts, contact the author at https://github.com/z-whan/RimRacing/issues.
