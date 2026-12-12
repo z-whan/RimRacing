@@ -1,0 +1,52 @@
+<Defs>
+  <ThingDef Name="RR_RacingComponentBase" ParentName="ResourceBase" Abstract="True">
+    <thingClass>RimRacing.Integration.RacingComponent</thingClass>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <stackLimit>1</stackLimit>
+    <statBases><Flammability>0</Flammability></statBases>
+    <recipeMaker><recipeUsers><li>TableMachining</li></recipeUsers><workSkill>Crafting</workSkill><workSpeedStat>GeneralLaborSpeed</workSpeedStat><researchPrerequisite>RR_AdvancedParts</researchPrerequisite></recipeMaker>
+  </ThingDef>
+  <ThingDef ParentName="RR_RacingComponentBase">
+    <defName>RR_Cascade</defName><label>F1 Cascade front wing</label>
+    <description>A high-downforce front wing with stepped, multi-layer planes. It sharpens turn-in and cornering grip at the cost of extra drag, suiting slow, twisty technical circuits.</description>
+    <graphicData><texPath>RimRacing/Parts/Cascade</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>4</Mass><WorkToMake>1100</WorkToMake></statBases>
+    <costList><Steel>30</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+  </ThingDef>
+  <ThingDef ParentName="RR_RacingComponentBase">
+    <defName>RR_Blade</defName><label>F2 Blade front wing</label>
+    <description>A flat, slender low-drag front wing. It gives up front downforce for lower drag, squeezing more top speed out of long straights: the natural choice for fast circuits.</description>
+    <graphicData><texPath>RimRacing/Parts/Blade</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>3</Mass><WorkToMake>950</WorkToMake></statBases>
+    <costList><Steel>24</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+  </ThingDef>
+  <ThingDef ParentName="RR_RacingComponentBase">
+    <defName>RR_Sweep</defName><label>F3 Sweep front wing</label>
+    <description>A balanced front wing with swept planes. It strikes a safe compromise between straight-line drag and cornering load, suiting circuits that mix long straights with medium and fast corners.</description>
+    <graphicData><texPath>RimRacing/Parts/Sweep</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>3.5</Mass><WorkToMake>1020</WorkToMake></statBases>
+    <costList><Steel>28</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+  </ThingDef>
+  <ThingDef ParentName="RR_RacingComponentBase">
+    <defName>RR_Highline</defName><label>R1 Highline rear wing</label>
+    <description>A raised, steeply angled rear wing that trades some top speed for generous rear downforce, keeping the car planted through fast corners and out of heavy braking zones.</description>
+    <graphicData><texPath>RimRacing/Parts/Highline</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>5</Mass><WorkToMake>1150</WorkToMake></statBases>
+    <costList><Steel>34</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+  </ThingDef>
+  <ThingDef ParentName="RR_RacingComponentBase">
+    <defName>RR_Arc</defName><label>R2 Arc rear wing</label>
+    <description>A smooth, curved low-drag rear wing. Its gentle airflow cuts drag sharply, but rear downforce drops with it. Suited to top-speed circuits, as long as the driver is gentle on the throttle out of corners.</description>
+    <graphicData><texPath>RimRacing/Parts/Arc</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>4.5</Mass><WorkToMake>1080</WorkToMake></statBases>
+    <costList><Steel>30</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+  </ThingDef>
+  <ThingDef ParentName="RR_RacingComponentBase">
+    <defName>RR_PowerUnitKit</defName><label>power unit upgrade kit</label>
+    <description>A tightly integrated hybrid power unit upgrade, built to the finest standard rim industry can manage. Each kit fitted raises the car's power by one level (up to level 3), sending more horsepower straight to the rear wheels.</description>
+    <graphicData><texPath>RimRacing/Parts/PowerUnitKit</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>12</Mass><WorkToMake>2400</WorkToMake></statBases>
+    <costList><Steel>55</Steel><ComponentIndustrial>5</ComponentIndustrial></costList>
+  </ThingDef>
+  <JobDef><defName>RR_InstallComponent</defName><driverClass>RimRacing.Integration.ServiceCarJob</driverClass><reportString>installing a component on TargetA.</reportString></JobDef>
+</Defs>

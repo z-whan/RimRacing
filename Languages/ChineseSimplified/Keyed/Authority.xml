@@ -1,0 +1,81 @@
+<LanguageData>
+  <RR_FraLicensed>可报名 Formula Rim 大奖赛</RR_FraLicensed>
+  <RR_FraFinishes>场完赛</RR_FraFinishes>
+  <RR_FraFit>可驾驶</RR_FraFit>
+  <RR_FraUnfit>暂不可驾驶</RR_FraUnfit>
+  <RR_FraApply>申请超级驾照</RR_FraApply>
+  <RR_FraDrivers>超级驾照</RR_FraDrivers>
+  <RR_FraTeams>车队注册</RR_FraTeams>
+  <RR_FraCircuits>官方赛道</RR_FraCircuits>
+  <RR_FraCalendar>年度赛历</RR_FraCalendar>
+  <RR_FraProfessionals>持照职业车手</RR_FraProfessionals>
+  <RR_FraRegister>申请注册</RR_FraRegister>
+  <RR_FraRegistered>已注册</RR_FraRegistered>
+  <RR_FraGrid>发车容量</RR_FraGrid>
+  <RR_FraRequires>须通过赛道认证，并配备起跑门架、方格终点线、20 个发车位及有效维修区。</RR_FraRequires>
+  <RR_FraAnalysis>查看赛道分析</RR_FraAnalysis>
+  <RR_FraHost>申请承办下一年度收官站</RR_FraHost>
+  <RR_FraGateHint>选中起跑门架，进入 FRA 面板注册该赛道。</RR_FraGateHint>
+  <RR_FraReview>需重新认证</RR_FraReview>
+  <RR_FraLaps>圈</RR_FraLaps>
+  <RR_FraEntered>已报名</RR_FraEntered>
+  <RR_FraElapsed>日期已过</RR_FraElapsed>
+  <RR_FraScheduled>已排期</RR_FraScheduled>
+  <RR_FraDay>日</RR_FraDay>
+  <RR_FraEnter>报名两名常规车手</RR_FraEnter>
+  <RR_FraDenied>需要已注册的车队，以及两名不同的、持有超级驾照的车手。</RR_FraDenied>
+  <RR_FraWDC>车手榜</RR_FraWDC>
+  <RR_FraWCC>车队榜</RR_FraWCC>
+  <RR_FraComplete>已结算</RR_FraComplete>
+  <RR_FraAborted>已中止</RR_FraAborted>
+  <RR_FraHomeReserved>保留主场</RR_FraHomeReserved>
+  <RR_FraSkipped>启用前</RR_FraSkipped>
+  <RR_FraUnderway>进行中</RR_FraUnderway>
+  <RR_FraHonours>历届</RR_FraHonours>
+  <RR_FraChampions>历届世界冠军</RR_FraChampions>
+  <RR_FraPartial>不完整赛季</RR_FraPartial>
+  <RR_FraRoster>赛季阵容与车辆配置</RR_FraRoster>
+  <RR_FraKits>+P 动力套件   ·   +A 空力套件</RR_FraKits>
+  <RR_FraRetired>退役于</RR_FraRetired>
+  <RR_FraActive>现役</RR_FraActive>
+  <RR_FraNotHeld>未举办</RR_FraNotHeld>
+  <RR_FraChampionshipEntry>世界锦标赛报名</RR_FraChampionshipEntry>
+  <RR_FraRegularLineup>管理常规阵容</RR_FraRegularLineup>
+  <RR_FraApplyNext>申请下一赛季</RR_FraApplyNext>
+  <RR_FraPendingTravel>待生效 · 跨地图参赛尚未开放</RR_FraPendingTravel>
+  <RR_FraPrepOnly>跨地图参赛功能开放前仅可筹备赛事，十支外部车队仍保留正式席位。</RR_FraPrepOnly>
+  <RR_FraEntryRequirements>须完成 FRA 车队注册，并备有两名持超级驾照的常规车手及两辆可用的自有赛车。</RR_FraEntryRequirements>
+  <RR_FraInvitation>大奖赛分站邀请</RR_FraInvitation>
+  <RR_FraDeskPath>前往「FRA → 车队 → 世界锦标赛报名」。</RR_FraDeskPath>
+  <RR_FraInviteTiming>报名赛季的每站大奖赛均会在开赛前两天发出邀请。</RR_FraInviteTiming>
+  <RR_FraNoDriver>选择车手</RR_FraNoDriver>
+  <RR_FraNoLicence>尚无超级驾照</RR_FraNoLicence>
+  <RR_FraNoCar>选择自有赛车</RR_FraNoCar>
+  <RR_FraBusyCar>车辆被占用</RR_FraBusyCar>
+  <RR_FraReady>已就绪</RR_FraReady>
+  <RR_FraStadiumLayout>体育场赛道</RR_FraStadiumLayout>
+  <RR_FraCircuitLayout>综合赛道</RR_FraCircuitLayout>
+  <RR_FraInvited>等待答复</RR_FraInvited>
+  <RR_FraConfirmed>已确认阵容</RR_FraConfirmed>
+  <RR_FraDeclined>已拒绝</RR_FraDeclined>
+  <RR_FraVacant>席位留空</RR_FraVacant>
+  <RR_FraConfirmEntry>确认分站阵容</RR_FraConfirmEntry>
+  <RR_FraDeclineEntry>拒绝邀请</RR_FraDeclineEntry>
+  <RR_FraInvalidPair>每个参赛席位均须分配一名合格车手及一辆可用赛车。</RR_FraInvalidPair>
+  <RR_FraUpdateEntry>更新已提交阵容</RR_FraUpdateEntry>
+  <RR_AwayWatch>前往赛场 / 排名塔</RR_AwayWatch>
+  <RR_AwayFly>搭乘 FRA 官方穿梭机</RR_AwayFly>
+  <RR_AwayVisit>前往大奖赛赛场</RR_AwayVisit>
+  <RR_FraFiledEntry>已提交下一赛季报名</RR_FraFiledEntry>
+  <RR_FraSeasonFreeze>赛季更替时重新核验阵容。到场车手可以参赛，未到场席位记为 DNS（未发车）。</RR_FraSeasonFreeze>
+  <RR_AwayBackground>本站已在后台开赛，可在 FRA 查看成绩。若要现场观赛，须在开赛前打开赛场。</RR_AwayBackground>
+  <RR_AwayInvalid>本站参赛身份核验失败，比赛已中止，穿梭机返航。</RR_AwayInvalid>
+  <RR_AwayStop>中止受阻分站并返航</RR_AwayStop>
+  <RR_FraAuthority>边缘竞速管理局</RR_FraAuthority>
+  <RR_FraWorldTitle>FR 世界锦标赛</RR_FraWorldTitle>
+  <RR_FraQualifyingKm>排位里程</RR_FraQualifyingKm>
+  <RR_FraDriverChampion>车手冠军</RR_FraDriverChampion>
+  <RR_FraTeamChampion>车队冠军</RR_FraTeamChampion>
+  <RR_FraTitleCount>冠军数</RR_FraTitleCount>
+  <RR_FraDriverFitness>身体状态</RR_FraDriverFitness>
+</LanguageData>

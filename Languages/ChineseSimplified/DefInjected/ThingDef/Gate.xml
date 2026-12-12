@@ -1,0 +1,5 @@
+<LanguageData>
+  <RR_StartGate.label>起跑门架</RR_StartGate.label><RR_StartGate.description>横跨发车直道的信号龙门架，悬挂着标志性的五盏发车红灯——灯灭即发车，这条规矩在边缘世界也不例外。门架朝向决定赛道的比赛行驶方向，同时也是赛道认证与赛事筹备的控制入口。</RR_StartGate.description>
+  <RR_FinishStripe.label>方格终点线</RR_FinishStripe.label><RR_FinishStripe.description>自动横跨发车直道的黑白方格计时线，内置感应线圈用于精准判定每一圈的完成与冲线名次。它只需与起跑门架处于同一条直道上即可，放在门架前方或后方都符合赛会规范。</RR_FinishStripe.description>
+  <RR_ServiceKit.label>赛车维修包</RR_ServiceKit.label><RR_ServiceKit.description>一整套用于赛车维修的紧固件、耗材与备用零部件，可将赛车的机械状况恢复至出厂状态。</RR_ServiceKit.description>
+</LanguageData>

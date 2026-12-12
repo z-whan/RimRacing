@@ -1,0 +1,62 @@
+<LanguageData>
+  <RR_TabDriver>Driver</RR_TabDriver>
+  <RR_OpenDriverCard>Open driver card</RR_OpenDriverCard>
+  <RR_PageOverview>Overview</RR_PageOverview>
+  <RR_PageCareer>Career</RR_PageCareer>
+  <RR_SkillLegend>Innate / trained → effective</RR_SkillLegend>
+  <RR_RegularSeat>Regular · seat {0}</RR_RegularSeat>
+  <RR_NotRegular>Not a regular</RR_NotRegular>
+  <RR_LicenceIssued>Issued day {1}, {0}</RR_LicenceIssued>
+  <RR_ApplyLicence>Apply for Super Licence</RR_ApplyLicence>
+  <RR_CareerRowHint>Click a row to open that event’s full results</RR_CareerRowHint>
+  <RR_SinceService>Since service</RR_SinceService>
+  <RR_ServiceKits>Service kits</RR_ServiceKits>
+  <RR_Installed>Installed</RR_Installed>
+  <RR_CarOffMap>Car is on another map. Controls unavailable.</RR_CarOffMap>
+  <RR_CarNotFound>Car not found</RR_CarNotFound>
+  <RR_DriverSummary>Starts {0} · Wins {1} · Podiums {2}</RR_DriverSummary>
+  <RR_ProfileStarts>Starts</RR_ProfileStarts>
+  <RR_ProfileWins>Wins</RR_ProfileWins>
+  <RR_ProfilePodiums>Podiums</RR_ProfilePodiums>
+  <RR_ProfilePoles>Poles</RR_ProfilePoles>
+  <RR_ProfileFastest>Fastest laps</RR_ProfileFastest>
+  <RR_ProfileRetired>Retirements</RR_ProfileRetired>
+  <RR_ProfileSkills>Driving skills</RR_ProfileSkills>
+  <RR_ProfileExperience>Experience</RR_ProfileExperience>
+  <RR_ProfilePractice>Qualifying practice</RR_ProfilePractice>
+  <RR_ProfileRaceKm>Race distance</RR_ProfileRaceKm>
+  <RR_ProfileLicence>FRA Super Licence</RR_ProfileLicence>
+  <RR_ProfileDate>Date</RR_ProfileDate>
+  <RR_ProfileEvent>Event</RR_ProfileEvent>
+  <RR_ProfileTeam>Team</RR_ProfileTeam>
+  <RR_ProfileCar>Car</RR_ProfileCar>
+  <RR_ProfileGrid>Grid</RR_ProfileGrid>
+  <RR_ProfilePos>Finish</RR_ProfilePos>
+  <RR_ProfileBest>Best lap</RR_ProfileBest>
+  <RR_ProfileState>Status</RR_ProfileState>
+  <RR_ProfileInstall>Install</RR_ProfileInstall>
+  <RR_ProfileSetup>Setup</RR_ProfileSetup>
+  <RR_ProfileFinishes>Club / Open finishes</RR_ProfileFinishes>
+  <RR_ProfileServiceHelp>Crafting · uses 1 race car service kit</RR_ProfileServiceHelp>
+  <RR_ProfileValid>Valid</RR_ProfileValid>
+  <RR_NotInstalled>Not installed</RR_NotInstalled>
+  <RR_SetupChoiceBalanced>Balanced</RR_SetupChoiceBalanced>
+  <RR_SetupChoiceLowDrag>Low drag</RR_SetupChoiceLowDrag>
+  <RR_SetupChoiceHighLoad>High downforce</RR_SetupChoiceHighLoad>
+  <RR_ProfileWork>Work amount {0}</RR_ProfileWork>
+  <RR_RosterSeat>Seat {0}</RR_RosterSeat>
+  <RR_ServiceAlreadyOrdered>A repair is already queued or in progress.</RR_ServiceAlreadyOrdered>
+  <RR_WorkshopQueue>Queue</RR_WorkshopQueue>
+  <RR_WorkshopPower>Power upgrade</RR_WorkshopPower>
+  <RR_WorkshopAero>Aero upgrade</RR_WorkshopAero>
+  <RR_WorkshopAwaitCar>Waiting for car</RR_WorkshopAwaitCar>
+  <RR_WorkshopAwaitGarage>Waiting for workshop</RR_WorkshopAwaitGarage>
+  <RR_WorkshopAwaitKit>Waiting for materials</RR_WorkshopAwaitKit>
+  <RR_WorkshopAwaitWorker>Waiting for work</RR_WorkshopAwaitWorker>
+  <RR_WorkshopWorking>In progress</RR_WorkshopWorking>
+  <RR_WorkshopInProgress>Workshop in progress · {0}</RR_WorkshopInProgress>
+  <RR_DriverLocate>Select and locate this colonist</RR_DriverLocate>
+  <RR_DriverAway>This colonist is currently off-map.</RR_DriverAway>
+  <RR_DriverShuttle>This colonist is aboard an FRA shuttle.</RR_DriverShuttle>
+  <RR_RenameCar>Rename car</RR_RenameCar>
+</LanguageData>

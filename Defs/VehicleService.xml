@@ -1,0 +1,25 @@
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_ServiceKit</defName><label>race car service kit</label><description>A complete set of fasteners, consumables and spare parts for servicing a race car, restoring its mechanical condition to factory state.</description>
+    <graphicData><texPath>RimRacing/ServiceKit</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Flammability>0</Flammability><MarketValue>48</MarketValue><Mass>2</Mass></statBases><thingCategories><li>Manufactured</li></thingCategories>
+  </ThingDef>
+  <RecipeDef>
+    <defName>RR_MakeServiceKit</defName><label>make race car service kit</label><description>Make one race car service kit, enough for one mechanical service, from 10 steel and 1 industrial component.</description>
+    <jobString>Preparing race car service parts.</jobString><workAmount>450</workAmount><workSkill>Crafting</workSkill><workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <ingredients><li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>10</count></li><li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>ComponentIndustrial</li></thingDefs></fixedIngredientFilter>
+    <products><RR_ServiceKit>1</RR_ServiceKit></products><recipeUsers><li>TableMachining</li></recipeUsers>
+  </RecipeDef>
+  <JobDef><defName>RR_ServiceCar</defName><driverClass>RimRacing.Integration.ServiceCarJob</driverClass><reportString>servicing TargetA.</reportString></JobDef>
+  <WorkGiverDef>
+    <defName>RR_DoCarService</defName>
+    <label>service race cars</label>
+    <giverClass>RimRacing.Integration.WorkGiver_ServiceCar</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>105</priorityInType>
+    <verb>service</verb>
+    <gerund>servicing</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+  </WorkGiverDef>
+</Defs>

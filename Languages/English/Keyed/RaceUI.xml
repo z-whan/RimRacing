@@ -1,0 +1,98 @@
+<LanguageData>
+  <RR_UIPos>POS</RR_UIPos>
+  <RR_UIDriver>DRIVER</RR_UIDriver>
+  <RR_UITeam>TEAM</RR_UITeam>
+  <RR_UIGap>GAP</RR_UIGap>
+  <RR_UIBest>BEST LAP</RR_UIBest>
+  <RR_UILast>LAST LAP</RR_UILast>
+  <RR_UIState>STATUS</RR_UIState>
+  <RR_UIAttempt>RUN</RR_UIAttempt>
+  <RR_UIChange>GAIN</RR_UIChange>
+  <RR_UIStops>STOPS</RR_UIStops>
+  <RR_UITyre>TYRE</RR_UITyre>
+  <RR_UILap>Lap</RR_UILap>
+  <RR_UIFastest>Fastest</RR_UIFastest>
+  <RR_UIFreshSoft>Fresh softs · 2 flying laps</RR_UIFreshSoft>
+  <RR_UIRace>Race</RR_UIRace>
+  <RR_UIFinished>Finished</RR_UIFinished>
+  <RR_UILapped>Lapped</RR_UILapped>
+  <RR_UIRetired>Retired</RR_UIRetired>
+  <RR_UITimeout>Timeout</RR_UITimeout>
+  <RR_UIAborted>Aborted</RR_UIAborted>
+  <RR_UIWaiting>Waiting</RR_UIWaiting>
+  <RR_UIOut>Out lap</RR_UIOut>
+  <RR_UIFlying>Flying</RR_UIFlying>
+  <RR_UIInvalid>Invalid</RR_UIInvalid>
+  <RR_UIAuto>Auto strategy</RR_UIAuto>
+  <RR_UIManual>Manual strategy</RR_UIManual>
+  <RR_UIRules>Race format</RR_UIRules>
+  <RR_UICars>Race entries</RR_UICars>
+  <RR_UIPeople>Colony roster</RR_UIPeople>
+  <RR_UIAudience>Spectators</RR_UIAudience>
+  <RR_UIAutoTyre>Automatic starting tyre</RR_UIAutoTyre>
+  <RR_UICarDetails>Car details</RR_UICarDetails>
+  <RR_UILivery>Livery</RR_UILivery>
+  <RR_UITeal>Team teal</RR_UITeal>
+  <RR_UIAmber>Amber</RR_UIAmber>
+  <RR_UICondition>Condition</RR_UICondition>
+  <RR_UIMechanical>Maintenance</RR_UIMechanical>
+  <RR_UIDistance>Odometer</RR_UIDistance>
+  <RR_UILoanDriver>Guest driver</RR_UILoanDriver>
+  <RR_UIInterval>INT</RR_UIInterval>
+  <RR_UIPitStops>PIT STOPS</RR_UIPitStops>
+  <RR_UILeader>LEADER</RR_UILeader>
+  <RR_UIPole>POLE</RR_UIPole>
+  <RR_UIAutoRotate>AUTO</RR_UIAutoRotate>
+  <RR_UIPinned>PINNED</RR_UIPinned>
+  <RR_UICollapse>Collapse</RR_UICollapse>
+  <RR_UIDataMode>Full data</RR_UIDataMode>
+  <RR_UIIdentity>IDENTITY</RR_UIIdentity>
+  <RR_UITeamColour>Team colour</RR_UITeamColour>
+  <RR_UIRecords>RECORDS</RR_UIRecords>
+  <RR_UIFraEntry>FRA team entry</RR_UIFraEntry>
+  <RR_UISeat>Seat</RR_UISeat>
+  <RR_UICar>Car</RR_UICar>
+  <RR_UIReplace>Change</RR_UIReplace>
+  <RR_UIOnSite>ON SITE</RR_UIOnSite>
+  <RR_UIColonists>Colonists</RR_UIColonists>
+  <RR_UIRaceCars>Cars</RR_UIRaceCars>
+  <RR_UIReadyCount>{0} / 2 ready</RR_UIReadyCount>
+  <RR_UIReadyTag>Ready</RR_UIReadyTag>
+  <RR_UINoDriverTag>Vacant</RR_UINoDriverTag>
+  <RR_UINoLicenceTag>No Super Licence</RR_UINoLicenceTag>
+  <RR_UIUnfitTag>Unfit</RR_UIUnfitTag>
+  <RR_UINoCarTag>No car</RR_UINoCarTag>
+  <RR_UIBusyCarTag>Car in use</RR_UIBusyCarTag>
+  <RR_UIReadyHint>Eligible for Formula Rim GP</RR_UIReadyHint>
+  <RR_UINoDriverHint>Pick a colonist</RR_UINoDriverHint>
+  <RR_UINoLicenceHint>A Super Licence is required for FR Grands Prix</RR_UINoLicenceHint>
+  <RR_UIUnfitHint>Unfit or already on duty</RR_UIUnfitHint>
+  <RR_UINoCarHint>Pick a team car</RR_UINoCarHint>
+  <RR_UIBusyCarHint>Car already in use</RR_UIBusyCarHint>
+  <RR_UINoBayTag>Not on bay</RR_UINoBayTag>
+  <RR_UINoBayHint>Park the car on its garage bay</RR_UINoBayHint>
+  <RR_HelmetPresets>Helmet presets</RR_HelmetPresets>
+  <RR_UINoLicence>No Super Licence</RR_UINoLicence>
+  <RR_UILicensed>Licensed</RR_UILicensed>
+  <RR_UILicence>Super Licence</RR_UILicence>
+  <RR_UILicenceProgress>Progress</RR_UILicenceProgress>
+  <RR_UIRaceKm>Race km</RR_UIRaceKm>
+  <RR_UIFit>Fit</RR_UIFit>
+  <RR_UIUnfit>Unfit</RR_UIUnfit>
+  <RR_UIInService>In use</RR_UIInService>
+  <RR_UIAvailable>Available</RR_UIAvailable>
+  <RR_UIUnsaved>Unsaved changes</RR_UIUnsaved>
+  <RR_UIRevert>Revert</RR_UIRevert>
+  <RR_UIRepaintHint>Team livery applies to cars without a custom livery.</RR_UIRepaintHint>
+  <RR_UINoChanges>No changes to save</RR_UINoChanges>
+  <RR_UIRequiredName>Enter a team name and short code</RR_UIRequiredName>
+  <RR_UIPower>Power</RR_UIPower>
+  <RR_UIAero>Aero</RR_UIAero>
+  <RR_UIUpgrades>Kits / setup</RR_UIUpgrades>
+  <RR_UISteering>Steer</RR_UISteering>
+  <RR_UIFlagGreen>GREEN</RR_UIFlagGreen>
+  <RR_UIFlagYellow>YELLOW</RR_UIFlagYellow>
+  <RR_UIFlagRed>RED</RR_UIFlagRed>
+  <RR_TemplatePending>Preparing race calendar…</RR_TemplatePending>
+  <RR_TemplateUnavailable>Calendar planning failed. Reload to retry.</RR_TemplateUnavailable>
+</LanguageData>

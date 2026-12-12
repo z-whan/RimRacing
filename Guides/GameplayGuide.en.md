@@ -1,0 +1,89 @@
+# RimRacing — Gameplay Guide
+
+Build circuits, train drivers and manage a formula racing team on the rim. Start in local racing and work your way up to the Formula Rim World Championship (FR).
+
+You are the team principal, not the driver. Colonists and AI drivers handle the driving, racing and overtaking; you manage driver development, car engineering, circuit construction and race strategy. Even if you have never watched a motor race, local events are a good place to learn.
+
+## 1. Getting your first race car
+
+- **Get your first car:** Build a working, powered comms console and wait for a sponsorship offer from the Frontier Racing Authority (FRA). Accept it to receive a packed Sprint race car and three service kits. If you decline, you can contact the FRA through the comms console later. Completing Basic Race Engineering research also unlocks local racing and lets you manufacture your own cars.
+- **Park the car:** Place a free parking spot (3×3 cells) under Architect → RimRacing, then install the car in its centre column.
+- **Meet your drivers:** Select a colonist and open their driver profile to see their racing abilities; click "ⓘ Ability guide" next to the Driving skills heading for what each one means. Local races and free practice do not require a Super Licence.
+- **You do not need a circuit yet:** Local race events appear periodically on the world map. Send your drivers there by caravan to enter. Their cars remain parked at your base; there is no need to take them along.
+
+## 2. Building your own circuit
+
+The easiest way is Architect → RimRacing → Circuit planner.
+
+1. **Draw the route:** Click corners on the map in driving order and click the first point again to close the loop. Corners are rounded automatically and the default road width is 7. Click a point to move it and left-click to confirm its new position. Right-click cancels the move and keeps its original position. Click a segment to insert a point or use Alt+click. Right-click a point for Delete, and use Backspace / Shift+Backspace to undo and redo. The panel on the left lists problems with suggested fixes; "Locate" jumps to a problem and "Fix" applies the suggestion. Switch to Pro mode for per-point width, corner type, size and tangent extension.
+2. **Timing and pit:** The planner recommends a start straight, gantry and finish line and lays out a modular pit lane. You can pick another straight, move the finish line, reverse the direction, choose the pit side and number of pit service bays, and add gravel run-off and a recommended spectator area.
+3. **Pre-check and construction:** "Check" shows whether the circuit can be built, whether it is fit for local events and what it still lacks for Grade 1. "Build" places vanilla blueprints for your colonists in normal play, or builds instantly in god mode. When you revise a built circuit you see what will be added, removed and kept before confirming; other buildings are never demolished automatically.
+   Enter starts full construction for a closed circuit and lays the drawn section on an open route. More → Lay road surface only places just the main road. Right-click empty ground to keep the draft and exit, or press Esc for exit options.
+4. **Certification and beyond:** When construction is complete the circuit is technically certified automatically (this is not FRA registration). Then use the Decor page to dress it up and the Test run page to start practice.
+
+In Professional mode, right-click a control point and choose Edit point. The controls change its local width and corner immediately. Choose Manual to cycle the type and adjust the size with the buttons or slider, or Auto to solve it again. Undo reverses one entire slider drag. To move the point, click it and preview the new position. Left-click confirms it and right-click returns it to its original position.
+
+The circuit desk shows the current FRA Grade 1 technical and registration status. Open Details › for all eight requirements, measurements and suggested repairs. Once the circuit earns Grade 1 certification and the FRA awards hosting rights, it can host a Formula Rim Grand Prix.
+
+You can also quick-place built-in circuits from the circuit blueprint library, load a template into the planner and change it, or save your own templates (kept in your user data folder and shared by all saves). The "More" menu copies and imports JSON circuit files and copies an "AI-assisted design" prompt; see `Guides/CircuitFormat.en.md` for the format. When you place an imported JSON circuit, the mouse holds the centre of the whole circuit and its facilities, and rotation and mirroring turn around that centre. Hand paving, the continuous sketch and the manual pit lane tools are still available.
+
+**Pit service bays:** New pit lanes are made of pit service bays. Each bay takes 2×5 cells next to the pit fast lane, and the number of bays is how many cars can be serviced at once. The legacy shared pit service box is no longer in the build menu; existing shared boxes keep working. To switch to service bays, remove the old box and plan the pit again.
+
+**Circuit appearance:** A certified circuit shows smoothed road edges, kerbs striped by distance, continuous white lines, grid boxes and pit lane markings. Smoothing changes only the look, never the real track width, and can be turned off under Mod settings → RimRacing → Display.
+
+**Set up a viewing area:** Designate a safe allowed area off the track and assign it as the spectator area. Colonists may watch races as a recreation activity. Inviting particular colonists makes them more likely to watch, but does not force them to interrupt their work.
+
+Keep your first circuit simple and wide, avoiding excessively tight corners. The track is closed to normal traffic during races; keep people and animals off it. Build a pair of linked spectator underpasses if you need a safe route across the circuit. Each entrance sign turns to face its partner, or the adjacent track while unpaired; there is nothing to rotate by hand.
+
+## 3. Entering a race
+
+At home, open the race organiser from the start gantry and select the event type, drivers, cars and race distance. At an away local event, enter after arriving at the venue.
+
+A complete race weekend usually consists of three stages:
+
+- **Qualifying:** Drivers compete for the fastest single lap. The results determine the starting order for the race; the fastest driver earns pole position.
+- **Start:** Drivers take their places on the starting grid according to qualifying results. The race begins when all five red lights go out.
+- **Race:** Drivers compete for position over a set number of laps, overtaking and stopping for tyres when necessary. After the finish, review the classification and race history.
+
+Use the race progress bar to advance home events manually. Away events advance on their schedules, with an option to confirm the qualifying results and continue. Keep your drivers fed, rested and fit enough to get into their cars on time.
+
+Open the standings window during a race to see positions, time gaps and tyre condition. Click a driver to open their dashboard, which displays speed, throttle and braking and lets you follow the car with the camera. Common race statuses: **Red Flag** means the race is suspended or stopped for safety; **DNS** means Did Not Start; **DNF** means Did Not Finish.
+
+## 4. Tyres, strategy and car development
+
+- **Tyres:** Soft (S) offers high grip but wears quickly; Medium (M) balances grip and durability; Hard (H) lasts longer. A pit stop restores tyre grip at the cost of time. Not every race needs a stop.
+- **Race strategy:** By default, the AI chooses starting tyres and decides when to pit. To take control, click **Pit** on your driver's dashboard, or use the detailed standings view and right-click one of your drivers or click their strategy button. Issue a **BOX** command and select the next tyre compound. You can cancel a pending call before the car enters the pit lane, or return to automatic strategy. Pit stops require a valid pit lane and service facilities. On the final lap, call BOX before the last reachable entry. Crossing the finish line in the pit lane ends your race. A tyre change counts if service finished before the crossing.
+- **Three chassis:** Each has its own strengths. A more expensive car is not necessarily faster everywhere.
+  - **Sprint:** Entry-level chassis with a straight-line speed advantage.
+  - **Launch:** Strong acceleration and braking, suited to circuits with frequent braking and corner exits.
+  - **Apex:** Strong cornering grip and downforce, suited to circuits with linked corners.
+- **Servicing and development:** Cars wear with use and need race car service kits for servicing. Race engineering research unlocks new chassis and the racing workshop, where you can adjust setups, replace front and rear wings, upgrade the power unit and customise liveries.
+- **Driver development:** Free practice and races build experience. A driver's health, talent and driving style also influence their performance.
+
+## 5. From local racing to the professional grid
+
+Local racing has two levels: beginner-friendly **Club meets** and more competitive **Open meets**. Some events charge an entry fee; a podium finish can earn prize money. Eligible home events also count towards your official local racing record. New local meets appear in the vanilla Quests tab, already under way, with the event type, expected field, race distance, entry fee, podium prizes and time left, and a jump to the venue on the world map. A meet starts six hours after your caravan arrives.
+
+Complete an eligible Club meet (at least four cars) or Open meet (at least eight cars), with at least one of your colonists taking the start of the race, and the FRA will notice your team and open the professional racing stage. You do not have to win.
+
+Before entering the Formula Rim championship, you need two things:
+
+- **FRA Super Licence:** By default, each driver needs three classified finishes and 3 km of race distance in local events, and must be fit to drive. Apply through the FRA's Super Licences tab or the driver profile. The requirements can be adjusted in the mod settings.
+- **Championship entry:** Buy an existing team's entry for 5,000 silver through the Teams tab in the FRA window. The sale includes only the right to enter the championship, not the outgoing team's cars, drivers or points. Your entry normally takes effect next season; a setting also allows you to take over during the current season.
+
+## 6. Running your Formula Rim team
+
+FR normally holds eight Grands Prix per year, with ten teams and twenty drivers on the grid. The top ten finishers earn points at each round. The season determines the **World Drivers' Champion (WDC)** and **World Constructors' Champion (WCC)**. The championship continues independently even if your colony never enters it.
+
+- **Team management and entry:** Set your team name, abbreviation, colours and regular line-up in team management. Once you hold an entry, submit your championship application and prepare two drivers with Super Licences and two owned cars parked in valid bays.
+- **Round invitations and travel:** Watch for invitations two days before a Grand Prix and confirm your line-up in time. For away Grands Prix, an FRA shuttle transports the drivers. The cars stay parked at your base and cannot be used for conflicting activities until the event ends.
+- **Shuttle schedule:** Pack food and make sure your drivers are fed and rested. The shuttle normally arrives at **15:00 on the day before the race**, boarding closes at **07:00 on race day**, and event preparation begins at **10:00**. Check the countdown in the calendar. Board manually or enable Auto-board on the shuttle. Drivers who miss the deadline will miss the race. An emergency supply crate is available at the venue, but teams should normally bring their own food. After the race, the shuttle takes the drivers home, and race mileage and mechanical wear are applied to their cars.
+- **Host a home Grand Prix:** Build a circuit that meets Grade 1 certification standards, register it with the FRA and apply to host a round. Once awarded a date on the calendar, start the event on race day.
+
+## 7. Main menus and settings
+
+- **FRA button on the bottom bar:** View the annual calendar and standings, apply for Super Licences, register teams and certify circuits.
+- **FR button on the bottom bar:** Manage your team, car assets, championship entry and race history. Features become available as your career progresses.
+- **Mod settings → RimRacing:** Adjust audio, driving and spectator preferences, strategy options, licence requirements and interface appearance. You can also reopen this guide at any time.
+- **Motorsport moods:** Colonists feel better when the colony has a certified track (more so for a Grade 1 track), after a home official meet finishes, when a colonist driver reaches the podium or wins, and after a world title. A repeated event refreshes the mood instead of stacking. Turn it off under Mod settings → RimRacing → General.
+- **Quick Start mode:** Enable it before starting a new game to go straight to professional racing. All racing features and race engineering research are unlocked, and you receive a free FR entry, Super Licences for your starting colonists, two Sprint cars and six race car service kits. The calendar is more compact, but you still need to install the cars and submit your line-up.

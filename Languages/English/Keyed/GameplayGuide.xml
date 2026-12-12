@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_GuideDismiss>Don't show again</RR_GuideDismiss>
+  <RR_SettingsShowGuide>Show guide when starting a new game</RR_SettingsShowGuide>
+  <RR_SettingsShowGuideHelp>Applies to future new games, including Quick Start.</RR_SettingsShowGuideHelp>
+  <RR_SettingsViewGuide>View gameplay guide</RR_SettingsViewGuide>
+  <RR_DashPitButton>Pit</RR_DashPitButton>
+  <RR_PitCommitted>Pit stop in progress</RR_PitCommitted>
+  <RR_PitNoOrder>No pending pit call</RR_PitNoOrder>
+  <RR_PitRaceOnly>Available during the race</RR_PitRaceOnly>
+  <RR_PitNotEntrant>Requires an eligible car entered by your team</RR_PitNotEntrant>
+  <RR_PitCarUnavailable>Car unavailable for instructions</RR_PitCarUnavailable>
+</LanguageData>

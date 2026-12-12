@@ -1,0 +1,11 @@
+<LanguageData>
+ <RR_UITeamOffice>Team management</RR_UITeamOffice>
+ <RR_UITeamName>Team name</RR_UITeamName>
+ <RR_UITeamCode>Short code</RR_UITeamCode>
+ <RR_UIRegulars>Regular entries · driver / car</RR_UIRegulars>
+ <RR_UITeamInventory>Local colonists and team cars</RR_UITeamInventory>
+ <RR_UIUnassigned>Unassigned</RR_UIUnassigned>
+ <RR_UIAway>Unavailable here</RR_UIAway>
+ <RR_UISaveTeam>Save team</RR_UISaveTeam>
+ <RR_FactionTeamLost>{0} has lost its faction and now races as the FRA-held independent team {1}.</RR_FactionTeamLost>
+</LanguageData>

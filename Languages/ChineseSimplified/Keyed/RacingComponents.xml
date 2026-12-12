@@ -1,0 +1,11 @@
+<LanguageData>
+  <RR_InstallOnCar>将{0}安装到{1}</RR_InstallOnCar>
+  <RR_WorkerUnavailable>工人无法施工</RR_WorkerUnavailable>
+  <RR_PartUnreachable>无法抵达或已被预约</RR_PartUnreachable>
+  <RR_PowerDelta>安装后  {0} kW · {1} kN</RR_PowerDelta>
+  <RR_WingDelta>阻力 {0} · 下压力 {1}</RR_WingDelta>
+  <RR_PartWaiting>等待部件</RR_PartWaiting>
+  <RR_UnitMax>已达最高等级</RR_UnitMax>
+  <RR_LegacyWing>旧空力套装 · 首次换翼将替换旧加成</RR_LegacyWing>
+  <RR_UnitLevel>动力单元 Lv.{0}</RR_UnitLevel>
+</LanguageData>

@@ -1,0 +1,23 @@
+<LanguageData>
+  <RR_DashOpen>仪表盘</RR_DashOpen>
+  <RR_DashGear>挡位</RR_DashGear>
+  <RR_DashThrottle>油门</RR_DashThrottle>
+  <RR_DashBrake>刹车</RR_DashBrake>
+  <RR_DashSteer>转向需求</RR_DashSteer>
+  <RR_DashSwitch>切换车手</RR_DashSwitch>
+  <RR_DashLocate>定位</RR_DashLocate>
+  <RR_DashFollow>跟随</RR_DashFollow>
+  <RR_DashIdle>怠速</RR_DashIdle>
+  <RR_DashLaunch>起步准备</RR_DashLaunch>
+  <RR_DashRacing>竞速</RR_DashRacing>
+  <RR_DashPit>维修区</RR_DashPit>
+  <RR_DashReverse>倒车</RR_DashReverse>
+  <RR_DashRed>红旗</RR_DashRed>
+  <RR_DashFinished>完赛</RR_DashFinished>
+  <RR_DashRetired>退赛</RR_DashRetired>
+  <RR_DashRequested>已申请进站</RR_DashRequested>
+  <RR_DashInbound>进站中</RR_DashInbound>
+  <RR_DashService>停车服务</RR_DashService>
+  <RR_DashOutbound>出站中</RR_DashOutbound>
+  <RR_DashLapDelta>最近完成圈与本节最快有效圈的时间差。没有有效计时时显示横线。</RR_DashLapDelta>
+</LanguageData>

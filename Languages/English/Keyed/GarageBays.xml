@@ -1,0 +1,14 @@
+<LanguageData>
+  <RR_BayEmpty>Empty parking bay</RR_BayEmpty>
+  <RR_BayAway>Reserved · vehicle away</RR_BayAway>
+  <RR_BayBuild>Manufacture car</RR_BayBuild>
+  <RR_BayAssign>Assign parked car</RR_BayAssign>
+  <RR_BayUpgrade>Upgrade in place</RR_BayUpgrade>
+  <RR_BayUpgradeDesc>Upgrade this parking spot to a racing workshop where it stands. The assigned car stays.\n\nMaterials (taken from the home area):\n{0}</RR_BayUpgradeDesc>
+  <RR_BayReadOnly>Vehicle viewer · read only</RR_BayReadOnly>
+  <RR_BayPartsRequired>Requires Advanced racing components research and the car parked in its assigned racing workshop.</RR_BayPartsRequired>
+  <RR_BayWorkshopRequired>Requires an available racing workshop and Race workshop engineering research.</RR_BayWorkshopRequired>
+  <RR_BayRequired>Place at the centre of a free garage parking bay with clear space.</RR_BayRequired>
+  <RR_BayUnavailable>Check the parking space, vehicle availability, and upgrade supplies in the home area.</RR_BayUnavailable>
+  <RR_BayPark>Return car to bay</RR_BayPark>
+</LanguageData>

@@ -1,0 +1,49 @@
+<LanguageData>
+  <RR_CircuitDesk>赛道工作台</RR_CircuitDesk>
+  <RR_DeskCert>认证</RR_DeskCert>
+  <RR_DeskAnalysis>分析</RR_DeskAnalysis>
+  <RR_DeskPit>维修区</RR_DeskPit>
+  <RR_DeskDecor>装饰</RR_DeskDecor>
+  <RR_DeskUnregistered>未注册</RR_DeskUnregistered>
+  <RR_DeskStatusFail>验证失败</RR_DeskStatusFail>
+  <RR_DeskStatusNone>未验证</RR_DeskStatusNone>
+  <RR_DeskStatusDirty>需重新验证</RR_DeskStatusDirty>
+  <RR_DeskStatusCertified>已注册</RR_DeskStatusCertified>
+  <RR_DeskStatusEligible>技术达标但未注册</RR_DeskStatusEligible>
+  <RR_DeskStatusPit>维修区未通过</RR_DeskStatusPit>
+  <RR_DeskStatusSlots>发车位不足 20</RR_DeskStatusSlots>
+  <RR_DeskVerify>赛道验证</RR_DeskVerify>
+  <RR_DeskChkGate>起跑门架与终点线</RR_DeskChkGate>
+  <RR_DeskChkLoop>闭合赛道与路面</RR_DeskChkLoop>
+  <RR_DeskChkClearance>车身净空</RR_DeskChkClearance>
+  <RR_DeskChkGrid>发车位</RR_DeskChkGrid>
+  <RR_DeskChkPit>维修区</RR_DeskChkPit>
+  <RR_DeskChkFra>FRA Grade 1 赛道认证</RR_DeskChkFra>
+  <RR_DeskGridNote>举办 Formula Rim 大奖赛需要 20 个发车位。</RR_DeskGridNote>
+  <RR_DeskFraNone>未达标</RR_DeskFraNone>
+  <RR_DeskFraNoneNote>通过 FRA 一级（Grade 1）技术认证并取得主办权，即可承办 Formula Rim 大奖赛。</RR_DeskFraNoneNote>
+  <RR_DeskFraMatch>与注册版本一致</RR_DeskFraMatch>
+  <RR_DeskFraMismatch>与注册版本不一致，需在 FRA 重新注册</RR_DeskFraMismatch>
+  <RR_DeskFraNew>可在 FRA 注册</RR_DeskFraNew>
+  <RR_DeskLocate>地图定位</RR_DeskLocate>
+  <RR_DeskToPit>去维修区页 ›</RR_DeskToPit>
+  <RR_DeskTrial>计时测试</RR_DeskTrial>
+  <RR_DeskCar>赛车</RR_DeskCar>
+  <RR_DeskLine>线路</RR_DeskLine>
+  <RR_DeskDriver>车手</RR_DeskDriver>
+  <RR_DeskStartTrial>开始计时测试</RR_DeskStartTrial>
+  <RR_DeskTrialBusy>比赛进行中，计时测试不可用</RR_DeskTrialBusy>
+  <RR_DeskVerifyFirst>先通过赛道验证</RR_DeskVerifyFirst>
+  <RR_DeskFlying>飞行圈（秒）</RR_DeskFlying>
+  <RR_DeskPack>虚拟车阵</RR_DeskPack>
+  <RR_DeskRerun>重新运行</RR_DeskRerun>
+  <RR_DeskPitReady>维修区可用 · {0} m</RR_DeskPitReady>
+  <RR_DeskTryBox>建议停车位 {0} · 定位</RR_DeskTryBox>
+  <RR_DeskDecorHint>勾选项目可在地图上预览，点击「应用」后保存。</RR_DeskDecorHint>
+  <RR_DeskApply>应用</RR_DeskApply>
+  <RR_DeskDecorNote>装饰仅改变外观，不影响赛道认证结果。</RR_DeskDecorNote>
+  <RR_DeskRecommended>建议</RR_DeskRecommended>
+  <RR_DeskDetails>认证详情 ›</RR_DeskDetails>
+  <RR_DeskMeasured>实际测量</RR_DeskMeasured>
+  <RR_DeskLegacyTiming>请使用现行计时设施重新进行技术认证，再申请注册。</RR_DeskLegacyTiming>
+</LanguageData>

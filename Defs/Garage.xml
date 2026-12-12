@@ -1,0 +1,33 @@
+<Defs>
+  <ThingDef Name="RR_SprintBuilding" ParentName="BuildingBase">
+    <defName>RR_SprintCar</defName><label>Sprint race car</label>
+    <thingClass>RimRacing.Integration.GarageCar</thingClass>
+    <description>An entry-level single-seater for colony teams new to the paddock. Simply built and quick on the straights, but limited in the corners. Build it on a free garage bay, then tune, repaint and upgrade it in a racing workshop.</description>
+    <graphicData><texPath>RimRacing/Sprint</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>CutoutComplex</shaderType><drawSize>(1,3)</drawSize></graphicData>
+    <placeWorkers><li>RimRacing.Integration.PlaceGarageCar</li></placeWorkers>
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <drawerType>RealtimeOnly</drawerType><size>(1,3)</size><rotatable>false</rotatable><designationCategory>RimRacing</designationCategory><altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability><building><isEdifice>false</isEdifice></building>
+    <minifiedDef>MinifiedThing</minifiedDef><thingCategories><li>BuildingsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>250</MaxHitPoints><WorkToBuild>4800</WorkToBuild><Flammability>0</Flammability><Mass>820</Mass></statBases>
+    <costList><Steel>160</Steel><ComponentIndustrial>5</ComponentIndustrial></costList>
+  </ThingDef>
+  <ThingDef ParentName="RR_SprintBuilding">
+    <defName>RR_ApexCar</defName><label>Apex race car</label>
+    <description>A formula chassis built for downforce and cornering grip. It gives away speed at the end of a straight, but through linked corners it seems glued to the road, making it the car to beat on technical circuits. Can be tuned, upgraded and raced at every level.</description>
+    <graphicData><texPath>RimRacing/Apex</texPath></graphicData>
+    <researchPrerequisites><li>RR_DevelopApex</li></researchPrerequisites>
+    <costList Inherit="False"><Steel>240</Steel><ComponentIndustrial>9</ComponentIndustrial></costList>
+    <statBases><WorkToBuild>7800</WorkToBuild></statBases>
+    <modExtensions><li Class="RimRacing.Integration.ChassisLink"><chassis>RR_B</chassis></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="RR_SprintBuilding">
+    <defName>RR_LaunchCar</defName><label>Launch race car</label>
+    <description>A light, responsive formula chassis with punchy acceleration and strong braking. It thrives on stop-start circuits full of heavy braking zones, and it is the car rivals least want to see when the lights go out. Can be tuned, upgraded and raced at every level.</description>
+    <graphicData><texPath>RimRacing/Launch</texPath></graphicData>
+    <researchPrerequisites><li>RR_DevelopApex</li></researchPrerequisites>
+    <costList Inherit="False"><Steel>210</Steel><ComponentIndustrial>8</ComponentIndustrial></costList>
+    <statBases><WorkToBuild>6800</WorkToBuild></statBases>
+    <modExtensions><li Class="RimRacing.Integration.ChassisLink"><chassis>RR_C</chassis></li></modExtensions>
+  </ThingDef>
+</Defs>

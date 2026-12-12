@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_FRA.label>边缘竞速管理局</RR_FRA.label>
+  <RR_FRA.description>Formula Rim 世界锦标赛的官方管理机构（FRA）。即便在这颗法律薄弱的边缘星球上，它依然执着地制定技术规程、签发超级驾照、编排年度赛历，并在缺少派系赞助时亲自兜底运营独立车队，确保发车格永远坐满二十台车。</RR_FRA.description>
+  <RR_FRA.pawnSingular>FRA 成员</RR_FRA.pawnSingular>
+  <RR_FRA.pawnsPlural>FRA 成员</RR_FRA.pawnsPlural>
+  <RR_FRA.fixedName>边缘竞速管理局</RR_FRA.fixedName>
+</LanguageData>

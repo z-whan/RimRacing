@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_PlannerTitle>赛道规划器</RR_PlannerTitle>
+  <RR_PlannerSimple>简单</RR_PlannerSimple>
+  <RR_PlannerPro>专业</RR_PlannerPro>
+  <RR_PlannerPhaseRoute>路线</RR_PlannerPhaseRoute>
+  <RR_PlannerPhaseTiming>计时</RR_PlannerPhaseTiming>
+  <RR_PlannerPhasePit>维修区</RR_PlannerPhasePit>
+  <RR_PlannerPhaseCheck>预检</RR_PlannerPhaseCheck>
+  <RR_PlannerPhaseBuild>施工</RR_PlannerPhaseBuild>
+  <RR_PlannerPhaseVerify>验证</RR_PlannerPhaseVerify>
+  <RR_PlannerPhaseDecor>装饰</RR_PlannerPhaseDecor>
+  <RR_PlannerPhaseTest>试跑</RR_PlannerPhaseTest>
+  <RR_PlannerSimpleHelp>按顺序点击各转角，再点击起点闭合路线。点击已有控制点即可移动。</RR_PlannerSimpleHelp>
+  <RR_PlannerProHelp>点击控制点进行移动，或右键选择「编辑控制点」原地调整。切换至「手动」后，可设定弯型和尺寸。</RR_PlannerProHelp>
+  <RR_PlannerStyle>弯道风格</RR_PlannerStyle>
+  <RR_PlannerStyleBalanced>均衡</RR_PlannerStyleBalanced>
+  <RR_PlannerStyleFlowing>流畅</RR_PlannerStyleFlowing>
+  <RR_PlannerStyleTight>紧凑</RR_PlannerStyleTight>
+  <RR_PlannerPoint>点 {0}</RR_PlannerPoint>
+  <RR_PlannerAuto>自动求解</RR_PlannerAuto>
+  <RR_PlannerLocked>手动</RR_PlannerLocked>
+  <RR_PlannerLeft>左</RR_PlannerLeft>
+  <RR_PlannerRight>右</RR_PlannerRight>
+  <RR_PlannerInsertAfter>在其后插入</RR_PlannerInsertAfter>
+  <RR_PlannerDeletePoint>删除点</RR_PlannerDeletePoint>
+  <RR_PlannerStatus>状态</RR_PlannerStatus>
+  <RR_PlannerEmpty>尚无设计。点击地图开始绘制。</RR_PlannerEmpty>
+  <RR_PlannerStatusLine>{0} 个控制点 · {1} · 参考长度 {2} m</RR_PlannerStatusLine>
+  <RR_PlannerClosed>已闭合</RR_PlannerClosed>
+  <RR_PlannerOpen>未闭合</RR_PlannerOpen>
+  <RR_PlannerSummary>认证长度 {0} m · {1} 个发车位 · 推荐 {2} 辆 · {3}</RR_PlannerSummary>
+  <RR_PlannerGradeOne>Grade 1</RR_PlannerGradeOne>
+  <RR_PlannerLocal>地方赛事</RR_PlannerLocal>
+  <RR_PlannerNoProblems>未发现问题。</RR_PlannerNoProblems>
+  <RR_PlannerLocate>定位</RR_PlannerLocate>
+  <RR_PlannerFix>修复</RR_PlannerFix>
+  <RR_PlannerCloseFirst>请先闭合路线。</RR_PlannerCloseFirst>
+  <RR_PlannerTimingHelp>起跑门架与方格终点线须设置在东西或南北走向的直道上。规划器会推荐一段直道，也可手动改选或调整终点线位置。</RR_PlannerTimingHelp>
+  <RR_PlannerStraight>第 {0} 段 · {1} m</RR_PlannerStraight>
+  <RR_PlannerNotAxis>非正向</RR_PlannerNotAxis>
+  <RR_PlannerStraighten>拉正</RR_PlannerStraighten>
+  <RR_PlannerFinishFromEnd>终点线距直道末端 {0} m</RR_PlannerFinishFromEnd>
+  <RR_PlannerTimingAuto>使用推荐</RR_PlannerTimingAuto>
+  <RR_PlannerReverse>反转方向</RR_PlannerReverse>
+  <RR_PlannerGradeOneMet>Grade 1：全部条件满足</RR_PlannerGradeOneMet>
+  <RR_PlannerGradeOneMissing>Grade 1：未满足（仍可建成用于地方赛事）</RR_PlannerGradeOneMissing>
+  <RR_PlannerLocalOk>地方赛事：{0} 个发车位（至少 2 个）</RR_PlannerLocalOk>
+  <RR_PlannerPitEnabled>规划维修区</RR_PlannerPitEnabled>
+  <RR_PlannerPitKept>维修区规划已关闭。原有维修区及设施将保持不变。</RR_PlannerPitKept>
+  <RR_PlannerPitSide>侧</RR_PlannerPitSide>
+  <RR_PlannerBoxes>服务位　{0} 个
+推荐 {1} 个，当前地图可行 {2} 个
+设计几何可行 {4} 个，按直道长度上限 {3} 个</RR_PlannerBoxes>
+  <RR_PlannerPitResetPlacement>出入口位置恢复自动</RR_PlannerPitResetPlacement>
+  <RR_PlannerExtras>附加</RR_PlannerExtras>
+  <RR_PlannerGravel>砂石缓冲区</RR_PlannerGravel>
+  <RR_PlannerViewing>观赛区</RR_PlannerViewing>
+  <RR_PlannerVerdictGradeOne>可以建设 · 满足 FRA Grade 1</RR_PlannerVerdictGradeOne>
+  <RR_PlannerVerdictLocal>可以建设，可用于练习和地方赛事 · 未达 Grade 1</RR_PlannerVerdictLocal>
+  <RR_PlannerVerdictFail>暂不能建设：请修正下列错误</RR_PlannerVerdictFail>
+  <RR_PlannerStats>赛道长度　{0} m
+占地范围　{1} × {2} 格
+最大参赛车数　{3} 辆（合法发车位）
+推荐参赛车数　{4} 辆（考虑拥堵和瓶颈）
+维修服务位　{5} 个
+所需钢铁　{6}
+预计施工工作量　{7}k</RR_PlannerStats>
+  <RR_PlannerDetail>详细评估</RR_PlannerDetail>
+  <RR_PlannerRunDetail>运行详细评估（单圈模拟）</RR_PlannerRunDetail>
+  <RR_PlannerRunning>运行中…</RR_PlannerRunning>
+  <RR_PlannerLapTime>{0} 预计圈时　{1} 秒</RR_PlannerLapTime>
+  <RR_PlannerSpeeds>速度范围 {0}–{1} km/h</RR_PlannerSpeeds>
+  <RR_PlannerZones>重刹区 {0} 处 · 瓶颈 {1} 处 · 超车机会 {2} 处</RR_PlannerZones>
+  <RR_PlannerCopyReport>复制验证报告</RR_PlannerCopyReport>
+  <RR_PlannerCopied>已复制到剪贴板</RR_PlannerCopied>
+  <RR_PlannerProgress>施工进度：{0} / {1} 项完成</RR_PlannerProgress>
+  <RR_PlannerCancelOrders>取消未完成的施工</RR_PlannerCancelOrders>
+  <RR_PlannerCancelled>已取消 {0} 个蓝图</RR_PlannerCancelled>
+  <RR_PlannerDiff>新铺路面 {0} · 新设施 {1} · 保留设施 {2}
+待移除：{3} 个设施、{4} 格旧路面 · 等待中 {5}</RR_PlannerDiff>
+  <RR_PlannerWaitingHelp>旧设施拆除后，系统会自动补放替换设施的施工蓝图。</RR_PlannerWaitingHelp>
+  <RR_PlannerFixFirst>请先修正预检中的错误。</RR_PlannerFixFirst>
+  <RR_PlannerGodBuild>上帝模式：直接完成赛道建设。</RR_PlannerGodBuild>
+  <RR_PlannerNormalBuild>生成施工蓝图，由殖民者建造。本赛道范围以外的设施不会被拆除。</RR_PlannerNormalBuild>
+  <RR_PlannerBuild>施工</RR_PlannerBuild>
+  <RR_PlannerConfirmChanges>本次调整将标记移除 {0} 个设施和 {1} 格旧路面（可取消移除标记），并新增 {2} 项铺路订单和 {3} 项设施订单。是否继续？</RR_PlannerConfirmChanges>
+  <RR_PlannerVerifyHelp>技术认证核验实际建成的路面、计时设施和维修区；通过认证不代表已在 FRA 注册。</RR_PlannerVerifyHelp>
+  <RR_PlannerVerifyPending>全部施工完成后，自动进行技术认证。</RR_PlannerVerifyPending>
+  <RR_PlannerNoGate>这条赛道上还没有起跑门架。</RR_PlannerNoGate>
+  <RR_PlannerNotVerified>尚未认证。</RR_PlannerNotVerified>
+  <RR_PlannerVerified>技术认证通过 · {0} m · {1} 个发车位 · {2}</RR_PlannerVerified>
+  <RR_PlannerReverify>重新认证</RR_PlannerReverify>
+  <RR_PlannerDecorHelp>在赛道工作台中布置路肩与地面标线，并建设砂石缓冲区。</RR_PlannerDecorHelp>
+  <RR_PlannerOpenDecor>打开装饰</RR_PlannerOpenDecor>
+  <RR_PlannerOpenSafety>打开分析与安全</RR_PlannerOpenSafety>
+  <RR_PlannerTestHelp>在通过认证的赛道上开始自由练习。</RR_PlannerTestHelp>
+  <RR_PlannerNeedsLocal>开放地方赛事后，即可在本赛道举行比赛。</RR_PlannerNeedsLocal>
+  <RR_PlannerRedo>重做</RR_PlannerRedo>
+  <RR_PlannerMore>更多…</RR_PlannerMore>
+  <RR_PlannerExportDesign>复制设计 JSON</RR_PlannerExportDesign>
+  <RR_PlannerExportBuild>复制建设方案 JSON</RR_PlannerExportBuild>
+  <RR_PlannerSaveTemplate>保存到我的模板</RR_PlannerSaveTemplate>
+  <RR_PlannerImport>导入 JSON…</RR_PlannerImport>
+  <RR_PlannerAiAssist>AI 辅助设计…</RR_PlannerAiAssist>
+  <RR_PlannerOpenLibrary>蓝图库…</RR_PlannerOpenLibrary>
+  <RR_PlannerOutside>赛道有部分超出地图。</RR_PlannerOutside>
+  <RR_PlannerImportTitle>导入赛道 JSON</RR_PlannerImportTitle>
+  <RR_PlannerImportHelp>粘贴 rimracing-circuit 格式的内容，或从赛道文件夹选择文件。只有确认放置后才会施工，导入失败不会改变任何现有内容。</RR_PlannerImportHelp>
+  <RR_PlannerPaste>粘贴剪贴板</RR_PlannerPaste>
+  <RR_PlannerFromFile>从我的文件夹</RR_PlannerFromFile>
+  <RR_PlannerValidate>验证</RR_PlannerValidate>
+  <RR_PlannerNoFiles>还没有赛道文件。</RR_PlannerNoFiles>
+  <RR_PlannerTooLargePaste>剪贴板内容超过 64 KB，未粘贴。</RR_PlannerTooLargePaste>
+  <RR_PlannerNotValidated>尚未验证。</RR_PlannerNotValidated>
+  <RR_PlannerLoadPlanner>载入规划器</RR_PlannerLoadPlanner>
+  <RR_PlannerPlacePreview>放置预览</RR_PlannerPlacePreview>
+  <RR_PlannerImported>导入的赛道</RR_PlannerImported>
+  <RR_PlannerOpened>已在赛道规划器中打开 {0}</RR_PlannerOpened>
+  <RR_PlannerAiTitle>AI 辅助设计</RR_PlannerAiTitle>
+  <RR_PlannerAiHelp>复制一份适用于聊天助手的赛道设计提示词，包含文件格式、几何规则、FRA 一级（Grade 1）要求和已验证示例。游戏不会发送数据；地图信息仅在勾选后附入。将助手的回复粘贴至「导入」即可。</RR_PlannerAiHelp>
+  <RR_PlannerAiLength>目标单圈长度（m）</RR_PlannerAiLength>
+  <RR_PlannerAiWidth>路宽</RR_PlannerAiWidth>
+  <RR_PlannerAiCorners>弯型（可选）</RR_PlannerAiCorners>
+  <RR_PlannerAiReference>参考（可选）</RR_PlannerAiReference>
+  <RR_PlannerAiGradeOne>要求满足 Grade 1</RR_PlannerAiGradeOne>
+  <RR_PlannerAiIncludeMap>附上地图尺寸和可用范围</RR_PlannerAiIncludeMap>
+  <RR_PlannerAiViewOnly>以当前视野作为可用范围</RR_PlannerAiViewOnly>
+  <RR_PlannerAiSketch>附上区域略图</RR_PlannerAiSketch>
+  <RR_PlannerCopyZh>复制中文提示词</RR_PlannerCopyZh>
+  <RR_PlannerCopyEn>复制英文提示词</RR_PlannerCopyEn>
+  <RR_PlannerLibTemplates>模板</RR_PlannerLibTemplates>
+  <RR_PlannerLibOfficial>官方赛道</RR_PlannerLibOfficial>
+  <RR_PlannerLibMine>我的模板</RR_PlannerLibMine>
+  <RR_PlannerLibMap>本地图赛道</RR_PlannerLibMap>
+  <RR_PlannerQuickPlace>快速放置</RR_PlannerQuickPlace>
+  <RR_PlannerExportClipboard>复制 JSON</RR_PlannerExportClipboard>
+  <RR_PlannerRename>改名</RR_PlannerRename>
+  <RR_PlannerDuplicate>复制</RR_PlannerDuplicate>
+  <RR_PlannerDelete>删除</RR_PlannerDelete>
+  <RR_PlannerConfirmDelete>从赛道文件夹中删除 {0}？此操作无法撤销。</RR_PlannerConfirmDelete>
+  <RR_PlannerMineFolder>文件夹：{0}</RR_PlannerMineFolder>
+  <RR_PlannerNoCircuits>没有赛道。</RR_PlannerNoCircuits>
+  <RR_PlannerOfficialNote>FRA 官方赛道：举办地、ID 和赛历固定，可查看或复制。</RR_PlannerOfficialNote>
+  <RR_PlannerCopyName>{0}（副本）</RR_PlannerCopyName>
+  <RR_PlannerInvalidFile>文件无效：在“导入”中查看报告。</RR_PlannerInvalidFile>
+  <RR_PlannerNotBuildable>按当前内容不能建设；载入规划器修改。</RR_PlannerNotBuildable>
+  <RR_PlannerMapExact>现有设计数据可精确还原这条赛道。</RR_PlannerMapExact>
+  <RR_PlannerMapNotExact>可以导出可编辑的设计，但无法精确还原地图上的现有布局。</RR_PlannerMapNotExact>
+  <RR_PlannerHandPaved>当前地图有 {0} 条手工铺设的赛道缺少控制点，无法可靠导出。</RR_PlannerHandPaved>
+  <RR_PlannerRowStats>{0} m · {1} × {2} 格 · {3} 个发车位 · 推荐 {4} 辆 · {5} 个服务位</RR_PlannerRowStats>
+  <RR_PlannerRowCost>钢材 {0} · 工作量 {1}k</RR_PlannerRowCost>
+  <RR_PlannerSaved>已保存 {0} 到我的模板</RR_PlannerSaved>
+  <RR_PlannerSaveFailed>保存失败：{0}</RR_PlannerSaveFailed>
+  <RR_PlannerVerifyFailed>{0}：技术认证未通过 · {1}</RR_PlannerVerifyFailed>
+  <RR_LibraryOpen>打开蓝图库…</RR_LibraryOpen>
+  <RR_CustomPlacementKeys>中键旋转 · M 镜像 · 点击放置</RR_CustomPlacementKeys>
+  <RR_PlannerLanguage>zh-CN</RR_PlannerLanguage>
+  <RR_PlannerNameHint>命名赛道</RR_PlannerNameHint>
+  <RR_PlannerManual>【绘制】依次点击添加控制点，Shift+点击以 45° 吸附，点击起点闭合路线。点击控制点开始移动，左键确认新位置，右键取消移动并保留原位置及已调整参数。点击路段选择插点，或 Alt+点击快速插入；右键点击控制点，或在移动时按 Delete 删除。
+
+【编辑】Backspace 撤销，Shift+Backspace 重做；Q/E 调整路宽。简单模式自动倒圆；专业模式下，右键选择「编辑控制点」可调整局部路宽，选择「手动」可切换弯型并使用按钮或滑块调整尺寸，选择「自动求解」恢复自动。一次滑动对应一次撤销。开启 45° 吸附按钮后，也可直接用鼠标绘制对齐路段。
+
+【施工与退出】闭环且预检通过后，按 Enter 施工整条赛道，包括计时设施、维修区及已选附加设施；开放路线则分段铺路。「更多 → 仅铺设赛道路面」只铺主路。Esc 打开退出选项，右键点击地图空处可保留草稿并退出。编辑名称时，Enter 或 Esc 结束输入。</RR_PlannerManual>
+  <RR_PlannerTipBalanced>采用适中的目标半径，兼顾弯角平顺性与占地。</RR_PlannerTipBalanced>
+  <RR_PlannerTipFlowing>采用较大的目标半径，弯道更加舒缓，但两侧直道需要预留更多空间。</RR_PlannerTipFlowing>
+  <RR_PlannerTipTight>在路宽允许的范围内采用较小的目标半径，使弯角更加紧凑，减少对相邻直道的占用。</RR_PlannerTipTight>
+  <RR_PlannerRoadOnly>仅铺设赛道路面</RR_PlannerRoadOnly>
+  <RR_PlannerContinue>继续编辑</RR_PlannerContinue>
+  <RR_PlannerKeepExit>保留草稿并退出</RR_PlannerKeepExit>
+  <RR_PlannerDiscardExit>放弃草稿…</RR_PlannerDiscardExit>
+  <RR_PlannerConfirmDiscard>确定放弃尚未提交的草稿吗？</RR_PlannerConfirmDiscard>
+  <RR_PlannerInsertPoint>插入控制点</RR_PlannerInsertPoint>
+  <RR_PlannerActiveRace>这条赛道正在使用中，请在赛事结束后修订。</RR_PlannerActiveRace>
+  <RR_PlannerRequestedBoxes>要求 {0} 个服务位。可选择自动（{1} 个）、换侧或另选计时直道。</RR_PlannerRequestedBoxes>
+  <RR_PlannerStrategy>{0} · 前方 {1} m · {2} 圈
+继续当前轮胎 {3} 秒 / 延后进站 {4} 秒 / 立即进站 {5} 秒
+进站损失 {6} 秒 · 排队等待 {7} 秒</RR_PlannerStrategy>
+  <RR_PlannerPartial>已完成的施工或拆除保留在地图上。请检查草稿并重新认证赛道。</RR_PlannerPartial>
+  <RR_PlannerConditions>施工条件</RR_PlannerConditions>
+  <RR_PlannerReadError>无法读取所选赛道文件。</RR_PlannerReadError>
+  <RR_PlannerOtherPit>查找其他可用计时直道</RR_PlannerOtherPit>
+  <RR_PlannerOtherStraight>改用第 {0} 段（{1} 个服务位）</RR_PlannerOtherStraight>
+  <RR_PlannerNoOtherStraight>已检查最长的其他候选直道，没有找到可施工的替代方案。</RR_PlannerNoOtherStraight>
+  <RR_PlannerLegacyOrders>旧存档中的部分施工指令缺少归属记录，相应蓝图和框架已保留在地图上。</RR_PlannerLegacyOrders>
+  <RR_PlannerEditPoint>编辑控制点</RR_PlannerEditPoint>
+  <RR_PlannerMovePoint>移动控制点</RR_PlannerMovePoint>
+  <RR_PlannerSnap45>新路段按 45° 吸附</RR_PlannerSnap45>
+  <RR_PlannerLocalWidth>局部路宽 {0} 格</RR_PlannerLocalWidth>
+  <RR_PlannerCornerSize>尺寸 {0} 格</RR_PlannerCornerSize>
+</LanguageData>

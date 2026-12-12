@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- V2 motorsport moods. All follow the "Enable motorsport mood bonuses" setting. -->
+  <ThoughtDef>
+    <defName>RR_ColonyTrack</defName>
+    <workerClass>RimRacing.Integration.ThoughtWorker_RacingTrack</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>colony owns a race track</label>
+        <description>On a planet where just surviving is hard, we somehow have a race track. Finally there is something to look forward to.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>colony owns a Grade 1 track</label>
+        <description>Our track meets the Frontier Racing Authority's highest technical standard. Who says the rim cannot have a world-class circuit?</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RR_HostedClub</defName>
+    <thoughtClass>RimRacing.Integration.Thought_RacingMemory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>hosted a club meet</label>
+        <description>The colony is livelier than usual today. A little engine noise now and then is not so bad.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RR_HostedOpen</defName>
+    <thoughtClass>RimRacing.Integration.Thought_RacingMemory</thoughtClass>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>hosted an open meet</label>
+        <description>Drivers from all over raced each other on our track. Now this is living.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RR_HostedGrandPrix</defName>
+    <thoughtClass>RimRacing.Integration.Thought_RacingMemory</thoughtClass>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>hosted a Grand Prix</label>
+        <description>The whole rim was watching us. This glory belongs to our colony.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RR_RacePodium</defName>
+    <thoughtClass>RimRacing.Integration.Thought_RacingMemory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>stood on the podium</label>
+        <description>I made the podium. All that practice and effort paid off.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RR_RaceWin</defName>
+    <thoughtClass>RimRacing.Integration.Thought_RacingMemory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>won a race</label>
+        <description>Nobody is faster than me! Not today, anyway.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RR_WorldDriverChampion</defName>
+    <thoughtClass>RimRacing.Integration.Thought_RacingMemory</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>won the Drivers' World Championship</label>
+        <description>I am world champion! Every effort, every failure and every wait finally means something.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RR_WorldTeamChampion</defName>
+    <thoughtClass>RimRacing.Integration.Thought_RacingMemory</thoughtClass>
+    <durationDays>60</durationDays>
+    <stackLimit>1</stackLimit>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>colony won the Constructors' World Championship</label>
+        <description>We built a world champion team on this barren planet. What could be impossible now?</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

@@ -1,0 +1,59 @@
+<LanguageData>
+  <RR_FraGroupChampionship>世界锦标赛</RR_FraGroupChampionship>
+  <RR_FraGroupRegistry>注册与认证</RR_FraGroupRegistry>
+  <RR_FraNextRound>下一站</RR_FraNextRound>
+  <RR_FraRoundsDone>已完成 {0} / {1} 站</RR_FraRoundsDone>
+  <RR_FraInDays>{0} 天后</RR_FraInDays>
+  <RR_FraWinner>冠军</RR_FraWinner>
+  <RR_FraPodium>领奖台</RR_FraPodium>
+  <RR_FraOurResult>本队成绩</RR_FraOurResult>
+  <RR_FraOurEntry>本队参赛</RR_FraOurEntry>
+  <RR_FraFullResults>查看完整成绩</RR_FraFullResults>
+  <RR_FraOpenHost>主场分站面板</RR_FraOpenHost>
+  <RR_FraHomeTag>主场</RR_FraHomeTag>
+  <RR_FraPageRange>显示 R{0}–R{1} · 共 {2} 站</RR_FraPageRange>
+  <RR_FraPageHint>默认显示最近完成的分站。</RR_FraPageHint>
+  <RR_FraPinned>本队 · 当前不在可见范围内</RR_FraPinned>
+  <RR_FraWdcLegend>积分：25-18-15-12-10-8-6-4-2-1 · R 退赛 · — 未参赛 · 紫色 该站最快圈</RR_FraWdcLegend>
+  <RR_FraWccLegend>每格为该站车队得分</RR_FraWccLegend>
+  <RR_FraReplaced>本季席位由 {0} 接替</RR_FraReplaced>
+  <RR_FraSlots>10 个正式席位</RR_FraSlots>
+  <RR_FraHosting>已承办 {0} 收官站</RR_FraHosting>
+  <RR_HostToday>今天比赛 · 午夜前开赛</RR_HostToday>
+  <RR_HostDaysLeft>还有 {0} 天</RR_HostDaysLeft>
+  <RR_HostOnlyRaceDay>仅在比赛日可开赛</RR_HostOnlyRaceDay>
+  <RR_HostPickArea>先选择观赛区</RR_HostPickArea>
+  <RR_FraUnentered>尚未报名</RR_FraUnentered>
+  <RR_FraOurSeason>正式参赛 · WCC 第 {0} 位</RR_FraOurSeason>
+  <RR_FraOwnCars>本队自有赛车</RR_FraOwnCars>
+  <RR_FraSelectRound>选择分站查看详情</RR_FraSelectRound>
+  <RR_FraHomeCircuit>主场赛道</RR_FraHomeCircuit>
+  <RR_FraPos>名次</RR_FraPos>
+  <RR_FraPts>积分</RR_FraPts>
+  <RR_FraGap>分差</RR_FraGap>
+  <RR_FraAge>年龄</RR_FraAge>
+  <RR_FraSeason>赛季</RR_FraSeason>
+  <RR_FraNote>备注</RR_FraNote>
+  <RR_FraConfig>赛车配置</RR_FraConfig>
+  <RR_FraTiming>终点线与计时</RR_FraTiming>
+  <RR_FraVersion>认证版本</RR_FraVersion>
+  <RR_FraHostingFinale>承办收官站</RR_FraHostingFinale>
+  <RR_FraHomeTeam>本殖民地车队</RR_FraHomeTeam>
+  <RR_FraRetiredYear>退役于 {0} 年</RR_FraRetiredYear>
+  <RR_FraReceived>第 {0} 天收到</RR_FraReceived>
+  <RR_FraPassed>已过 {0} 天</RR_FraPassed>
+  <RR_HostRequirements>举办条件</RR_HostRequirements>
+  <RR_HostCertificate>赛道认证</RR_HostCertificate>
+  <RR_HostMapFree>地图可用</RR_HostMapFree>
+  <RR_HostClear>无敌对威胁</RR_HostClear>
+  <RR_HostGrid>参赛阵容</RR_HostGrid>
+  <RR_HostTeamHint>点击车队查看所属车手。</RR_HostTeamHint>
+  <RR_HostLocal>本地车手</RR_HostLocal>
+  <RR_FraDayAt>第 {0} 天</RR_FraDayAt>
+  <RR_FraPitLane>维修区</RR_FraPitLane>
+  <RR_FraDeceased>于 {0} 年去世</RR_FraDeceased>
+  <RR_ProDied>{0}（{1}）已去世。{2} 将从下一站起接替席位。</RR_ProDied>
+  <RR_ProJoined>{0} 加入了殖民地，离开 {1}。{2} 接替其席位。</RR_ProJoined>
+  <RR_FraJoinedColony>{0} 年加入殖民地</RR_FraJoinedColony>
+  <RR_ProUnfit>{0}（{1}）已连续 15 天无法出赛，退出本赛季。{2} 将从下一站起接替席位。</RR_ProUnfit>
+</LanguageData>

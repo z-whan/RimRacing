@@ -1,0 +1,37 @@
+<Defs>
+  <IncidentTargetTagDef><defName>RR_RaceVenue</defName></IncidentTargetTagDef>
+  <!-- Visual shells only. The venue deep-saves the ship and its manifest until touchdown. -->
+  <ThingDef ParentName="ShuttleSkyfallerBase">
+    <defName>RR_ShuttleIncoming</defName><label>FRA shuttle (landing)</label><size>(1,1)</size>
+    <thingClass>RimRacing.Integration.ShuttleApproach</thingClass>
+    <skyfaller><ticksToImpactRange>90</ticksToImpactRange><anticipationSound>Shuttle_Landing</anticipationSound><anticipationSoundTicks>89</anticipationSoundTicks></skyfaller>
+  </ThingDef>
+  <ThingDef ParentName="ShuttleSkyfallerBase">
+    <defName>RR_ShuttleLeaving</defName><label>FRA shuttle (departing)</label><size>(1,1)</size>
+    <skyfaller><reversed>true</reversed><ticksToImpactRange>-90</ticksToImpactRange><anticipationSound>Shuttle_Leaving</anticipationSound><anticipationSoundTicks>-89</anticipationSoundTicks></skyfaller>
+  </ThingDef>
+  <MapGeneratorDef><defName>RR_CircuitGround</defName><genSteps><li>ElevationFertility</li><li>Terrain</li><li>FindPlayerStartSpot</li></genSteps></MapGeneratorDef>
+  <WorldObjectDef ParentName="StaticWorldObjectBase">
+    <defName>RR_GrandPrixVenue</defName><label>Formula Rim circuit</label><description>The official circuit hosting a round of the Formula Rim world championship. Send a caravan to watch on site; if you enter the circuit map before the start, the round runs as a live race.</description>
+    <worldObjectClass>RimRacing.Integration.AwayVenue</worldObjectClass><texture>RimRacing/World/GrandPrix</texture>
+    <expandingIcon>true</expandingIcon><expandingIconTexture>RimRacing/World/GrandPrix</expandingIconTexture><expandingIconPriority>60</expandingIconPriority><mapGenerator>RR_CircuitGround</mapGenerator>
+    <comps><li Class="WorldObjectCompProperties_FormCaravan"/></comps>
+  </WorldObjectDef>
+  <ThingDef ParentName="BuildingBase"><defName>RR_FraShuttle</defName><label>FRA team shuttle</label><description>The Frontier Racing Authority's official transport, carrying nominated drivers to and from away Formula Rim Grands Prix on the calendar timetable. The shuttle carries drivers only; cars stay on their garage bays at the colony.</description><thingClass>RimRacing.Integration.FraShuttle</thingClass>
+    <graphicData><texPath>Things/Building/Misc/Shuttle</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(6,3)</drawSize></graphicData>
+    <size>(3,2)</size><passability>PassThroughOnly</passability><useHitPoints>false</useHitPoints><rotatable>false</rotatable><building><claimable>false</claimable><deconstructible>false</deconstructible></building><statBases><Flammability>0</Flammability></statBases></ThingDef>
+  <!-- FRA emergency supplies at an away venue: the vanilla Core hermetic crate (textures, opening job and effect), with its own name and contents. -->
+  <ThingDef ParentName="CrateBase">
+    <defName>RR_FraSupplyCrate</defName><label>FRA emergency supply crate</label>
+    <description>A sealed emergency crate the Frontier Racing Authority issues to drivers at away races, packed with survival meals. Under the sporting regulations every team should bring its own food for the race weekend, but given logistics on the rim, the FRA leaves a reserve supply just in case.</description>
+    <size>(1,2)</size><fillPercent>0.40</fillPercent>
+    <graphicData><texPath>Things/Building/Ruins/AncientHermeticCrate</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1,2)</drawSize><shadowData><volume>(1, 0.45, 2)</volume></shadowData></graphicData>
+    <statBases><MaxHitPoints>250</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <building><openingEffect>HermeticCrateOpened</openingEffect><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <comps>
+      <li Class="CompProperties_EmptyStateGraphic"><graphicData><texPath>Things/Building/Ruins/AncientHermeticCrateOpen</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1,2)</drawSize></graphicData></li>
+    </comps>
+    <tickerType>Normal</tickerType>
+  </ThingDef>
+  <JobDef><defName>RR_BoardShuttle</defName><driverClass>RimRacing.Integration.BoardShuttleJob</driverClass><reportString>boarding the FRA shuttle.</reportString><playerInterruptible>true</playerInterruptible></JobDef>
+</Defs>

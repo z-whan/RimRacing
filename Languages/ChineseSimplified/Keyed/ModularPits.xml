@@ -1,0 +1,18 @@
+<LanguageData>
+  <RR_ModularFloor>整个 2×5 格模块须铺设维修区路面，且不得有障碍物。</RR_ModularFloor>
+  <RR_BayAssignments>赛事服务位分配</RR_BayAssignments>
+  <RR_SharedBay>共享</RR_SharedBay>
+  <RR_CertifiedBay>维修区停车位 {0} · 已认证 · 定位 {1}</RR_CertifiedBay>
+  <RR_BayNumber>服务位 {0} {1}</RR_BayNumber>
+  <RR_BayUnserved>没有可用服务位的车队：{0}</RR_BayUnserved>
+  <RR_PitFaultBay>请检查 2×5 格占地、相邻快车道，以及赛车进出停车位所需的完整净空。</RR_PitFaultBay>
+  <RR_PitFaultMixed>改用维修区停车位前，须移除旧式共用换胎服务位。</RR_PitFaultMixed>
+  <RR_PitPlanner>规划维修通道</RR_PitPlanner>
+  <RR_PitPlanHelp>在同一条已认证的主直道上依次选择入口、出口，再点击侧方确定偏移位置，即可预览并铺设维修通道。</RR_PitPlanHelp>
+  <RR_PitPlanGate>请选择已认证赛道上的格子。</RR_PitPlanGate>
+  <RR_PlanEntry>选择主赛道入口</RR_PlanEntry>
+  <RR_PlanExit>选择主赛道出口</RR_PlanExit>
+  <RR_PlanOffset>确定通道偏移位置</RR_PlanOffset>
+  <RR_BayOccupied>{0} 号车占用</RR_BayOccupied>
+  <RR_BayReserved>{0} 号车预约</RR_BayReserved>
+</LanguageData>

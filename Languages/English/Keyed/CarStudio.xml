@@ -1,0 +1,90 @@
+<LanguageData>
+  <RR_StudioChassis>Chassis preview</RR_StudioChassis>
+  <RR_StudioIntake>Intake</RR_StudioIntake>
+  <RR_StudioFront>Front wing</RR_StudioFront>
+  <RR_StudioRear>Rear wing</RR_StudioRear>
+  <RR_StudioTyre>Tire compound</RR_StudioTyre>
+  <RR_StudioHelmetOn>Driver · Helmet visible</RR_StudioHelmetOn>
+  <RR_StudioEmpty>Empty cockpit</RR_StudioEmpty>
+  <RR_StudioInherit>Using team livery</RR_StudioInherit>
+  <RR_StudioResetTeam>Use team livery</RR_StudioResetTeam>
+  <RR_StudioView>Reset view</RR_StudioView>
+  <RR_StudioSave>Save livery</RR_StudioSave>
+  <RR_StudioHint>Drag to orbit · Scroll to zoom</RR_StudioHint>
+  <RR_StudioMissing>Local 3D assets unavailable</RR_StudioMissing>
+  <RR_StudioDriverColor>Helmet color</RR_StudioDriverColor>
+  <RR_StudioPrimary>Primary</RR_StudioPrimary>
+  <RR_StudioSecondary>Secondary</RR_StudioSecondary>
+  <RR_StudioAccent>Accent</RR_StudioAccent>
+  <RR_StudioTrim>Trim</RR_StudioTrim>
+  <RR_StudioHelmet>Helmet</RR_StudioHelmet>
+  <RR_StudioCarTitle>Car Livery Design</RR_StudioCarTitle>
+  <RR_StudioTeamTitle>Team Livery Design</RR_StudioTeamTitle>
+  <RR_StudioPattern_monochrome>Monochrome</RR_StudioPattern_monochrome>
+  <RR_StudioPattern_racing_stripe>Racing Stripe</RR_StudioPattern_racing_stripe>
+  <RR_StudioPattern_twin_stripe>Twin Stripe</RR_StudioPattern_twin_stripe>
+  <RR_StudioPattern_arrow>Arrow</RR_StudioPattern_arrow>
+  <RR_StudioPattern_split>Split</RR_StudioPattern_split>
+  <RR_StudioPattern_diagonal>Diagonal</RR_StudioPattern_diagonal>
+  <RR_StudioPattern_flow>Flow</RR_StudioPattern_flow>
+  <RR_StudioPattern_heritage>Heritage</RR_StudioPattern_heritage>
+  <RR_StudioTeamDefault>Team default · Applies to inheriting cars</RR_StudioTeamDefault>
+  <RR_StudioIndividual>Individual livery</RR_StudioIndividual>
+  <RR_StudioConfiguration>Vehicle configuration</RR_StudioConfiguration>
+  <RR_StudioRacePreview>Race preview</RR_StudioRacePreview>
+  <RR_StudioRacePreviewHelp>Preview only · Changes are temporary</RR_StudioRacePreviewHelp>
+  <RR_StudioPreviewOnly>Preview only</RR_StudioPreviewOnly>
+  <RR_StudioAeroInstalled>Aero upgrade installed</RR_StudioAeroInstalled>
+  <RR_StudioAeroStandard>Aero upgrade not installed</RR_StudioAeroStandard>
+  <RR_StudioAeroPerCar>Aero varies by car</RR_StudioAeroPerCar>
+  <RR_StudioSetup>Wing setup · {0}</RR_StudioSetup>
+  <RR_StudioWingPreview>Preview alternate wings</RR_StudioWingPreview>
+  <RR_StudioWingPreviewHelp>Turn off to restore the car’s fitted wing appearance.</RR_StudioWingPreviewHelp>
+  <RR_StudioWingPreviewTag>Preview · Wings {0} · {1}</RR_StudioWingPreviewTag>
+  <RR_StudioTeamLink>Manage team ›</RR_StudioTeamLink>
+  <RR_StudioCarLink>Open car profile for aero upgrades ›</RR_StudioCarLink>
+  <RR_StudioSeated>Driver seated</RR_StudioSeated>
+  <RR_StudioHelmetLink>Helmet color from driver profile ›</RR_StudioHelmetLink>
+  <RR_StudioHelmetDefault>No assigned driver · Default helmet color</RR_StudioHelmetDefault>
+  <RR_StudioReadOnly>Read-only · Editing requires an available engineering workshop. Race preview is still available.</RR_StudioReadOnly>
+  <RR_StudioUnsaved>Unsaved changes</RR_StudioUnsaved>
+  <RR_StudioSavedWithPaint>Saved with livery</RR_StudioSavedWithPaint>
+  <RR_StudioPattern>Pattern</RR_StudioPattern>
+  <RR_StudioPalette>Colors</RR_StudioPalette>
+  <RR_StudioPresets>Palette presets</RR_StudioPresets>
+  <RR_StudioTeamPalette>Team default livery colors</RR_StudioTeamPalette>
+  <RR_StudioAtlantic>Atlantic</RR_StudioAtlantic>
+  <RR_StudioEmber>Ember</RR_StudioEmber>
+  <RR_StudioGlacier>Glacier</RR_StudioGlacier>
+  <RR_StudioVintage>Vintage</RR_StudioVintage>
+  <RR_StudioDarkWarning>Dark primary paint can be hard to see on asphalt.</RR_StudioDarkWarning>
+  <RR_StudioContrastWarning>Similar primary and secondary brightness can obscure the pattern in the map view.</RR_StudioContrastWarning>
+  <RR_StudioBrightness>Brightness</RR_StudioBrightness>
+  <RR_StudioOriginal>Original</RR_StudioOriginal>
+  <RR_StudioCurrent>New</RR_StudioCurrent>
+  <RR_StudioHexHelp>Enter a six-digit HEX color.</RR_StudioHexHelp>
+  <RR_StudioSwatches>Racing colors</RR_StudioSwatches>
+  <RR_StudioRecent>Recently used</RR_StudioRecent>
+  <RR_StudioNoRecent>No recent colors</RR_StudioNoRecent>
+  <RR_StudioRestore>Restore</RR_StudioRestore>
+  <RR_StudioDone>Done</RR_StudioDone>
+  <RR_StudioOrbit>Orbit</RR_StudioOrbit>
+  <RR_StudioStartOrbit>Slowly orbit the car. Drag to pause.</RR_StudioStartOrbit>
+  <RR_StudioStopOrbit>Stop orbiting at this angle.</RR_StudioStopOrbit>
+  <RR_StudioSmooth>Smooth shading</RR_StudioSmooth>
+  <RR_StudioSmoothHelp>Smooths light across curved surfaces such as the body, sidepods, nose and tyres while keeping the hard edges of wings, endplates and floor. Turn off for the original low-poly shading. Affects this preview only and applies to every save.</RR_StudioSmoothHelp>
+  <RR_StudioPresetsShared>Shared by all saves</RR_StudioPresetsShared>
+  <RR_StudioPresetTip>Preset {0} (initially {1})</RR_StudioPresetTip>
+  <RR_StudioScarlet>Scarlet</RR_StudioScarlet>
+  <RR_StudioOverwrite>Overwrite preset</RR_StudioOverwrite>
+  <RR_StudioOverwriteHelp>Store the four current colors in the selected preset slot. Saves the preset only, not the car or team livery.</RR_StudioOverwriteHelp>
+  <RR_StudioResetChanges>Restore preset</RR_StudioResetChanges>
+  <RR_StudioResetHelp>Return to the colors the selected preset last stored. The pattern and saved presets are untouched.</RR_StudioResetHelp>
+  <RR_StudioRandomize>Randomize</RR_StudioRandomize>
+  <RR_StudioRandomizeHelp>Preview a new set of matching colors. Does not overwrite a preset or save the livery.</RR_StudioRandomizeHelp>
+  <RR_StudioPickSlot>Select a preset slot first</RR_StudioPickSlot>
+  <RR_StudioPresetMatch>Matches preset {0}</RR_StudioPresetMatch>
+  <RR_StudioPresetModified>Edited · differs from preset {0}</RR_StudioPresetModified>
+  <RR_StudioPresetSaved>Preset {0} overwritten</RR_StudioPresetSaved>
+  <RR_StudioReadOnlyShort>Colors cannot be edited in read-only mode</RR_StudioReadOnlyShort>
+</LanguageData>

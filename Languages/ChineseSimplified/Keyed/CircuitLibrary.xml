@@ -1,0 +1,53 @@
+<LanguageData>
+  <RR_Library>赛道蓝图库</RR_Library>
+  <RR_LibraryHelp>选择赛道模板，在地图上放置完整赛道的施工蓝图。</RR_LibraryHelp>
+  <RR_LibraryKeys>中键旋转 · Q/E 切换模板 · M 镜像 · 左键放置</RR_LibraryKeys>
+  <RR_NativePlacementKeys>中键 / {0} / {1} 旋转 · M 镜像 · 左键放置</RR_NativePlacementKeys>
+  <RR_OfficialPlacementKeys>中键旋转 · M 镜像 · 单击放置</RR_OfficialPlacementKeys>
+  <RR_LibraryBlocked>无法施工，请检查 ({0}, {1}) 的地形、建筑或迷雾。</RR_LibraryBlocked>
+  <RR_GradeRequirements>FRA 一级（Grade 1）认证要求：
+· 维修区通过认证，且至少有一个可用服务位
+· 20 个合法发车位
+· 单圈长度 280–480 m
+· 维修区入口、出口连接处的主赛道路宽均不少于 5 m
+· 至少 95% 的赛道路宽不少于 5 m
+· 起跑直道长度不少于 100 m，宽度不少于 7 m
+· 起跑门架前方至少 20 m 直道
+· 门架后方直道能够容纳全部发车位</RR_GradeRequirements>
+  <RR_Template_training_oval>训练椭圆</RR_Template_training_oval>
+  <RR_Use_training_oval>入门练习 · {0} m</RR_Use_training_oval>
+  <RR_Template_club_sprint>俱乐部冲刺</RR_Template_club_sprint>
+  <RR_Use_club_sprint>直道加速 · {0} m</RR_Use_club_sprint>
+  <RR_Template_club_esses>俱乐部连续 S 弯</RR_Template_club_esses>
+  <RR_Use_club_esses>变向练习 · {0} m</RR_Use_club_esses>
+  <RR_Template_club_technical>俱乐部技术赛道</RR_Template_club_technical>
+  <RR_Use_club_technical>重刹练习 · {0} m</RR_Use_club_technical>
+  <RR_Template_horizon>地平线赛道</RR_Template_horizon>
+  <RR_Use_horizon>高速大奖赛 · Grade 1 · {0} m</RR_Use_horizon>
+  <RR_Template_apex_gp>顶点大奖赛赛道</RR_Template_apex_gp>
+  <RR_Use_apex_gp>综合大奖赛 · Grade 1 · {0} m</RR_Use_apex_gp>
+  <RR_Template_copper_valley>铜谷赛道</RR_Template_copper_valley>
+  <RR_Template_north_reach>北境赛道</RR_Template_north_reach>
+  <RR_Template_prism_bay>棱湾赛道</RR_Template_prism_bay>
+  <RR_Template_high_mesa>高台赛道</RR_Template_high_mesa>
+  <RR_Template_frost_harbour>霜港赛道</RR_Template_frost_harbour>
+  <RR_Template_cinder_hills>烬丘赛道</RR_Template_cinder_hills>
+  <RR_Template_tern_coast>燕鸥海岸赛道</RR_Template_tern_coast>
+  <RR_Template_orchard_park>果园公园赛道</RR_Template_orchard_park>
+  <RR_LibraryGrid>合法 {0} 车位 · 推荐 {1} 车</RR_LibraryGrid>
+  <RR_LibraryViewing>观赛区</RR_LibraryViewing>
+  <RR_LibraryBuilt>赛道已建成</RR_LibraryBuilt>
+  <RR_LibraryPlaced>赛道已放置，共 {0} 个施工蓝图</RR_LibraryPlaced>
+  <RR_PitStyleCompact>紧凑维修区</RR_PitStyleCompact>
+  <RR_PitStyleStandard>标准维修区</RR_PitStyleStandard>
+  <RR_PitStyleLong>长型维修区</RR_PitStyleLong>
+  <RR_Style_copper_valley>均衡型</RR_Style_copper_valley>
+  <RR_Style_north_reach>高速型</RR_Style_north_reach>
+  <RR_Style_prism_bay>连续 S 弯</RR_Style_prism_bay>
+  <RR_Style_high_mesa>重刹发卡</RR_Style_high_mesa>
+  <RR_Style_frost_harbour>低速牵引</RR_Style_frost_harbour>
+  <RR_Style_cinder_hills>高负荷长弯</RR_Style_cinder_hills>
+  <RR_Style_tern_coast>双直道</RR_Style_tern_coast>
+  <RR_Style_orchard_park>综合收官</RR_Style_orchard_park>
+  <RR_ReplaceEmptyTemplate>地图上保留了一份与预设完全相符的空设计，已无相关路面或施工订单。要用本次选择的模板替换它吗？</RR_ReplaceEmptyTemplate>
+</LanguageData>

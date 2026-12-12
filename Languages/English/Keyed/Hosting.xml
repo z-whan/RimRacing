@@ -1,0 +1,21 @@
+<LanguageData>
+  <RR_HostNotice>The FRA has scheduled your home Grand Prix for day {0}. The teams will arrive as scheduled. Open FRA → Calendar and select the round to review the entry list, circuit certification and spectator area.</RR_HostNotice>
+  <RR_HostExpired>The hosting window for the day {0} home Grand Prix has closed before the event could start. The FRA has recorded the round as not held.</RR_HostExpired>
+  <RR_HostDeadline>Re-certify from the start gantry before race day. On race day, designate a viewing area and start before midnight.</RR_HostDeadline>
+  <RR_HostReady>Circuit certified and available</RR_HostReady>
+  <RR_HostReview>Circuit changed. Register the revised layout before race day.</RR_HostReview>
+  <RR_HostMissing>Registered start gantry unavailable</RR_HostMissing>
+  <RR_HostBusy>Another session is using this map</RR_HostBusy>
+  <RR_HostThreat>Active hostile threat on this map</RR_HostThreat>
+  <RR_HostViewing>Choose spectator area</RR_HostViewing>
+  <RR_HostCheckArea>Select a valid viewing area and verify the round is available.</RR_HostCheckArea>
+  <RR_HostStart>Open the Grand Prix</RR_HostStart>
+  <RR_HostDecline>Relinquish this round</RR_HostDecline>
+  <RR_HostWithdraw>Record this Grand Prix as not held?</RR_HostWithdraw>
+  <RR_HostExternal>No local drivers confirmed</RR_HostExternal>
+  <RR_HostStandings>Live standings</RR_HostStandings>
+  <RR_HostResults>Classification</RR_HostResults>
+  <RR_HostBroken>Red flag — event abandoned. Part of the racing surface, timing equipment or pit facilities was dismantled during the event, and the stewards have called off the round.</RR_HostBroken>
+  <RR_HostInterrupted>Red flag — home Grand Prix abandoned. FRA race control has stopped the event due to a hostile threat or the one-day hosting limit.</RR_HostInterrupted>
+  <RR_HostMissingRace>The day {0} Grand Prix can no longer be resumed at the venue. The FRA has declared the round void; no championship points will be awarded.</RR_HostMissingRace>
+</LanguageData>

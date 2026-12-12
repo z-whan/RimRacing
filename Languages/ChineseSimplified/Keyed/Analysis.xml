@@ -1,0 +1,40 @@
+<LanguageData>
+  <RR_Analysis>赛道分析</RR_Analysis>
+  <RR_AnaWidth>宽度</RR_AnaWidth>
+  <RR_AnaSpeed>速度</RR_AnaSpeed>
+  <RR_AnaTopologyLength>拓扑中线长</RR_AnaTopologyLength>
+  <RR_AnaLineLength>赛车线长</RR_AnaLineLength>
+  <RR_AnaTopologyRadius>中线最小半径</RR_AnaTopologyRadius>
+  <RR_AnaDrivenRadius>实跑最小半径</RR_AnaDrivenRadius>
+  <RR_AnaMeasuredSpeed>Sprint 飞行圈车速</RR_AnaMeasuredSpeed>
+  <RR_AnaTrialIncomplete>Sprint 未完成试跑，暂无飞行圈实测数据。</RR_AnaTrialIncomplete>
+  <RR_AnaCentreRoom>车身中心可用横向跨度 {0:F1} m</RR_AnaCentreRoom>
+  <RR_AnaPedals>{0:F1} m/s · 油门 {1:P0} · 制动峰值 {2:P0}</RR_AnaPedals>
+  <RR_AnaParallel>最长并排段</RR_AnaParallel>
+  <RR_AnaGrid>发车位 / 建议车数</RR_AnaGrid>
+  <RR_AnaPit>维修道</RR_AnaPit>
+  <RR_AnaMerge>合流里程 / 路宽</RR_AnaMerge>
+  <RR_AnaNoPit>无认证维修通道</RR_AnaNoPit>
+  <RR_AnaFlying>飞行圈（秒）</RR_AnaFlying>
+  <RR_AnaBraking>重刹</RR_AnaBraking>
+  <RR_AnaBottleneck>瓶颈</RR_AnaBottleneck>
+  <RR_AnaPassing>超车区</RR_AnaPassing>
+  <RR_AnaHintSpeed>黄色标示 Sprint 飞行圈中实测车速达到极速 65% 的路段。距离沿实际赛车线计算。</RR_AnaHintSpeed>
+  <RR_AnaHintWidth>青色横线标示各处有效路宽，可定位至接近全场最小路宽的路段。</RR_AnaHintWidth>
+  <RR_AnaHintBraking>红色标示 Sprint 飞行圈中制动踏板开度达到 40% 或以上的路段。</RR_AnaHintBraking>
+  <RR_AnaHintBottleneck>绿色表示该横截面可供两辆赛车完整并排通过；红色表示横向净空不足。</RR_AnaHintBottleneck>
+  <RR_AnaHintPassing>紫色标示最终赛车线上的理论超车机会。下方虚拟赛事另行统计实际完成的超车次数。</RR_AnaHintPassing>
+  <RR_AnaNext>下一段</RR_AnaNext>
+  <RR_AnaLocate>地图定位</RR_AnaLocate>
+  <RR_AnaNone>本圈没有符合条件的路段</RR_AnaNone>
+  <RR_AnaRun>运行虚拟车阵（最多 6 车 · 2 圈）</RR_AnaRun>
+  <RR_AnaRunning>虚拟测试中</RR_AnaRunning>
+  <RR_AnaResult>虚拟测试结果</RR_AnaResult>
+  <RR_AnaFinish>完赛</RR_AnaFinish>
+  <RR_AnaPass>实测超车</RR_AnaPass>
+  <RR_AnaClear>首末完赛车过线间隔</RR_AnaClear>
+  <RR_AnaQueue>低速跟车最多处</RR_AnaQueue>
+  <RR_AnaNoQueue>未采到低速跟车</RR_AnaNoQueue>
+  <RR_AnaEdge>此布局上 {0} 比第二快的 {1} 快 {2:F2} 秒。</RR_AnaEdge>
+  <RR_AnaObservedPasses>本次虚拟赛事在此段完成 {0} 次超车（不含套圈）。</RR_AnaObservedPasses>
+</LanguageData>

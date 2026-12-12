@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.wav binary
+*.gif binary
+*.mesh binary
+*.surface binary
+*.weights binary
+*.mapweights binary

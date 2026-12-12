@@ -1,0 +1,37 @@
+<LanguageData>
+  <RR_TrackBrush>Racing asphalt path</RR_TrackBrush>
+  <RR_PitBrush>Pit asphalt path</RR_PitBrush>
+  <RR_BrushHelp>Click a start, then an endpoint. Q narrows and E widens the next endpoint. Order blueprints, or pave immediately in god mode. Right-click to finish.</RR_BrushHelp>
+  <RR_BrushHint>{0} cells   Q / E   Click endpoint</RR_BrushHint>
+  <RR_BrushStart>{0} cells   Q / E   Click start</RR_BrushStart>
+  <RR_Sketch>Circuit planner</RR_Sketch>
+  <RR_SketchHelp>Design your circuit with editable control points.</RR_SketchHelp>
+  <RR_SketchStart>Click to start · click an existing point to edit</RR_SketchStart>
+  <RR_SketchAdd>Click next corner · first point closes · Enter builds</RR_SketchAdd>
+  <RR_SketchMove>Left-click to move here. Right-click to leave the point in place.</RR_SketchMove>
+  <RR_SketchFinish>Enter builds the complete circuit · click a point or segment to edit</RR_SketchFinish>
+  <RR_SketchExtend>Click ahead along the tangent to extend</RR_SketchExtend>
+  <RR_SketchSettings>Width {0} · {1}, size {2}</RR_SketchSettings>
+  <RR_SketchSmooth>Smooth trim</RR_SketchSmooth>
+  <RR_SketchQuadratic>Tangent trim</RR_SketchQuadratic>
+  <RR_SketchCircular>Arc radius</RR_SketchCircular>
+  <RR_SketchFew>Place more control points</RR_SketchFew>
+  <RR_SketchDuplicate>Two points coincide</RR_SketchDuplicate>
+  <RR_SketchOverlap>Corners overlap. Reduce the corner size or move a point.</RR_SketchOverlap>
+  <RR_SketchUTurn>Split this U-turn into two corners</RR_SketchUTurn>
+  <RR_SketchMerge>Road bands touch or merge. Separate the branches.</RR_SketchMerge>
+  <RR_SketchBlocked>Road tile is blocked or outside the map</RR_SketchBlocked>
+  <RR_SketchPlaced>Track design saved · {0} new pavement orders</RR_SketchPlaced>
+  <RR_SketchCertified>Continuous design · revision {0}</RR_SketchCertified>
+  <RR_SketchRegister>A closed sketch is available. Verify the circuit to use it.</RR_SketchRegister>
+  <RR_SketchOpen>Open sketch · pavement topology used</RR_SketchOpen>
+  <RR_SketchFallback>Design incomplete or invalid at ({0}, {1}) · checking actual pavement</RR_SketchFallback>
+  <RR_SketchNarrow>The inside edge folds over. Increase the corner size or narrow the road.</RR_SketchNarrow>
+  <RR_SketchChoose>Select a saved point to edit, or choose Redraw.</RR_SketchChoose>
+  <RR_SketchWidth>Width {0}</RR_SketchWidth>
+  <RR_SketchUndo>Undo</RR_SketchUndo>
+  <RR_SketchDiscard>Discard</RR_SketchDiscard>
+  <RR_SketchRedraw>Redraw track</RR_SketchRedraw>
+  <RR_SketchOrder>Build sketch ({0} points)</RR_SketchOrder>
+  <RR_SketchSegments>Incomplete design segments {0} · first gap ({1}, {2}). Checking the paved circuit.</RR_SketchSegments>
+</LanguageData>

@@ -1,0 +1,42 @@
+<LanguageData>
+  <RR_PitRequested>已叫进站</RR_PitRequested>
+  <RR_PitInbound>驶入</RR_PitInbound>
+  <RR_PitService>换胎中</RR_PitService>
+  <RR_PitOutbound>驶出</RR_PitOutbound>
+  <RR_PitAbsent>未设置维修区</RR_PitAbsent>
+  <RR_PitUnavailable>维修区未通过认证</RR_PitUnavailable>
+  <RR_PitReady>维修区已认证</RR_PitReady>
+  <RR_PitCall>已申请进站，驶向下一处可达入口</RR_PitCall>
+  <RR_PitMissed>入口速度过高，本圈错过，顺延至下一圈</RR_PitMissed>
+  <RR_PitNextLap>下圈进站</RR_PitNextLap>
+  <RR_PitFaultDirection>请检查标记的位置和行驶方向</RR_PitFaultDirection>
+  <RR_PitFaultOrder>出口应位于入口之后半圈之内</RR_PitFaultOrder>
+  <RR_PitFaultSpacing>服务位与出入口之间各需至少 8 米</RR_PitFaultSpacing>
+  <RR_PitFaultBoxOff>请将服务位放在主赛道外</RR_PitFaultBoxOff>
+  <RR_PitFaultGuide>路标应位于入口与出口之间</RR_PitFaultGuide>
+  <RR_PitFaultGuidesClose>相邻标记至少间隔 2 米</RR_PitFaultGuidesClose>
+  <RR_PitFaultNarrow>请在此处加宽路面，或将服务位、路标移向路面内侧</RR_PitFaultNarrow>
+  <RR_PitFaultSharp>此处转向过急，请增加标记间距或减小横向偏移</RR_PitFaultSharp>
+  <RR_PitFaultShortcut>维修路线构成捷径</RR_PitFaultShortcut>
+  <RR_PitFaultGate>维修路线未穿过计时线</RR_PitFaultGate>
+  <RR_PitFaultBoxCount>需要且只允许一个停车服务位</RR_PitFaultBoxCount>
+  <RR_PitFaultEntryCount>需要且只允许一个入口</RR_PitFaultEntryCount>
+  <RR_PitFaultExitCount>需要且只允许一个出口</RR_PitFaultExitCount>
+  <RR_PitNextWeekend>本站沿用原赛道，维修区从下一场赛事开放</RR_PitNextWeekend>
+  <RR_PitSetup>维修区设置</RR_PitSetup>
+  <RR_PitSetupDesc>查看维修区标记数量、定位通行故障，并查找附近可用的维修区停车位。</RR_PitSetupDesc>
+  <RR_PitHelpPave>用连续的维修区路面连接出入口，并在维修区停车位旁及弯道处留出车身净空。认证通过后，选中起跑门架即可查看黄色实际行驶路线。</RR_PitHelpPave>
+  <RR_PitHelpEntry>在主直道的分流处放置入口箭头，朝向比赛行驶方向。</RR_PitHelpEntry>
+  <RR_PitHelpBay>每个维修区停车位占 2×5 格，缓冲带一侧须紧贴快车道直线段。建议至少设置一个停车位；比赛时每支车队使用一个停车位。</RR_PitHelpBay>
+  <RR_PitHelpBox>旧式共用换胎服务位仅为旧赛道兼容保留，已从建筑菜单隐藏。改用维修区停车位前，请先拆除该设施。</RR_PitHelpBox>
+  
+  <RR_PitHelpExit>在维修区停车位下游的主赛道合流处放置一个出口箭头，朝向比赛行驶方向。</RR_PitHelpExit>
+  <RR_PitHelpGuide>可按需增设路标调整黄色路线。转弯处应留有足够空间，确保车尾顺利通过。</RR_PitHelpGuide>
+  <RR_PitLocate>定位问题赛段</RR_PitLocate>
+  <RR_PitSearchBox>查找附近可用停车位</RR_PitSearchBox>
+  <RR_PitTryBox>建议停车位 {0} · 定位</RR_PitTryBox>
+  <RR_PitNoBox>两格内未找到通过认证的停车位，请拓宽路面。</RR_PitNoBox>
+  <RR_PitFastest>最快换胎 · {0} · {1} 秒</RR_PitFastest>
+  <RR_PitServiceTime>{0} 换胎完成，用时 {1} 秒。</RR_PitServiceTime>
+  <RR_PitStopDetail>换胎 {0} 秒 · 排队 {1} 秒 · 全程 {2} 秒 · 较上次正常通过损失 {3} 秒</RR_PitStopDetail>
+</LanguageData>

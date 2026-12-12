@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_ColonyTrack.stages.0.label>殖民地拥有赛道</RR_ColonyTrack.stages.0.label>
+  <RR_ColonyTrack.stages.0.description>在这颗连生存都不容易的星球上，我们居然修出了一条正经赛道。日子总算多了点盼头。</RR_ColonyTrack.stages.0.description>
+  <RR_ColonyTrack.stages.1.label>殖民地拥有一级赛道</RR_ColonyTrack.stages.1.label>
+  <RR_ColonyTrack.stages.1.description>我们的赛道达到了 FRA 的最高技术标准。谁说世界级赛车场只能建在繁华的星球上？</RR_ColonyTrack.stages.1.description>
+  <RR_HostedClub.stages.0.label>举办了俱乐部赛</RR_HostedClub.stages.0.label>
+  <RR_HostedClub.stages.0.description>殖民地今天格外热闹。偶尔听听赛车引擎的轰鸣，比整天听发电机响有意思多了。</RR_HostedClub.stages.0.description>
+  <RR_HostedOpen.stages.0.label>举办了公开赛</RR_HostedOpen.stages.0.label>
+  <RR_HostedOpen.stages.0.description>来自各地的车手在我们的赛道上同场竞技。原来在边缘世界，也可以过得这么精彩。</RR_HostedOpen.stages.0.description>
+  <RR_HostedGrandPrix.stages.0.label>举办了大奖赛</RR_HostedGrandPrix.stages.0.label>
+  <RR_HostedGrandPrix.stages.0.description>整个边缘世界都在关注我们的赛道。谁能想到，一个小小的殖民地也能成为大奖赛的举办地？</RR_HostedGrandPrix.stages.0.description>
+  <RR_RacePodium.stages.0.label>登上了领奖台</RR_RacePodium.stages.0.label>
+  <RR_RacePodium.stages.0.description>我站上了领奖台！那些练习的日子，总算没有白费。</RR_RacePodium.stages.0.description>
+  <RR_RaceWin.stages.0.label>赢得比赛</RR_RaceWin.stages.0.label>
+  <RR_RaceWin.stages.0.description>今天，没有人比我更快。今天就够了！</RR_RaceWin.stages.0.description>
+  <RR_WorldDriverChampion.stages.0.label>赢得车手世界冠军</RR_WorldDriverChampion.stages.0.label>
+  <RR_WorldDriverChampion.stages.0.description>我是世界冠军！一路上的失败、努力和等待，终于有了回报。</RR_WorldDriverChampion.stages.0.description>
+  <RR_WorldTeamChampion.stages.0.label>殖民地赢得车队世界冠军</RR_WorldTeamChampion.stages.0.label>
+  <RR_WorldTeamChampion.stages.0.description>我们在这片荒凉的土地上建立了一支世界冠军车队。还有什么是我们做不到的？</RR_WorldTeamChampion.stages.0.description>
+</LanguageData>

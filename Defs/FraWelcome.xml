@@ -1,0 +1,13 @@
+<Defs>
+  <LetterDef ParentName="PositiveEvent">
+    <defName>RR_FraInvitation</defName>
+    <letterClass>RimRacing.Integration.FraInvitationLetter</letterClass>
+    <bounce>true</bounce>
+  </LetterDef>
+  <JobDef>
+    <defName>RR_ContactFra</defName>
+    <driverClass>RimRacing.Integration.ContactFraJob</driverClass>
+    <reportString>calling the FRA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

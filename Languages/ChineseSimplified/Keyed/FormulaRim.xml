@@ -1,0 +1,53 @@
+<LanguageData>
+  <RR_FR>Formula Rim</RR_FR>
+  <RR_HubSub>车队 · 赛事 · FRA</RR_HubSub>
+  <RR_HubNext>下一站</RR_HubNext>
+  <RR_HubTeam>本队</RR_HubTeam>
+  <RR_HubInDays>还有 {0} 天</RR_HubInDays>
+  <RR_HubSeasonOver>本赛季已结束</RR_HubSeasonOver>
+  <RR_HubAttention>需要处理</RR_HubAttention>
+  <RR_HubNothing>暂无需要处理的事项</RR_HubNothing>
+  <RR_HubOpen>打开</RR_HubOpen>
+  <RR_HubDrivers>本队车手</RR_HubDrivers>
+  <RR_HubInvite>分站邀请待确认 · {0}</RR_HubInvite>
+  <RR_HubHost>主场站未就绪 · {0}</RR_HubHost>
+  <RR_HubLicence>{0} 超级驾照还差 {1}</RR_HubLicence>
+  <RR_HubCar>{0} 机械状况 {1}</RR_HubCar>
+  <RR_HubGarage>车库</RR_HubGarage>
+  <RR_HubGarageSub>{0} 辆赛车 · {1} 辆需维修</RR_HubGarageSub>
+  <RR_HubCircuitSub>{0} 座起跑门架 · {1} 座已认证</RR_HubCircuitSub>
+  <RR_HubHistorySub>{0} 场 · 最近第 {1} 天</RR_HubHistorySub>
+  <RR_HubFoot>点击底栏左侧 FRA 或右侧 FR 标志，打开相应面板。也可通过起跑门架进入。</RR_HubFoot>
+  <RR_HistAll>全部</RR_HistAll>
+  <RR_HistOwnOnly>只看本队参赛</RR_HistOwnOnly>
+  <RR_HistEvents>{0} 场赛事</RR_HistEvents>
+  <RR_HistOwnBest>本队最佳 P{0}</RR_HistOwnBest>
+  <RR_HistNoOwn>本队未参赛</RR_HistNoOwn>
+  <RR_HistNoMatch>没有符合条件的赛事。</RR_HistNoMatch>
+  <RR_HistKindDriver>车手 · {0}</RR_HistKindDriver>
+  <RR_HistKindTeam>车队</RR_HistKindTeam>
+  <RR_HistKindCar>赛车</RR_HistKindCar>
+  <RR_HistFooter>点击本队车手或赛车，打开相应档案；点击其他车手、车队或赛车，可筛选赛事历史。</RR_HistFooter>
+  <RR_HubTipBoth>点击左侧 FRA 或右侧 FR 标志打开相应面板；右键直接进入 FR。</RR_HubTipBoth>
+  <RR_HubTipSingle>点击打开 {0}</RR_HubTipSingle>
+  <RR_HubFootSingle>通过起跑门架可进入 Formula Rim 与 FRA 面板。</RR_HubFootSingle>
+  <RR_HubAuthority>边缘竞速管理局</RR_HubAuthority>
+  <RR_HubAuthoritySub>赛历 · 榜单 · 超级驾照 · 注册</RR_HubAuthoritySub>
+  <RR_HubTeamSub>常规阵容 · 报名状态</RR_HubTeamSub>
+  <RR_HubDeficit>{0} 场完赛 / {1} km</RR_HubDeficit>
+  <RR_HubReserve>替补</RR_HubReserve>
+  <RR_HistStopCount>{0} 停</RR_HistStopCount>
+  <RR_HistDriver>车手</RR_HistDriver>
+  <RR_HistTyreShort>轮胎</RR_HistTyreShort>
+  <RR_HubUnregistered>未注册</RR_HubUnregistered>
+  <RR_HistOneEvent>1 场赛事</RR_HistOneEvent>
+  <RR_FleetName>车辆名称</RR_FleetName>
+  <RR_FleetLocation>地图 / 车库</RR_FleetLocation>
+  <RR_FleetEmpty>目前没有自有赛车。</RR_FleetEmpty>
+  <RR_FleetNoBay>当前位置没有车库</RR_FleetNoBay>
+  <RR_FleetAway>赛车目前在 FRA 穿梭机内。</RR_FleetAway>
+  <RR_FleetShuttle>FRA 穿梭机</RR_FleetShuttle>
+  <RR_FleetReservedBay>预留车位 · {0} #{1}</RR_FleetReservedBay>
+  <RR_FleetLocate>点击定位并打开车辆档案</RR_FleetLocate>
+  <RR_HistPerson>查看人物</RR_HistPerson>
+</LanguageData>

@@ -1,0 +1,14 @@
+<LanguageData>
+  <RR_BayEmpty>空闲车位</RR_BayEmpty>
+  <RR_BayAway>车位已保留 · 车辆离位</RR_BayAway>
+  <RR_BayBuild>制造赛车</RR_BayBuild>
+  <RR_BayAssign>分配已有赛车</RR_BayAssign>
+  <RR_BayUpgrade>原地升级</RR_BayUpgrade>
+  <RR_BayUpgradeDesc>将此停车位原地扩建为赛车工程车库，已分配的赛车保持不变。\n\n所需材料（从基地区域内取用）：\n{0}</RR_BayUpgradeDesc>
+  <RR_BayReadOnly>赛车展示 · 只读</RR_BayReadOnly>
+  <RR_BayPartsRequired>需完成「先进部件研发」研究，并将赛车停放在分配给它的赛车工程车库内。</RR_BayPartsRequired>
+  <RR_BayWorkshopRequired>需要可用的赛车工程车库，并完成「赛车工程技术」研究。</RR_BayWorkshopRequired>
+  <RR_BayRequired>将赛车对准空闲车位的中央，并确保停车空间畅通。</RR_BayRequired>
+  <RR_BayUnavailable>请检查停车空间、赛车是否空闲，以及基地范围内的升级材料是否充足。</RR_BayUnavailable>
+  <RR_BayPark>停回原车位</RR_BayPark>
+</LanguageData>

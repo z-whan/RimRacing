@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_LocalClub>Local club meet</RR_LocalClub>
+  <RR_LocalOpen>Local open meet</RR_LocalOpen>
+  <RR_LocalAppeared>A {0} has been announced nearby. Send a caravan within {1} days to enter.</RR_LocalAppeared>
+  <RR_LocalFacts>{0} cars · about {1} m · entry fee {2} silver · podium prizes {3} silver</RR_LocalFacts>
+  <RR_LocalExpires>Entries close in {0}.</RR_LocalExpires>
+  <RR_LocalStartsIn>The meet starts in {0}.</RR_LocalStartsIn>
+  <RR_LocalOver>The meet is over.</RR_LocalOver>
+  <RR_LocalQuestIntro>The Frontier Racing Authority has sanctioned a {0}. Send a caravan to the venue on the world map to enter on site; entered cars stay parked on their bays at home. The meet starts six hours after you arrive.</RR_LocalQuestIntro>
+  <RR_LocalQuestType>Event: {0}</RR_LocalQuestType>
+  <RR_LocalQuestCars>Expected field: {0} cars</RR_LocalQuestCars>
+  <RR_LocalQuestDistance>Race distance: about {0} m</RR_LocalQuestDistance>
+  <RR_LocalQuestFee>Entry fee: {0} silver</RR_LocalQuestFee>
+  <RR_LocalQuestPrizes>Podium prizes: {0} silver</RR_LocalQuestPrizes>
+  <RR_LocalQuestExpires>Venue open for another {0}</RR_LocalQuestExpires>
+  <RR_LocalQuestStarts>At the venue; the meet starts in {0}</RR_LocalQuestStarts>
+  <RR_LocalQuestRunning>The meet is under way</RR_LocalQuestRunning>
+  <RR_LocalQuestOver>The meet is over</RR_LocalQuestOver>
+  <RR_LocalWatched>The FRA noticed someone was watching the venue and called the meet off.</RR_LocalWatched>
+  <RR_LocalStarting>The {0} is starting.</RR_LocalStarting>
+  <RR_LocalVisit>Visit {0}</RR_LocalVisit>
+  <RR_LocalEnter>Enter the meet</RR_LocalEnter>
+  <RR_LocalFixed>{0} laps · {1}</RR_LocalFixed>
+  <RR_LocalFeeDue>entry fee {0} silver (carried: {1})</RR_LocalFeeDue>
+  <RR_LocalFeeNone>no entry fee due</RR_LocalFeeNone>
+  <RR_LocalFee>Entry fee {0}</RR_LocalFee>
+  <RR_LocalField>local field</RR_LocalField>
+  <RR_LocalNoDriver>No driver</RR_LocalNoDriver>
+  <RR_LocalNoEntry>No entry</RR_LocalNoEntry>
+  <RR_LocalPrize>The colony won {0} silver in prize money.</RR_LocalPrize>
+  <RR_LocalPrizeTitle>FRA prize money</RR_LocalPrizeTitle>
+  <RR_LocalHomePrize>The FRA has recognised your first home Open meet of the year. Your drivers reached the podium, and {0} silver in prize money has been delivered by drop pod. Not a bad start.</RR_LocalHomePrize>
+  <RR_OrganizerModeTeam>Team weekend</RR_OrganizerModeTeam>
+  <RR_OrganizerModeClub>Club meet</RR_OrganizerModeClub>
+  <RR_OrganizerModeOpen>Open meet</RR_OrganizerModeOpen>
+</LanguageData>

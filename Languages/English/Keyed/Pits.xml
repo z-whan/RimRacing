@@ -1,0 +1,42 @@
+<LanguageData>
+  <RR_PitRequested>BOX</RR_PitRequested>
+  <RR_PitInbound>PIT IN</RR_PitInbound>
+  <RR_PitService>SERVICE</RR_PitService>
+  <RR_PitOutbound>PIT OUT</RR_PitOutbound>
+  <RR_PitAbsent>No certified pit lane</RR_PitAbsent>
+  <RR_PitUnavailable>Pit unavailable</RR_PitUnavailable>
+  <RR_PitReady>Pit lane certified</RR_PitReady>
+  <RR_PitCall>Stop requested at the next reachable entry</RR_PitCall>
+  <RR_PitMissed>Entry speed too high; trying next lap</RR_PitMissed>
+  <RR_PitNextLap>BOX +1 lap</RR_PitNextLap>
+  <RR_PitFaultDirection>Check marker position and travel direction</RR_PitFaultDirection>
+  <RR_PitFaultOrder>Exit must follow entry within half a lap</RR_PitFaultOrder>
+  <RR_PitFaultSpacing>Allow 8 m either side of the service box</RR_PitFaultSpacing>
+  <RR_PitFaultBoxOff>Place the service box off the main track</RR_PitFaultBoxOff>
+  <RR_PitFaultGuide>Guide must lie between entry and exit</RR_PitFaultGuide>
+  <RR_PitFaultGuidesClose>Separate the markers by at least 2 m</RR_PitFaultGuidesClose>
+  <RR_PitFaultNarrow>Widen the pavement beside this point or move the marker inward</RR_PitFaultNarrow>
+  <RR_PitFaultSharp>Reduce lateral offset or space the markers farther apart</RR_PitFaultSharp>
+  <RR_PitFaultShortcut>Pit route cuts the main course</RR_PitFaultShortcut>
+  <RR_PitFaultGate>Pit route misses a timing plane</RR_PitFaultGate>
+  <RR_PitFaultBoxCount>Exactly one service box is required</RR_PitFaultBoxCount>
+  <RR_PitFaultEntryCount>Exactly one entry is required</RR_PitFaultEntryCount>
+  <RR_PitFaultExitCount>Exactly one exit is required</RR_PitFaultExitCount>
+  <RR_PitNextWeekend>Pit available from the next event</RR_PitNextWeekend>
+  <RR_PitSetup>Pit setup</RR_PitSetup>
+  <RR_PitSetupDesc>Check markers, find a failed turn and locate a usable service position.</RR_PitSetupDesc>
+  <RR_PitHelpPave>Connect the entry and exit with continuous pit lane asphalt. Leave room for the car beside the pit service bays and through the turns. Once certified, select the start gantry to see the actual route in yellow.</RR_PitHelpPave>
+  <RR_PitHelpEntry>Place one arrow on the main straight where cars leave the racing line. Face the racing direction.</RR_PitHelpEntry>
+  <RR_PitHelpBay>Each pit service bay covers 2 × 5 cells with its buffer side against a straight stretch of the fast lane. Place at least one; each team uses one bay during an event.</RR_PitHelpBay>
+  <RR_PitHelpBox>Legacy shared pit service box (hidden from the architect menu, kept for older circuits). Remove it before switching to pit service bays.</RR_PitHelpBox>
+  
+  <RR_PitHelpExit>Place one arrow where the pit lane rejoins the main track, downstream of the pit service bays, pointing in the racing direction.</RR_PitHelpExit>
+  <RR_PitHelpGuide>Optional. Use guides to shape the route. Leave room for the rear of the car in turns.</RR_PitHelpGuide>
+  <RR_PitLocate>Locate problem</RR_PitLocate>
+  <RR_PitSearchBox>Find a nearby box position</RR_PitSearchBox>
+  <RR_PitTryBox>Suggested box {0} · locate</RR_PitTryBox>
+  <RR_PitNoBox>No certified box within two cells. Widen the lane.</RR_PitNoBox>
+  <RR_PitFastest>Fastest stop · {0} · {1} s</RR_PitFastest>
+  <RR_PitServiceTime>{0} completed tyre service in {1} s.</RR_PitServiceTime>
+  <RR_PitStopDetail>Service {0} s · Queue {1} s · Total {2} s · Loss vs previous racing pass {3} s</RR_PitStopDetail>
+</LanguageData>

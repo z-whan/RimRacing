@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_FraSupplyCrate.label>FRA 应急补给箱</RR_FraSupplyCrate.label>
+  <RR_FraSupplyCrate.description>边缘竞速管理局配发给客场参赛车手的密封应急箱，内装包装生存食品。按赛会规程，各车队本应自备比赛周末的口粮，但考虑到边缘世界的后勤状况，FRA 还是贴心地留了份保底补给。</RR_FraSupplyCrate.description>
+  <RR_FraShuttle.label>FRA 车队穿梭机</RR_FraShuttle.label>
+  <RR_FraShuttle.description>边缘竞速管理局派出的官方专机，负责按赛历时刻表接送获提名的车手往返 Formula Rim 客场大奖赛。穿梭机只运送车手，赛车照常留在殖民地车位上。</RR_FraShuttle.description>
+  <RR_ShuttleIncoming.label>FRA 穿梭机（降落中）</RR_ShuttleIncoming.label>
+  <RR_ShuttleLeaving.label>FRA 穿梭机（起飞中）</RR_ShuttleLeaving.label>
+</LanguageData>

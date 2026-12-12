@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorldObjectDef ParentName="StaticWorldObjectBase">
+    <defName>RR_LocalMeet</defName><label>local race meet</label><description>The venue of a local Club or Open race meet run by fans or local organisers. Send a caravan to enter on site: the meet starts six hours after the caravan arrives. Entered cars stay on their bays at home and do not travel.</description>
+    <worldObjectClass>RimRacing.Integration.LocalMeetSite</worldObjectClass><texture>RimRacing/World/ClubMeet</texture>
+    <!-- V3.2: Club meets use these textures; LocalMeetSite swaps in the Open meet icon by tier. -->
+    <expandingIcon>true</expandingIcon><expandingIconTexture>RimRacing/World/ClubMeet</expandingIconTexture><expandingIconPriority>60</expandingIconPriority><mapGenerator>RR_CircuitGround</mapGenerator>
+    <comps><li Class="WorldObjectCompProperties_FormCaravan"/></comps>
+  </WorldObjectDef>
+  <!-- V2: the vanilla quest entry of a local meet. Never chosen by the storyteller. -->
+  <QuestScriptDef>
+    <defName>RR_LocalMeetQuest</defName>
+    <isRootSpecial>true</isRootSpecial>
+    <randomlySelectable>false</randomlySelectable>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <hideInvolvedFactionsInfo>true</hideInvolvedFactionsInfo>
+    <root Class="QuestNode_Sequence"><nodes/></root>
+  </QuestScriptDef>
+</Defs>

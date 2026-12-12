@@ -1,0 +1,10 @@
+<LanguageData>
+  <RR_Condition>机械状况 {1} · 累计 {0} km</RR_Condition>
+  <RR_Service>维修赛车</RR_Service>
+  <RR_ServiceHelp>将赛车维修加入手工待办。可在机械加工台使用 10 钢铁和 1 个工业零部件制作赛车维修包。</RR_ServiceHelp>
+  <RR_CarLocked>赛车使用中，暂时无法维修或升级。</RR_CarLocked>
+  <RR_NoWear>车辆无需维修。</RR_NoWear>
+  <RR_Fault_FinishCount>在起跑门架所在的直道上设置且仅设置一条终点线；终点线可位于门架前方或后方。</RR_Fault_FinishCount>
+  <RR_Fault_StartStraight>门架与终点线须横跨同一段至少三格宽的直道。行车方向由门架决定。</RR_Fault_StartStraight>
+  <RR_OvalMapSize>RimRacing 椭圆赛道需要至少 24 × 16 格的地图。</RR_OvalMapSize>
+</LanguageData>

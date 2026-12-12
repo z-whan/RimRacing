@@ -1,0 +1,52 @@
+<LanguageData>
+  <RR_SettingsGeneral>General</RR_SettingsGeneral>
+  <RR_SettingsAudio>Audio</RR_SettingsAudio>
+  <RR_SettingsDisplay>Display</RR_SettingsDisplay>
+  <RR_SettingsSmoothEdges>Smooth Circuit Edges</RR_SettingsSmoothEdges>
+  <RR_SettingsSmoothEdgesHelp>Draws road edges from the circuit's continuous geometry, hiding stepped cells outside corners. Visual only: construction, pathing, certification and physics are unchanged.</RR_SettingsSmoothEdgesHelp>
+  <RR_SettingsRacingMoods>Enable motorsport mood bonuses</RR_SettingsRacingMoods>
+  <RR_SettingsRacingMoodsHelp>Positive moods for owning a circuit, hosting events, podiums and championships. Turning this off disables every one of them at once, including memories still running.</RR_SettingsRacingMoodsHelp>
+  <RR_SettingsRace>Racing</RR_SettingsRace>
+  <RR_SettingsDriver>Drivers</RR_SettingsDriver>
+  <RR_SettingsGlobal>Global preferences</RR_SettingsGlobal>
+  <RR_SettingsSave>Current save</RR_SettingsSave>
+  <RR_SettingsNoSave>Load a colony to edit its gameplay settings.</RR_SettingsNoSave>
+  <RR_SettingsReset>Reset this page</RR_SettingsReset>
+  <RR_SettingsFR>Show FR bottom-bar button</RR_SettingsFR>
+  <RR_SettingsFRHelp>Shows the FR button on the bottom bar. Changes take effect immediately.</RR_SettingsFRHelp>
+  <RR_SettingsFRA>Show FRA bottom-bar button</RR_SettingsFRA>
+  <RR_SettingsFRAHelp>Shows the FRA button on the bottom bar. Changes take effect immediately.</RR_SettingsFRAHelp>
+  <RR_SettingsEnginesHelp>Plays engine audio on the map you are watching, including practice and timed laps.</RR_SettingsEnginesHelp>
+  <RR_SettingsMaster>RimRacing master volume</RR_SettingsMaster>
+  <RR_SettingsMasterHelp>Sets the overall level of RimRacing engines and starting signals.</RR_SettingsMasterHelp>
+  <RR_SettingsEngineHelp>Adjusts the engine mix within the master volume.</RR_SettingsEngineHelp>
+  <RR_SettingsDistance>Audible distance</RR_SettingsDistance>
+  <RR_SettingsDistanceHelp>Sets the distance at which the engine mix fades to silence. Zooming out increases the effective distance.</RR_SettingsDistanceHelp>
+  <RR_SettingsMetres>{0} m</RR_SettingsMetres>
+  <RR_SettingsNear>Maximum individual engines</RR_SettingsNear>
+  <RR_SettingsNearHelp>Limits the number of nearby engines with individual sound. Zero mixes every car into the shared field.</RR_SettingsNearHelp>
+  <RR_SettingsWidth>Stereo width</RR_SettingsWidth>
+  <RR_SettingsWidthHelp>Sets how far engines pan left and right. At zero, the engine mix is centred.</RR_SettingsWidthHelp>
+  <RR_SettingsStrategy>Default to automatic tyre strategy</RR_SettingsStrategy>
+  <RR_SettingsStrategyHelp>Preselects automatic strategy when you open a new club or open-race entry. The entry screen can override it for each seat.</RR_SettingsStrategyHelp>
+  <RR_SettingsPractice>Credit free practice to driver careers</RR_SettingsPractice>
+  <RR_SettingsPracticeHelp>Whether free practice counts toward driver career experience; applies when each practice starts. When disabled, practice still wears the car and tyres as usual.</RR_SettingsPracticeHelp>
+  <RR_SettingsSpectate>Interest in watching races</RR_SettingsSpectate>
+  <RR_SettingsSpectateHelp>Changes the chance of choosing race viewing during recreation. Zero also ends current voluntary viewing.</RR_SettingsSpectateHelp>
+  <RR_SettingsImmediateSeat>Bought seat races this season</RR_SettingsImmediateSeat>
+  <RR_SettingsImmediateSeatHelp>A seat bought from now on joins the current season from its next round that has not started. Off: the old team finishes the season and your team races from the next one.</RR_SettingsImmediateSeatHelp>
+  <RR_SettingsLicenceFinishes>Super Licence: classified finishes</RR_SettingsLicenceFinishes>
+  <RR_SettingsLicenceFinishesHelp>Classified Club or Open finishes needed. Applies only to later applications; issued Super Licences stay valid.</RR_SettingsLicenceFinishesHelp>
+  <RR_SettingsLicenceKm>Super Licence: race distance</RR_SettingsLicenceKm>
+  <RR_SettingsLicenceKmHelp>Total race distance needed. Applies only to later applications; issued Super Licences stay valid.</RR_SettingsLicenceKmHelp>
+  <RR_SettingsQuickStart>Quick start mode</RR_SettingsQuickStart>
+  <RR_SettingsQuickStartHelp>Applies from the next new game: all racing content and related research open at the start, with an FR seat, Super Licences and two starter cars, on a compact FR calendar. Existing saves are unaffected.</RR_SettingsQuickStartHelp>
+  <RR_SettingsStandby>Driver standby after qualifying</RR_SettingsStandby>
+  <RR_SettingsStandbyHelp>Applied at qualifying finish, in game hours. Drivers may leave earlier for health or needs.</RR_SettingsStandbyHelp>
+  <RR_SettingsDriveJoy>Driving recreation</RR_SettingsDriveJoy>
+  <RR_SettingsDriveJoyHelp>Fraction of ordinary recreation gain while driving, including practice. Takes effect immediately.</RR_SettingsDriveJoyHelp>
+  <RR_SettingsCyclePresets>Cycle circuit presets with Q/E</RR_SettingsCyclePresets>
+  <RR_SettingsCyclePresetsHelp>Use Q/E to cycle through six player circuit templates, keeping rotation and mirror. Turn off to use the game’s rotation keys.</RR_SettingsCyclePresetsHelp>
+  <RR_SettingsEffects>Race effects volume</RR_SettingsEffects>
+  <RR_SettingsEffectsHelp>Wheel gun volume during tyre service. Set to zero to mute.</RR_SettingsEffectsHelp>
+</LanguageData>

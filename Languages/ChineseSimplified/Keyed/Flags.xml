@@ -1,0 +1,9 @@
+<LanguageData>
+  <RR_FlagGreen>绿旗</RR_FlagGreen>
+  <RR_FlagYellow>黄旗 · 第 {0} 赛段有异常车辆，减速通过</RR_FlagYellow>
+  <RR_FlagOccupied>红旗 · 有人员或动物在赛道上，待其离开</RR_FlagOccupied>
+  <RR_FlagClearance>红旗 · 正在清除受困赛车</RR_FlagClearance>
+  <RR_FlagSafe>红旗 · 正在确认赛道安全</RR_FlagSafe>
+  <RR_FlagRestart>黄旗 · 恢复比赛，减速起步</RR_FlagRestart>
+  <RR_FlagFinished>方格旗 · 本节结束</RR_FlagFinished>
+</LanguageData>

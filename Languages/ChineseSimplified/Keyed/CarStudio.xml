@@ -1,0 +1,90 @@
+<LanguageData>
+  <RR_StudioChassis>底盘预览</RR_StudioChassis>
+  <RR_StudioIntake>进气件</RR_StudioIntake>
+  <RR_StudioFront>前翼</RR_StudioFront>
+  <RR_StudioRear>尾翼</RR_StudioRear>
+  <RR_StudioTyre>轮胎配方</RR_StudioTyre>
+  <RR_StudioHelmetOn>车手 · 显示头盔</RR_StudioHelmetOn>
+  <RR_StudioEmpty>空座舱</RR_StudioEmpty>
+  <RR_StudioInherit>已继承车队涂装</RR_StudioInherit>
+  <RR_StudioResetTeam>恢复车队涂装</RR_StudioResetTeam>
+  <RR_StudioView>恢复视角</RR_StudioView>
+  <RR_StudioSave>保存涂装</RR_StudioSave>
+  <RR_StudioHint>拖动旋转 · 滚轮缩放</RR_StudioHint>
+  <RR_StudioMissing>本地三维资源不可用</RR_StudioMissing>
+  <RR_StudioDriverColor>头盔颜色</RR_StudioDriverColor>
+  <RR_StudioPrimary>主色</RR_StudioPrimary>
+  <RR_StudioSecondary>副色</RR_StudioSecondary>
+  <RR_StudioAccent>强调色</RR_StudioAccent>
+  <RR_StudioTrim>饰边色</RR_StudioTrim>
+  <RR_StudioHelmet>头盔</RR_StudioHelmet>
+  <RR_StudioCarTitle>赛车涂装设计</RR_StudioCarTitle>
+  <RR_StudioTeamTitle>车队涂装设计</RR_StudioTeamTitle>
+  <RR_StudioPattern_monochrome>单色</RR_StudioPattern_monochrome>
+  <RR_StudioPattern_racing_stripe>竞速条纹</RR_StudioPattern_racing_stripe>
+  <RR_StudioPattern_twin_stripe>双条纹</RR_StudioPattern_twin_stripe>
+  <RR_StudioPattern_arrow>箭头</RR_StudioPattern_arrow>
+  <RR_StudioPattern_split>双色分区</RR_StudioPattern_split>
+  <RR_StudioPattern_diagonal>斜纹</RR_StudioPattern_diagonal>
+  <RR_StudioPattern_flow>流线</RR_StudioPattern_flow>
+  <RR_StudioPattern_heritage>经典</RR_StudioPattern_heritage>
+  <RR_StudioTeamDefault>车队默认 · 继承涂装的赛车会同步更新</RR_StudioTeamDefault>
+  <RR_StudioIndividual>单车涂装</RR_StudioIndividual>
+  <RR_StudioConfiguration>车辆配置</RR_StudioConfiguration>
+  <RR_StudioRacePreview>比赛预览</RR_StudioRacePreview>
+  <RR_StudioRacePreviewHelp>仅用于预览，不保存修改。</RR_StudioRacePreviewHelp>
+  <RR_StudioPreviewOnly>仅预览</RR_StudioPreviewOnly>
+  <RR_StudioAeroInstalled>空力升级已装</RR_StudioAeroInstalled>
+  <RR_StudioAeroStandard>空力升级未装</RR_StudioAeroStandard>
+  <RR_StudioAeroPerCar>按各车实际安装</RR_StudioAeroPerCar>
+  <RR_StudioSetup>翼面调校 · {0}</RR_StudioSetup>
+  <RR_StudioWingPreview>预览其他翼面</RR_StudioWingPreview>
+  <RR_StudioWingPreviewHelp>退出预览后，恢复赛车当前已安装的翼面外观。</RR_StudioWingPreviewHelp>
+  <RR_StudioWingPreviewTag>预览 · 翼面 {0} · {1}</RR_StudioWingPreviewTag>
+  <RR_StudioTeamLink>前往车队管理 ›</RR_StudioTeamLink>
+  <RR_StudioCarLink>前往赛车面板安排空力升级 ›</RR_StudioCarLink>
+  <RR_StudioSeated>车手在座</RR_StudioSeated>
+  <RR_StudioHelmetLink>头盔色来自车手档案 ›</RR_StudioHelmetLink>
+  <RR_StudioHelmetDefault>未分配车手 · 使用默认头盔色</RR_StudioHelmetDefault>
+  <RR_StudioReadOnly>只读模式：需要可用的赛车工程车库才能编辑涂装。仍可使用比赛预览。</RR_StudioReadOnly>
+  <RR_StudioUnsaved>有未保存的更改</RR_StudioUnsaved>
+  <RR_StudioSavedWithPaint>随涂装保存</RR_StudioSavedWithPaint>
+  <RR_StudioPattern>图案</RR_StudioPattern>
+  <RR_StudioPalette>配色</RR_StudioPalette>
+  <RR_StudioPresets>配色预设</RR_StudioPresets>
+  <RR_StudioTeamPalette>车队默认涂装配色</RR_StudioTeamPalette>
+  <RR_StudioAtlantic>大西洋</RR_StudioAtlantic>
+  <RR_StudioEmber>余烬</RR_StudioEmber>
+  <RR_StudioGlacier>冰川</RR_StudioGlacier>
+  <RR_StudioVintage>复古</RR_StudioVintage>
+  <RR_StudioDarkWarning>主色过暗，赛车在沥青路面上可能难以辨认。</RR_StudioDarkWarning>
+  <RR_StudioContrastWarning>主色与副色亮度过于接近，地图俯视时可能难以分辨涂装图案。</RR_StudioContrastWarning>
+  <RR_StudioBrightness>明度</RR_StudioBrightness>
+  <RR_StudioOriginal>原色</RR_StudioOriginal>
+  <RR_StudioCurrent>新色</RR_StudioCurrent>
+  <RR_StudioHexHelp>输入六位 HEX 色号。</RR_StudioHexHelp>
+  <RR_StudioSwatches>赛车色板</RR_StudioSwatches>
+  <RR_StudioRecent>最近使用</RR_StudioRecent>
+  <RR_StudioNoRecent>暂无最近使用的颜色</RR_StudioNoRecent>
+  <RR_StudioRestore>还原</RR_StudioRestore>
+  <RR_StudioDone>完成</RR_StudioDone>
+  <RR_StudioOrbit>自动旋转</RR_StudioOrbit>
+  <RR_StudioStartOrbit>缓慢环绕赛车展示，拖动时暂停。</RR_StudioStartOrbit>
+  <RR_StudioStopOrbit>停止自动旋转，保持当前视角。</RR_StudioStopOrbit>
+  <RR_StudioSmooth>平滑着色</RR_StudioSmooth>
+  <RR_StudioSmoothHelp>平滑车身、侧箱、鼻锥和轮胎等曲面的明暗过渡，同时保留翼面、端板和底板的硬边。关闭后恢复原始低多边形着色。仅影响预览画面，对所有存档生效。</RR_StudioSmoothHelp>
+  <RR_StudioPresetsShared>所有存档共用</RR_StudioPresetsShared>
+  <RR_StudioPresetTip>预设 {0}（初始配色：{1}）</RR_StudioPresetTip>
+  <RR_StudioScarlet>赤焰</RR_StudioScarlet>
+  <RR_StudioOverwrite>覆盖预设</RR_StudioOverwrite>
+  <RR_StudioOverwriteHelp>将当前四种颜色保存至选中的预设槽，不会同时保存车辆或车队涂装。</RR_StudioOverwriteHelp>
+  <RR_StudioResetChanges>还原预设配色</RR_StudioResetChanges>
+  <RR_StudioResetHelp>将当前配色还原为选中预设上次保存的四色。不会修改图案或清除已保存的预设。</RR_StudioResetHelp>
+  <RR_StudioRandomize>随机配色</RR_StudioRandomize>
+  <RR_StudioRandomizeHelp>随机生成一组协调的四色配色供预览，不会覆盖预设或保存涂装。</RR_StudioRandomizeHelp>
+  <RR_StudioPickSlot>先选择一个预设槽位</RR_StudioPickSlot>
+  <RR_StudioPresetMatch>与预设 {0} 一致</RR_StudioPresetMatch>
+  <RR_StudioPresetModified>已修改 · 与预设 {0} 不同</RR_StudioPresetModified>
+  <RR_StudioPresetSaved>已覆盖预设 {0}</RR_StudioPresetSaved>
+  <RR_StudioReadOnlyShort>只读模式不能编辑配色</RR_StudioReadOnlyShort>
+</LanguageData>

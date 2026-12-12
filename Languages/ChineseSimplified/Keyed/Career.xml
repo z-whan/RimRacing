@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_CareerNeedsLocal>接受 FRA 赞助邀请或完成基础赛车工程研究，开放地方赛车后即可使用。</RR_CareerNeedsLocal>
+  <RR_CareerNeedsProfessional>殖民地进入职业赛车阶段后解锁。</RR_CareerNeedsProfessional>
+  <RR_CareerNeedsTeam>殖民地拥有 Formula Rim 车队后解锁。</RR_CareerNeedsTeam>
+  <RR_CareerOpenedLocal>地方赛车已开放：车手档案、起跑门架赛事和 FRA 页面现已可用。</RR_CareerOpenedLocal>
+  <RR_CareerOpenedProfessional>职业赛车已开放：Formula Rim 枢纽和客场大奖赛观赛地点现已可用。</RR_CareerOpenedProfessional>
+  <RR_CareerOpenedTeam>FR 车队已开放：正式报名、分站邀请和 FRA 穿梭机现已可用。</RR_CareerOpenedTeam>
+  <RR_CareerFinal>所有赛车阶段均已开放。</RR_CareerFinal>
+  <RR_CareerAbilitiesMax>{0}：车手各项能力已设为 100。</RR_CareerAbilitiesMax>
+  <RR_SettingsAllOpen>立即开放全部赛车内容</RR_SettingsAllOpen>
+  <RR_SettingsAllOpenHelp>默认随剧情逐步解锁赛车内容。启用后立即开放所有入口；此操作在当前存档中不可撤销。</RR_SettingsAllOpenHelp>
+  <RR_SettingsAllOpenDone>本存档已开放全部赛车内容，剧情解锁不再隐藏任何入口。</RR_SettingsAllOpenDone>
+  <RR_SettingsAllOpenConfirm>现在开放本存档的全部赛车功能吗？此操作不可撤销。</RR_SettingsAllOpenConfirm>
+  <RR_FraInviteTitle>FRA 来电</RR_FraInviteTitle>
+  <RR_FraGreetingFresh>这里是边缘竞速管理局（FRA），正在公共频段呼叫。中继站接通了你们通讯台的信号——在这颗连发电机都随时可能挨雷劈的星球上，还能收到稳定供电的无线电，我们通常得先打个招呼。\n\n长话短说：我们在整颗星球上组织赛车运动，从尘土飞扬的地方俱乐部赛，一直办到 Formula Rim 职业锦标赛。现在正物色愿意下场的新殖民地。只要你们愿意试试，我们会立刻空投一辆打包好的 Sprint 赛车和 3 个维修包，算作起步赞助——不用担心没有赛道或机械师，这颗星球上大半车队第一天也只有一块平地和几把扳手。\n\n提示：赛车需要停放在停车位上。在建筑菜单的「边缘竞速」页签建造停车位，再将赛车安装上去即可参赛，无需前置研究。日后完成研究后，便可自行制造赛车。维修包可在机械加工台制作，部分友好商队也有出售。</RR_FraGreetingFresh>
+  <RR_FraGreetingResearched>这里是边缘竞速管理局（FRA），正在公共频段呼叫。中继站接通了你们通讯台的信号——巧得很，我们还听说你们已经自行琢磨出了基础赛车工程。在这颗连圆轮子都算稀罕物的星球上，这份本事确实少见。\n\n我们在整颗星球上组织赛车运动，从地方俱乐部赛一直办到 Formula Rim 职业锦标赛。既然你们连图纸都搞定了，不如干脆把车开上赛道。接受我们的赞助，我们会空投一辆打包好的 Sprint 赛车和 3 个维修包，帮你们省下第一批试错的零件钱。\n\n提示：将赛车安装到停车位上即可使用。维修包可在机械加工台制作，部分友好商队也有出售。</RR_FraGreetingResearched>
+  <RR_FraAccept>接受</RR_FraAccept>
+  <RR_FraDecline>拒绝</RR_FraDecline>
+  <RR_FraNotNow>以后再说</RR_FraNotNow>
+  <RR_FraContactDeclined>FRA 尊重你们的决定，赞助邀请仍然有效。如果改变主意，可随时通过通讯台与他们联系。</RR_FraContactDeclined>
+  <RR_FraContact>联系 FRA</RR_FraContact>
+  <RR_FraGiftTitle>FRA 赠车</RR_FraGiftTitle>
+  <RR_FraGiftLocal>FRA 空投了一辆打包好的 Sprint 赛车和 3 个维修包。\n\n建造一个停车位即可安装赛车。现在，你们可以查看车手档案、筹备地方赛事，并使用 FRA 管理页面。赛车无论打包和重新安装多少次，身份编号与累计里程都会保留。</RR_FraGiftLocal>
+  <RR_FraGift>FRA 空投了一辆打包好的 Sprint 赛车和 3 个维修包。\n\n建造一个停车位即可安装赛车。赛车无论打包和重新安装多少次，身份编号与累计里程都会保留。</RR_FraGift>
+  <RR_SecondContactTitle>FRA 再次来电</RR_SecondContactTitle>
+  <RR_SecondContactFinished>这里是 FRA 赛事事务处。我们的观察员在场边看完了这场{1}，并已将计时单归档。{0} 驾驶赛车冲线，最终位列第 {2} 名——在边缘星球上，能把一台赛车完整带过方格旗且没把计时门撞成废铁，已经足够让我们在职业赛事的案头上为你们建档了。\n\n如果你们不满足于只在地方赛场绕圈，Formula Rim 职业锦标赛其实离你们并不算远。我们已将你们的殖民地列入职业赛事通告名单，接下来你们可以随时关注巡回赛动向，或者去客场大奖赛现场看看职业车队是怎么跑的。</RR_SecondContactFinished>
+  <RR_SecondContactRetired>这里是 FRA 赛事事务处。我们的观察员看完了这场{1}。{0} 没能撑到方格旗——别太介意，如果有人问起退赛原因，围场里的标准答复通常是「我们正在核查」。\n\n退赛当然算不上什么战绩，但至少你们真的把车推上了发车格，也实打实地跑进了正赛。Formula Rim 围场里不少车队当年也是伴着排气管冒烟起步的。我们已将你们列入职业赛事通告名单；在把赛车调教得更耐造之前，不妨先看看职业锦标赛是怎么运转的。</RR_SecondContactRetired>
+  <RR_SecondContactLicence>若想真正登上 Formula Rim 赛场，车手还必须持有「FRA 超级驾照」：在俱乐部赛或公开赛中累计完赛 {0} 场、正赛里程达到 {1} km，且身体状况适合高强度驾驶。此前在地方赛事中跑出的有效成绩同样计入。\n\n提示：现可通过底栏的「FR」按钮打开 Formula Rim 枢纽，也可前往大地图上的客场大奖赛观赛。车手达标后，可在 FRA 窗口的「超级驾照」页或车手档案中申请 FRA 超级驾照。</RR_SecondContactLicence>
+  <RR_SeatOfferTitle>FR 席位出售</RR_SeatOfferTitle>
+  <RR_SeatOffer>FRA 赛事事务处顺便转来一条围场内部消息：{1} 正打算以 {0} 白银出手他们的 Formula Rim 参赛席位。这支车队近期手头有些紧——在边缘世界搞职业方程式赛车，比拼的可不只是圈速。\n\n需要提前说清，这笔交易买下的仅仅是参赛席位本身：{1} 会带着自己的队史退出锦标赛，原车手与赛车都不随席位转交。接手后你们将从零基础的起点重新起步，赛车和持有 FRA 超级驾照的车手都得由殖民地自行筹备。这不算什么稳赚不赔的捷径，但却是挤进职业围场最直接的一张入场券。\n\n提示：如需收购，可前往 FRA 窗口的「车队注册」页办理。</RR_SeatOffer>
+  <RR_SeatOfferAny>FRA 赛事事务处顺便转来一条围场消息：Formula Rim 有一支车队正打算以 {0} 白银出手自己的参赛席位。在边缘世界维持职业车队开销不小，总有人比赛车更先跑空油箱。\n\n需要提前说清，这笔交易买下的仅仅是参赛席位本身：原车队会带着自己的队史退出锦标赛，原车手与赛车都不随席位转交。接手后你们将从零起步，赛车与持有 FRA 超级驾照的车手均需殖民地自行筹备。这不是一条轻松的路，却是进入职业围场最直接的入场券。\n\n提示：如需收购，可前往 FRA 窗口的「车队注册」页办理。</RR_SeatOfferAny>
+  <RR_QuickStartTitle>快速体验</RR_QuickStartTitle>
+  <RR_QuickStart>快速体验模式已启用：全部赛车内容与赛车工程研究均已开放，初始殖民者均已取得 FRA 超级驾照；FRA 已将 {0} 的 Formula Rim 参赛席位免费移交给你，本赛季即可参赛。\n\n两辆打包好的 Sprint 赛车和 6 个维修包已空投至基地附近。请先在建筑菜单的「边缘竞速」页签建造两个停车位（无需材料）并安装赛车，随后在 FR 枢纽的锦标赛报名窗口中选定两名车手与两辆赛车，点击立即参加本赛季的报名按钮。\n\n本存档采用紧凑 FR 赛历：首站定于{1}，之后各分站将连续紧凑进行。</RR_QuickStart>
+</LanguageData>

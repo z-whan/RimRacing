@@ -1,0 +1,8 @@
+<Defs>
+  <MainButtonDef>
+    <defName>RR_Fra</defName><label>FR · FRA</label>
+    <description>Frontier Racing Authority · Formula Rim World Championship</description>
+    <workerClass>RimRacing.Integration.RacingMainButton</workerClass>
+    <order>85</order><validWithoutMap>true</validWithoutMap><iconPath>RimRacing/Brand/FRAButton</iconPath>
+  </MainButtonDef>
+</Defs>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_GuideDismiss>不再显示</RR_GuideDismiss>
+  <RR_SettingsShowGuide>开局自动显示玩法介绍</RR_SettingsShowGuide>
+  <RR_SettingsShowGuideHelp>适用于此后创建的新游戏，包括快速体验模式。</RR_SettingsShowGuideHelp>
+  <RR_SettingsViewGuide>查看玩法介绍</RR_SettingsViewGuide>
+  <RR_DashPitButton>进站</RR_DashPitButton>
+  <RR_PitCommitted>进站指令已开始执行</RR_PitCommitted>
+  <RR_PitNoOrder>没有待执行的进站指令</RR_PitNoOrder>
+  <RR_PitRaceOnly>仅在正赛中可用</RR_PitRaceOnly>
+  <RR_PitNotEntrant>仅可指挥本队有参赛资格的赛车</RR_PitNotEntrant>
+  <RR_PitCarUnavailable>赛车当前无法接受指令</RR_PitCarUnavailable>
+</LanguageData>

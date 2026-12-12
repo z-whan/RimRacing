@@ -1,0 +1,15 @@
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_Underpass</defName>
+    <thingClass>RimRacing.Integration.Underpass</thingClass>
+    <label>spectator underpass entrance</label>
+    <description>An entrance to a pedestrian underpass beneath the circuit. While the circuit is closed for a race, a linked pair lets colonists keep crossing between both sides, so the base keeps running and nobody strays onto the track and brings out a red flag. Build the other end directly across the circuit (same row or column, within 18 cells) and connect them.</description>
+    <graphicData><texPath>RimRacing/Underpass</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory><rotatable>false</rotatable><passability>Standable</passability><fillPercent>0</fillPercent>
+    <altitudeLayer>Building</altitudeLayer><drawerType>MapMeshAndRealTime</drawerType><uiIconPath>RimRacing/Underpass</uiIconPath><placeWorkers><li>RimRacing.Integration.PlaceUnderpass</li></placeWorkers>
+    <statBases><MaxHitPoints>180</MaxHitPoints><WorkToBuild>2200</WorkToBuild><Flammability>0</Flammability></statBases>
+    <costList><Steel>45</Steel></costList><building><isEdifice>false</isEdifice></building>
+  </ThingDef>
+  <JobDef><defName>RR_UseUnderpass</defName><driverClass>RimRacing.Integration.PassageJob</driverClass><reportString>crossing under the circuit.</reportString></JobDef>
+</Defs>

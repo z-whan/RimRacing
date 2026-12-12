@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_FraNoBay>赛车需停在车位上</RR_FraNoBay>
+  <RR_FraNoBayShort>未停入车位</RR_FraNoBayShort>
+  <RR_FraAwayCar>在外参赛</RR_FraAwayCar>
+  <RR_AwayCarLost>{0} 在家中损毁：其客场参赛记为未发车或退赛。</RR_AwayCarLost>
+  <RR_ShuttleArrivedTitle>FRA 穿梭机已抵达</RR_ShuttleArrivedTitle>
+  <RR_ShuttleArrived>前往 {0} 的 FRA 车队穿梭机已降落在殖民地。\n\n登船截止 {1}，赛事筹备开始 {2}。名单上的车手会自行登船（选中穿梭机可立即派他们登船）。赛车留在车库车位上。\n\n{3}</RR_ShuttleArrived>
+  <RR_ShuttleEmpty>没有人登上前往 {0} 的 FRA 穿梭机：殖民地缺席本站。</RR_ShuttleEmpty>
+  <RR_ShuttleMissed>{0} 错过了前往 {1} 的 FRA 穿梭机，记为未发车。</RR_ShuttleMissed>
+  <RR_ShuttleAboard>已登船</RR_ShuttleAboard>
+  <RR_ShuttleNotAboard>未登船</RR_ShuttleNotAboard>
+  <RR_ShuttleTo>目的地 {0} · 赛事筹备 {1}</RR_ShuttleTo>
+  <RR_ShuttleCutoff>登船截止 {0}（剩余 {1}）</RR_ShuttleCutoff>
+  <RR_ShuttleReturn>返航：登船中（最迟 {0} 后起飞）</RR_ShuttleReturn>
+  <RR_ShuttleBoard>立即登船</RR_ShuttleBoard>
+  <RR_ShuttleBoardDesc>立即派遣名单中的车手登上 FRA 穿梭机。</RR_ShuttleBoardDesc>
+  <RR_ShuttleLaunch>提前起飞</RR_ShuttleLaunch>
+  <RR_ShuttleLaunchDesc>所有名单内的车手均已登船，可在截止时间前起飞。</RR_ShuttleLaunchDesc>
+  <RR_ShuttleWaiting>还有车手没有登船。</RR_ShuttleWaiting>
+  <RR_ShuttleReminderTitle>FRA 穿梭机即将起飞</RR_ShuttleReminderTitle>
+  <RR_ShuttleReminder>前往 {0} 的 FRA 穿梭机将在 2 小时后起飞。请检查登船名单，截止时未登船者记为未发车。\n\n{1}</RR_ShuttleReminder>
+  <RR_ShuttlePlan>FRA 穿梭机：{0} 抵达 · {1} 截止登船 · {2} 赛事筹备</RR_ShuttlePlan>
+  <RR_UIAwayRace>在外参赛</RR_UIAwayRace>
+  <RR_CockpitEvacuated>{0} 已无法驾驶，FRA 已将其从座舱撤离到安全地带。</RR_CockpitEvacuated>
+  <RR_BayTerrain>停车区的地面需要能承载{0}。</RR_BayTerrain>
+  <RR_DebugGP>FRA 测试大奖赛</RR_DebugGP>
+  <RR_DebugGPOver>{0} 已结束。这是开发者赛事，不记录积分、成绩和经验。</RR_DebugGPOver>
+  <RR_DebugSecondContact>边缘竞速管理局一直在关注殖民地的本地赛事，希望与你商谈职业联赛事宜。（开发者触发）</RR_DebugSecondContact>
+  <RR_DebugContactDone>殖民地已经接受了 FRA 的首次联系。</RR_DebugContactDone>
+  <RR_DebugContactPending>已经有一封 FRA 邀请信在等待处理。</RR_DebugContactPending>
+  <RR_DebugSecondDone>殖民地已经进入职业阶段。</RR_DebugSecondDone>
+  <RR_DebugSecondNeedsLocal>第二次联系需要先开放本地赛事。</RR_DebugSecondNeedsLocal>
+  <RR_DebugHomeMap>请先打开玩家的主基地地图。</RR_DebugHomeMap>
+  <RR_DebugHomeTrack>本地图没有计时有效的 Grade 1 赛道。</RR_DebugHomeTrack>
+  <RR_DebugNoSeason>今年没有进行中的 FR 赛季。</RR_DebugNoSeason>
+  <RR_DebugThreat>本地图有正在进行的威胁。</RR_DebugThreat>
+  <RR_DebugBusy>赛道正被占用。</RR_DebugBusy>
+  <RR_DebugHomeArea>请先为赛道指定可用的观众区域。</RR_DebugHomeArea>
+  <RR_DebugAwayEntry>殖民地本赛季没有参加 FR 锦标赛。</RR_DebugAwayEntry>
+  <RR_DebugAwayBusy>已有一趟 FRA 行程正在进行。</RR_DebugAwayBusy>
+  <RR_DebugAwayDrivers>没有准备就绪的正式车手：车手需要超级驾照、身体状况良好，并且赛车停在车位上。</RR_DebugAwayDrivers>
+  <RR_DebugAwayTile>世界地图上没有可用于测试赛道的空地块。</RR_DebugAwayTile>
+  <RR_DebugAwayLanding>FRA 穿梭机找不到降落地点。</RR_DebugAwayLanding>
+  <RR_AutoBoard>自动登船</RR_AutoBoard>
+  <RR_AutoBoardHelp>登船截止前四小时开始召集空闲车手，全员登船后提前起飞。当前存档中后续 FRA 穿梭机将沿用此设置。</RR_AutoBoardHelp>
+  <RR_ShuttleRegroup>FRA 穿梭机正在集合返航车手。</RR_ShuttleRegroup>
+  <RR_InviteWatchHelp>受邀殖民者在娱乐时间更倾向于观赛，但不会被强制安排观赛任务。</RR_InviteWatchHelp>
+  <RR_SettingsIdleOpacity>非活跃赛事进程条不透明度</RR_SettingsIdleOpacity>
+  <RR_SettingsIdleOpacityHelp>当鼠标移开且赛事进程条失去焦点一段时间后，应用此不透明度。</RR_SettingsIdleOpacityHelp>
+  <RR_BarLayout>切换横向或纵向赛事进程条</RR_BarLayout>
+  <RR_ShipETA>距穿梭机抵达还有 {0}</RR_ShipETA>
+  <RR_BoardETA>距登船截止还有 {0}</RR_BoardETA>
+  <RR_FlightBoarding>已抵达殖民地 · 正在登船</RR_FlightBoarding>
+  <RR_FlightHomeApproach>穿梭机正在殖民地降落</RR_FlightHomeApproach>
+  <RR_FlightOutbound>正在飞往赛场</RR_FlightOutbound>
+  <RR_FlightParked>穿梭机已抵达赛场</RR_FlightParked>
+  <RR_FlightReturning>正在返航</RR_FlightReturning>
+  <RR_FlightUnloading>已返抵殖民地 · 正在出舱</RR_FlightUnloading>
+  <RR_FlightIdle>登船已结束</RR_FlightIdle>
+  <RR_EarlyFlight>已提前起飞 · 距抵达还有 {0}</RR_EarlyFlight>
+  <RR_FlightETA>飞行中 · 距抵达还有 {0}</RR_FlightETA>
+  <RR_ReturnRoster>返航集合中 · 已登船 {0} / {1} 人</RR_ReturnRoster>
+</LanguageData>

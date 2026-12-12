@@ -1,0 +1,357 @@
+{
+  "width": 256,
+  "height": 768,
+  "patterns": [
+    {
+      "id": "monochrome",
+      "name": "Monochrome",
+      "layers": []
+    },
+    {
+      "id": "racing_stripe",
+      "name": "Racing Stripe",
+      "layers": [
+        [
+          "Accent",
+          "band",
+          0,
+          0.163
+        ],
+        [
+          "Secondary",
+          "band",
+          0,
+          0.108
+        ]
+      ]
+    },
+    {
+      "id": "twin_stripe",
+      "name": "Twin Stripe",
+      "layers": [
+        [
+          "Secondary",
+          "pair",
+          0.111,
+          0.042
+        ]
+      ]
+    },
+    {
+      "id": "arrow",
+      "name": "Arrow",
+      "layers": [
+        [
+          "Secondary",
+          "chevron",
+          0.9,
+          1.9,
+          0.46,
+          0.098
+        ],
+        [
+          "Accent",
+          "chevron",
+          0.65,
+          1.9,
+          0.46,
+          0.046
+        ],
+        [
+          "Trim",
+          "halfplane",
+          0,
+          1,
+          1.19
+        ],
+        [
+          "Accent",
+          "halfplane",
+          0,
+          -1,
+          1.23
+        ]
+      ]
+    },
+    {
+      "id": "split",
+      "name": "Split",
+      "layers": [
+        [
+          "Secondary",
+          "halfplane",
+          0,
+          -1,
+          0.13
+        ],
+        [
+          "Accent",
+          "interval",
+          0,
+          1,
+          -0.17,
+          -0.087
+        ],
+        [
+          "Trim",
+          "interval",
+          0,
+          1,
+          -0.089,
+          -0.049
+        ]
+      ]
+    },
+    {
+      "id": "diagonal",
+      "name": "Diagonal",
+      "layers": [
+        [
+          "Secondary",
+          "halfplane",
+          0.86,
+          -0.38,
+          0.175
+        ],
+        [
+          "Accent",
+          "interval",
+          0.86,
+          -0.38,
+          0.097,
+          0.175
+        ],
+        [
+          "Trim",
+          "halfplane",
+          0,
+          -1,
+          1.26
+        ]
+      ]
+    },
+    {
+      "id": "flow",
+      "name": "Flow",
+      "layers": [
+        [
+          "Secondary",
+          "flow",
+          0.111,
+          0.122,
+          -0.35,
+          0.73,
+          0.111
+        ],
+        [
+          "Accent",
+          "flow",
+          0.074,
+          0.122,
+          -0.35,
+          0.73,
+          0.036
+        ],
+        [
+          "Trim",
+          "wingtip",
+          0.305,
+          1.02
+        ]
+      ]
+    },
+    {
+      "id": "heritage",
+      "name": "Heritage",
+      "layers": [
+        [
+          "Secondary",
+          "capsule",
+          -0.28,
+          1.4,
+          0.206
+        ],
+        [
+          "Accent",
+          "flow",
+          0.19,
+          0.093,
+          -0.3,
+          0.83,
+          0.042
+        ],
+        [
+          "Trim",
+          "halfplane",
+          0,
+          1,
+          1.29
+        ],
+        [
+          "Trim",
+          "halfplane",
+          0,
+          -1,
+          1.245
+        ],
+        [
+          "Secondary",
+          "halfplane",
+          0,
+          1,
+          1.408
+        ],
+        [
+          "Secondary",
+          "halfplane",
+          0,
+          -1,
+          1.392
+        ]
+      ]
+    }
+  ],
+  "palettes": {
+    "Atlantic": [
+      "#214D91",
+      "#F1F2E9",
+      "#FF693E",
+      "#39CABA"
+    ],
+    "Ember": [
+      "#811C35",
+      "#F5D9A7",
+      "#FC9447",
+      "#52365A"
+    ],
+    "Glacier": [
+      "#1A393C",
+      "#BCF2DD",
+      "#55CBE2",
+      "#C6FF61"
+    ],
+    "Vintage": [
+      "#30355A",
+      "#FFEBBD",
+      "#EAA53D",
+      "#9A3932"
+    ]
+  },
+  "fixed": {
+    "2": {
+      "name": "Carbon fiber",
+      "color": "#202930"
+    },
+    "3": {
+      "name": "Mechanical",
+      "color": "#5C6770"
+    },
+    "4": {
+      "name": "Rubber",
+      "color": "#24282D"
+    },
+    "5": {
+      "name": "Wheel hub",
+      "color": "#85919A"
+    },
+    "7": {
+      "name": "Visor",
+      "color": "#222732"
+    }
+  },
+  "independent": {
+    "helmet": "#EDF1F5",
+    "tire": {
+      "S": "#ED323E",
+      "M": "#F9CC32",
+      "H": "#F6F6F3"
+    }
+  },
+  "helmetOverlay": {
+    "canvas": [
+      256,
+      768
+    ],
+    "origin": "top-left",
+    "box": [
+      108,
+      389,
+      151,
+      434
+    ],
+    "anchorPixels": [
+      129.5,
+      411.5
+    ],
+    "sprite": "HelmetOverlay.png",
+    "masks": "HelmetChannels.png",
+    "channels": [
+      "shell",
+      "visor",
+      "linear shade",
+      "coverage"
+    ]
+  },
+  "noseNumbers": {
+    "Sprint": {
+      "xy": [
+        0,
+        0.74
+      ],
+      "size": [
+        0.124,
+        0.206
+      ],
+      "xyz": [
+        2.4049510102486238e-05,
+        0.740756094455719,
+        0.3349463939666748
+      ],
+      "normal": [
+        0.006012377329170704,
+        0.18901582062244415,
+        0.9819556474685669
+      ]
+    },
+    "Apex": {
+      "xy": [
+        0,
+        0.74
+      ],
+      "size": [
+        0.124,
+        0.206
+      ],
+      "xyz": [
+        2.203889198426623e-05,
+        0.7407547831535339,
+        0.33488479256629944
+      ],
+      "normal": [
+        0.005509722512215376,
+        0.18869130313396454,
+        0.9820209741592407
+      ]
+    },
+    "Launch": {
+      "xy": [
+        0,
+        0.74
+      ],
+      "size": [
+        0.124,
+        0.206
+      ],
+      "xyz": [
+        1.9854920537909493e-05,
+        0.7407547831535339,
+        0.33488431572914124
+      ],
+      "normal": [
+        0.0049637299962341785,
+        0.1886918842792511,
+        0.9820237755775452
+      ]
+    }
+  }
+}

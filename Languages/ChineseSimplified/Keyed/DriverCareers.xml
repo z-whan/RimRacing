@@ -1,0 +1,11 @@
+<LanguageData>
+  <RR_FreePractice>自由练习</RR_FreePractice>
+  <RR_EndPractice>结束自由练习</RR_EndPractice>
+  <RR_NoPracticePair>需要一名可出勤的殖民者车手和一辆自有赛车。</RR_NoPracticePair>
+  <RR_BackgroundKm>背景经验　练习 {0} / 正赛 {1} km 当量</RR_BackgroundKm>
+  <RR_LearnedKm>后天有效经验　练习 {0} / 正赛 {1} km 当量</RR_LearnedKm>
+  <RR_FamiliarKm>赛道 {0}　熟悉里程 {1} km</RR_FamiliarKm>
+  <RR_TrainingGain>训练成长：速度 +{0}、稳定性 +{1}、判断力 +{2}、轮胎管理 +{3}。进攻性属于驾驶风格。</RR_TrainingGain>
+  <RR_PracticeTyres>中性胎 · 剩余 {0}</RR_PracticeTyres>
+  <RR_FreshPracticeTyres>换全新中性胎</RR_FreshPracticeTyres>
+</LanguageData>

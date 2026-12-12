@@ -1,0 +1,53 @@
+<LanguageData>
+  <RR_FR>Formula Rim</RR_FR>
+  <RR_HubSub>Team · racing · FRA</RR_HubSub>
+  <RR_HubNext>Next</RR_HubNext>
+  <RR_HubTeam>Team</RR_HubTeam>
+  <RR_HubInDays>in {0} days</RR_HubInDays>
+  <RR_HubSeasonOver>Season complete</RR_HubSeasonOver>
+  <RR_HubAttention>NEEDS ATTENTION</RR_HubAttention>
+  <RR_HubNothing>Nothing needs attention</RR_HubNothing>
+  <RR_HubOpen>OPEN</RR_HubOpen>
+  <RR_HubDrivers>DRIVERS</RR_HubDrivers>
+  <RR_HubInvite>Round invitation pending · {0}</RR_HubInvite>
+  <RR_HubHost>Home round not ready · {0}</RR_HubHost>
+  <RR_HubLicence>{0} needs {1} for a Super Licence</RR_HubLicence>
+  <RR_HubCar>{0} condition {1}</RR_HubCar>
+  <RR_HubGarage>Garage</RR_HubGarage>
+  <RR_HubGarageSub>{0} cars · {1} need service</RR_HubGarageSub>
+  <RR_HubCircuitSub>Start gantries: {0} · certified: {1}</RR_HubCircuitSub>
+  <RR_HubHistorySub>Events: {0} · last day {1}</RR_HubHistorySub>
+  <RR_HubFoot>Select FRA on the left or FR on the right. Both are also available at the start gantry.</RR_HubFoot>
+  <RR_HistAll>All</RR_HistAll>
+  <RR_HistOwnOnly>{0} entries only</RR_HistOwnOnly>
+  <RR_HistEvents>{0} events</RR_HistEvents>
+  <RR_HistOwnBest>Best {1} P{0}</RR_HistOwnBest>
+  <RR_HistNoOwn>No {0} entry</RR_HistNoOwn>
+  <RR_HistNoMatch>No events match.</RR_HistNoMatch>
+  <RR_HistKindDriver>Driver · {0}</RR_HistKindDriver>
+  <RR_HistKindTeam>Team</RR_HistKindTeam>
+  <RR_HistKindCar>Car</RR_HistKindCar>
+  <RR_HistFooter>Your drivers open the driver card and your cars open the car panel; other names filter the history.</RR_HistFooter>
+  <RR_HubTipBoth>Select the FRA or FR logo. Right-click anywhere on the button for Formula Rim management.</RR_HubTipBoth>
+  <RR_HubTipSingle>Click to open {0}</RR_HubTipSingle>
+  <RR_HubFootSingle>Start gantries provide both Formula Rim and FRA.</RR_HubFootSingle>
+  <RR_HubAuthority>Frontier Racing Authority</RR_HubAuthority>
+  <RR_HubAuthoritySub>Calendar · standings · Super Licences · registry</RR_HubAuthoritySub>
+  <RR_HubTeamSub>Regular lineup · entry status</RR_HubTeamSub>
+  <RR_HubDeficit>{0} finishes / {1} km</RR_HubDeficit>
+  <RR_HubReserve>Reserve</RR_HubReserve>
+  <RR_HistStopCount>{0} st.</RR_HistStopCount>
+  <RR_HistDriver>Driver</RR_HistDriver>
+  <RR_HistTyreShort>Tyres</RR_HistTyreShort>
+  <RR_HubUnregistered>Unregistered</RR_HubUnregistered>
+  <RR_HistOneEvent>1 event</RR_HistOneEvent>
+  <RR_FleetName>Car name</RR_FleetName>
+  <RR_FleetLocation>Map / Garage</RR_FleetLocation>
+  <RR_FleetEmpty>No owned race cars.</RR_FleetEmpty>
+  <RR_FleetNoBay>No garage at this location</RR_FleetNoBay>
+  <RR_FleetAway>This race car is aboard an FRA shuttle.</RR_FleetAway>
+  <RR_FleetShuttle>FRA shuttle</RR_FleetShuttle>
+  <RR_FleetReservedBay>Reserved bay · {0} #{1}</RR_FleetReservedBay>
+  <RR_FleetLocate>Click to locate and open the car profile</RR_FleetLocate>
+  <RR_HistPerson>View person</RR_HistPerson>
+</LanguageData>

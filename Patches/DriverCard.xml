@@ -1,0 +1,17 @@
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Human"]/comps</xpath>
+    <value><li Class="RimRacing.Integration.DriverCardProperties"/></value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Human"]/inspectorTabs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Human"]/inspectorTabs</xpath>
+      <value><li>RimRacing.Integration.ITab_Pawn_Driver</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Human"]</xpath>
+      <value><inspectorTabs><li>RimRacing.Integration.ITab_Pawn_Driver</li></inspectorTabs></value>
+    </nomatch>
+  </Operation>
+</Patch>

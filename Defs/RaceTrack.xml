@@ -1,0 +1,40 @@
+<Defs>
+  <TerrainDef ParentName="FloorBase">
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory>
+    <defName>RR_Asphalt</defName>
+    <label>racing asphalt</label>
+    <description>High-grip racing asphalt mixed for high speed, used to pave a closed circuit. Leave non-track ground between neighbouring parallel sections so the route stays clear.</description>
+    <texturePath>RimRacing/Terrain/Asphalt</texturePath>
+    <color>(255,255,255)</color>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>241</renderPrecedence>
+    <statBases><WorkToBuild>95</WorkToBuild><FilthMultiplier>0.05</FilthMultiplier><CleaningTimeFactor>0.8</CleaningTimeFactor></statBases>
+    <costList><Steel>1</Steel></costList>
+  </TerrainDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_StartGate</defName>
+    <thingClass>RimRacing.Integration.StartGate</thingClass>
+    <label>racing start gantry</label>
+    <description>A signal gantry spanning the start straight, carrying the classic five red starting lights: lights out means go, even on the rim. The way the gantry faces sets the racing direction of the circuit, and it is where you certify the circuit and organise races.</description>
+    <graphicData><texPath>RimRacing/GantryIcon</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <placeWorkers><li>RimRacing.Integration.PlaceTimingMarker</li></placeWorkers><drawerType>RealtimeOnly</drawerType><altitudeLayer>BuildingOnTop</altitudeLayer>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory>
+    <statBases><Flammability>0</Flammability><WorkToBuild>1</WorkToBuild></statBases>
+    <building><isEdifice>false</isEdifice><ai_chillDestination>false</ai_chillDestination></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_FinishStripe</defName><thingClass>RimRacing.Integration.FinishStripe</thingClass><label>racing finish stripe</label>
+    <description>A chequered timing line that spans the start straight automatically, with built-in loops that time every lap and every finish. It only needs to sit on the same straight as the start gantry: ahead of or behind the gantry are both within the rules.</description>
+    <graphicData><texPath>RimRacing/FinishStripe</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <placeWorkers><li>RimRacing.Integration.PlaceTimingMarker</li></placeWorkers><drawerType>RealtimeOnly</drawerType><altitudeLayer>FloorEmplacement</altitudeLayer><rotatable>true</rotatable><passability>Standable</passability>
+    <fillPercent>0</fillPercent><useHitPoints>false</useHitPoints><researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory>
+    <statBases><Flammability>0</Flammability><WorkToBuild>1</WorkToBuild></statBases><building><isEdifice>false</isEdifice></building>
+  </ThingDef>
+</Defs>

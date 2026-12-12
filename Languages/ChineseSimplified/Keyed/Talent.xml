@@ -1,0 +1,17 @@
+<LanguageData>
+  <RR_UIPace>速度</RR_UIPace>
+  <RR_UIConsistency>稳定性</RR_UIConsistency>
+  <RR_UIRacecraft>判断力</RR_UIRacecraft>
+  <RR_UIAggression>进攻性</RR_UIAggression>
+  <RR_UIInnate>先天天赋</RR_UIInnate>
+  <RR_UIAtEntry>当前有效能力</RR_UIAtEntry>
+  <RR_UIDriverCard>车手档案</RR_UIDriverCard>
+  <RR_UIBody>当前身体状态</RR_UIBody>
+  <RR_UITyreManagement>轮胎管理</RR_UITyreManagement>
+  <!-- Compact columns fall back to these (PitWallLayout.SkillLabel). -->
+  <RR_UIPaceShort>速度</RR_UIPaceShort>
+  <RR_UIConsistencyShort>稳定</RR_UIConsistencyShort>
+  <RR_UIRacecraftShort>判断力</RR_UIRacecraftShort>
+  <RR_UIAggressionShort>进攻性</RR_UIAggressionShort>
+  <RR_UITyreManagementShort>保胎</RR_UITyreManagementShort>
+</LanguageData>

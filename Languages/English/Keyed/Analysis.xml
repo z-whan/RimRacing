@@ -1,0 +1,40 @@
+<LanguageData>
+  <RR_Analysis>Track analysis</RR_Analysis>
+  <RR_AnaWidth>Width</RR_AnaWidth>
+  <RR_AnaSpeed>Speed</RR_AnaSpeed>
+  <RR_AnaTopologyLength>Topology length</RR_AnaTopologyLength>
+  <RR_AnaLineLength>Racing line length</RR_AnaLineLength>
+  <RR_AnaTopologyRadius>Centreline min. radius</RR_AnaTopologyRadius>
+  <RR_AnaDrivenRadius>Driven min. radius</RR_AnaDrivenRadius>
+  <RR_AnaMeasuredSpeed>Sprint flying-lap speed</RR_AnaMeasuredSpeed>
+  <RR_AnaTrialIncomplete>Sprint did not finish the trial. Flying-lap measurements are unavailable.</RR_AnaTrialIncomplete>
+  <RR_AnaCentreRoom>Usable span between car centres {0:F1} m</RR_AnaCentreRoom>
+  <RR_AnaPedals>{0:F1} m/s · Throttle {1:P0} · Peak brake {2:P0}</RR_AnaPedals>
+  <RR_AnaParallel>Longest two-wide</RR_AnaParallel>
+  <RR_AnaGrid>Grid / advised field</RR_AnaGrid>
+  <RR_AnaPit>Pit lane</RR_AnaPit>
+  <RR_AnaMerge>Merge station / width</RR_AnaMerge>
+  <RR_AnaNoPit>No certified pit lane</RR_AnaNoPit>
+  <RR_AnaFlying>Flying lap (s)</RR_AnaFlying>
+  <RR_AnaBraking>Braking</RR_AnaBraking>
+  <RR_AnaBottleneck>Pinches</RR_AnaBottleneck>
+  <RR_AnaPassing>Passing</RR_AnaPassing>
+  <RR_AnaHintSpeed>Yellow marks where Sprint reaches 65% of its top speed on the flying lap. Distance follows the racing line.</RR_AnaHintSpeed>
+  <RR_AnaHintWidth>Cyan bars span local usable pavement. Locate sections within 0.5 m of the minimum width.</RR_AnaHintWidth>
+  <RR_AnaHintBraking>Red marks sections where Sprint applied at least 40% brake on the flying lap.</RR_AnaHintBraking>
+  <RR_AnaHintBottleneck>Green fits two full cars side by side at that cross-section. Red lacks the required clearance.</RR_AnaHintBottleneck>
+  <RR_AnaHintPassing>Purple marks theoretical passing opportunities on the racing line. The optional test race counts completed passes.</RR_AnaHintPassing>
+  <RR_AnaNext>Next</RR_AnaNext>
+  <RR_AnaLocate>Locate</RR_AnaLocate>
+  <RR_AnaNone>No matching section on this lap</RR_AnaNone>
+  <RR_AnaRun>Test virtual field (up to 6 cars · 2 laps)</RR_AnaRun>
+  <RR_AnaRunning>Testing</RR_AnaRunning>
+  <RR_AnaResult>Virtual result</RR_AnaResult>
+  <RR_AnaFinish>Finished</RR_AnaFinish>
+  <RR_AnaPass>Passes</RR_AnaPass>
+  <RR_AnaClear>Finish spread</RR_AnaClear>
+  <RR_AnaQueue>Most slow traffic</RR_AnaQueue>
+  <RR_AnaNoQueue>No slow traffic sampled</RR_AnaNoQueue>
+  <RR_AnaEdge>{0} leads {1} by {2:F2} s on this layout.</RR_AnaEdge>
+  <RR_AnaObservedPasses>Test race passes completed in this section: {0} (lapping excluded).</RR_AnaObservedPasses>
+</LanguageData>

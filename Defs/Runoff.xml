@@ -1,0 +1,10 @@
+<Defs>
+  <TerrainDef ParentName="FloorBase">
+    <defName>RR_Gravel</defName><researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory>
+    <label>gravel run-off</label><description>Loose gravel laid beside the circuit. Cars that run off the racing surface can slow down on it and rejoin safely.</description>
+    <texturePath>RimRacing/Terrain/Gravel</texturePath><color>(255,255,255)</color>
+    <edgeType>Hard</edgeType><renderPrecedence>243</renderPrecedence><pathCost>3</pathCost>
+    <statBases><WorkToBuild>65</WorkToBuild><FilthMultiplier>0.05</FilthMultiplier><CleaningTimeFactor>1</CleaningTimeFactor></statBases><costList><Steel>1</Steel></costList>
+  </TerrainDef>
+</Defs>

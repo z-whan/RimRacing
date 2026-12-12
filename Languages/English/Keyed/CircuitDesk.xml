@@ -1,0 +1,49 @@
+<LanguageData>
+  <RR_CircuitDesk>Circuit desk</RR_CircuitDesk>
+  <RR_DeskCert>Certify</RR_DeskCert>
+  <RR_DeskAnalysis>Analysis</RR_DeskAnalysis>
+  <RR_DeskPit>Pit lane</RR_DeskPit>
+  <RR_DeskDecor>Decor</RR_DeskDecor>
+  <RR_DeskUnregistered>Unregistered</RR_DeskUnregistered>
+  <RR_DeskStatusFail>Verification failed</RR_DeskStatusFail>
+  <RR_DeskStatusNone>Not verified</RR_DeskStatusNone>
+  <RR_DeskStatusDirty>Re-verify</RR_DeskStatusDirty>
+  <RR_DeskStatusCertified>Registered</RR_DeskStatusCertified>
+  <RR_DeskStatusEligible>Eligible, unregistered</RR_DeskStatusEligible>
+  <RR_DeskStatusPit>Pit lane failing</RR_DeskStatusPit>
+  <RR_DeskStatusSlots>Under 20 grid slots</RR_DeskStatusSlots>
+  <RR_DeskVerify>VERIFICATION</RR_DeskVerify>
+  <RR_DeskChkGate>Start gantry &amp; finish</RR_DeskChkGate>
+  <RR_DeskChkLoop>Closed loop &amp; surface</RR_DeskChkLoop>
+  <RR_DeskChkClearance>Body clearance</RR_DeskChkClearance>
+  <RR_DeskChkGrid>Grid slots</RR_DeskChkGrid>
+  <RR_DeskChkPit>Pit lane</RR_DeskChkPit>
+  <RR_DeskChkFra>FRA Grade 1 circuit certification</RR_DeskChkFra>
+  <RR_DeskGridNote>Formula Rim GPs need 20 grid slots</RR_DeskGridNote>
+  <RR_DeskFraNone>Below standard</RR_DeskFraNone>
+  <RR_DeskFraNoneNote>Once your circuit is Grade 1 certified and the FRA awards hosting rights, you can host a Formula Rim Grand Prix.</RR_DeskFraNoneNote>
+  <RR_DeskFraMatch>Matches registration</RR_DeskFraMatch>
+  <RR_DeskFraMismatch>Differs from registration; re-register with FRA</RR_DeskFraMismatch>
+  <RR_DeskFraNew>Ready to register with FRA</RR_DeskFraNew>
+  <RR_DeskLocate>Locate</RR_DeskLocate>
+  <RR_DeskToPit>Pit lane ›</RR_DeskToPit>
+  <RR_DeskTrial>TIME TRIAL</RR_DeskTrial>
+  <RR_DeskCar>Car</RR_DeskCar>
+  <RR_DeskLine>Line</RR_DeskLine>
+  <RR_DeskDriver>Driver</RR_DeskDriver>
+  <RR_DeskStartTrial>Start time trial</RR_DeskStartTrial>
+  <RR_DeskTrialBusy>Race in progress; time trial unavailable</RR_DeskTrialBusy>
+  <RR_DeskVerifyFirst>Verify the track first</RR_DeskVerifyFirst>
+  <RR_DeskFlying>Flying lap (s)</RR_DeskFlying>
+  <RR_DeskPack>VIRTUAL PACK</RR_DeskPack>
+  <RR_DeskRerun>Run again</RR_DeskRerun>
+  <RR_DeskPitReady>Pit lane ready · {0} m</RR_DeskPitReady>
+  <RR_DeskTryBox>Suggested box {0} · locate</RR_DeskTryBox>
+  <RR_DeskDecorHint>Ticked items preview on the map; Apply saves them.</RR_DeskDecorHint>
+  <RR_DeskApply>Apply</RR_DeskApply>
+  <RR_DeskDecorNote>Decor is cosmetic and does not affect verification.</RR_DeskDecorNote>
+  <RR_DeskRecommended>advised</RR_DeskRecommended>
+  <RR_DeskDetails>Details ›</RR_DeskDetails>
+  <RR_DeskMeasured>Measured</RR_DeskMeasured>
+  <RR_DeskLegacyTiming>Re-verify with the current timing facilities before registering.</RR_DeskLegacyTiming>
+</LanguageData>

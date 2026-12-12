@@ -1,0 +1,7 @@
+/Assemblies/
+/About/PublishedFileId.txt
+/Assets.zip*
+*.tmp
+*.user
+.vs/
+.env*

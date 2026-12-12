@@ -1,0 +1,21 @@
+<LanguageData>
+  <RR_HostNotice>FRA 已将你的主场大奖赛定于第 {0} 天，各支车队将按期赴赛。请打开「FRA → 年度赛历」并选中该站，核对参赛阵容、赛道认证与观赛区。</RR_HostNotice>
+  <RR_HostExpired>第 {0} 天的主场大奖赛举办窗口已关闭，赛道未能在时限内开赛。FRA 已将该分站记为未举办。</RR_HostExpired>
+  <RR_HostDeadline>比赛日前可通过起跑门架更新认证。比赛当日须指定观赛区，并于午夜前开赛。</RR_HostDeadline>
+  <RR_HostReady>赛道认证有效，可以使用</RR_HostReady>
+  <RR_HostReview>当前赛道与注册时的认证版本不一致，请在比赛日前重新注册。</RR_HostReview>
+  <RR_HostMissing>找不到已注册的起跑门架</RR_HostMissing>
+  <RR_HostBusy>本地图已有赛事或计时测试</RR_HostBusy>
+  <RR_HostThreat>举办地图上存在敌对威胁</RR_HostThreat>
+  <RR_HostViewing>指定外部观众观赛区</RR_HostViewing>
+  <RR_HostCheckArea>指定有效观赛区，并确认该分站可以举办。</RR_HostCheckArea>
+  <RR_HostStart>开始主场大奖赛</RR_HostStart>
+  <RR_HostDecline>放弃举办本站</RR_HostDecline>
+  <RR_HostWithdraw>确认放弃举办？本站将记为未举办。</RR_HostWithdraw>
+  <RR_HostExternal>没有已确认的本地参赛车手</RR_HostExternal>
+  <RR_HostStandings>现场排名</RR_HostStandings>
+  <RR_HostResults>比赛成绩</RR_HostResults>
+  <RR_HostBroken>红旗中止：竞赛路面、计时设施或维修区设施在赛中被拆除，赛会干事已宣布本站取消。</RR_HostBroken>
+  <RR_HostInterrupted>红旗中止：由于出现敌对威胁或超出单日举办时限，FRA 赛事控制中心已叫停本场主场大奖赛。</RR_HostInterrupted>
+  <RR_HostMissingRace>第 {0} 天的大奖赛已无法恢复现场赛事。FRA 宣布该分站作废，本场不计积分。</RR_HostMissingRace>
+</LanguageData>

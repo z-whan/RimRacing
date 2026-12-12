@@ -1,0 +1,6 @@
+<LanguageData>
+  <RR_BasicGarage.label>停车位</RR_BasicGarage.label>
+  <RR_BasicGarage.description>在地面划出的免费赛车停放区，不耗费材料即可立即落成。这片 3×3 标线空间足以容纳一辆赛车并留出基础检修余地，满足日常停放、维修与外观检视需求；日后亦可原地扩建为赛车工程车库。</RR_BasicGarage.description>
+  <RR_RacingWorkshop.label>赛车工程车库</RR_RacingWorkshop.label>
+  <RR_RacingWorkshop.description>配备工程工具的赛车停放设施。除了普通停车位的功能，还可编辑涂装、调整翼面和安装已研究的升级部件。</RR_RacingWorkshop.description>
+</LanguageData>

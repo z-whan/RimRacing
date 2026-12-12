@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_SeatBuy>收购席位 {0} · {1} 银</RR_SeatBuy>
+  <RR_SeatBuyConfirm>确认以 {1} 白银收购 {0} 的 Formula Rim 参赛席位？\n\n本次收购仅包含参赛席位本身：{0} 会带着自己的队史退出锦标赛，原车手与赛车均不随席位转交。你的车队将保留已有的维修区登记，并以全新记录从零起步。\n\n接手安排：{2}。正式参加分站仍需两名持有 FRA 超级驾照的车手，以及两辆停在车位上的赛车。\n\n若日后无意继续参赛，FRA会勉为其难地半价回收你的席位。</RR_SeatBuyConfirm>
+  <RR_SeatFromNext>你的车队从下赛季起参赛；本赛季剩余分站仍由 FRA 代管。</RR_SeatFromNext>
+  <RR_SeatFromNow>你的车队从本赛季下一站尚未开赛的大奖赛起参赛。</RR_SeatFromNow>
+  <RR_SeatBoughtTitle>已收购 Formula Rim 席位</RR_SeatBoughtTitle>
+  <RR_SeatBoughtNext>FRA 已正式批准席位转让，原属 {0} 的 Formula Rim 参赛名额现已归入你的车队名下。本赛季剩余分站仍由 FRA 代管 {0} 跑完，你的车队将从 {1} 赛季起正式接管发车位。\n\n欢迎来到围场——从现在起，预算紧张和策略失误都得自己扛了。\n\n提示：请在新赛季开始前，于锦标赛报名窗口提交你的常规车手组合。</RR_SeatBoughtNext>
+  <RR_SeatBoughtNow>FRA 已正式批准席位转让，原属 {0} 的 Formula Rim 参赛名额现已归入你的车队名下。{0} 本赛季此前拿到的积分仍记在他们账上，你的车队将从零分开启新征程——围场里没人会平白给新人铺路，但至少你们已经拿到发车格了。\n\n提示：在锦标赛报名窗口提交常规车手组合后，车队即可从下一场尚未开始的分站起参赛。</RR_SeatBoughtNow>
+  <RR_SeatSell>卖回 · {0} 银</RR_SeatSell>
+  <RR_SeatSellConfirm>确认以 {0} 白银将 Formula Rim 参赛席位卖回给 FRA？\n\n若你的车队已报名本赛季，仍可跑完本赛季全部剩余分站；自下赛季起，车队将带着自己的队史退出锦标赛，FRA 会在该席位重新安排一支独立车队顶替。已提交的后续赛季报名将被一并撤回。</RR_SeatSellConfirm>
+  <RR_SeatSoldTitle>席位已卖回 FRA</RR_SeatSoldTitle>
+  <RR_SeatSold>FRA 已办理席位回购手续，你的车队正式退出 Formula Rim 参赛名单。{0} 白银正由空投舱送往基地。\n\n围场永远人来人往，但也会永远记住你的队史。</RR_SeatSold>
+  <RR_SeatSoldSeason>FRA 已办理席位回购手续，{0} 白银正由空投舱送往基地。你的车队跑完本赛季剩余分站后将正式告别 Formula Rim 围场——很体面不是吗。</RR_SeatSoldSeason>
+  <RR_SeatAlreadyOwned>你的车队已持有席位。</RR_SeatAlreadyOwned>
+  <RR_SeatNoSilver>需要主基地地图上有 {0} 银（未禁用，或由殖民者携带）。</RR_SeatNoSilver>
+  <RR_SeatNoTarget>目前没有可收购的席位。</RR_SeatNoTarget>
+  <RR_SeatEnterNow>立即参加 {0} 赛季</RR_SeatEnterNow>
+</LanguageData>

@@ -1,0 +1,149 @@
+<Defs>
+  <TerrainDef ParentName="FloorBase">
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory>
+    <defName>RR_PitAsphalt</defName>
+    <label>pit lane asphalt</label>
+    <description>Hard-wearing asphalt for the pit lane, separating the fast lane from the service area. Drivers who enter it must lift and keep to the speed limit before stopping for tyres. Pave it continuously alongside the main circuit to link the pit entry, exit and pit service bays.</description>
+    <texturePath>RimRacing/Terrain/PitAsphalt</texturePath>
+    <color>(255,255,255)</color>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>242</renderPrecedence>
+    <statBases>
+      <WorkToBuild>95</WorkToBuild>
+      <FilthMultiplier>0.05</FilthMultiplier>
+      <CleaningTimeFactor>0.8</CleaningTimeFactor>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+    </costList>
+  </TerrainDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_PitEntry</defName>
+    <thingClass>Building</thingClass>
+    <label>pit entry arrow</label>
+    <description>A ground arrow marking where the pit lane branches off. Cars called in for a stop leave the racing line here and turn onto the pit lane asphalt. Face it in the racing direction.</description>
+    <graphicData>
+      <texPath>RimRacing/Pit/PitEntry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconPath>RimRacing/Pit/PitEntryIcon</uiIconPath>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory>
+    <statBases><Flammability>0</Flammability>
+      <WorkToBuild>1</WorkToBuild>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_PitBox</defName>
+    <thingClass>Building</thingClass>
+    <label>shared pit service box</label>
+    <description>The legacy shared tyre-change box, kept only for older circuits. Keep it at least 8 m from the pit entry and the pit exit along the main circuit.</description>
+    <graphicData>
+      <texPath>RimRacing/ParkingBox</texPath>
+      <drawSize>(1,3)</drawSize>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <placeWorkers><li>RimRacing.Integration.PlaceServiceBox</li></placeWorkers>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <!-- V2: legacy shared box stays for saves and legacy venues, hidden from the menu. -->
+    <statBases><Flammability>0</Flammability>
+      <WorkToBuild>1</WorkToBuild>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_PitExit</defName>
+    <thingClass>Building</thingClass>
+    <label>pit exit arrow</label>
+    <description>A ground arrow marking where the pit lane rejoins. Cars that have changed tyres accelerate back onto the main circuit here and rejoin the fight. Place it downstream of the pit service bays, facing the racing direction.</description>
+    <graphicData>
+      <texPath>RimRacing/Pit/PitExit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconPath>RimRacing/Pit/PitExitIcon</uiIconPath>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory>
+    <statBases><Flammability>0</Flammability>
+      <WorkToBuild>1</WorkToBuild>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_PitGuide</defName>
+    <thingClass>Building</thingClass>
+    <label>pit route guide</label>
+    <description>Optional ground markers that fine-tune the pit lane route. On tight or unusual pit layouts they help plan a smoother way in and out, so a long car does not clip the edge in the turns.</description>
+    <graphicData>
+      <texPath>RimRacing/Pit/PitGuide</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconPath>RimRacing/Pit/PitGuideIcon</uiIconPath>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory>
+    <statBases><Flammability>0</Flammability>
+      <WorkToBuild>1</WorkToBuild>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_ServiceBay</defName>
+    <thingClass>Building</thingClass>
+    <label>pit service bay</label>
+    <description>A team's own pit bay for tyre stops during a race. Occupies 2 × 5 cells. Place the buffer side against the pit fast lane; the outer row is where the car parks. Bays are assigned to teams during event preparation.</description>
+    <graphicData>
+      <texPath>RimRacing/ParkingBox</texPath>
+      <drawSize>(1,3)</drawSize>
+      <graphicClass>RimRacing.Integration.Graphic_ServiceBay</graphicClass>
+    </graphicData>
+    <size>(2,5)</size>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <placeWorkers><li>RimRacing.Integration.PlaceServiceBay</li></placeWorkers>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <researchPrerequisites><li>RR_BasicEngineering</li></researchPrerequisites>
+    <designationCategory>RimRacing</designationCategory>
+    <statBases><Flammability>0</Flammability>
+      <WorkToBuild>1</WorkToBuild>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+</Defs>

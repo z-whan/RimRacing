@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_LocalClub>地方俱乐部赛</RR_LocalClub>
+  <RR_LocalOpen>地方公开赛</RR_LocalOpen>
+  <RR_LocalAppeared>附近宣布举办一场{0}。在 {1} 天内派远行队前往即可报名。</RR_LocalAppeared>
+  <RR_LocalFacts>{0} 辆车 · 约 {1} 米 · 报名费 {2} 白银 · 领奖台奖金 {3} 白银</RR_LocalFacts>
+  <RR_LocalExpires>报名在 {0} 后截止。</RR_LocalExpires>
+  <RR_LocalStartsIn>比赛在 {0} 后开始。</RR_LocalStartsIn>
+  <RR_LocalOver>比赛已结束。</RR_LocalOver>
+  <RR_LocalQuestIntro>边缘竞速管理局已批准举办一场{0}。组建远行队前往世界地图上的赛场即可现场报名，参赛赛车无需随行，留在殖民地车位上即可。远行队抵达六小时后开赛。</RR_LocalQuestIntro>
+  <RR_LocalQuestType>赛事类型：{0}</RR_LocalQuestType>
+  <RR_LocalQuestCars>预计参赛：{0} 辆车</RR_LocalQuestCars>
+  <RR_LocalQuestDistance>比赛距离：约 {0} 米</RR_LocalQuestDistance>
+  <RR_LocalQuestFee>报名费：{0} 白银</RR_LocalQuestFee>
+  <RR_LocalQuestPrizes>领奖台奖金：{0} 白银</RR_LocalQuestPrizes>
+  <RR_LocalQuestExpires>地点有效期：还剩 {0}</RR_LocalQuestExpires>
+  <RR_LocalQuestStarts>已抵达赛场，距开赛还有 {0}</RR_LocalQuestStarts>
+  <RR_LocalQuestRunning>赛事进行中</RR_LocalQuestRunning>
+  <RR_LocalQuestOver>赛事已结束</RR_LocalQuestOver>
+  <RR_LocalWatched>FRA 察觉到赛场正在被监视，主动取消了本次赛事。</RR_LocalWatched>
+  <RR_LocalStarting>{0}即将开始。</RR_LocalStarting>
+  <RR_LocalVisit>前往{0}</RR_LocalVisit>
+  <RR_LocalEnter>报名参赛</RR_LocalEnter>
+  <RR_LocalFixed>{0} 圈 · {1}</RR_LocalFixed>
+  <RR_LocalFeeDue>报名费 {0} 白银（随身携带：{1}）</RR_LocalFeeDue>
+  <RR_LocalFeeNone>无需支付报名费</RR_LocalFeeNone>
+  <RR_LocalFee>报名费 {0}</RR_LocalFee>
+  <RR_LocalField>地方车手</RR_LocalField>
+  <RR_LocalNoDriver>无车手</RR_LocalNoDriver>
+  <RR_LocalNoEntry>不报名</RR_LocalNoEntry>
+  <RR_LocalPrize>殖民地赢得了 {0} 白银奖金。</RR_LocalPrize>
+  <RR_LocalPrizeTitle>FRA 奖金</RR_LocalPrizeTitle>
+  <RR_LocalHomePrize>FRA 已认可本年度首场主场公开赛。你们的车手登上了领奖台，{0} 银奖金已由空投送达。真是个不错的开始。</RR_LocalHomePrize>
+  <RR_OrganizerModeTeam>车队周末</RR_OrganizerModeTeam>
+  <RR_OrganizerModeClub>俱乐部赛</RR_OrganizerModeClub>
+  <RR_OrganizerModeOpen>公开赛</RR_OrganizerModeOpen>
+</LanguageData>

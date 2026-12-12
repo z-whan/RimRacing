@@ -1,0 +1,8 @@
+<LanguageData>
+  <RR_LineCenter>赛道中心线</RR_LineCenter>
+  <RR_LineMinimumCurvature>最小曲率路线</RR_LineMinimumCurvature>
+  <RR_LineMinimumTime>时间优化路线</RR_LineMinimumTime>
+  <RR_Target>目标速度</RR_Target>
+  <RR_Blocked>车身净空不足，已停止</RR_Blocked>
+  <RR_LineLegend>蓝色至黄色表示目标速度由低到高；红色横线为预计制动起点，白线为实际行驶轨迹。</RR_LineLegend>
+</LanguageData>

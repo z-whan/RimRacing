@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_FraNoBay>Park the car on its garage bay</RR_FraNoBay>
+  <RR_FraNoBayShort>Not on bay</RR_FraNoBayShort>
+  <RR_FraNoLicenceShort>No licence</RR_FraNoLicenceShort>
+  <RR_FraAwayCar>Racing away</RR_FraAwayCar>
+  <RR_AwayCarLost>{0} was lost at home: its away entry does not start or retires.</RR_AwayCarLost>
+  <RR_ShuttleArrivedTitle>FRA shuttle landed</RR_ShuttleArrivedTitle>
+  <RR_ShuttleArrived>The FRA team shuttle for {0} has landed at the colony.\n\nBoarding closes {1}; race preparation starts {2}. The listed drivers board it themselves (select the shuttle to send them now). Cars stay on their garage bays.\n\n{3}</RR_ShuttleArrived>
+  <RR_ShuttleEmpty>Nobody boarded the FRA shuttle for {0}: the colony is absent from this round.</RR_ShuttleEmpty>
+  <RR_ShuttleMissed>{0} missed the FRA shuttle to {1} and does not start.</RR_ShuttleMissed>
+  <RR_ShuttleAboard>aboard</RR_ShuttleAboard>
+  <RR_ShuttleNotAboard>not aboard</RR_ShuttleNotAboard>
+  <RR_ShuttleTo>To {0} · preparation {1}</RR_ShuttleTo>
+  <RR_ShuttleCutoff>Boarding closes {0} (in {1})</RR_ShuttleCutoff>
+  <RR_ShuttleReturn>Return flight: boarding (departs within {0})</RR_ShuttleReturn>
+  <RR_ShuttleBoard>Board now</RR_ShuttleBoard>
+  <RR_ShuttleBoardDesc>Send the listed drivers aboard the FRA shuttle.</RR_ShuttleBoardDesc>
+  <RR_ShuttleLaunch>Depart now</RR_ShuttleLaunch>
+  <RR_ShuttleLaunchDesc>Every listed driver is aboard: leave before the boarding cutoff.</RR_ShuttleLaunchDesc>
+  <RR_ShuttleWaiting>Not every listed driver is aboard.</RR_ShuttleWaiting>
+  <RR_ShuttleReminderTitle>FRA shuttle leaves soon</RR_ShuttleReminderTitle>
+  <RR_ShuttleReminder>The FRA shuttle to {0} leaves in 2 hours. Check the roster. Anyone not aboard at the cutoff does not start.\n\n{1}</RR_ShuttleReminder>
+  <RR_ShuttlePlan>FRA shuttle: lands {0} · boarding closes {1} · preparation {2}</RR_ShuttlePlan>
+  <RR_UIAwayRace>Racing away</RR_UIAwayRace>
+  <RR_CockpitEvacuated>{0} can no longer drive and was evacuated from the cockpit to safe ground by the FRA.</RR_CockpitEvacuated>
+  <RR_BayTerrain>The car parking area needs ground that supports {0}.</RR_BayTerrain>
+  <RR_DebugGP>FRA test Grand Prix</RR_DebugGP>
+  <RR_DebugGPOver>{0} is over. Developer round: no points, results or experience were recorded.</RR_DebugGPOver>
+  <RR_DebugSecondContact>The FRA has been following your colony's local racing and would like to talk about the professional series. (Developer trigger.)</RR_DebugSecondContact>
+  <RR_DebugContactDone>The colony has already accepted the FRA's first contact.</RR_DebugContactDone>
+  <RR_DebugContactPending>An FRA invitation letter is already waiting.</RR_DebugContactPending>
+  <RR_DebugSecondDone>The colony has already reached the professional stage.</RR_DebugSecondDone>
+  <RR_DebugSecondNeedsLocal>Second contact needs local racing to be open first.</RR_DebugSecondNeedsLocal>
+  <RR_DebugHomeMap>Open a player home map first.</RR_DebugHomeMap>
+  <RR_DebugHomeTrack>No Grade 1 circuit with current FR timing on this map.</RR_DebugHomeTrack>
+  <RR_DebugNoSeason>No running FR season this year.</RR_DebugNoSeason>
+  <RR_DebugThreat>A threat is active on this map.</RR_DebugThreat>
+  <RR_DebugBusy>The circuit is busy.</RR_DebugBusy>
+  <RR_DebugHomeArea>Assign a usable spectator area to the circuit first.</RR_DebugHomeArea>
+  <RR_DebugAwayEntry>The colony is not entered in the FR championship this season.</RR_DebugAwayEntry>
+  <RR_DebugAwayBusy>An FRA trip is already under way.</RR_DebugAwayBusy>
+  <RR_DebugAwayDrivers>No regular driver is ready: each needs a Super Licence, fitness and a car on its bay.</RR_DebugAwayDrivers>
+  <RR_DebugAwayTile>No world tile is free for the test circuit.</RR_DebugAwayTile>
+  <RR_DebugAwayLanding>The FRA shuttle found no place to land.</RR_DebugAwayLanding>
+  <RR_AutoBoard>Automatic boarding</RR_AutoBoard>
+  <RR_AutoBoardHelp>Call available drivers during the final four hours and depart once everyone is aboard. Applies to later FRA shuttles in this save.</RR_AutoBoardHelp>
+  <RR_ShuttleRegroup>The FRA shuttle is gathering the team for the flight home.</RR_ShuttleRegroup>
+  <RR_InviteWatchHelp>Invited colonists are more likely to watch the race during recreation. They choose whether to attend.</RR_InviteWatchHelp>
+  <RR_SettingsIdleOpacity>Inactive race control opacity</RR_SettingsIdleOpacity>
+  <RR_SettingsIdleOpacityHelp>Applies after the pointer and focus leave the race controls.</RR_SettingsIdleOpacityHelp>
+  <RR_BarLayout>Switch between horizontal and vertical race controls</RR_BarLayout>
+  <RR_ShipETA>Shuttle arrival in {0}</RR_ShipETA>
+  <RR_BoardETA>Boarding closes in {0}</RR_BoardETA>
+  <RR_FlightBoarding>Shuttle at colony · boarding</RR_FlightBoarding>
+  <RR_FlightHomeApproach>Shuttle approaching colony</RR_FlightHomeApproach>
+  <RR_FlightOutbound>In flight to the circuit</RR_FlightOutbound>
+  <RR_FlightParked>Shuttle at circuit</RR_FlightParked>
+  <RR_FlightReturning>Return flight in progress</RR_FlightReturning>
+  <RR_FlightUnloading>Disembarking at colony</RR_FlightUnloading>
+  <RR_FlightIdle>Boarding closed</RR_FlightIdle>
+  <RR_EarlyFlight>Departed early · arrival in {0}</RR_EarlyFlight>
+  <RR_FlightETA>In flight · arrival in {0}</RR_FlightETA>
+  <RR_ReturnRoster>Gathering for return · {0} / {1} aboard</RR_ReturnRoster>
+</LanguageData>

@@ -1,0 +1,24 @@
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_BasicGarage</defName><label>parking spot</label><description>A free parking area marked on the ground, finished instantly without materials. The 3 × 3 markings hold one race car with room left for basic work: everyday parking, servicing and a look at the car. It can later be upgraded in place to a racing workshop.</description>
+    <thingClass>RimRacing.Integration.RacingGarage</thingClass>
+    <hasCustomRectForSelector>true</hasCustomRectForSelector><size>(1,3)</size><rotatable>false</rotatable><passability>Standable</passability><fillPercent>0</fillPercent>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>RimRacing/BasicGarage</texPath><drawSize>(3,3)</drawSize><drawOffset>(1,0,0)</drawOffset></graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer><designationCategory>RimRacing</designationCategory>
+    <placeWorkers><li>RimRacing.Integration.PlaceGarage</li></placeWorkers>
+    <statBases><MaxHitPoints>280</MaxHitPoints><WorkToBuild>0</WorkToBuild><Flammability>0</Flammability></statBases>
+    <building><isEdifice>false</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_RacingWorkshop</defName><label>racing workshop</label><description>A race car bay fitted with engineering tools. On top of everything a parking spot does, it lets you edit liveries, adjust wings and fit researched upgrade components.</description>
+    <thingClass>RimRacing.Integration.RacingGarage</thingClass>
+    <hasCustomRectForSelector>true</hasCustomRectForSelector><size>(1,3)</size><rotatable>false</rotatable><passability>Standable</passability><fillPercent>0</fillPercent>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>RimRacing/RacingWorkshop</texPath><drawSize>(3,3.375)</drawSize><drawOffset>(1,0,0.1875)</drawOffset></graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer><designationCategory>RimRacing</designationCategory>
+    <placeWorkers><li>RimRacing.Integration.PlaceGarage</li></placeWorkers>
+    <statBases><MaxHitPoints>280</MaxHitPoints><WorkToBuild>4200</WorkToBuild><Flammability>0</Flammability></statBases>
+    <building><isEdifice>false</isEdifice></building>
+    <costList><Steel>155</Steel><ComponentIndustrial>5</ComponentIndustrial></costList>
+    <researchPrerequisites><li>RR_DevelopLaunch</li></researchPrerequisites>
+  </ThingDef>
+</Defs>

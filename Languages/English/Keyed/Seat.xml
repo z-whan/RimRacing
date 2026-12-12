@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_SeatBuy>Buy seat {0} · {1} silver</RR_SeatBuy>
+  <RR_SeatBuyConfirm>Purchase the Formula Rim entry held by {0} for {1} silver?\n\nOnly the entry changes hands. {0} leaves the championship with its own history; neither its drivers nor its cars are included in the sale. Your team keeps its existing pit registrations and starts its championship record from scratch.\n\nHandover arrangements: {2}. Entering a round still requires two drivers holding FRA Super Licences and two cars parked in garage bays.\n\nShould you decide to leave the championship, the FRA will reluctantly buy your entry back for half the price.</RR_SeatBuyConfirm>
+  <RR_SeatFromNext>Your team will race from next season; the remaining rounds of this season will be managed by the FRA</RR_SeatFromNext>
+  <RR_SeatFromNow>Your team will race from the next round of this season that has not yet started</RR_SeatFromNow>
+  <RR_SeatBoughtTitle>Formula Rim seat bought</RR_SeatBoughtTitle>
+  <RR_SeatBoughtNext>The FRA has formally approved the transfer. The Formula Rim entry formerly held by {0} now belongs to your team. The FRA will keep {0} running for the remainder of the current season, and your team takes its place on the grid in {1}.\n\nWelcome to the paddock. From now on, tight budgets and questionable strategies are yours to deal with.\n\nNote: Submit your regular driver line-up in the championship entry window before the new season begins.</RR_SeatBoughtNext>
+  <RR_SeatBoughtNow>The FRA has formally approved the transfer. The Formula Rim entry formerly held by {0} now belongs to your team. Any points {0} earned earlier this season remain theirs. Your team starts from zero. Nobody in the paddock will roll out the red carpet for newcomers, but at least you have a place on the grid.\n\nNote: Submit your regular driver line-up in the championship entry window to race from the next round that has not yet started.</RR_SeatBoughtNow>
+  <RR_SeatSell>Sell back · {0}</RR_SeatSell>
+  <RR_SeatSellConfirm>Sell your Formula Rim entry back to the FRA for {0} silver?\n\nIf your team is already entered this season, it may finish the remaining rounds. From next season, it will leave the championship with its history intact, and the FRA will assign an independent team to the vacant entry. Any applications already filed for later seasons will be withdrawn.</RR_SeatSellConfirm>
+  <RR_SeatSoldTitle>Seat sold to the FRA</RR_SeatSoldTitle>
+  <RR_SeatSold>The FRA has completed the buyback. Your team has officially left the Formula Rim entry list. A drop pod is on its way to your base with {0} silver.\n\nTeams come and go in the paddock, but your record will always have its place in the books.</RR_SeatSold>
+  <RR_SeatSoldSeason>The FRA has completed the buyback, and {0} silver is on its way to your base by drop pod. Your team will finish the remaining rounds of this season before saying goodbye to the Formula Rim paddock. A rather dignified exit, wouldn't you say?</RR_SeatSoldSeason>
+  <RR_SeatAlreadyOwned>Your team already holds a seat.</RR_SeatAlreadyOwned>
+  <RR_SeatNoSilver>Needs {0} silver on a home map (unforbidden, or carried by colonists).</RR_SeatNoSilver>
+  <RR_SeatNoTarget>No seat is on sale.</RR_SeatNoTarget>
+  <RR_SeatEnterNow>Enter the {0} season now</RR_SeatEnterNow>
+</LanguageData>

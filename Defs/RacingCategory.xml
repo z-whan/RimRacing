@@ -1,0 +1,6 @@
+<Defs>
+  <DesignationCategoryDef>
+    <defName>RimRacing</defName><label>RimRacing</label><order>340</order>
+    <specialDesignatorClasses><li>RimRacing.Integration.TrackBrush</li><li>RimRacing.Integration.CircuitLibrary</li><li>RimRacing.Integration.SketchBrush</li><li>RimRacing.Integration.PitPlanner</li><li>RimRacing.Integration.PitBrush</li><li>RimRacing.Integration.GravelBrush</li></specialDesignatorClasses>
+  </DesignationCategoryDef>
+</Defs>

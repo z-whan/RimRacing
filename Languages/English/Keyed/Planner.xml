@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_PlannerTitle>Circuit Planner</RR_PlannerTitle>
+  <RR_PlannerSimple>Simple</RR_PlannerSimple>
+  <RR_PlannerPro>Professional</RR_PlannerPro>
+  <RR_PlannerPhaseRoute>Route</RR_PlannerPhaseRoute>
+  <RR_PlannerPhaseTiming>Timing</RR_PlannerPhaseTiming>
+  <RR_PlannerPhasePit>Pit</RR_PlannerPhasePit>
+  <RR_PlannerPhaseCheck>Check</RR_PlannerPhaseCheck>
+  <RR_PlannerPhaseBuild>Build</RR_PlannerPhaseBuild>
+  <RR_PlannerPhaseVerify>Verify</RR_PlannerPhaseVerify>
+  <RR_PlannerPhaseDecor>Decor</RR_PlannerPhaseDecor>
+  <RR_PlannerPhaseTest>Test run</RR_PlannerPhaseTest>
+  <RR_PlannerSimpleHelp>Click corners in order, then click the first point to close the loop. Click a point to move it.</RR_PlannerSimpleHelp>
+  <RR_PlannerProHelp>Click a point to move it, or right-click and choose Edit point to adjust it in place. Choose Manual for corner type and size.</RR_PlannerProHelp>
+  <RR_PlannerStyle>Corner style</RR_PlannerStyle>
+  <RR_PlannerStyleBalanced>Balanced</RR_PlannerStyleBalanced>
+  <RR_PlannerStyleFlowing>Flowing</RR_PlannerStyleFlowing>
+  <RR_PlannerStyleTight>Tight</RR_PlannerStyleTight>
+  <RR_PlannerPoint>Point {0}</RR_PlannerPoint>
+  <RR_PlannerAuto>Auto</RR_PlannerAuto>
+  <RR_PlannerLocked>Manual</RR_PlannerLocked>
+  <RR_PlannerLeft>Left</RR_PlannerLeft>
+  <RR_PlannerRight>Right</RR_PlannerRight>
+  <RR_PlannerInsertAfter>Insert after</RR_PlannerInsertAfter>
+  <RR_PlannerDeletePoint>Delete point</RR_PlannerDeletePoint>
+  <RR_PlannerStatus>Status</RR_PlannerStatus>
+  <RR_PlannerEmpty>No design yet. Click the map to start.</RR_PlannerEmpty>
+  <RR_PlannerStatusLine>{0} points · {1} · reference length {2} m</RR_PlannerStatusLine>
+  <RR_PlannerClosed>closed</RR_PlannerClosed>
+  <RR_PlannerOpen>open</RR_PlannerOpen>
+  <RR_PlannerSummary>Certified length {0} m · {1} grid slots · {2} cars recommended · {3}</RR_PlannerSummary>
+  <RR_PlannerGradeOne>Grade 1</RR_PlannerGradeOne>
+  <RR_PlannerLocal>local events</RR_PlannerLocal>
+  <RR_PlannerNoProblems>No problems found.</RR_PlannerNoProblems>
+  <RR_PlannerLocate>Locate</RR_PlannerLocate>
+  <RR_PlannerFix>Fix</RR_PlannerFix>
+  <RR_PlannerCloseFirst>Close the route first.</RR_PlannerCloseFirst>
+  <RR_PlannerTimingHelp>The gantry and finish line go on a straight running east-west or north-south. The planner recommends one; pick another or move the finish line.</RR_PlannerTimingHelp>
+  <RR_PlannerStraight>Segment {0} · {1} m</RR_PlannerStraight>
+  <RR_PlannerNotAxis>not axis-aligned</RR_PlannerNotAxis>
+  <RR_PlannerStraighten>Straighten</RR_PlannerStraighten>
+  <RR_PlannerFinishFromEnd>Finish line {0} m before the end of the straight</RR_PlannerFinishFromEnd>
+  <RR_PlannerTimingAuto>Use recommendation</RR_PlannerTimingAuto>
+  <RR_PlannerReverse>Reverse direction</RR_PlannerReverse>
+  <RR_PlannerGradeOneMet>Grade 1: all conditions met</RR_PlannerGradeOneMet>
+  <RR_PlannerGradeOneMissing>Grade 1: not met (still buildable for local events)</RR_PlannerGradeOneMissing>
+  <RR_PlannerLocalOk>Local events: {0} grid slots (2 needed)</RR_PlannerLocalOk>
+  <RR_PlannerPitEnabled>Plan a pit lane</RR_PlannerPitEnabled>
+  <RR_PlannerPitKept>Pit planning is off: an existing pit lane and its facilities stay untouched.</RR_PlannerPitKept>
+  <RR_PlannerPitSide>Side</RR_PlannerPitSide>
+  <RR_PlannerBoxes>Service boxes   {0}
+Recommended   {1} · map feasible   {2}
+Geometry feasible   {4} · straight length limit   {3}</RR_PlannerBoxes>
+  <RR_PlannerPitResetPlacement>Reset pit entry/exit to automatic</RR_PlannerPitResetPlacement>
+  <RR_PlannerExtras>Extras</RR_PlannerExtras>
+  <RR_PlannerGravel>Gravel run-off</RR_PlannerGravel>
+  <RR_PlannerViewing>Spectator area</RR_PlannerViewing>
+  <RR_PlannerVerdictGradeOne>Buildable · meets FRA Grade 1</RR_PlannerVerdictGradeOne>
+  <RR_PlannerVerdictLocal>Buildable for practice and local events · not Grade 1</RR_PlannerVerdictLocal>
+  <RR_PlannerVerdictFail>Not buildable yet: fix the errors below</RR_PlannerVerdictFail>
+  <RR_PlannerStats>Circuit length   {0} m
+Footprint   {1} × {2} cells
+Maximum field   {3} cars (legal grid slots)
+Recommended field   {4} cars (traffic and bottlenecks)
+Service boxes   {5}
+Steel required   {6}
+Construction work   {7}k</RR_PlannerStats>
+  <RR_PlannerDetail>Detailed evaluation</RR_PlannerDetail>
+  <RR_PlannerRunDetail>Run detailed evaluation (lap simulation)</RR_PlannerRunDetail>
+  <RR_PlannerRunning>Running…</RR_PlannerRunning>
+  <RR_PlannerLapTime>Estimated lap · {0}   {1} s</RR_PlannerLapTime>
+  <RR_PlannerSpeeds>Speed range {0}–{1} km/h</RR_PlannerSpeeds>
+  <RR_PlannerZones>Heavy braking zones {0} · bottlenecks {1} · overtaking chances {2}</RR_PlannerZones>
+  <RR_PlannerCopyReport>Copy validation report</RR_PlannerCopyReport>
+  <RR_PlannerCopied>Copied to the clipboard</RR_PlannerCopied>
+  <RR_PlannerProgress>Construction {0} / {1} orders done</RR_PlannerProgress>
+  <RR_PlannerCancelOrders>Cancel unfinished construction</RR_PlannerCancelOrders>
+  <RR_PlannerCancelled>Cancelled {0} blueprints</RR_PlannerCancelled>
+  <RR_PlannerDiff>New paving {0} · new facilities {1} · kept facilities {2}
+To remove: {3} facilities, {4} road cells · waiting {5}</RR_PlannerDiff>
+  <RR_PlannerWaitingHelp>Replacement facilities will be ordered automatically after clearance.</RR_PlannerWaitingHelp>
+  <RR_PlannerFixFirst>Fix the errors in Check first.</RR_PlannerFixFirst>
+  <RR_PlannerGodBuild>God mode: the circuit is built instantly.</RR_PlannerGodBuild>
+  <RR_PlannerNormalBuild>Construction blueprints are ordered; colonists build them. Nothing outside this circuit is demolished.</RR_PlannerNormalBuild>
+  <RR_PlannerBuild>Build</RR_PlannerBuild>
+  <RR_PlannerConfirmChanges>This revision changes an existing circuit: {0} facilities and {1} road cells will be marked for removal (cancel the designations to keep them); {2} paving and {3} facility orders will be added. Continue?</RR_PlannerConfirmChanges>
+  <RR_PlannerVerifyHelp>Technical certification checks the built road, timing and pit. It is not FRA registration.</RR_PlannerVerifyHelp>
+  <RR_PlannerVerifyPending>Certification runs automatically when construction finishes.</RR_PlannerVerifyPending>
+  <RR_PlannerNoGate>No start gantry found on this circuit yet.</RR_PlannerNoGate>
+  <RR_PlannerNotVerified>Not certified yet.</RR_PlannerNotVerified>
+  <RR_PlannerVerified>Technical certification passed · {0} m · {1} grid slots · {2}</RR_PlannerVerified>
+  <RR_PlannerReverify>Certify again</RR_PlannerReverify>
+  <RR_PlannerDecorHelp>Paint kerbs and markings, and build safety run-off, from the circuit desk.</RR_PlannerDecorHelp>
+  <RR_PlannerOpenDecor>Open decoration</RR_PlannerOpenDecor>
+  <RR_PlannerOpenSafety>Open analysis and safety</RR_PlannerOpenSafety>
+  <RR_PlannerTestHelp>Start a free practice on the certified circuit.</RR_PlannerTestHelp>
+  <RR_PlannerNeedsLocal>Racing on this circuit unlocks with local events.</RR_PlannerNeedsLocal>
+  <RR_PlannerRedo>Redo</RR_PlannerRedo>
+  <RR_PlannerMore>More…</RR_PlannerMore>
+  <RR_PlannerExportDesign>Copy design JSON</RR_PlannerExportDesign>
+  <RR_PlannerExportBuild>Copy build plan JSON</RR_PlannerExportBuild>
+  <RR_PlannerSaveTemplate>Save to my templates</RR_PlannerSaveTemplate>
+  <RR_PlannerImport>Import JSON…</RR_PlannerImport>
+  <RR_PlannerAiAssist>AI-assisted design…</RR_PlannerAiAssist>
+  <RR_PlannerOpenLibrary>Blueprint library…</RR_PlannerOpenLibrary>
+  <RR_PlannerOutside>Part of the circuit is outside the map.</RR_PlannerOutside>
+  <RR_PlannerImportTitle>Import circuit JSON</RR_PlannerImportTitle>
+  <RR_PlannerImportHelp>Paste a rimracing-circuit file or pick one from your circuit folder. Nothing is built until you place it; failed imports change nothing.</RR_PlannerImportHelp>
+  <RR_PlannerPaste>Paste clipboard</RR_PlannerPaste>
+  <RR_PlannerFromFile>From my folder</RR_PlannerFromFile>
+  <RR_PlannerValidate>Validate</RR_PlannerValidate>
+  <RR_PlannerNoFiles>No circuit files yet.</RR_PlannerNoFiles>
+  <RR_PlannerTooLargePaste>Clipboard text is larger than 64 KB and was not pasted.</RR_PlannerTooLargePaste>
+  <RR_PlannerNotValidated>Not validated yet.</RR_PlannerNotValidated>
+  <RR_PlannerLoadPlanner>Open in planner</RR_PlannerLoadPlanner>
+  <RR_PlannerPlacePreview>Place…</RR_PlannerPlacePreview>
+  <RR_PlannerImported>Imported circuit</RR_PlannerImported>
+  <RR_PlannerOpened>{0} opened in the circuit planner</RR_PlannerOpened>
+  <RR_PlannerAiTitle>AI-assisted design</RR_PlannerAiTitle>
+  <RR_PlannerAiHelp>Copies a prompt for any chat assistant: the file format, rules, Grade 1 requirements and a validated example. The game sends nothing; map data is included only if ticked. Paste the reply into Import.</RR_PlannerAiHelp>
+  <RR_PlannerAiLength>Target lap length (m)</RR_PlannerAiLength>
+  <RR_PlannerAiWidth>Road width</RR_PlannerAiWidth>
+  <RR_PlannerAiCorners>Corner types (optional)</RR_PlannerAiCorners>
+  <RR_PlannerAiReference>Reference (optional)</RR_PlannerAiReference>
+  <RR_PlannerAiGradeOne>Ask for Grade 1</RR_PlannerAiGradeOne>
+  <RR_PlannerAiIncludeMap>Include map size and usable area</RR_PlannerAiIncludeMap>
+  <RR_PlannerAiViewOnly>Use the current view as the usable area</RR_PlannerAiViewOnly>
+  <RR_PlannerAiSketch>Include a coarse sketch of the area</RR_PlannerAiSketch>
+  <RR_PlannerCopyZh>Copy Chinese prompt</RR_PlannerCopyZh>
+  <RR_PlannerCopyEn>Copy English prompt</RR_PlannerCopyEn>
+  <RR_PlannerLibTemplates>Templates</RR_PlannerLibTemplates>
+  <RR_PlannerLibOfficial>Official circuits</RR_PlannerLibOfficial>
+  <RR_PlannerLibMine>My templates</RR_PlannerLibMine>
+  <RR_PlannerLibMap>On this map</RR_PlannerLibMap>
+  <RR_PlannerQuickPlace>Place</RR_PlannerQuickPlace>
+  <RR_PlannerExportClipboard>Copy JSON</RR_PlannerExportClipboard>
+  <RR_PlannerRename>Rename</RR_PlannerRename>
+  <RR_PlannerDuplicate>Duplicate</RR_PlannerDuplicate>
+  <RR_PlannerDelete>Delete</RR_PlannerDelete>
+  <RR_PlannerConfirmDelete>Delete {0} from your circuit folder? This cannot be undone.</RR_PlannerConfirmDelete>
+  <RR_PlannerMineFolder>Folder: {0}</RR_PlannerMineFolder>
+  <RR_PlannerNoCircuits>No circuits.</RR_PlannerNoCircuits>
+  <RR_PlannerOfficialNote>Official FRA circuit: its venue, ID and calendar stay unchanged. You can study or copy it.</RR_PlannerOfficialNote>
+  <RR_PlannerCopyName>{0} (copy)</RR_PlannerCopyName>
+  <RR_PlannerInvalidFile>Invalid file: open Import to see the report.</RR_PlannerInvalidFile>
+  <RR_PlannerNotBuildable>Not buildable as saved; open it in the planner to fix.</RR_PlannerNotBuildable>
+  <RR_PlannerMapExact>Design data restores this circuit exactly.</RR_PlannerMapExact>
+  <RR_PlannerMapNotExact>Editable design. The current map layout could not be reproduced exactly.</RR_PlannerMapNotExact>
+  <RR_PlannerHandPaved>{0} hand-paved circuit(s) on this map have no control points and cannot be exported reliably.</RR_PlannerHandPaved>
+  <RR_PlannerRowStats>{0} m · {1} × {2} cells · {3} grid slots · {4} cars recommended · {5} boxes</RR_PlannerRowStats>
+  <RR_PlannerRowCost>{0} steel · work {1}k</RR_PlannerRowCost>
+  <RR_PlannerSaved>Saved {0} to my templates</RR_PlannerSaved>
+  <RR_PlannerSaveFailed>Could not save: {0}</RR_PlannerSaveFailed>
+  <RR_PlannerVerifyFailed>{0}: technical certification failed · {1}</RR_PlannerVerifyFailed>
+  <RR_LibraryOpen>Open blueprint library…</RR_LibraryOpen>
+  <RR_CustomPlacementKeys>Middle click rotate · M mirror · Click to place</RR_CustomPlacementKeys>
+  <RR_PlannerLanguage>en</RR_PlannerLanguage>
+  <RR_PlannerNameHint>Name your circuit</RR_PlannerNameHint>
+  <RR_PlannerManual>Click to add a point. Shift-click snaps to 45°. Click the first point to close. Click a point to move it. Left-click to confirm the new position. Right-click cancels the move and keeps its settings. Click a segment to insert, or Alt-click for quick insertion. Right-click a point or press Delete while moving to remove it.
+
+Backspace undoes an edit. Shift+Backspace redoes it. Q/E changes width. In Professional mode right-click a point and choose Edit point. Adjust its width, choose Manual for shape and size, or choose Auto to restore automatic solving. Use the buttons or drag the size slider. One drag is one undo. The 45° toggle also works without Shift. Simple mode rounds corners automatically.
+
+Enter builds the complete closed circuit after preflight. On an open route it lays the drawn section. More → Lay road surface only skips timing, pits and extras. Esc offers exit choices. Right-click empty ground to leave with the draft saved. Enter or Esc in the name field finishes editing the name.</RR_PlannerManual>
+  <RR_PlannerTipBalanced>Medium target radius and corner footprint.</RR_PlannerTipBalanced>
+  <RR_PlannerTipFlowing>Larger target radius, sweeping corners and longer transitions.</RR_PlannerTipFlowing>
+  <RR_PlannerTipTight>Smaller target radius and shorter transitions where road width permits.</RR_PlannerTipTight>
+  <RR_PlannerRoadOnly>Lay road surface only</RR_PlannerRoadOnly>
+  <RR_PlannerContinue>Continue editing</RR_PlannerContinue>
+  <RR_PlannerKeepExit>Keep draft and exit</RR_PlannerKeepExit>
+  <RR_PlannerDiscardExit>Discard draft…</RR_PlannerDiscardExit>
+  <RR_PlannerConfirmDiscard>Discard the unsubmitted draft?</RR_PlannerConfirmDiscard>
+  <RR_PlannerInsertPoint>Insert control point</RR_PlannerInsertPoint>
+  <RR_PlannerActiveRace>This circuit is in use. Finish the current event before modifying it.</RR_PlannerActiveRace>
+  <RR_PlannerRequestedBoxes>Requested {0} boxes. Try Auto ({1}), another side or another timing straight.</RR_PlannerRequestedBoxes>
+  <RR_PlannerStrategy>{0} · {1} m ahead · {2} laps
+Keep tyres {3} s / delay stop {4} s / pit now {5} s
+Pit loss {6} s · queue wait {7} s</RR_PlannerStrategy>
+  <RR_PlannerPartial>Completed work remains on the map. Review the draft and certify the circuit again.</RR_PlannerPartial>
+  <RR_PlannerConditions>Construction conditions</RR_PlannerConditions>
+  <RR_PlannerReadError>Could not read the selected circuit file.</RR_PlannerReadError>
+  <RR_PlannerOtherPit>Find another suitable timing straight</RR_PlannerOtherPit>
+  <RR_PlannerOtherStraight>Use segment {0} ({1} service boxes)</RR_PlannerOtherStraight>
+  <RR_PlannerNoOtherStraight>No buildable alternative on the other long straights checked.</RR_PlannerNoOtherStraight>
+  <RR_PlannerLegacyOrders>This older save has no ownership record for some orders. Those blueprints and frames remain on the map.</RR_PlannerLegacyOrders>
+  <RR_PlannerEditPoint>Edit point</RR_PlannerEditPoint>
+  <RR_PlannerMovePoint>Move point</RR_PlannerMovePoint>
+  <RR_PlannerSnap45>Snap new segments to 45°</RR_PlannerSnap45>
+  <RR_PlannerLocalWidth>Local width {0}</RR_PlannerLocalWidth>
+  <RR_PlannerCornerSize>Size {0}</RR_PlannerCornerSize>
+</LanguageData>

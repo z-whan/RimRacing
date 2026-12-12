@@ -1,0 +1,62 @@
+<LanguageData>
+  <RR_TabDriver>车手</RR_TabDriver>
+  <RR_OpenDriverCard>打开车手档案</RR_OpenDriverCard>
+  <RR_PageOverview>概况</RR_PageOverview>
+  <RR_PageCareer>职业生涯</RR_PageCareer>
+  <RR_SkillLegend>先天 / 成长后 → 当前有效</RR_SkillLegend>
+  <RR_RegularSeat>常规阵容 · 席位 {0}</RR_RegularSeat>
+  <RR_NotRegular>未列入常规阵容</RR_NotRegular>
+  <RR_LicenceIssued>{0} 年 · 第 {1} 天签发</RR_LicenceIssued>
+  <RR_ApplyLicence>申请超级驾照</RR_ApplyLicence>
+  <RR_CareerRowHint>点击任意记录，查看该场赛事的完整成绩。</RR_CareerRowHint>
+  <RR_SinceService>距上次维修</RR_SinceService>
+  <RR_ServiceKits>可用维修包</RR_ServiceKits>
+  <RR_Installed>已安装</RR_Installed>
+  <RR_CarOffMap>赛车不在当前地图，操作暂不可用</RR_CarOffMap>
+  <RR_CarNotFound>找不到这辆赛车</RR_CarNotFound>
+  <RR_DriverSummary>参赛 {0} · 胜 {1} · 领奖台 {2}</RR_DriverSummary>
+  <RR_ProfileStarts>参赛</RR_ProfileStarts>
+  <RR_ProfileWins>胜场</RR_ProfileWins>
+  <RR_ProfilePodiums>领奖台</RR_ProfilePodiums>
+  <RR_ProfilePoles>杆位</RR_ProfilePoles>
+  <RR_ProfileFastest>最快圈</RR_ProfileFastest>
+  <RR_ProfileRetired>退赛</RR_ProfileRetired>
+  <RR_ProfileSkills>驾驶能力</RR_ProfileSkills>
+  <RR_ProfileExperience>经验</RR_ProfileExperience>
+  <RR_ProfilePractice>有效排位练习</RR_ProfilePractice>
+  <RR_ProfileRaceKm>正赛里程</RR_ProfileRaceKm>
+  <RR_ProfileLicence>FRA 超级驾照</RR_ProfileLicence>
+  <RR_ProfileDate>日期</RR_ProfileDate>
+  <RR_ProfileEvent>赛事</RR_ProfileEvent>
+  <RR_ProfileTeam>车队</RR_ProfileTeam>
+  <RR_ProfileCar>赛车</RR_ProfileCar>
+  <RR_ProfileGrid>发车</RR_ProfileGrid>
+  <RR_ProfilePos>名次</RR_ProfilePos>
+  <RR_ProfileBest>最快圈</RR_ProfileBest>
+  <RR_ProfileState>状态</RR_ProfileState>
+  <RR_ProfileInstall>安装</RR_ProfileInstall>
+  <RR_ProfileSetup>调校</RR_ProfileSetup>
+  <RR_ProfileFinishes>俱乐部赛 / 公开赛完赛</RR_ProfileFinishes>
+  <RR_ProfileServiceHelp>手工 · 消耗 1 个赛车维修包</RR_ProfileServiceHelp>
+  <RR_ProfileValid>有效</RR_ProfileValid>
+  <RR_NotInstalled>未安装</RR_NotInstalled>
+  <RR_SetupChoiceBalanced>均衡</RR_SetupChoiceBalanced>
+  <RR_SetupChoiceLowDrag>低阻</RR_SetupChoiceLowDrag>
+  <RR_SetupChoiceHighLoad>高下压力</RR_SetupChoiceHighLoad>
+  <RR_ProfileWork>工作量 {0}</RR_ProfileWork>
+  <RR_RosterSeat>席位 {0}</RR_RosterSeat>
+  <RR_ServiceAlreadyOrdered>已有维修待办或正在维修。</RR_ServiceAlreadyOrdered>
+  <RR_WorkshopQueue>加入待办</RR_WorkshopQueue>
+  <RR_WorkshopPower>动力升级</RR_WorkshopPower>
+  <RR_WorkshopAero>空力升级</RR_WorkshopAero>
+  <RR_WorkshopAwaitCar>等待赛车空闲</RR_WorkshopAwaitCar>
+  <RR_WorkshopAwaitGarage>等待工程车库</RR_WorkshopAwaitGarage>
+  <RR_WorkshopAwaitKit>等待材料</RR_WorkshopAwaitKit>
+  <RR_WorkshopAwaitWorker>等待工作</RR_WorkshopAwaitWorker>
+  <RR_WorkshopWorking>施工中</RR_WorkshopWorking>
+  <RR_WorkshopInProgress>施工中 · {0}</RR_WorkshopInProgress>
+  <RR_DriverLocate>选中并定位此殖民者</RR_DriverLocate>
+  <RR_DriverAway>此殖民者目前不在地图上。</RR_DriverAway>
+  <RR_DriverShuttle>此殖民者目前在 FRA 穿梭机内。</RR_DriverShuttle>
+  <RR_RenameCar>赛车命名</RR_RenameCar>
+</LanguageData>

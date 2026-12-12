@@ -1,0 +1,184 @@
+<Defs>
+  <BackstoryDef>
+    <defName>RR_KartJunior</defName>
+    <title>junior kart racer</title>
+    <titleShort>kart racer</titleShort>
+    <description>Weekends at a rented kart circuit taught [PAWN_nameDef] to find a braking point and rebuild a stubborn engine.
+
+Driving background: 8 km practice and 3 km race-equivalent experience.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Crafting>4</Crafting>
+      <Construction>2</Construction>
+      <Intellectual>1</Intellectual>
+    </skillGains>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <spawnCategories>
+      <li>Offworld</li>
+      <li>Outlander</li>
+    </spawnCategories>
+    <modExtensions>
+      <li Class="RimRacing.Integration.RacingBackground">
+        <practice>8000</practice>
+        <race>3000</race>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>RR_KartChampion</defName>
+    <title>junior kart champion</title>
+    <titleShort>kart champion</titleShort>
+    <description>[PAWN_nameDef] won a junior championship by memorizing every braking marker and studying opponents between heats.
+
+Driving background: 18 km practice and 16 km race-equivalent experience.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Intellectual>5</Intellectual>
+      <Social>3</Social>
+      <Crafting>3</Crafting>
+    </skillGains>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <spawnCategories>
+      <li>Offworld</li>
+    </spawnCategories>
+    <modExtensions>
+      <li Class="RimRacing.Integration.RacingBackground">
+        <practice>18000</practice>
+        <race>16000</race>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>RR_RacingFamily</defName>
+    <title>paddock child</title>
+    <titleShort>paddock child</titleShort>
+    <description>While the family raced, [PAWN_nameDef] carried tools, patched over arguments and learned to read worn tyres.
+
+Driving background: 9 km practice and 5 km race-equivalent experience.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Social>4</Social>
+      <Crafting>3</Crafting>
+      <Medicine>1</Medicine>
+    </skillGains>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <spawnCategories>
+      <li>Offworld</li>
+      <li>Outlander</li>
+    </spawnCategories>
+    <modExtensions>
+      <li Class="RimRacing.Integration.RacingBackground">
+        <practice>9000</practice>
+        <race>5000</race>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>RR_Academy</defName>
+    <title>driver academy graduate</title>
+    <titleShort>academy driver</titleShort>
+    <description>Telemetry classes and long simulator sessions taught [PAWN_nameDef] to recognize repeating mistakes.
+
+Driving background: 26 km practice and 10 km race-equivalent experience.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Intellectual>7</Intellectual>
+      <Crafting>4</Crafting>
+      <Social>2</Social>
+    </skillGains>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <spawnCategories>
+      <li>Offworld</li>
+      <li>Outlander</li>
+    </spawnCategories>
+    <modExtensions>
+      <li Class="RimRacing.Integration.RacingBackground">
+        <practice>26000</practice>
+        <race>10000</race>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>RR_Street</defName>
+    <title>underground racer</title>
+    <titleShort>street racer</titleShort>
+    <description>[PAWN_nameDef] raced home-built cars after dark and bargained for spare parts. Cleaning the garage was always somebody else’s job.
+
+Driving background: 6.5 km practice and 15 km race-equivalent experience.</description>
+    <slot>Adulthood</slot>
+    <workDisables>Cleaning</workDisables>
+    <skillGains>
+      <Crafting>6</Crafting>
+      <Construction>3</Construction>
+      <Social>3</Social>
+    </skillGains>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <spawnCategories>
+      <li>Offworld</li>
+      <li>Outlander</li>
+    </spawnCategories>
+    <modExtensions>
+      <li Class="RimRacing.Integration.RacingBackground">
+        <practice>6500</practice>
+        <race>15000</race>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>RR_FormulaPro</defName>
+    <title>professional formula driver</title>
+    <titleShort>formula driver</titleShort>
+    <description>[PAWN_nameDef] made a living racing single-seaters, debriefing engineers and explaining split-second choices to sponsors.
+
+Driving background: 50 km practice and 42 km race-equivalent experience.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Intellectual>8</Intellectual>
+      <Social>7</Social>
+      <Crafting>5</Crafting>
+    </skillGains>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <spawnCategories>
+      <li>Offworld</li>
+    </spawnCategories>
+    <modExtensions>
+      <li Class="RimRacing.Integration.RacingBackground">
+        <practice>50000</practice>
+        <race>42000</race>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>RR_Endurance</defName>
+    <title>endurance racing driver</title>
+    <titleShort>endurance driver</titleShort>
+    <description>Night stints taught [PAWN_nameDef] to protect a failing machine and bring it back safely for the next driver.
+
+Driving background: 22 km practice and 36 km race-equivalent experience.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Crafting>6</Crafting>
+      <Medicine>4</Medicine>
+      <Intellectual>4</Intellectual>
+      <Social>2</Social>
+    </skillGains>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <spawnCategories>
+      <li>Offworld</li>
+      <li>Outlander</li>
+    </spawnCategories>
+    <modExtensions>
+      <li Class="RimRacing.Integration.RacingBackground">
+        <practice>22000</practice>
+        <race>36000</race>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+</Defs>

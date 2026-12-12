@@ -1,0 +1,37 @@
+<LanguageData>
+  <RR_TrackBrush>沿路径铺赛道</RR_TrackBrush>
+  <RR_PitBrush>沿路径铺维修区</RR_PitBrush>
+  <RR_BrushHelp>依次点击起点和端点铺设预览路面。Q 缩窄、E 拓宽。普通模式下生成施工蓝图，上帝模式下直接铺设；右键结束。</RR_BrushHelp>
+  <RR_BrushHint>宽 {0} 格　Q / E 调宽　点击放置端点</RR_BrushHint>
+  <RR_BrushStart>宽 {0} 格　Q / E 调宽　点击起点</RR_BrushStart>
+  <RR_Sketch>赛道规划器</RR_Sketch>
+  <RR_SketchHelp>通过可编辑的控制点规划赛道路线、弯道与路宽。</RR_SketchHelp>
+  <RR_SketchStart>点击起点，或点击已有控制点编辑</RR_SketchStart>
+  <RR_SketchAdd>点击下一弯角 · 点回起点闭环 · Enter 铺路</RR_SketchAdd>
+  <RR_SketchMove>左键确认新位置；右键取消移动，控制点保留原位置。</RR_SketchMove>
+  <RR_SketchFinish>Enter 完整施工 · 点击控制点或路段进行编辑</RR_SketchFinish>
+  <RR_SketchExtend>沿端点切线向前点击续画</RR_SketchExtend>
+  <RR_SketchSettings>路宽 {0} 格 · {1}，尺寸 {2} 格</RR_SketchSettings>
+  <RR_SketchSmooth>平滑过渡长度</RR_SketchSmooth>
+  <RR_SketchQuadratic>相切修整长度</RR_SketchQuadratic>
+  <RR_SketchCircular>圆弧半径</RR_SketchCircular>
+  <RR_SketchFew>请继续放置控制点</RR_SketchFew>
+  <RR_SketchDuplicate>两个控制点重合</RR_SketchDuplicate>
+  <RR_SketchOverlap>相邻圆角空间不足，请减小圆角尺寸或拉开控制点</RR_SketchOverlap>
+  <RR_SketchUTurn>原地折返无法相切，请用两个弯角绘制发卡</RR_SketchUTurn>
+  <RR_SketchMerge>路带发生接触或并线，请拉开相邻路段</RR_SketchMerge>
+  <RR_SketchBlocked>路格受阻或超出地图</RR_SketchBlocked>
+  <RR_SketchPlaced>赛道设计已保存，新增 {0} 格铺装蓝图</RR_SketchPlaced>
+  <RR_SketchCertified>连续设计 · 第 {0} 版</RR_SketchCertified>
+  <RR_SketchRegister>已有闭环草图，重新验证赛道即可采用</RR_SketchRegister>
+  <RR_SketchOpen>开放草图 · 采用实际铺装拓扑</RR_SketchOpen>
+  <RR_SketchFallback>设计在 ({0}, {1}) 缺格或失效，按实际铺装重新检查</RR_SketchFallback>
+  <RR_SketchNarrow>弯内空间不足，请增大圆角尺寸或减小路宽。</RR_SketchNarrow>
+  <RR_SketchChoose>点击已有控制点继续编辑，或选择「重新起草」。</RR_SketchChoose>
+  <RR_SketchWidth>路宽 {0} 格</RR_SketchWidth>
+  <RR_SketchUndo>撤销</RR_SketchUndo>
+  <RR_SketchDiscard>放弃草图</RR_SketchDiscard>
+  <RR_SketchRedraw>重新起草</RR_SketchRedraw>
+  <RR_SketchOrder>提交铺路蓝图（{0} 个点）</RR_SketchOrder>
+  <RR_SketchSegments>设计路段 {0} 缺格，首处位于 ({1}, {2})。按实际铺装重新检查。</RR_SketchSegments>
+</LanguageData>

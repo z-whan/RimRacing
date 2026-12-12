@@ -1,0 +1,15 @@
+<LanguageData>
+  <RR_AnaSafety>安全</RR_AnaSafety>
+  <RR_GravelBrush>砂石缓冲区路径</RR_GravelBrush>
+  <RR_AnaHintSafety>选择单个或全部缓冲区域，确认地图上高亮的格子后铺设砂石。</RR_AnaHintSafety>
+  <RR_AnaRiskObstacle>临近障碍</RR_AnaRiskObstacle>
+  <RR_AnaRiskBraking>重制动区</RR_AnaRiskBraking>
+  <RR_AnaRiskFastBend>高速弯外侧</RR_AnaRiskFastBend>
+  <RR_AnaRiskTightBend>急弯外侧</RR_AnaRiskTightBend>
+  <RR_AnaDepth>深度</RR_AnaDepth>
+  <RR_AnaAllZones>全部区域</RR_AnaAllZones>
+  <RR_AnaSingleZone>单个区域</RR_AnaSingleZone>
+  <RR_AnaBuildSafety>铺设预览范围</RR_AnaBuildSafety>
+  <RR_AnaNoSpace>没有可施工地块</RR_AnaNoSpace>
+  <RR_AnaCells>格</RR_AnaCells>
+</LanguageData>

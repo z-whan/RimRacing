@@ -1,0 +1,18 @@
+<LanguageData>
+  <RR_ModularFloor>The whole 2 × 5 module requires clear pit asphalt.</RR_ModularFloor>
+  <RR_BayAssignments>Service bay assignments</RR_BayAssignments>
+  <RR_SharedBay>Shared</RR_SharedBay>
+  <RR_CertifiedBay>Pit service bay {0} · certified · locate {1}</RR_CertifiedBay>
+  <RR_BayNumber>Bay {0} {1}</RR_BayNumber>
+  <RR_BayUnserved>No eligible bay for {0}</RR_BayUnserved>
+  <RR_PitFaultBay>Check the 2 × 5 footprint, adjacent fast lane and full car clearance.</RR_PitFaultBay>
+  <RR_PitFaultMixed>Remove the legacy shared pit service box before certifying pit service bays.</RR_PitFaultMixed>
+  <RR_PitPlanner>Plan pit lane</RR_PitPlanner>
+  <RR_PitPlanHelp>Click entry and exit on one certified main straight, then click alongside it to preview and place the fast lane.</RR_PitPlanHelp>
+  <RR_PitPlanGate>Choose a cell on a certified track.</RR_PitPlanGate>
+  <RR_PlanEntry>Choose main track entry</RR_PlanEntry>
+  <RR_PlanExit>Choose main track exit</RR_PlanExit>
+  <RR_PlanOffset>Place the offset fast lane</RR_PlanOffset>
+  <RR_BayOccupied>Occupied by car {0}</RR_BayOccupied>
+  <RR_BayReserved>Reserved by car {0}</RR_BayReserved>
+</LanguageData>

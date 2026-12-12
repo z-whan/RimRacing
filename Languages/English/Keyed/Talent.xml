@@ -1,0 +1,15 @@
+<LanguageData>
+  <RR_UIPace>Pace</RR_UIPace>
+  <RR_UIConsistency>Consistency</RR_UIConsistency>
+  <RR_UIRacecraft>Racecraft</RR_UIRacecraft>
+  <RR_UIAggression>Aggression</RR_UIAggression>
+  <RR_UIInnate>Innate</RR_UIInnate>
+  <RR_UIAtEntry>Effective</RR_UIAtEntry>
+<RR_UIDriverCard>Driver profile</RR_UIDriverCard><RR_UIBody>Current condition</RR_UIBody>
+<RR_UITyreManagement>Tyre care</RR_UITyreManagement>
+  <RR_UIPaceShort>PAC</RR_UIPaceShort>
+  <RR_UIConsistencyShort>CON</RR_UIConsistencyShort>
+  <RR_UIRacecraftShort>RAC</RR_UIRacecraftShort>
+  <RR_UIAggressionShort>AGG</RR_UIAggressionShort>
+  <RR_UITyreManagementShort>TYR</RR_UITyreManagementShort>
+</LanguageData>

@@ -1,0 +1,22 @@
+{
+  "format": "rimracing-circuit",
+  "version": 1,
+  "kind": "design",
+  "name": "Example GP",
+  "width": 7,
+  "style": "tight",
+  "direction": "forward",
+  "points": [
+    {"x": -70, "z": 32},
+    {"x": 66.25, "z": 32},
+    {"x": 70, "z": -6},
+    {"x": 46, "z": -32},
+    {"x": 12, "z": -14},
+    {"x": -18, "z": -32},
+    {"x": -62, "z": -22}
+  ],
+  "timing": "auto",
+  "pit": {"enabled": true, "side": "auto", "boxes": 0},
+  "gravel": false,
+  "viewing": true
+}

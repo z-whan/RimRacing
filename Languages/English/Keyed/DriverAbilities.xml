@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Driver profile: ability guide window (DriverAbilityGuide.cs). Names reuse RR_UI<Skill>. -->
+  <RR_AbilityGuideButton>Ability guide</RR_AbilityGuideButton>
+  <RR_AbilityGuideTip>What the five driving abilities and their numbers mean.</RR_AbilityGuideTip>
+  <RR_AbilityGuideTitle>Driver abilities</RR_AbilityGuideTitle>
+  <RR_AbilitySkillsHeader>Driver abilities</RR_AbilitySkillsHeader>
+  <RR_AbilityPaceTitle>Pace</RR_AbilityPaceTitle>
+  <RR_AbilityPaceDesc>How well the driver extracts the car's performance. Higher values make fuller use of the car's grip, gaining time under braking, through corners and on corner exit. It does not raise the car's physical top speed.</RR_AbilityPaceDesc>
+  <RR_AbilityConsistencyTitle>Consistency</RR_AbilityConsistencyTitle>
+  <RR_AbilityConsistencyDesc>How reliably the driver performs at their own level. Higher values mean less variation in inputs and lap times, and quicker, steadier reactions at the start.</RR_AbilityConsistencyDesc>
+  <RR_AbilityRacecraftTitle>Racecraft</RR_AbilityRacecraftTitle>
+  <RR_AbilityRacecraftDesc>Tactical judgement in wheel-to-wheel racing: reading rivals, timing an attack, choosing attacking and defending lines and judging traffic risk. It grows mainly through race experience.</RR_AbilityRacecraftDesc>
+  <RR_AbilityAggressionTitle>Aggression</RR_AbilityAggressionTitle>
+  <RR_AbilityAggressionDesc>A driving style rather than a pure skill. Aggressive drivers are keener to try overtakes, brake late and fight for position, but attacks that do not pay off can cost time and add tyre wear. It does not grow with ordinary training.</RR_AbilityAggressionDesc>
+  <RR_AbilityTyreManagementTitle>Tyre care</RR_AbilityTyreManagementTitle>
+  <RR_AbilityTyreManagementDesc>How well the driver controls tyre wear while driving. Good tyre management slows the loss of grip, keeps the driver competitive over long races and allows more flexible pit strategies.</RR_AbilityTyreManagementDesc>
+  <RR_AbilityValuesHeader>Reading the numbers</RR_AbilityValuesHeader>
+  <RR_AbilityValuesDesc>The driver profile shows innate talent, trained ability and current effective ability. Health and fatigue affect current effective ability, and familiarity with the circuit can also affect this round's performance.</RR_AbilityValuesDesc>
+  <!-- Current-version advice: a self-contained block that can be removed once driver mechanics settle. -->
+  <RR_AbilityAdviceHeader>Advice for this version</RR_AbilityAdviceHeader>
+  <RR_AbilityAdviceIntro>The race simulation and driver decision-making are still being refined. For now, use this rough priority when choosing and training drivers:</RR_AbilityAdviceIntro>
+  <RR_AbilityAdvicePriority>Pace &gt; Consistency &gt; Tyre care &gt; Racecraft</RR_AbilityAdvicePriority>
+  <RR_AbilityAdviceDesc>Pace and consistency have the most direct effect on qualifying and race results. Tyre care matters most in long races. Racecraft currently does relatively little for results, and a high value does not necessarily bring more successful overtakes.\n\nAggression cuts both ways; higher is not always better.\n\nThis priority is only a training guide for the current version. Actual results still depend on the car, the circuit layout, race distance and race strategy, and later versions may change what each ability does.</RR_AbilityAdviceDesc>
+</LanguageData>

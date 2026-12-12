@@ -1,0 +1,4 @@
+<Defs>
+  <SoundDef><defName>RR_RedLamp</defName><context>MapOnly</context><maxSimultaneous>1</maxSimultaneous><subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>RimRacing/Ready</clipPath></li></grains><volumeRange>42</volumeRange><distRange>12~85</distRange></li></subSounds></SoundDef>
+  <SoundDef><defName>RR_LightsOut</defName><context>MapOnly</context><maxSimultaneous>1</maxSimultaneous><subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>RimRacing/Release</clipPath></li></grains><volumeRange>48</volumeRange><distRange>12~85</distRange></li></subSounds></SoundDef>
+</Defs>

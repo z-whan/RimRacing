@@ -1,0 +1,52 @@
+<LanguageData>
+  <RR_SettingsGeneral>常规</RR_SettingsGeneral>
+  <RR_SettingsAudio>音频</RR_SettingsAudio>
+  <RR_SettingsDisplay>显示</RR_SettingsDisplay>
+  <RR_SettingsSmoothEdges>平滑赛道路面边缘</RR_SettingsSmoothEdges>
+  <RR_SettingsSmoothEdgesHelp>根据赛道的连续几何绘制平滑边缘，隐藏弯道外侧的格状阶梯。仅改变显示，不影响施工、通行、认证或赛车物理。</RR_SettingsSmoothEdgesHelp>
+  <RR_SettingsRacingMoods>启用赛车运动心情加成</RR_SettingsRacingMoods>
+  <RR_SettingsRacingMoodsHelp>殖民地拥有赛道、举办赛事、登上领奖台或夺冠时，可获得正面心情。关闭后，相关心情及尚未结束的记忆立即失效。</RR_SettingsRacingMoodsHelp>
+  <RR_SettingsRace>赛事</RR_SettingsRace>
+  <RR_SettingsDriver>车手</RR_SettingsDriver>
+  <RR_SettingsGlobal>全局偏好</RR_SettingsGlobal>
+  <RR_SettingsSave>当前存档</RR_SettingsSave>
+  <RR_SettingsNoSave>载入殖民地后，才能修改当前存档的玩法设置。</RR_SettingsNoSave>
+  <RR_SettingsReset>恢复本页默认</RR_SettingsReset>
+  <RR_SettingsFR>显示底栏 FR 按钮</RR_SettingsFR>
+  <RR_SettingsFRHelp>控制底栏 FR 入口的显示，修改立即生效。</RR_SettingsFRHelp>
+  <RR_SettingsFRA>显示底栏 FRA 按钮</RR_SettingsFRA>
+  <RR_SettingsFRAHelp>控制底栏 FRA 入口的显示，修改立即生效。</RR_SettingsFRAHelp>
+  <RR_SettingsEnginesHelp>播放当前观察地图上的赛车引擎声，包括自由练习与单车计时。</RR_SettingsEnginesHelp>
+  <RR_SettingsMaster>RimRacing 总音量</RR_SettingsMaster>
+  <RR_SettingsMasterHelp>调节赛车声浪与发车信号的整体音量。</RR_SettingsMasterHelp>
+  <RR_SettingsEngineHelp>在总音量基础上，单独调节发动机声浪。</RR_SettingsEngineHelp>
+  <RR_SettingsDistance>声浪传播距离</RR_SettingsDistance>
+  <RR_SettingsDistanceHelp>超过设定距离时，赛车声浪逐渐淡出。缩小地图视角也会增加等效听音距离。</RR_SettingsDistanceHelp>
+  <RR_SettingsMetres>{0} 米</RR_SettingsMetres>
+  <RR_SettingsNear>最大独立近车声部数</RR_SettingsNear>
+  <RR_SettingsNearHelp>限制可独立播放声浪的近距离赛车数量。设为 0 时，所有赛车均混入统一车阵声部。</RR_SettingsNearHelp>
+  <RR_SettingsWidth>立体声宽度</RR_SettingsWidth>
+  <RR_SettingsWidthHelp>调节引擎声浪在左右声道间的分布范围。设为 0 时，声像居中。</RR_SettingsWidthHelp>
+  <RR_SettingsStrategy>默认启用自动轮胎策略</RR_SettingsStrategy>
+  <RR_SettingsStrategyHelp>新建俱乐部赛或公开赛报名时，默认启用自动轮胎策略。可在报名界面逐席调整。</RR_SettingsStrategyHelp>
+  <RR_SettingsPractice>自由练习计入生涯经验</RR_SettingsPractice>
+  <RR_SettingsPracticeHelp>决定自由练习是否计入车手生涯经验，在每次练习开始时生效。关闭后，练习仍会照常产生赛车损耗与轮胎磨损。</RR_SettingsPracticeHelp>
+  <RR_SettingsSpectate>自主观赛倾向</RR_SettingsSpectate>
+  <RR_SettingsSpectateHelp>调整殖民者娱乐时自主前往观赛的权重。设为 0 时会同时结束当前正在进行的自主观赛。</RR_SettingsSpectateHelp>
+  <RR_SettingsImmediateSeat>收购席位后本赛季即参赛</RR_SettingsImmediateSeat>
+  <RR_SettingsImmediateSeatHelp>此后收购的席位从本赛季下一站尚未开赛的大奖赛起生效。关闭时，由原车队完成本赛季，你的车队下赛季接手。</RR_SettingsImmediateSeatHelp>
+  <RR_SettingsLicenceFinishes>超级驾照：完赛场次</RR_SettingsLicenceFinishes>
+  <RR_SettingsLicenceFinishesHelp>申请超级驾照所需的俱乐部赛或公开赛完赛场次。调整仅影响之后的申请，已签发的驾照不受影响。</RR_SettingsLicenceFinishesHelp>
+  <RR_SettingsLicenceKm>超级驾照：正赛里程</RR_SettingsLicenceKm>
+  <RR_SettingsLicenceKmHelp>申请超级驾照所需的累计正赛里程。调整仅影响之后的申请，已签发的驾照不受影响。</RR_SettingsLicenceKmHelp>
+  <RR_SettingsQuickStart>快速体验模式</RR_SettingsQuickStart>
+  <RR_SettingsQuickStartHelp>从下一局新游戏开始生效：开局开放全部赛车内容与相关研究，附带 FR 席位、超级驾照与两辆初始赛车，并启用紧凑赛历。不影响已有存档。</RR_SettingsQuickStartHelp>
+  <RR_SettingsStandby>排位赛后待命时长</RR_SettingsStandby>
+  <RR_SettingsStandbyHelp>排位赛结束后，车手等待正赛的时长（游戏小时）。健康或需求状况不佳时，车手可能提前离开。</RR_SettingsStandbyHelp>
+  <RR_SettingsDriveJoy>驾驶娱乐收益</RR_SettingsDriveJoy>
+  <RR_SettingsDriveJoyHelp>设定实际驾驶（含练习）时相对于原版娱乐活动的收益比例。修改立即生效。</RR_SettingsDriveJoyHelp>
+  <RR_SettingsCyclePresets>Q/E 切换赛道蓝图</RR_SettingsCyclePresets>
+  <RR_SettingsCyclePresetsHelp>使用 Q/E 在六条玩家赛道模板之间切换，保留当前朝向和镜像状态。关闭后使用原版旋转快捷键。</RR_SettingsCyclePresetsHelp>
+  <RR_SettingsEffects>赛事音效音量</RR_SettingsEffects>
+  <RR_SettingsEffectsHelp>调节进站换胎时拆卸和锁紧轮毂螺母的工具音效。设为 0 时静音。</RR_SettingsEffectsHelp>
+</LanguageData>

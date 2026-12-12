@@ -1,0 +1,11 @@
+<LanguageData>
+  <RR_InstallOnCar>Install {0} on {1}</RR_InstallOnCar>
+  <RR_WorkerUnavailable>worker unavailable</RR_WorkerUnavailable>
+  <RR_PartUnreachable>unreachable or reserved</RR_PartUnreachable>
+  <RR_PowerDelta>After fitting  {0} kW · {1} kN</RR_PowerDelta>
+  <RR_WingDelta>Drag {0} · Downforce {1}</RR_WingDelta>
+  <RR_PartWaiting>Waiting for component</RR_PartWaiting>
+  <RR_UnitMax>Fully developed</RR_UnitMax>
+  <RR_LegacyWing>Legacy aero package · fitting a wing replaces its bonus</RR_LegacyWing>
+  <RR_UnitLevel>Power unit Lv.{0}</RR_UnitLevel>
+</LanguageData>

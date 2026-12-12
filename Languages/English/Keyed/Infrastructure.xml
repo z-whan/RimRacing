@@ -1,0 +1,10 @@
+<LanguageData>
+  <RR_Condition>Condition {1} · Odometer {0} km</RR_Condition>
+  <RR_Service>Service race car</RR_Service>
+  <RR_ServiceHelp>Queue a service under Crafting. A machining table makes one race car service kit from 10 steel and 1 industrial component.</RR_ServiceHelp>
+  <RR_CarLocked>This race car is currently in use.</RR_CarLocked>
+  <RR_NoWear>No service due.</RR_NoWear>
+  <RR_Fault_FinishCount>Place exactly one finish stripe on the start gantry's straight, either ahead of or behind the gantry.</RR_Fault_FinishCount>
+  <RR_Fault_StartStraight>The gantry and finish must span the same straight, at least three cells wide.</RR_Fault_StartStraight>
+  <RR_OvalMapSize>RimRacing oval needs a 24 × 16 map.</RR_OvalMapSize>
+</LanguageData>

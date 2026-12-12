@@ -1,0 +1,11 @@
+<LanguageData>
+ <RR_UITeamOffice>车队管理</RR_UITeamOffice>
+ <RR_UITeamName>车队名称</RR_UITeamName>
+ <RR_UITeamCode>简称</RR_UITeamCode>
+ <RR_UIRegulars>常规阵容 · 车手 / 赛车</RR_UIRegulars>
+ <RR_UITeamInventory>本站殖民者与车队车辆</RR_UITeamInventory>
+ <RR_UIUnassigned>空席</RR_UIUnassigned>
+ <RR_UIAway>本站不可用</RR_UIAway>
+ <RR_UISaveTeam>保存车队设置</RR_UISaveTeam>
+ <RR_FactionTeamLost>{0} 失去了所属派系，现在作为 FRA 持有的独立车队「{1}」参赛。</RR_FactionTeamLost>
+</LanguageData>

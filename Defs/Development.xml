@@ -1,0 +1,29 @@
+<Defs>
+  <ResearchTabDef><defName>RR_Engineering</defName><label>Race engineering</label></ResearchTabDef>
+  <ResearchProjectDef>
+    <defName>RR_BasicEngineering</defName><label>Basic race engineering</label>
+    <description>Master single-seater chassis building and basic circuit engineering, unlocking the Sprint car, racing surfaces and race facilities. Completing it opens local racing for the colony.</description><baseCost>500</baseCost><techLevel>Industrial</techLevel>
+    <prerequisites><li>Machining</li><li>MicroelectronicsBasics</li></prerequisites><tab>RR_Engineering</tab>
+    <researchViewX>0</researchViewX><researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_DevelopLaunch</defName><label>Race workshop engineering</label>
+    <description>Set up a professional race preparation workflow and unlock the racing workshop. With a racing workshop the colony can design its own liveries and tune the aerodynamics.</description><baseCost>1600</baseCost><techLevel>Industrial</techLevel>
+    <prerequisites><li>RR_BasicEngineering</li></prerequisites><tab>RR_Engineering</tab>
+    <researchViewX>1</researchViewX><researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_DevelopApex</defName><label>Advanced chassis engineering</label>
+    <description>Study lightweight structures and high-downforce aerodynamics, unlocking the fast-cornering Apex and the Launch, which excels at acceleration and heavy braking.</description><baseCost>2200</baseCost><techLevel>Industrial</techLevel>
+    <prerequisites><li>RR_DevelopLaunch</li></prerequisites><tab>RR_Engineering</tab>
+    <researchViewX>2</researchViewX><researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_AdvancedParts</defName><label>Advanced racing components</label>
+    <description>Develop interchangeable racing aero kits and hybrid power units: make front wings, rear wings and power unit upgrade kits at a machining table, then fit them in a racing workshop.</description><baseCost>1500</baseCost><techLevel>Industrial</techLevel>
+    <prerequisites><li>RR_DevelopLaunch</li></prerequisites><tab>RR_Engineering</tab>
+    <researchViewX>2</researchViewX><researchViewY>1</researchViewY>
+  </ResearchProjectDef>
+  <JobDef><defName>RR_FitPower</defName><driverClass>RimRacing.Integration.ServiceCarJob</driverClass><reportString>upgrading the power unit of TargetA.</reportString></JobDef>
+  <JobDef><defName>RR_FitAero</defName><driverClass>RimRacing.Integration.ServiceCarJob</driverClass><reportString>upgrading TargetA.</reportString></JobDef>
+</Defs>

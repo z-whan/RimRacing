@@ -1,0 +1,14 @@
+<LanguageData>
+  <RR_UIPerformance>Chassis and upgrades</RR_UIPerformance>
+  <RR_UISpeedCap>Estimated top speed</RR_UISpeedCap>
+  <RR_UIDrive>Drive force</RR_UIDrive>
+  <RR_UIUpgradeCost>Each install uses the matching front wing, rear wing or power unit upgrade kit; race car service kits are only for servicing · Work {0}</RR_UIUpgradeCost>
+  <RR_UIPowerUpgrade>Power · +9% drive</RR_UIPowerUpgrade>
+  <RR_UIAeroUpgrade>Aero · less drag, more downforce</RR_UIAeroUpgrade>
+  <RR_UIBalanced>Setup · Balanced</RR_UIBalanced>
+  <RR_UILowDrag>Setup · Low drag</RR_UILowDrag>
+  <RR_UIHighLoad>Setup · High downforce</RR_UIHighLoad>
+  <RR_UIHintBalanced>Standard wing angle</RR_UIHintBalanced>
+  <RR_UIHintLowDrag>Drag −22%, downforce −30%</RR_UIHintLowDrag>
+  <RR_UIHintHighLoad>Downforce +40%, drag +30%</RR_UIHintHighLoad>
+</LanguageData>

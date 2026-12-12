@@ -1,0 +1,21 @@
+<LanguageData>
+  <RR_History>赛事历史</RR_History>
+  <RR_Career>职业生涯成绩</RR_Career>
+  <RR_CareerTotals>参赛 {0}　胜场 {1}　杆位 {2}　领奖台 {3}　最快圈 {4}　退赛 {5}</RR_CareerTotals>
+  <RR_ResultHeader>名次 / 发车位　　　车手　　　　　　车队　　　　赛车　　　　　　　　圈数　最快圈　状态</RR_ResultHeader>
+  <RR_CircuitRecord>赛道纪录 · {0}　{1} 秒</RR_CircuitRecord>
+  <RR_NoHistory>暂无相应赛事记录。</RR_NoHistory>
+  <RR_MeetingLegacy>旧版赛事</RR_MeetingLegacy>
+  <RR_MeetingClub>俱乐部赛</RR_MeetingClub>
+  <RR_MeetingOpen>公开邀请赛</RR_MeetingOpen>
+  <RR_MeetingFraGrandPrix>Formula Rim 大奖赛</RR_MeetingFraGrandPrix>
+  <RR_MeetingTimeTrial>自由计时</RR_MeetingTimeTrial>
+  <RR_HistRunning>比赛中</RR_HistRunning>
+  <RR_HistFinished>完赛</RR_HistFinished>
+  <RR_HistLapped>被套圈完赛</RR_HistLapped>
+  <RR_HistRetired>退赛</RR_HistRetired>
+  <RR_HistTimeout>超时</RR_HistTimeout>
+  <RR_HistAborted>中止</RR_HistAborted>
+  <RR_HistDay>殖民地第 {0} 天</RR_HistDay>
+  <RR_HistDNS>未发车</RR_HistDNS>
+</LanguageData>

@@ -1,0 +1,9 @@
+<LanguageData>
+  <RR_FlagGreen>Green flag</RR_FlagGreen>
+  <RR_FlagYellow>Yellow · S{0} · obstructed car, slow down</RR_FlagYellow>
+  <RR_FlagOccupied>Red · track occupied · clear the road</RR_FlagOccupied>
+  <RR_FlagClearance>Red · removing blocked car</RR_FlagClearance>
+  <RR_FlagSafe>Red · checking the road before restart</RR_FlagSafe>
+  <RR_FlagRestart>Yellow · controlled restart</RR_FlagRestart>
+  <RR_FlagFinished>Chequered flag</RR_FlagFinished>
+</LanguageData>

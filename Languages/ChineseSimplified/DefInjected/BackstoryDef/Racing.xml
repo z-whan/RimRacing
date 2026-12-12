@@ -1,0 +1,37 @@
+<LanguageData>
+  <RR_KartJunior.title>少年卡丁车手</RR_KartJunior.title>
+  <RR_KartJunior.titleShort>卡丁车手</RR_KartJunior.titleShort>
+  <RR_KartJunior.description>每逢周末，[PAWN_nameDef]便泡在租用的卡丁车赛道上。从寻找最佳刹车点，到拆修不肯发动的引擎，这些都是在赛道上学来的本事。
+
+赛车背景经验：相当于练习 8 km、正赛 3 km。</RR_KartJunior.description>
+  <RR_KartChampion.title>少年卡丁车冠军</RR_KartChampion.title>
+  <RR_KartChampion.titleShort>卡丁车冠军</RR_KartChampion.titleShort>
+  <RR_KartChampion.description>[PAWN_nameDef]记住了赛道上的每一处制动标记，连两轮比赛之间的休息时间也用来观察对手。这些努力最终换来了一座少年组冠军奖杯。
+
+赛车背景经验：相当于练习 18 km、正赛 16 km。</RR_KartChampion.description>
+  <RR_RacingFamily.title>围场长大的孩子</RR_RacingFamily.title>
+  <RR_RacingFamily.titleShort>赛车世家</RR_RacingFamily.titleShort>
+  <RR_RacingFamily.description>家人比赛的时候，[PAWN_nameDef]就在维修区帮忙递扳手、调解争执。久而久之，甚至能从轮胎磨损上看出一辆赛车刚经历了怎样的比赛。
+
+赛车背景经验：相当于练习 9 km、正赛 5 km。</RR_RacingFamily.description>
+  <RR_Academy.title>车手学院毕业生</RR_Academy.title>
+  <RR_Academy.titleShort>学院车手</RR_Academy.titleShort>
+  <RR_Academy.description>经过漫长的遥测分析课与模拟器训练，[PAWN_nameDef]从车手学院顺利结业，练就了一套揪出反复失误的本领。
+
+赛车背景经验：相当于练习 26 km、正赛 10 km。</RR_Academy.description>
+  <RR_Street.title>地下车手</RR_Street.title>
+  <RR_Street.titleShort>地下车手</RR_Street.titleShort>
+  <RR_Street.description>夜幕降临，[PAWN_nameDef]便开着自己拼装的赛车出门比赛；到了白天，又得为替换零件讨价还价。至于打扫车库，那总是别人的活。
+
+赛车背景经验：相当于练习 6.5 km、正赛 15 km。</RR_Street.description>
+  <RR_FormulaPro.title>职业方程式车手</RR_FormulaPro.title>
+  <RR_FormulaPro.titleShort>方程式车手</RR_FormulaPro.titleShort>
+  <RR_FormulaPro.description>[PAWN_nameDef]曾以驾驶单座方程式赛车为生。赛场上作出瞬息之间的决定，赛后则要向工程师和赞助商解释自己为什么那样做。
+
+赛车背景经验：相当于练习 50 km、正赛 42 km。</RR_FormulaPro.description>
+  <RR_Endurance.title>耐力赛车手</RR_Endurance.title>
+  <RR_Endurance.titleShort>耐力车手</RR_Endurance.titleShort>
+  <RR_Endurance.description>漫长的夜间赛段让[PAWN_nameDef]明白，有时比速度更重要的是保护一辆即将发生故障的赛车，并将它完整地交到下一棒车手手中。
+
+赛车背景经验：相当于练习 22 km、正赛 36 km。</RR_Endurance.description>
+</LanguageData>

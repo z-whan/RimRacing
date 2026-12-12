@@ -1,0 +1,81 @@
+<LanguageData>
+  <RR_FraLicensed>Eligible for Formula Rim Grand Prix</RR_FraLicensed>
+  <RR_FraFinishes>classified</RR_FraFinishes>
+  <RR_FraFit>Fit to drive</RR_FraFit>
+  <RR_FraUnfit>Unavailable</RR_FraUnfit>
+  <RR_FraApply>Apply</RR_FraApply>
+  <RR_FraDrivers>Super Licences</RR_FraDrivers>
+  <RR_FraTeams>Teams</RR_FraTeams>
+  <RR_FraCircuits>Circuits</RR_FraCircuits>
+  <RR_FraCalendar>Calendar</RR_FraCalendar>
+  <RR_FraProfessionals>Licensed professional drivers</RR_FraProfessionals>
+  <RR_FraRegister>Register</RR_FraRegister>
+  <RR_FraRegistered>Registered</RR_FraRegistered>
+  <RR_FraGrid>Grid capacity</RR_FraGrid>
+  <RR_FraRequires>Requires a certified circuit with a start gantry, finish line, 20 grid slots and a valid pit lane.</RR_FraRequires>
+  <RR_FraAnalysis>Circuit analysis</RR_FraAnalysis>
+  <RR_FraHost>Apply to host next year's finale</RR_FraHost>
+  <RR_FraGateHint>Select a start gantry and open FRA to register the circuit.</RR_FraGateHint>
+  <RR_FraReview>Review required</RR_FraReview>
+  <RR_FraLaps>laps</RR_FraLaps>
+  <RR_FraEntered>Entered</RR_FraEntered>
+  <RR_FraElapsed>Date passed</RR_FraElapsed>
+  <RR_FraScheduled>Scheduled</RR_FraScheduled>
+  <RR_FraDay>Day</RR_FraDay>
+  <RR_FraEnter>Enter regular driver pair</RR_FraEnter>
+  <RR_FraDenied>Register the team and select two distinct drivers with Super Licences.</RR_FraDenied>
+  <RR_FraWDC>WDC</RR_FraWDC>
+  <RR_FraWCC>WCC</RR_FraWCC>
+  <RR_FraComplete>Classified</RR_FraComplete>
+  <RR_FraAborted>Aborted</RR_FraAborted>
+  <RR_FraHomeReserved>Reserved for local hosting</RR_FraHomeReserved>
+  <RR_FraSkipped>Before championship activation</RR_FraSkipped>
+  <RR_FraUnderway>In progress</RR_FraUnderway>
+  <RR_FraHonours>History</RR_FraHonours>
+  <RR_FraChampions>World champions</RR_FraChampions>
+  <RR_FraPartial>Partial season</RR_FraPartial>
+  <RR_FraRoster>Season entries &amp; car development</RR_FraRoster>
+  <RR_FraKits>+P power kit   ·   +A aero kit</RR_FraKits>
+  <RR_FraRetired>Retired</RR_FraRetired>
+  <RR_FraActive>Active</RR_FraActive>
+  <RR_FraNotHeld>Not held</RR_FraNotHeld>
+  <RR_FraChampionshipEntry>Championship entry</RR_FraChampionshipEntry>
+  <RR_FraRegularLineup>Manage regular lineup</RR_FraRegularLineup>
+  <RR_FraApplyNext>Apply for next season</RR_FraApplyNext>
+  <RR_FraPendingTravel>Pending · travel unavailable</RR_FraPendingTravel>
+  <RR_FraPrepOnly>Preparation only until travel opens. All ten external teams retain their places.</RR_FraPrepOnly>
+  <RR_FraEntryRequirements>Requires FRA team registration, two regular drivers with Super Licences and two available team cars.</RR_FraEntryRequirements>
+  <RR_FraInvitation>Grand Prix invitation</RR_FraInvitation>
+  <RR_FraDeskPath>Open FRA → Teams → Championship entry.</RR_FraDeskPath>
+  <RR_FraInviteTiming>Invitations for the applied season arrive two days before each Grand Prix.</RR_FraInviteTiming>
+  <RR_FraNoDriver>Select driver</RR_FraNoDriver>
+  <RR_FraNoLicence>Super Licence required</RR_FraNoLicence>
+  <RR_FraNoCar>Select a team car</RR_FraNoCar>
+  <RR_FraBusyCar>Car in use</RR_FraBusyCar>
+  <RR_FraReady>Ready</RR_FraReady>
+  <RR_FraStadiumLayout>Stadium circuit</RR_FraStadiumLayout>
+  <RR_FraCircuitLayout>Mixed circuit</RR_FraCircuitLayout>
+  <RR_FraInvited>Awaiting reply</RR_FraInvited>
+  <RR_FraConfirmed>Lineup confirmed</RR_FraConfirmed>
+  <RR_FraDeclined>Declined</RR_FraDeclined>
+  <RR_FraVacant>Leave seat vacant</RR_FraVacant>
+  <RR_FraConfirmEntry>Confirm round lineup</RR_FraConfirmEntry>
+  <RR_FraDeclineEntry>Decline invitation</RR_FraDeclineEntry>
+  <RR_FraInvalidPair>Select an eligible driver and car for each occupied seat.</RR_FraInvalidPair>
+  <RR_FraUpdateEntry>Update filed lineup</RR_FraUpdateEntry>
+  <RR_AwayWatch>View venue / timing tower</RR_AwayWatch>
+  <RR_AwayFly>Board FRA team shuttle</RR_AwayFly>
+  <RR_AwayVisit>Visit Grand Prix circuit</RR_AwayVisit>
+  <RR_FraFiledEntry>Filed for next season</RR_FraFiledEntry>
+  <RR_FraSeasonFreeze>The roster is checked at rollover. Arrived drivers race and missing entries receive DNS.</RR_FraSeasonFreeze>
+  <RR_AwayBackground>This round has already started in the background. See FRA for results. Open the circuit before the start to watch live.</RR_AwayBackground>
+  <RR_AwayInvalid>The field could not be verified. The Grand Prix was abandoned and the shuttle is returning.</RR_AwayInvalid>
+  <RR_AwayStop>Abandon obstructed Grand Prix and return</RR_AwayStop>
+  <RR_FraAuthority>Frontier Racing Authority</RR_FraAuthority>
+  <RR_FraWorldTitle>FR World Championship</RR_FraWorldTitle>
+  <RR_FraQualifyingKm>Qualifying km</RR_FraQualifyingKm>
+  <RR_FraDriverChampion>Drivers’ champion</RR_FraDriverChampion>
+  <RR_FraTeamChampion>Teams’ champion</RR_FraTeamChampion>
+  <RR_FraTitleCount>Titles</RR_FraTitleCount>
+  <RR_FraDriverFitness>Fitness</RR_FraDriverFitness>
+</LanguageData>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Hidden authority faction: owns independent FR teams and, from F2, their drivers. No bases, raids, caravans or quests. -->
+  <FactionDef ParentName="FactionBase">
+    <defName>RR_FRA</defName>
+    <label>Frontier Racing Authority</label>
+    <description>The sanctioning body of the Formula Rim world championship (FRA). Even on this lawless rim world it doggedly writes the technical regulations, issues Super Licences and draws up the yearly calendar, and when no faction backs a team it runs the independent team itself, so the grid always has twenty cars.</description>
+    <pawnSingular>FRA member</pawnSingular>
+    <pawnsPlural>FRA members</pawnsPlural>
+    <fixedName>Frontier Racing Authority</fixedName>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>2100</configurationListOrderPriority>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <canGenerateQuestSites>false</canGenerateQuestSites>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <techLevel>Spacer</techLevel>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <factionIconPath>World/WorldObjects/Expanding/Sites/DownedRefugee</factionIconPath>
+    <colorSpectrum><li>(0.10, 0.76, 0.73)</li></colorSpectrum>
+    <backstoryFilters><li><categories><li>Offworld</li></categories></li></backstoryFilters>
+    <basicMemberKind>SpaceRefugee</basicMemberKind>
+    <raidsForbidden>true</raidsForbidden>
+    <raidCommonalityFromPointsCurve><points><li>(0, 0)</li></points></raidCommonalityFromPointsCurve>
+    <autoFlee>false</autoFlee>
+    <maxPawnCostPerTotalPointsCurve><points><li>(100,100)</li><li>(10000,10000)</li></points></maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li><kindDef>Combat</kindDef><commonality>100</commonality><options><SpaceRefugee>1</SpaceRefugee></options></li>
+    </pawnGroupMakers>
+  </FactionDef>
+</Defs>

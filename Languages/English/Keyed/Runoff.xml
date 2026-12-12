@@ -1,0 +1,15 @@
+<LanguageData>
+  <RR_AnaSafety>Safety</RR_AnaSafety>
+  <RR_GravelBrush>Gravel path</RR_GravelBrush>
+  <RR_AnaHintSafety>Select a zone or preview all zones, then build the highlighted gravel.</RR_AnaHintSafety>
+  <RR_AnaRiskObstacle>Near an obstacle</RR_AnaRiskObstacle>
+  <RR_AnaRiskBraking>Heavy braking</RR_AnaRiskBraking>
+  <RR_AnaRiskFastBend>Fast bend</RR_AnaRiskFastBend>
+  <RR_AnaRiskTightBend>Tight bend</RR_AnaRiskTightBend>
+  <RR_AnaDepth>Depth</RR_AnaDepth>
+  <RR_AnaAllZones>All zones</RR_AnaAllZones>
+  <RR_AnaSingleZone>Selected zone</RR_AnaSingleZone>
+  <RR_AnaBuildSafety>Build preview</RR_AnaBuildSafety>
+  <RR_AnaNoSpace>No buildable cells</RR_AnaNoSpace>
+  <RR_AnaCells>cells</RR_AnaCells>
+</LanguageData>

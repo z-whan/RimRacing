@@ -1,0 +1,16 @@
+<LanguageData>
+  <RR_Fault_DegenerateTangent>中心线切向不明确，请调整弯道。</RR_Fault_DegenerateTangent>
+  <RR_Fault_BodyClearance>该处无法保证整辆赛车通过，请拓宽路面或放缓转弯。</RR_Fault_BodyClearance>
+  <RR_Fault_GateOnBend>请将起点箭头移至较直的路段。</RR_Fault_GateOnBend>
+  <RR_Fault_CornerContact>边界在格角相触，请分开相邻赛段。</RR_Fault_CornerContact>
+  <RR_Fault_MissingAsphalt>请在起点箭头下铺设赛车沥青。</RR_Fault_MissingAsphalt>
+  <RR_Fault_Detached>此处沥青与起点赛道断开。</RR_Fault_Detached>
+  <RR_Fault_Open>赛道未闭合，请连接断口。</RR_Fault_Open>
+  <RR_Fault_MultipleLoops>路面包含多个环或岔口。</RR_Fault_MultipleLoops>
+  <RR_Fault_Branch>此处出现死胡同岔路。</RR_Fault_Branch>
+  <RR_Fault_Junction>中心线在此处分叉。</RR_Fault_Junction>
+  <RR_Fault_SmallLoop>闭环太小。</RR_Fault_SmallLoop>
+  <RR_Fault_MultipleCycles>检测到多个中心线闭环。</RR_Fault_MultipleCycles>
+  <RR_Fault_GateDirection>请沿赛道行驶方向旋转起点箭头。</RR_Fault_GateDirection>
+  <RR_Fault_Obstructed>不可通行建筑占用了赛道。</RR_Fault_Obstructed>
+</LanguageData>

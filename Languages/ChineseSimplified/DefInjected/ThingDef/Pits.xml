@@ -1,0 +1,10 @@
+<LanguageData>
+  <RR_PitEntry.label>维修区入口</RR_PitEntry.label>
+  <RR_PitExit.label>维修区出口</RR_PitExit.label>
+  <RR_PitBox.label>共用换胎服务位</RR_PitBox.label>
+  <RR_PitGuide.label>维修区路标</RR_PitGuide.label>
+  <RR_PitEntry.description>标示维修通道分流点的地面引导箭头。收到进站指令的赛车会从此处脱离主赛车线、切入维修区路面，其朝向需与赛道的比赛行驶方向一致。</RR_PitEntry.description>
+  <RR_PitExit.description>标示维修通道汇入点的地面引导箭头。完成换胎的赛车将从此处加速并回主赛道、重新投入缠斗，需放置在维修区停车位下游并朝向比赛行驶方向。</RR_PitExit.description>
+  <RR_PitBox.description>旧式维修区内供赛车共用的换胎停车框，仅用于兼容旧赛道。沿主赛道方向，与维修区入口和出口各保持至少 8 格间距。</RR_PitBox.description>
+  <RR_PitGuide.description>可选的地面引导标记，用于微调维修通道行驶轨迹。当维修区弯角较急或布局特殊时，它能协助系统规划出更平顺的进出站路线，避免长车身在转弯时擦出路界。</RR_PitGuide.description>
+</LanguageData>

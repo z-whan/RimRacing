@@ -1,0 +1,16 @@
+<LanguageData>
+  <RR_Fault_DegenerateTangent>Degenerate tangent</RR_Fault_DegenerateTangent>
+  <RR_Fault_BodyClearance>Insufficient clearance for the swept car body</RR_Fault_BodyClearance>
+  <RR_Fault_GateOnBend>Place gate on a straighter section</RR_Fault_GateOnBend>
+  <RR_Fault_CornerContact>Boundary touches itself at a corner</RR_Fault_CornerContact>
+  <RR_Fault_MissingAsphalt>Start marker needs racing asphalt</RR_Fault_MissingAsphalt>
+  <RR_Fault_Detached>Detached racing asphalt</RR_Fault_Detached>
+  <RR_Fault_Open>Open circuit: connect the road ends</RR_Fault_Open>
+  <RR_Fault_MultipleLoops>Multiple loops or junction</RR_Fault_MultipleLoops>
+  <RR_Fault_Branch>Dead-end branch</RR_Fault_Branch>
+  <RR_Fault_Junction>Ambiguous centreline junction</RR_Fault_Junction>
+  <RR_Fault_SmallLoop>Loop too small</RR_Fault_SmallLoop>
+  <RR_Fault_MultipleCycles>Multiple centreline cycles</RR_Fault_MultipleCycles>
+  <RR_Fault_GateDirection>Point marker along the track</RR_Fault_GateDirection>
+  <RR_Fault_Obstructed>Building blocks racing asphalt</RR_Fault_Obstructed>
+</LanguageData>

@@ -1,0 +1,21 @@
+<LanguageData>
+  <RR_History>Race history</RR_History>
+  <RR_Career>Career results</RR_Career>
+  <RR_CareerTotals>Events {0}   Wins {1}   Poles {2}   Podiums {3}   Fastest laps {4}   Retirements {5}</RR_CareerTotals>
+  <RR_ResultHeader>Finish / grid         Driver                         Team            Car                            Laps     Best lap     Status</RR_ResultHeader>
+  <RR_CircuitRecord>Circuit record · {0}   {1} s</RR_CircuitRecord>
+  <RR_NoHistory>No archived events for this selection.</RR_NoHistory>
+  <RR_MeetingLegacy>Legacy event</RR_MeetingLegacy>
+  <RR_MeetingClub>Club Race</RR_MeetingClub>
+  <RR_MeetingOpen>Open Grand Prix</RR_MeetingOpen>
+  <RR_MeetingFraGrandPrix>Formula Rim Grand Prix</RR_MeetingFraGrandPrix>
+  <RR_MeetingTimeTrial>Time Trial</RR_MeetingTimeTrial>
+  <RR_HistRunning>Running</RR_HistRunning>
+  <RR_HistFinished>Finished</RR_HistFinished>
+  <RR_HistLapped>Lapped</RR_HistLapped>
+  <RR_HistRetired>Retired</RR_HistRetired>
+  <RR_HistTimeout>Timed out</RR_HistTimeout>
+  <RR_HistAborted>Aborted</RR_HistAborted>
+  <RR_HistDay>Colony day {0}</RR_HistDay>
+  <RR_HistDNS>DNS</RR_HistDNS>
+</LanguageData>

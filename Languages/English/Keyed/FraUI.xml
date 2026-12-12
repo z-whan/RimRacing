@@ -1,0 +1,59 @@
+<LanguageData>
+  <RR_FraGroupChampionship>CHAMPIONSHIP</RR_FraGroupChampionship>
+  <RR_FraGroupRegistry>REGISTRY</RR_FraGroupRegistry>
+  <RR_FraNextRound>Next round</RR_FraNextRound>
+  <RR_FraRoundsDone>{0} of {1} rounds complete</RR_FraRoundsDone>
+  <RR_FraInDays>in {0} days</RR_FraInDays>
+  <RR_FraWinner>Winner</RR_FraWinner>
+  <RR_FraPodium>Podium</RR_FraPodium>
+  <RR_FraOurResult>Our result</RR_FraOurResult>
+  <RR_FraOurEntry>Our entry</RR_FraOurEntry>
+  <RR_FraFullResults>Full results</RR_FraFullResults>
+  <RR_FraOpenHost>Host desk</RR_FraOpenHost>
+  <RR_FraHomeTag>Home</RR_FraHomeTag>
+  <RR_FraPageRange>Showing R{0}–R{1} of {2}</RR_FraPageRange>
+  <RR_FraPageHint>Opens on the latest rounds</RR_FraPageHint>
+  <RR_FraPinned>Your team · out of view</RR_FraPinned>
+  <RR_FraWdcLegend>Points 25-18-15-12-10-8-6-4-2-1 · R retired · — did not start · purple = fastest lap</RR_FraWdcLegend>
+  <RR_FraWccLegend>Each cell is the team's points for that round</RR_FraWccLegend>
+  <RR_FraReplaced>Seat taken by {0}</RR_FraReplaced>
+  <RR_FraSlots>10 championship slots</RR_FraSlots>
+  <RR_FraHosting>Hosting the {0} finale</RR_FraHosting>
+  <RR_HostToday>Race day · start before midnight</RR_HostToday>
+  <RR_HostDaysLeft>{0} days to go</RR_HostDaysLeft>
+  <RR_HostOnlyRaceDay>Only on race day</RR_HostOnlyRaceDay>
+  <RR_HostPickArea>Choose a spectator area</RR_HostPickArea>
+  <RR_FraUnentered>Not entered</RR_FraUnentered>
+  <RR_FraOurSeason>Entered · WCC P{0}</RR_FraOurSeason>
+  <RR_FraOwnCars>Team-owned cars</RR_FraOwnCars>
+  <RR_FraSelectRound>Select a round for details</RR_FraSelectRound>
+  <RR_FraHomeCircuit>Home circuit</RR_FraHomeCircuit>
+  <RR_FraPos>Pos</RR_FraPos>
+  <RR_FraPts>Pts</RR_FraPts>
+  <RR_FraGap>Gap</RR_FraGap>
+  <RR_FraAge>Age</RR_FraAge>
+  <RR_FraSeason>Season</RR_FraSeason>
+  <RR_FraNote>Notes</RR_FraNote>
+  <RR_FraConfig>Car specification</RR_FraConfig>
+  <RR_FraTiming>Finish and timing</RR_FraTiming>
+  <RR_FraVersion>Certified layout</RR_FraVersion>
+  <RR_FraHostingFinale>Host the finale</RR_FraHostingFinale>
+  <RR_FraHomeTeam>Colony team</RR_FraHomeTeam>
+  <RR_FraRetiredYear>Retired in {0}</RR_FraRetiredYear>
+  <RR_FraReceived>Received day {0}</RR_FraReceived>
+  <RR_FraPassed>{0} days ago</RR_FraPassed>
+  <RR_HostRequirements>Hosting requirements</RR_HostRequirements>
+  <RR_HostCertificate>Circuit certification</RR_HostCertificate>
+  <RR_HostMapFree>Map available</RR_HostMapFree>
+  <RR_HostClear>No active threats</RR_HostClear>
+  <RR_HostGrid>Entry list</RR_HostGrid>
+  <RR_HostTeamHint>Select a team to see its drivers</RR_HostTeamHint>
+  <RR_HostLocal>Local drivers</RR_HostLocal>
+  <RR_FraDayAt>Day {0}</RR_FraDayAt>
+  <RR_FraPitLane>Pit lane</RR_FraPitLane>
+  <RR_FraDeceased>Died in {0}</RR_FraDeceased>
+  <RR_ProDied>{0} ({1}) has died. {2} takes the seat from the next round.</RR_ProDied>
+  <RR_ProJoined>{0} has joined the colony and left {1}. {2} takes the seat.</RR_ProJoined>
+  <RR_FraJoinedColony>Joined the colony in {0}</RR_FraJoinedColony>
+  <RR_ProUnfit>{0} ({1}) has been unable to race for 15 days and leaves the season. {2} takes the seat from the next round.</RR_ProUnfit>
+</LanguageData>

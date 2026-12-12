@@ -1,0 +1,7 @@
+<LanguageData>
+  <RR_ServiceCar.reportString>正在维修 TargetA。</RR_ServiceCar.reportString>
+  <RR_FitPower.reportString>正在升级 TargetA 的动力单元。</RR_FitPower.reportString>
+  <RR_FitAero.reportString>正在升级 TargetA 的空气动力套件。</RR_FitAero.reportString>
+  <RR_InstallComponent.reportString>正在为 TargetA 安装赛车部件。</RR_InstallComponent.reportString>
+  <RR_ContactFra.reportString>正在联系 FRA。</RR_ContactFra.reportString>
+</LanguageData>

@@ -1,0 +1,13 @@
+<Defs>
+  <JobDef><defName>RR_DriveSeat</defName><driverClass>RimRacing.Integration.RaceDutyJob</driverClass><reportString>preparing to race.</reportString><playerInterruptible>false</playerInterruptible><casualInterruptible>false</casualInterruptible><sleepCanInterrupt>false</sleepCanInterrupt></JobDef>
+  <JobDef><defName>RR_Spectate</defName><driverClass>RimRacing.Integration.PassageJob</driverClass><reportString>watching the race.</reportString></JobDef>
+  <JoyGiverDef><defName>RR_WatchRace</defName><giverClass>RimRacing.Integration.JoyGiver_WatchRace</giverClass><baseChance>6</baseChance><joyKind>Social</joyKind><jobDef>RR_WatchRace</jobDef></JoyGiverDef>
+  <JobDef><defName>RR_WatchRace</defName><driverClass>RimRacing.Integration.PassageJob</driverClass><reportString>watching the race.</reportString><joyDuration>2500</joyDuration><joyKind>Social</joyKind></JobDef>
+  <HediffDef><defName>RR_InCockpit</defName><label>driving a race car</label><description>Food and rest consumption are suspended during this driving stint.</description><isBad>false</isBad><stages><li><hungerRateFactor>0</hungerRateFactor><restFallFactor>0</restFallFactor></li></stages></HediffDef>
+  <ThingDef><defName>RR_RaceCockpit</defName><label>race cockpits</label><description>Drivers seated in their race cars during a session.</description>
+    <thingClass>RimRacing.Integration.RaceCockpit</thingClass><category>Building</category><drawerType>None</drawerType><selectable>false</selectable>
+    <useHitPoints>false</useHitPoints><rotatable>false</rotatable><altitudeLayer>FloorEmplacement</altitudeLayer>
+    <tickerType>Never</tickerType><passability>Standable</passability><clearBuildingArea>false</clearBuildingArea><canOverlapZones>true</canOverlapZones>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible><expandHomeArea>false</expandHomeArea></building>
+    <statBases><Flammability>0</Flammability></statBases></ThingDef>
+</Defs>

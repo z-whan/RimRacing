@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_NewCircuit>新建赛道</RR_NewCircuit>
+  <RR_CircuitName>赛道名称</RR_CircuitName>
+  <RR_ViewClaimed>该观赛区已分配给另一条赛道。</RR_ViewClaimed>
+  <RR_ViewAmbiguous>该观赛区邻近多条赛道，请重新划定仅服务于一条赛道的区域。</RR_ViewAmbiguous>
+  <RR_MapRegistered>当前地图已有一条在 FRA 正式注册的赛道。</RR_MapRegistered>
+  <RR_Unregister>注销注册</RR_Unregister>
+  <RR_HostLocked>该赛道已获得确认的主办权，或被尚未完成的官方赛事占用。</RR_HostLocked>
+  <RR_ActivityBusy>本地图已有赛车活动正在进行。</RR_ActivityBusy>
+  <RR_LayoutConflict>落点与其他赛道或设计重叠或相连。</RR_LayoutConflict>
+  <RR_Fault_CircuitConflict>两条赛道共用了路面或维修区，请分开后重新认证。</RR_Fault_CircuitConflict>
+  <RR_Fault_DesignConflict>同一片路面涉及多个设计，请分开后重新认证。</RR_Fault_DesignConflict>
+  <RR_Fault_SharedSafety>两条赛道的缓冲区归属不明，请分开砂石床。</RR_Fault_SharedSafety>
+</LanguageData>

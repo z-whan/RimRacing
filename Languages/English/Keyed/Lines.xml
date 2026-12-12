@@ -1,0 +1,8 @@
+<LanguageData>
+  <RR_LineCenter>Center line</RR_LineCenter>
+  <RR_LineMinimumCurvature>Minimum curvature</RR_LineMinimumCurvature>
+  <RR_LineMinimumTime>Minimum time</RR_LineMinimumTime>
+  <RR_Target>Target</RR_Target>
+  <RR_Blocked>Body clearance exhausted</RR_Blocked>
+  <RR_LineLegend>Blue to yellow: low to high target speed. Red bars: braking onset. White: actual trail.</RR_LineLegend>
+</LanguageData>

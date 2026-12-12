@@ -1,0 +1,69 @@
+<LanguageData><RR_Register>验证赛道</RR_Register><RR_Overlay>显示赛道几何</RR_Overlay><RR_Length>圈长</RR_Length><RR_Width>当前路宽</RR_Width><RR_Grid>发车位</RR_Grid>  <RR_PresetEdge>赛道超出地图，请将中心移向地图内部。</RR_PresetEdge>
+  <RR_PresetExisting>本地图已有赛车沥青或发车门。请在空白测试地图铺设预设赛道。</RR_PresetExisting>
+  <RR_PresetBlocked>赛道范围内有建筑或岩壁，请先清理空地。</RR_PresetBlocked>
+  <RR_IdealDriver>基准车手（关闭驾驶扰动）</RR_IdealDriver>
+  <RR_Weekend>筹备 Formula Rim 赛事</RR_Weekend>
+  <RR_WeekendDistance>正赛圈数</RR_WeekendDistance>
+  <RR_AbortWeekend>中止赛事</RR_AbortWeekend>
+  <RR_CloseWeekend>关闭成绩</RR_CloseWeekend>
+  <RR_Next_Preparation>开始排位赛</RR_Next_Preparation>
+  <RR_Next_QualifyingResults>确认正赛发车顺序</RR_Next_QualifyingResults>
+  <RR_Next_Grid>正赛发车</RR_Next_Grid>
+  <RR_W_Preparation>赛事准备</RR_W_Preparation>
+  <RR_W_Qualifying>排位赛</RR_W_Qualifying>
+  <RR_W_QualifyingResults>排位成绩</RR_W_QualifyingResults>
+  <RR_W_Grid>正赛发车准备</RR_W_Grid>
+  <RR_W_Race>正赛</RR_W_Race>
+  <RR_W_Complete>最终成绩</RR_W_Complete>
+  <RR_W_Aborted>赛事已中止</RR_W_Aborted>
+  <RR_ViewArea>观赛区</RR_ViewArea>
+  <RR_Driver>车手</RR_Driver>
+  <RR_Viewer>邀请观赛</RR_Viewer>
+  <RR_ConfirmRoster>确认参赛名单</RR_ConfirmRoster>
+  <RR_CheckRoster>请核对人员名单，并为观众指定观赛区。</RR_CheckRoster>
+  <RR_AreaInvalid>请选择包含至少一格安全站立空间的活动区。</RR_AreaInvalid>
+  <RR_Gathering>车手正在前往起跑门架准备位置</RR_Gathering>
+  <RR_GatherFailed>车手未能全部就位，请检查起跑门架附近是否可达后重试。</RR_GatherFailed>
+<RR_Clearing>正在清空赛道</RR_Clearing><RR_ClearFailed>未能及时清空赛道。请检查占用者后重试，或中止赛事。</RR_ClearFailed><RR_TrackIntrusion>{0} 进入赛道，赛事已中止并恢复通行。</RR_TrackIntrusion>
+<RR_Repaint>切换涂装</RR_Repaint><RR_Loan>参赛车辆：使用临时车辆</RR_Loan>
+<RR_TyreStart>起步轮胎</RR_TyreStart><RR_Soft>软胎</RR_Soft><RR_Medium>中性胎</RR_Medium><RR_Hard>硬胎</RR_Hard>
+  <RR_ViewAreaCount>{0} · {1} 格</RR_ViewAreaCount>
+  <RR_ViewNone>未选择活动区</RR_ViewNone>
+  <RR_ViewClear>不指定</RR_ViewClear>
+  <RR_ViewManage>管理活动区…</RR_ViewManage>
+  <RR_ViewFar>活动区「{0}」距赛道超过 {1} 格，但观众仍可在此观赛。</RR_ViewFar>
+  <RR_Capacity>★ 建议 · 发车容量 {0}</RR_Capacity>
+  <RR_DriverFull>两个车手席位均已占用。</RR_DriverFull>
+  <RR_ViewerFull>最多邀请 9 名观众；其余殖民者也可自主观赛。</RR_ViewerFull>
+  <RR_UIOurEntries>本队参赛 · 车手 / 赛车 / 起步胎</RR_UIOurEntries>
+  <RR_UILoanCar>临时车辆</RR_UILoanCar>
+  <RR_UIAreaLabel>观赛区 · 使用地图活动区</RR_UIAreaLabel>
+  <RR_RosterCounts>车手 {0}/2 · 观众 {1}/9</RR_RosterCounts>
+  <RR_RosterHidden>有 {0} 名殖民者暂时无法驾驶。点击姓名可查看车手档案。</RR_RosterHidden>
+  <RR_GridSlots>发车格 {0}/{1}</RR_GridSlots>
+  <RR_UITrackFree>赛道空闲</RR_UITrackFree>
+  <RR_UICarsReady>车辆可用</RR_UICarsReady>
+  <RR_UIDriversFit>人员可用</RR_UIDriversFit>
+  <RR_UINoViewers>无观众</RR_UINoViewers>
+  <RR_UIAreaSet>观赛区已指定</RR_UIAreaSet>
+  <RR_UIAreaMissing>缺少可用观赛区</RR_UIAreaMissing>
+  <RR_UIRaceControl>赛事进程</RR_UIRaceControl>
+  <RR_UIStepPrep>准备</RR_UIStepPrep>
+  <RR_UIStepQual>排位赛</RR_UIStepQual>
+  <RR_UIStepQualResult>排位成绩</RR_UIStepQualResult>
+  <RR_UIStepGrid>发车</RR_UIStepGrid>
+  <RR_UIStepRace>正赛</RR_UIStepRace>
+  <RR_UIStepResult>成绩</RR_UIStepResult>
+  <RR_MeetingInfo>{0} · {1} 车 · {2} 圈</RR_MeetingInfo>
+  <RR_UILive>进行中</RR_UILive>
+  <RR_UIAbortShort>中止赛事</RR_UIAbortShort>
+  <RR_AbortPrompt>确定中止本场赛事？此操作无法撤销。</RR_AbortPrompt>
+  <RR_UIStartingGrid>发车顺序</RR_UIStartingGrid>
+  <RR_UITurnOne>↑ 一号弯方向</RR_UITurnOne>
+  <RR_UIOurCars>本队</RR_UIOurCars>
+  <RR_UIGridHint>通过赛事进程按钮确认正赛发车顺序。</RR_UIGridHint>
+  <RR_StartPos>发车 P{0}</RR_StartPos>
+  <RR_UITyresStops>轮胎 · 停站</RR_UITyresStops>
+  <RR_ViewFarShort>距赛道超过 {0} 格，仍可在此观赛</RR_ViewFarShort>
+  <RR_LegacyView>原观赛区</RR_LegacyView>
+</LanguageData>

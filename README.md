@@ -1,6 +1,6 @@
 # RimRacing — Formula Rim
 
-**在边缘世界，从第一辆赛车到世界冠军。**  
+**在边缘世界，从第一辆赛车到世界冠军。**<br>
 **From your first race car to a world championship.**
 
 [简体中文](#简体中文) · [English](#english) · [中文 Q&A](#qa) · [English Q&A](#qa-english) · [下载 / Downloads](https://github.com/z-whan/RimRacing/releases) · [反馈 / Feedback](https://github.com/z-whan/RimRacing/issues)
@@ -24,16 +24,16 @@ RimRacing 是为 RimWorld 1.7 制作的方程式赛车模拟与车队经营模�
 
 ### 下载与安装
 
-**[前往 GitHub Releases 下载](https://github.com/z-whan/RimRacing/releases)**
+**[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854605817) · [前往 GitHub Releases 下载](https://github.com/z-whan/RimRacing/releases)**
 
 - 支持版本：RimWorld 1.7；需要对应版本的 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)。
 - 不强制依赖官方 DLC；各 DLC 与第三方模组的组合仍需进一步试玩验证。
-- 本仓库是发行与反馈入口，不包含私有开发源码。请下载发行页面 Assets 中的 `RimRacing-vX.Y.Z.zip`，而不是 GitHub 自动生成的 Source code 压缩包。
+- 手动安装请下载发行页的 **RimRacing-v0.2.0.zip**。GitHub 自动生成的源码包需要先[编译](BUILD.md)。
 
 1. 下载并解压发行包，将其中的 `RimRacing` 文件夹放入游戏安装目录的 `Mods` 文件夹。
 2. 确认目录结构为 `RimWorld/Mods/RimRacing/About/About.xml`，避免重复嵌套文件夹。
 3. 启用 Harmony 和 RimRacing，将 Harmony 排在 RimRacing 前面，然后重启游戏。
-4. 建议使用新存档体验 Alpha 版本。更新时先备份存档，移除旧版模组文件夹后安装新版，不要同时启用多个版本。
+4. 从 v0.1.0 升级前请备份存档，移出旧版并重新启用 RimRacing。新版包 ID 为 deltag.rimracing。工坊版与手动安装版请选择其一。
 
 ### 如何开始
 
@@ -43,15 +43,13 @@ RimRacing 是为 RimWorld 1.7 制作的方程式赛车模拟与车队经营模�
 
 新游戏默认显示完整玩法介绍，也可以随时从模组设置重新打开。安装包内附中英文指南及安装说明。
 
-### Alpha 测试与反馈
+### v0.2.0 与反馈
 
-v0.1 是早期公开试玩版本，主要用于验证玩法、操作体验、平衡和兼容性。部分美术、赛道规划和世界整合内容仍在开发中。现阶段不保证所有模组组合或未来版本的存档兼容性。
+v0.2.0 加入赛道规划器、设施布置辅助和 JSON 赛道导入导出，更新路面材质与车队涂装工作室。查看[玩法介绍](Guides/GameplayGuide.zh-CN.md)或[源码编译说明](BUILD.md)。
 
 欢迎通过 [Issues](https://github.com/z-whan/RimRacing/issues) 报告问题或提出建议。报告 Bug 时，请尽量注明 RimWorld 版本、RimRacing 版本、启用的 DLC、相关模组及复现步骤；如有必要可附截图或日志（请先移除个人信息）。
 
 同样欢迎分享你觉得好玩的部分、不容易理解的操作，以及希望未来加入的内容。
-
-下一次主要更新（计划 v0.2）将重点改善赛道规划与建设体验，包括赛道文件导入导出、蓝图与设施布置辅助，以及核心赛场资产完善。具体范围将根据实际开发和试玩反馈调整。
 
 ### Q&A
 
@@ -86,7 +84,7 @@ A：不是。模组拥有独立的车辆动力学和竞速模拟系统。赛车�
 <details>
 <summary><strong>Q：必须建一条很大的赛道才能体验吗？</strong></summary>
 
-A：不需要。你可以直接派殖民者前往世界地图上的地方赛事参赛。如果想自己建设赛道，也可以使用内置的预设赛道蓝图库。更完善的赛道规划工具将在后续版本中推出。
+A：不需要。你可以直接派殖民者前往世界地图上的地方赛事参赛。想自建赛道时，可以从蓝图库选择预设，或使用赛道规划器自行设计。
 
 </details>
 
@@ -142,14 +140,14 @@ A：目前仅支持 RimWorld 1.7，暂无向旧版本移植的计划。
 <details>
 <summary><strong>Q：可以中途加入旧存档吗？</strong></summary>
 
-A：当前为 Alpha 测试版本，建议使用新存档体验。暂不保证所有旧存档、第三方模组组合及未来大版本之间的兼容性。
+A：建议使用新存档体验。暂不保证所有旧存档、第三方模组组合及未来大版本之间的兼容性。
 
 </details>
 
 <details>
-<summary><strong>Q：为什么还没有上 Steam 创意工坊？</strong></summary>
+<summary><strong>Q：在哪里订阅工坊版？</strong></summary>
 
-A：目前希望先通过 GitHub 发布公开试玩版本，收集玩家反馈。计划在 v0.2 完善赛道建设体验、相关美术素材及必要的兼容性问题后，再考虑登陆创意工坊。
+A：前往 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854605817) 订阅，并确保已启用 Harmony。
 
 </details>
 
@@ -190,16 +188,16 @@ You are the team manager, not the driver. Colonists and AI drivers race autonomo
 
 ### Download and installation
 
-**[Download from GitHub Releases](https://github.com/z-whan/RimRacing/releases)**
+**[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854605817) · [Download from GitHub Releases](https://github.com/z-whan/RimRacing/releases)**
 
 - Requires RimWorld 1.7 and a compatible version of [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077).
 - No official DLC is required. Compatibility across all DLC and third-party mod combinations has not yet been fully tested.
-- This is the distribution and feedback repository. Development source code is not included. Download `RimRacing-vX.Y.Z.zip` under the release's Assets, not GitHub's automatically generated Source code archive.
+- For manual installation, download **RimRacing-v0.2.0.zip** from the release assets. The [source snapshot](Source) requires a [local build](BUILD.md).
 
 1. Extract the `RimRacing` folder into your game's `Mods` directory.
 2. Confirm that `RimWorld/Mods/RimRacing/About/About.xml` exists.
 3. Enable Harmony and RimRacing, place Harmony before RimRacing in the mod list, then restart the game.
-4. A fresh save is recommended for the Alpha. Back up your saves before updating, replace the old mod folder, and do not enable duplicate copies.
+4. When upgrading from v0.1.0, back up your saves, move the old copy out of Mods and re-enable RimRacing. The new package ID is deltag.rimracing. Install only one copy.
 
 ### Getting started
 
@@ -209,15 +207,13 @@ For a faster introduction to professional racing, enable Quick Start under Optio
 
 The full gameplay guide opens by default in a new game and can be reopened from mod options. Chinese and English guides are included in the installation package.
 
-### Alpha testing and feedback
+### v0.2.0 and feedback
 
-v0.1 is an early public playtest focused on gameplay, usability, balance and compatibility. Some artwork, circuit planning and world integration features remain under development. Compatibility with all mod combinations and future save versions is not guaranteed.
+v0.2.0 adds circuit planning, facility placement tools and JSON circuit import and export. It also updates track materials and Car Studio. See the [gameplay guide](Guides/GameplayGuide.en.md) and [build instructions](BUILD.md).
 
 Please use [GitHub Issues](https://github.com/z-whan/RimRacing/issues) for bug reports and suggestions. For bugs, include your game and mod versions, active DLC, relevant mods and reproduction steps where possible. Screenshots and logs are welcome; remove personal information first.
 
 Feedback about what is fun, what is confusing and what you would like to see next is equally valuable.
-
-The next major update (planned v0.2) will focus on circuit planning and construction, including circuit file import/export, blueprint and facility placement assistance, and improved trackside artwork. Its scope may change with development and playtest feedback.
 
 ### Q&A (English)
 
@@ -252,7 +248,7 @@ A: No. RimRacing has its own vehicle dynamics and racing simulation. Power, aero
 <details>
 <summary><strong>Q: Do I need to build a huge circuit before I can play?</strong></summary>
 
-A: No. You can send colonists to local racing events on the world map. If you want your own circuit, you can also use the included circuit blueprints. More comprehensive circuit planning tools are planned for future releases.
+A: No. You can send colonists to local racing events on the world map. To build your own circuit, start with a preset blueprint or design one in the circuit planner.
 
 </details>
 
@@ -308,14 +304,14 @@ A: Currently, only RimWorld 1.7 is supported. There are no plans to backport the
 <details>
 <summary><strong>Q: Can I add the mod to an existing save?</strong></summary>
 
-A: A fresh save is recommended for the Alpha. Compatibility with every existing save, third-party mod combination and future major release is not guaranteed.
+A: A fresh save is recommended. Compatibility with every existing save, third-party mod combination and future major release is not guaranteed.
 
 </details>
 
 <details>
-<summary><strong>Q: Why isn't it on the Steam Workshop yet?</strong></summary>
+<summary><strong>Q: Where can I subscribe?</strong></summary>
 
-A: The public Alpha is being distributed through GitHub first to gather player feedback. A Steam Workshop release is planned for consideration after v0.2 improves circuit construction, the relevant artwork and necessary compatibility fixes.
+A: Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854605817) and enable Harmony.
 
 </details>
 
@@ -346,6 +342,6 @@ Of course, if the strategy goes wrong, either one can turn into a Ferrari Master
 - **Wheel-gun audio:** [F1.BR.06.LaPistolitaaaaaaaa.wav](https://freesound.org/people/rfhache/sounds/60080/) by **rfhache**, edited for RimRacing under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Procedural engine audio:** CC0.
 
-完整素材署名与许可文件随发行包附带。 Full attribution and licence notices are included in the release package.
+完整署名及许可请见 [CREDITS.md](CREDITS.md)。 See [credits and asset licences](CREDITS.md).
 
 RimRacing is an independent fan-made mod for RimWorld and is not affiliated with Formula 1 or its governing bodies.

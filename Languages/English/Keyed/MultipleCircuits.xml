@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_NewCircuit>New circuit</RR_NewCircuit>
+  <RR_CircuitName>Circuit name</RR_CircuitName>
+  <RR_ViewClaimed>This area belongs to another circuit.</RR_ViewClaimed>
+  <RR_ViewAmbiguous>This spectator area is near several circuits. Draw an area beside one circuit.</RR_ViewAmbiguous>
+  <RR_MapRegistered>This map already has a registered FRA circuit.</RR_MapRegistered>
+  <RR_Unregister>Unregister</RR_Unregister>
+  <RR_HostLocked>Hosting rights or an unfinished official event reserve this circuit.</RR_HostLocked>
+  <RR_ActivityBusy>Another racing activity is already in progress on this map.</RR_ActivityBusy>
+  <RR_LayoutConflict>Placement overlaps or connects to another circuit or design.</RR_LayoutConflict>
+  <RR_Fault_CircuitConflict>Two circuits share a road or pit apron. Separate them and certify again.</RR_Fault_CircuitConflict>
+  <RR_Fault_DesignConflict>The same road intersects multiple designs. Separate the designs and certify again.</RR_Fault_DesignConflict>
+  <RR_Fault_SharedSafety>Two circuits claim the same runoff area. Separate the gravel beds.</RR_Fault_SharedSafety>
+</LanguageData>

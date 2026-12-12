@@ -1,0 +1,14 @@
+<LanguageData>
+  <RR_Cascade.label>F1 级联前翼</RR_Cascade.label>
+  <RR_Cascade.description>采用多层阶梯式翼面的高下压力前翼。它能大幅增强车头指向性与弯道抓地力，代价是更高的空气阻力，适合多弯、慢速的技术型赛道。</RR_Cascade.description>
+  <RR_Blade.label>F2 直刃前翼</RR_Blade.label>
+  <RR_Blade.description>造型扁平修长的低阻力前翼。它主动削减车头下压力以换取更低的风阻，能让赛车在长直道上榨出更高尾速，是高速赛道的理想选择。</RR_Blade.description>
+  <RR_Sweep.label>F3 后掠前翼</RR_Sweep.label>
+  <RR_Sweep.description>采用后掠角设计的均衡型前翼。它在直道阻力与弯道下压力之间取得了稳妥的折中，适合既有长直道又有中高速弯角的综合赛道。</RR_Sweep.description>
+  <RR_Highline.label>R1 高架尾翼</RR_Highline.label>
+  <RR_Highline.description>位置抬升的大迎角尾翼组件，通过牺牲一部分直道尾速来换取充沛的车尾下压力，让赛车在高速弯和重刹出弯时依然稳稳咬住地面。</RR_Highline.description>
+  <RR_Arc.label>R2 弧面尾翼</RR_Arc.label>
+  <RR_Arc.description>线条圆顺的低阻弧面尾翼，通过更平缓的气流引导大幅降低风阻，代价是车尾下压力随之减弱。适合追求极速的赛道，但车手出弯时得对油门更温柔些。</RR_Arc.description>
+  <RR_PowerUnitKit.label>动力单元升级套件</RR_PowerUnitKit.label>
+  <RR_PowerUnitKit.description>高度集成的混合动力总成升级件，凝聚了边缘世界工业制造的精细水准。每安装一套即可为赛车提升一级动力输出（最高三级），把更充沛的马力直接送向后轮。</RR_PowerUnitKit.description>
+</LanguageData>

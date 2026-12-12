@@ -1,0 +1,69 @@
+<LanguageData><RR_Register>Validate circuit</RR_Register><RR_Overlay>Track geometry</RR_Overlay><RR_Length>Lap length</RR_Length><RR_Width>Local width</RR_Width><RR_Grid>Grid spots</RR_Grid>  <RR_PresetEdge>The circuit extends beyond this map. Move its center inward.</RR_PresetEdge>
+  <RR_PresetExisting>This map already contains racing asphalt or a start gate. Use a fresh test map.</RR_PresetExisting>
+  <RR_PresetBlocked>Clear buildings and rock from the circuit footprint first.</RR_PresetBlocked>
+  <RR_IdealDriver>Reference driver (baseline)</RR_IdealDriver>
+  <RR_Weekend>Organize Formula Rim race</RR_Weekend>
+  <RR_WeekendDistance>Race laps</RR_WeekendDistance>
+  <RR_AbortWeekend>Abort weekend</RR_AbortWeekend>
+  <RR_CloseWeekend>Close results</RR_CloseWeekend>
+  <RR_Next_Preparation>Start qualifying</RR_Next_Preparation>
+  <RR_Next_QualifyingResults>Set starting grid</RR_Next_QualifyingResults>
+  <RR_Next_Grid>Start Grand Prix</RR_Next_Grid>
+  <RR_W_Preparation>Preparation</RR_W_Preparation>
+  <RR_W_Qualifying>Qualifying</RR_W_Qualifying>
+  <RR_W_QualifyingResults>Qualifying results</RR_W_QualifyingResults>
+  <RR_W_Grid>Starting grid</RR_W_Grid>
+  <RR_W_Race>Race</RR_W_Race>
+  <RR_W_Complete>Final classification</RR_W_Complete>
+  <RR_W_Aborted>Aborted</RR_W_Aborted>
+  <RR_ViewArea>Spectator area</RR_ViewArea>
+  <RR_Driver>Driver</RR_Driver>
+  <RR_Viewer>Invite to watch</RR_Viewer>
+  <RR_ConfirmRoster>Confirm entries</RR_ConfirmRoster>
+  <RR_CheckRoster>Review the roster and select a viewing area for spectators.</RR_CheckRoster>
+  <RR_AreaInvalid>Choose an allowed area with at least one safe standing cell.</RR_AreaInvalid>
+  <RR_Gathering>Drivers heading to the start gantry</RR_Gathering>
+  <RR_GatherFailed>Drivers could not assemble. Check access to the start gantry and try again.</RR_GatherFailed>
+<RR_Clearing>Clearing the circuit</RR_Clearing><RR_ClearFailed>Track still occupied. Clear the circuit and retry, or cancel the event.</RR_ClearFailed><RR_TrackIntrusion>{0} entered the circuit. Event aborted; track reopened.</RR_TrackIntrusion>
+<RR_Repaint>Switch livery</RR_Repaint><RR_Loan>Entry cars: temporary field</RR_Loan>
+<RR_TyreStart>Race tyre</RR_TyreStart><RR_Soft>Soft</RR_Soft><RR_Medium>Medium</RR_Medium><RR_Hard>Hard</RR_Hard>
+  <RR_ViewAreaCount>{0} · {1} cells</RR_ViewAreaCount>
+  <RR_ViewNone>No area selected</RR_ViewNone>
+  <RR_ViewClear>None</RR_ViewClear>
+  <RR_ViewManage>Manage areas…</RR_ViewManage>
+  <RR_ViewFar>{0} is more than {1} cells from the circuit. Spectators can still use it.</RR_ViewFar>
+  <RR_Capacity>★ recommended · capacity {0}</RR_Capacity>
+  <RR_DriverFull>Both driver seats are occupied.</RR_DriverFull>
+  <RR_ViewerFull>Up to nine spectators can receive an invitation. Other colonists can also choose to watch.</RR_ViewerFull>
+  <RR_UIOurEntries>Team entries · driver / car / starting tyre</RR_UIOurEntries>
+  <RR_UILoanCar>Loan car</RR_UILoanCar>
+  <RR_UIAreaLabel>Spectators use a map allowed area</RR_UIAreaLabel>
+  <RR_RosterCounts>Drivers {0}/2 · Spectators {1}/9</RR_RosterCounts>
+  <RR_RosterHidden>{0} unfit colonists hidden. Click a name for the driver card.</RR_RosterHidden>
+  <RR_GridSlots>Grid {0}/{1}</RR_GridSlots>
+  <RR_UITrackFree>Track free</RR_UITrackFree>
+  <RR_UICarsReady>Cars ready</RR_UICarsReady>
+  <RR_UIDriversFit>Crew fit</RR_UIDriversFit>
+  <RR_UINoViewers>No spectators</RR_UINoViewers>
+  <RR_UIAreaSet>Area set</RR_UIAreaSet>
+  <RR_UIAreaMissing>No usable area</RR_UIAreaMissing>
+  <RR_UIRaceControl>RACE CONTROL</RR_UIRaceControl>
+  <RR_UIStepPrep>Prep</RR_UIStepPrep>
+  <RR_UIStepQual>Qualifying</RR_UIStepQual>
+  <RR_UIStepQualResult>Q results</RR_UIStepQualResult>
+  <RR_UIStepGrid>Grid</RR_UIStepGrid>
+  <RR_UIStepRace>Race</RR_UIStepRace>
+  <RR_UIStepResult>Results</RR_UIStepResult>
+  <RR_MeetingInfo>{0} · {1} cars · {2} laps</RR_MeetingInfo>
+  <RR_UILive>Live</RR_UILive>
+  <RR_UIAbortShort>Abort</RR_UIAbortShort>
+  <RR_AbortPrompt>Abort this event? This cannot be undone.</RR_AbortPrompt>
+  <RR_UIStartingGrid>STARTING GRID</RR_UIStartingGrid>
+  <RR_UITurnOne>↑ To turn 1</RR_UITurnOne>
+  <RR_UIOurCars>OUR CARS</RR_UIOurCars>
+  <RR_UIGridHint>Use race control to confirm the grid</RR_UIGridHint>
+  <RR_StartPos>Grid P{0}</RR_StartPos>
+  <RR_UITyresStops>TYRES · STOPS</RR_UITyresStops>
+  <RR_ViewFarShort>Over {0} cells from track · selection allowed</RR_ViewFarShort>
+  <RR_LegacyView>Spectator stands</RR_LegacyView>
+</LanguageData>
