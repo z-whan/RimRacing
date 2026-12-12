@@ -337,7 +337,7 @@ Of course, if the strategy goes wrong, either one can turn into a Ferrari Master
 
 </details>
 
-Thanks to GPT6.2Astra, GPT6.2sol and Gemini 4 Neon for their contributions to this project.
+Thanks to GPT6.2 Astra, GPT6.2 sol, Claude opus5.5 and Gemini4 Neon for their contributions to this project.
 
 ---
 
