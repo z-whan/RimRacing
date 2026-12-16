@@ -47,7 +47,7 @@
   <RR_FleetNoBay>No garage at this location</RR_FleetNoBay>
   <RR_FleetAway>This race car is aboard an FRA shuttle.</RR_FleetAway>
   <RR_FleetShuttle>FRA shuttle</RR_FleetShuttle>
-  <RR_FleetReservedBay>Reserved bay · {0} #{1}</RR_FleetReservedBay>
+  <RR_FleetReservedBay>Reserved bay · {0}</RR_FleetReservedBay>
   <RR_FleetLocate>Click to locate and open the car profile</RR_FleetLocate>
   <RR_HistPerson>View person</RR_HistPerson>
 </LanguageData>

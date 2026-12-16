@@ -34,6 +34,8 @@ internal sealed partial class FraWindow {
         if(office.Entries.Invitations.TryGetValue(round.Id,out var invite))return invite.Reply.ToString();
         return Days(round)<0?"Elapsed":"Scheduled";
     }
+    internal static string RoundName(CalendarRound round)=>!round.Home && CircuitTemplates.Find(round.Track) is {MapSize:175} t
+        ?CircuitLibrary.TemplateLabel(t):round.Name;
     internal static string DayLabel(int day)=>"RR_FraDayAt".Translate(day);
     // FRA day N of a year is vanilla day N-1 of that year at longitude 0 (FraOffice.Day/Year); midday avoids the day boundary.
     internal static string VanillaDate(int year,int day)=>GenDate.DateFullStringAt((long)(year-GenDate.DefaultStartingYear)*GenDate.TicksPerYear+
@@ -63,10 +65,32 @@ internal sealed partial class FraWindow {
             selection=next>=0?next:rounds.Length-1;scroll.y=Math.Max(0,selection-2)*34;selectedYear=year;detailScroll=default;
         }
     }
+    // A read-only snapshot for the native info card. Never edit the faction
+    // definition, which is shared by every world in this game process.
+    sealed class ArchiveDef : Def {}
+    ArchiveDef archiveCard;
+    (int day,int year,bool beacon,bool unlocked) archiveKey;
+    Def Archive(){
+        var market=office.Market;
+        var key=(FraOffice.Day,FraOffice.Year,market.Beacon,market.Unlocked);
+        if(archiveCard!=null && key==archiveKey)return archiveCard;
+        string L(string name,params NamedArgument[] args)=>("RR9_"+name).Translate(args);
+        var text=new List<string>{L("Federation"),L("Founding"),L("Rules"),L("WorldTracks"),L("TrackOrigins")};
+        if(market.Beacon){
+            int age=DriverMarket.CalendarAge(FraOffice.Year,FraOffice.Day);
+            text.Add(L("Beacon"));text.Add(L("Signal",age));
+            text.Add(market.Unlocked?L("Found",age,DriverMarket.BiologicalAge(Find.TickManager.TicksGame/60000),DriverMarket.LegendFee):L("QuestGoal"));
+        }
+        archiveKey=key;
+        return archiveCard=new ArchiveDef{defName="RR_FraArchive",label=L("Archives"),description=string.Join("\n\n",text)};
+    }
     public override void DoWindowContents(Rect r){
         if(!RacingCareer.Local){Close(false);return;}
         RefreshTables();RaceUI.Fill(r,RaceUI.Panel);
-        RaceUI.WindowHeader(new(0,0,r.width,40),T(tab is 4 or 5?"WorldTitle":"Authority"),tab is not (4 or 5));
+        string title=T(tab is 4 or 5?"WorldTitle":"Authority");
+        float start=RaceUI.WindowHeader(new(0,0,r.width,40),title,tab is not (4 or 5));
+        var info=new Rect(start+CarStudio.Measure(title,GameFont.Medium)+8,8,24,24);
+        Widgets.InfoCardButton(info,Archive());
         var today=new Rect(r.width-222,0,184,40);string todayDate=VanillaDate(FraOffice.Year,FraOffice.Day);
         RaceUI.Tiny(today,HoverDate(today,FraOffice.Year+" · "+DayLabel(FraOffice.Day),todayDate,todayDate,GameFont.Tiny),RaceUI.Muted,TextAnchor.MiddleRight);
         string[] keys={"Calendar","WDC","WCC","Honours","Drivers","Teams","Circuits"};int[] pages={3,4,5,6,0,1,2};
@@ -109,7 +133,7 @@ internal sealed partial class FraWindow {
         if(next<0)TextCell(nextBox,"—",RaceUI.Ink,true);
         else{
             var n=rounds[next];string date=VanillaDate(year,n.Day);
-            TextCell(nextBox,HoverDate(nextBox,n.Name+" GP · "+DayLabel(n.Day)+" · "+When(n),n.Name+" GP · "+date+" · "+When(n),date,GameFont.Small),RaceUI.Ink,true);
+            TextCell(nextBox,HoverDate(nextBox,RoundName(n)+" GP · "+DayLabel(n.Day)+" · "+When(n),RoundName(n)+" GP · "+date+" · "+When(n),date,GameFont.Small),RaceUI.Ink,true);
         }
         RaceUI.Fill(new(right,r.y+7,4,32),ColonyTeam.Paint(0));
         TextCell(new(right+9,r.y+2,181,22),ColonyTeam.Name+" · "+ColonyTeam.Code,RaceUI.Ink);
@@ -118,7 +142,7 @@ internal sealed partial class FraWindow {
     }
     static readonly Dictionary<string,Texture2D> silhouettes=new();
     static Texture2D Silhouette(CircuitTemplate template){
-        if(template==null || !Array.Exists(CircuitTemplates.Calendar,t=>t.Id==template.Id))return null;
+        if(template==null || !template.Formula)return null;
         if(!silhouettes.TryGetValue(template.Id,out var texture))
             silhouettes[template.Id]=texture=ContentFinder<Texture2D>.Get("RimRacing/Calendar/"+template.Id,false);
         return texture;
@@ -151,9 +175,9 @@ internal sealed partial class FraWindow {
             if(q.Home){
                 float tagW;var tagFont=Text.Font;
                 try{Text.Font=GameFont.Tiny;tagW=Mathf.Min(parts[col]*.45f,Text.CalcSize(T("HomeTag")).x+12);}finally{Text.Font=tagFont;}
-                RaceUI.FitLabel(new(x+3,top,parts[col]-tagW-5,34),q.Name+" GP",RaceUI.Ink,GameFont.Small,i==next);
+                RaceUI.FitLabel(new(x+3,top,parts[col]-tagW-5,34),RoundName(q)+" GP",RaceUI.Ink,GameFont.Small,i==next);
                 RaceUI.Tag(new(x+parts[col]-tagW,top+7,tagW,19),T("HomeTag"),RaceUI.Accent);x+=parts[col++];
-            }else Cell(q.Name+" GP",RaceUI.Ink,i==next);
+            }else Cell(RoundName(q)+" GP",RaceUI.Ink,i==next);
             Cell(Track(q),RaceUI.Muted);Number(q.Laps.ToString());
             string state=State(q);var winner=state=="Complete"?history.FirstOrDefault(a=>a.EventId==q.Id && a.Rank==1):null;
             if(winner!=null)RaceUI.Fill(new(x,top+8,3,17),TeamRegistry.Tint(winner.TeamColor??0x687177));
@@ -178,7 +202,7 @@ internal sealed partial class FraWindow {
         RaceUI.Tiny(dayRow,HoverDate(dayRow,round.Id+" · "+DayLabel(round.Day)+" · "+When(round),round.Id+" · "+roundDate+" · "+When(round),roundDate,GameFont.Tiny),RaceUI.Muted);
         var art=Row(56);
         if(silhouette!=null)GUI.DrawTexture(new Rect(art.x,art.y,128,56),silhouette,ScaleMode.ScaleToFit);
-        RaceUI.FitLabel(Row(34),round.Name+" GP",RaceUI.Ink,GameFont.Medium,true);
+        RaceUI.FitLabel(Row(34),RoundName(round)+" GP",RaceUI.Ink,GameFont.Medium,true);
         RaceUI.Tag(Row(20),T(state),StateColor(state));RaceUI.Tiny(Row(21),Track(round)+" · "+round.Laps+" "+T("Laps"),RaceUI.Muted);
         if(template!=null){
             RaceUI.Tiny(Row(21),("RR_Style_"+template.Id.Replace('-','_')).Translate()+" · "+template.PreviewMetres+" m",RaceUI.Muted);
@@ -217,7 +241,7 @@ internal sealed partial class FraWindow {
                 foreach(var s in inv.Seats??Array.Empty<EntrySeat>()){
                     if(s==null){RaceUI.Tiny(Row(23),T("Vacant"),RaceUI.Disabled);continue;}
                     var p=FraOffice.Candidates().FirstOrDefault(a=>a.thingIDNumber==s.Pawn);var car=FraOffice.Assets().FirstOrDefault(a=>a.thingIDNumber==s.Car);
-                    var row=Row(26);string ready=office.Readiness(p,car);
+                    var row=Row(26);string ready=office.Readiness(p,car,s.Pawn);
                     TextCell(new(left,row.y,dw-80,26),s.Name+" · #"+s.Car,RaceUI.Ink);RaceUI.Tag(new(row.xMax-77,row.y+3,77,20),T(ready),StateColor(ready));
                 }
             }

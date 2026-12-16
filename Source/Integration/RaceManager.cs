@@ -5,7 +5,7 @@ using Verse;
 
 namespace RimRacing.Integration;
 
-public sealed partial class RaceManager : MapComponent
+public sealed partial class RaceManager : MapComponent,IWeekendObserver
 {
     private bool active;
     private long elapsed;
@@ -79,9 +79,8 @@ public sealed partial class RaceManager : MapComponent
         }
         else if(Weekend.Active){
             var before=Weekend.RedLights;var signalTick=Weekend.Data.SignalElapsed;
-            SampleVehiclePositions();
-            StepWeekend(Weekend);
-            CreditVehicleMotion();
+            Weekend.SetRain(map.weatherManager.RainRate);
+            Weekend.AdvanceTick(this);
             if(signalTick!=Weekend.Data.SignalElapsed && (before!=Weekend.RedLights || Weekend.Holding && Weekend.Data.FirstLightAt==0 && Weekend.Data.SignalElapsed==1))
                 packGate.PlaySignal(Weekend.RedLights==0);
             if(!Weekend.Active){
@@ -90,13 +89,20 @@ public sealed partial class RaceManager : MapComponent
                 if(Weekend.Data.Phase==WeekendPhase.QualifyingResults)BeginStandby();else ReleaseAll();
             }
             if(!Weekend.Active)Messages.Message(("RR_W_"+Weekend.Data.Phase).Translate(),packGate,RimWorld.MessageTypeDefOf.TaskCompletion,false);
+            return;
         }
         SampleTelemetry();
     }
 
-    internal void StepWeekend(RaceWeekend weekend){
-        int before=weekend.Run.Ticks;
-        weekend.Step();
+    void IWeekendObserver.BeforeStep(RaceWeekend weekend){
+        if(map.Parent is AwayVenue venue)venue.SampleVehiclePositions(weekend);
+        else SampleVehiclePositions();
+        CapturePose(weekend);
+    }
+    void IWeekendObserver.AfterStep(RaceWeekend weekend,int before){
+        if(map.Parent is AwayVenue venue)venue.CreditVehicleMotion(weekend);
+        else CreditVehicleMotion();
+        SampleTelemetry();
         if(weekend.Run.Ticks==before || before!=weekend.Run.LastServiceTick)return;
         foreach(var c in weekend.Run.Cars){
             if(c.Visit is not {Service:>0} v || v.ServiceStart+v.Service!=before)continue;

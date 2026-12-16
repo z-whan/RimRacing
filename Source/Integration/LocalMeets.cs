@@ -12,6 +12,7 @@ namespace RimRacing.Integration;
 // A local Club or Open meet on the world map. Nothing is simulated until a caravan arrives:
 // the venue map is generated then, and the meet starts six hours later. Cars never travel;
 // colony entries race the cars parked on their home bays.
+[StaticConstructorOnStartup]
 public sealed class LocalMeetSite : MapParent
 {
     internal MeetingType Tier;
@@ -238,7 +239,12 @@ public sealed class LocalCircuit : GameComponent
     internal LocalMeetSite Spawn(MeetingType tier,bool notify){
         var home=Find.AnyPlayerHomeMap;var rules=LocalRacing.Rules(tier);
         // Vanilla widens the search when nothing fits; keep meets within the travel range of their tier.
-        if(home==null || !TileFinder.TryFindNewSiteTile(out var tile,home.Tile,rules.MinTiles,rules.MaxTiles,false) || !InRange(home.Tile,tile,rules))return null;
+        if(home==null)return null;
+        PlanetTile tile=default;
+        for(int attempt=0;attempt<8;attempt++){
+            if(TileFinder.TryFindNewSiteTile(out tile,home.Tile,rules.MinTiles,rules.MaxTiles,false) && InRange(home.Tile,tile,rules))break;
+            if(attempt==7)return null;
+        }
         Schedule.Serial++;
         var plan=LocalRacing.Plan(tier,Find.World.info.Seed,Schedule.Serial);
         var site=(LocalMeetSite)WorldObjectMaker.MakeWorldObject(DefDatabase<WorldObjectDef>.GetNamed("RR_LocalMeet"));
@@ -251,10 +257,16 @@ public sealed class LocalCircuit : GameComponent
     }
 
     public override void ExposeData(){
-        int club=Schedule.NextClub,open=Schedule.NextOpen,serial=Schedule.Serial,prize=Schedule.OpenPrizeYear;
+        int club=Schedule.NextClub,open=Schedule.NextOpen,serial=Schedule.Serial,prize=Schedule.OpenPrizeYear,bonus=Schedule.ClubBonusYear,openBonus=Schedule.OpenBonusYear;
         Scribe_Values.Look(ref club,"rrNextClub",-1);Scribe_Values.Look(ref open,"rrNextOpen",-1);
         Scribe_Values.Look(ref serial,"rrLocalSerial");Scribe_Values.Look(ref prize,"rrHomeOpenPrizeYear",-1);
-        if(Scribe.mode==LoadSaveMode.LoadingVars){Schedule.NextClub=club;Schedule.NextOpen=open;Schedule.Serial=serial;Schedule.OpenPrizeYear=prize;}
+        Scribe_Values.Look(ref bonus,"rrClubBonusYear",-1);
+        // Older saves used the same annual claim for both types of Open reward.
+        Scribe_Values.Look(ref openBonus,"rrHomeOpenBonusYear",int.MinValue);
+        if(Scribe.mode==LoadSaveMode.LoadingVars){
+            Schedule.OpenBonusYear=openBonus==int.MinValue?prize:openBonus;
+            Schedule.ClubBonusYear=bonus;Schedule.NextClub=club;Schedule.NextOpen=open;Schedule.Serial=serial;Schedule.OpenPrizeYear=prize;
+        }
     }
 
     [DebugAction("RimRacing","生成俱乐部赛事 / Spawn local Club meet",allowedGameStates=AllowedGameStates.Playing)]

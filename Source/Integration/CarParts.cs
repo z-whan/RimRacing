@@ -21,14 +21,14 @@ public sealed partial class GarageCar : IThingHolder
     public ThingOwner GetDirectlyHeldThings()=>parts;
     public void GetChildHolders(List<IThingHolder> list)=>ThingOwnerUtility.AppendThingHoldersFromThings(list,parts);
     internal static string Slot(string op)=>Array.IndexOf(FrontParts,op)>=0?"front":Array.IndexOf(RearParts,op)>=0?"rear":op;
-    internal static ThingDef Material(string op)=>op==RepairJob?ServiceKit:ThingDef.Named(op);
+    internal static ThingDef Material(string op)=>op==RepairJob?ServiceKit:Conversion(op)>=0?ThingDefOf.ComponentIndustrial:ThingDef.Named(op);
     internal static string Operation(Job job)=>job?.def.defName switch {
-        InstallJob=>job.targetB.Thing?.def.defName,RepairJob=>RepairJob,_=>null
+        InstallJob=>job.targetB.Thing?.def.defName,RepairJob=>RepairJob,string op when Conversion(op)>=0=>op,_=>null
     };
     internal bool CanInstall(string op)=>Slot(op) switch {
-        "front"=>op!=FrontParts[Front-1],"rear"=>op!=RearParts[Rear-1],Unit=>PowerLevel<3,_=>false
+        "front"=>op!=FrontParts[Front-1],"rear"=>op!=RearParts[Rear-1],Unit=>PowerLevel<PowerLimit,_=>CanConvert(Conversion(op))
     };
-    internal CarSpec Configured(int level,int front,int rear,bool legacy)=>CarDevelopment.Compose(Chassis.Spec,level,front,rear,legacy,Setup,Condition);
+    internal CarSpec Configured(int level,int front,int rear,bool legacy)=>EngineerSpec(Chassis.Spec,level,front,rear,legacy);
     internal CarSpec Preview(string op)=>Configured(PowerLevel+(op==Unit?1:0),
         Slot(op)=="front"?Array.IndexOf(FrontParts,op)+1:Front,
         Slot(op)=="rear"?Array.IndexOf(RearParts,op)+1:Rear,Aero && op==Unit);
@@ -67,6 +67,12 @@ public sealed partial class GarageCar : IThingHolder
         }
     }
     internal bool SettlePart(string op,Thing item,Pawn pawn){
+        if(Conversion(op) is int index && index>=0){
+            if(!CanConvert(index) || item.stackCount<PartsNeeded(op))return false;
+            item.SplitOff(PartsNeeded(op)).Destroy();
+            if(index==0)spring++;else if(index==1)brakes++;else gearbox++;
+            return true;
+        }
         if(op==RepairJob || op==Unit){
             item.SplitOff(1).Destroy();
             if(op==Unit)PowerLevel++;

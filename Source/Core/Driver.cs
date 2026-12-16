@@ -64,11 +64,13 @@ public sealed class DriverState
         double ability=Math.Clamp(Profile.Consistency+Profile.ReactionAdjustment,0,1);
         return (int)Math.Round(5+5*(1-ability)+(5+12*(1-ability))*u+9*Math.Pow(u,8));
     }
-    internal void StepStyle(bool balanced=false,bool session=true,bool shortTerm=true){
+    internal void StepStyle(bool balanced=false,bool session=true,bool shortTerm=true,bool endurance=false){
         if(balanced){
             double scatter=.28+.72*(1-Profile.Consistency);
             if(Remaining==0){
-                if(session && SessionForm==0)SessionForm=(Draw()-.5)*.32;
+                // Over a full race one session draw must not overwhelm
+                // the repeated laps on which consistency is observable.
+                if(session && SessionForm==0)SessionForm=(Draw()-.5)*(endurance?.18:.32);
                 else if(!session && shortTerm && !MutedSessionSample){
                     // Keep the paired short-term noise stream aligned with the unmuted run.
                     Draw();MutedSessionSample=true;
@@ -80,7 +82,7 @@ public sealed class DriverState
             }
             Remaining--;
             Form+=(Target-Form)*.018;
-            Reserve+=(.065*(1-Profile.Consistency)-Reserve)*.026;
+            Reserve+=((endurance?.075:.065)*(1-Profile.Consistency)-Reserve)*.026;
             return;
         }
         double spread=1-Profile.Consistency;
@@ -98,18 +100,24 @@ public sealed class DriverState
     }
 
     internal (double Limit,double Feed,double Steering,double Throttle) Style(double limit,double feed,
-        double curvature,double steering,double speed,double contest=0){
+        double curvature,double steering,double speed,double contest=0,StintPace pace=StintPace.Normal,bool grandPrix=false){
         double corner=Math.Clamp((Math.Abs(curvature)-.0025)*20,0,1);
         double braking=Math.Clamp(-feed*.14,0,1);
         double load=Math.Max(corner,braking);
         double caution=1-Profile.Pace;
         double reserve=1-(.016+.067*caution+.22*Reserve+.42*Form)*load;
+        // Judge the braking point and recover steering on corner exit. A
+        // deliberate margin, never a change to the physical grip ceiling.
+        if(grandPrix)reserve-=(1-Profile.Racecraft)*(.021*braking+.008*corner);
         // A smaller operating envelope asks for earlier braking. Apply its
         // gradient as a pedal request, with variation in brake application.
         reserve+=contest*.035*braking;
+        if(pace!=StintPace.Normal)reserve+=(pace==StintPace.Push?.011:-.012)*load;
         double brake=feed*reserve*reserve*(1+.08*caution+Form);
         double turn=steering+(curvature*((.80+contest)*Form)+.07*caution*(curvature-steering))*corner;
         double power=1-Math.Max(0,.15*caution+Reserve+1.05*Form)*corner*Math.Min(1,speed*.25);
+        if(pace==StintPace.Conserve)power*=1-.038*corner;
+        if(pace==StintPace.Push)power=Math.Min(1,power+.03*corner);
         return (limit*reserve,brake,turn,power);
     }
 }

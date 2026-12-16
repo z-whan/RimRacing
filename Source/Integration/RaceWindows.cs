@@ -50,9 +50,9 @@ internal static class RaceWindows {
         else Find.WindowStack.Add(window);
     }
     internal static Pawn Driver(string key)=>key==null?null:Find.Maps.SelectMany(m=>m.mapPawns.FreeColonistsSpawned).FirstOrDefault(p=>ColonyDrivers.Key(p)==key);
-    internal static void Career(string key){
+    internal static void Career(string key,string label=null){
         if(Driver(key) is {} p)OpenDriver(p,DriverCard.Page.Career);
-        else Find.WindowStack.Add(new HistoryWindow(driver:key));
+        else Find.WindowStack.Add(new HistoryWindow(driver:key,displayName:label));
     }
     internal static bool Link(Rect box,string label){
         RaceUI.Label(box,label.Truncate(box.width),RaceUI.Accent);

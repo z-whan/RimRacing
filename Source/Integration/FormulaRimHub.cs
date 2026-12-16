@@ -61,6 +61,7 @@ internal sealed class FormulaRimHub : PitWallWindow {
     GarageCar[] cars;
     StartGate[] gates;
     Pawn[] drivers;
+    MarketDriver[] contracted=Array.Empty<MarketDriver>();
     CalendarRound next;
     string entryState,roundState;
     int service,certified,pending,archiveCount=-1,rank;
@@ -110,18 +111,22 @@ internal sealed class FormulaRimHub : PitWallWindow {
         }
         entryState=!office.Book.Teams.Contains(ColonyTeam.Id)?R("HubUnregistered"):season?.Admission!=null?"RR_FraOurSeason".Translate(rank).ToString():
             FraWindow.T(office.Entries.Applications.ContainsKey(year+1)?"FiledEntry":"Unentered");
-        roundState=rounds.Length==0?office.PlanningLabel:next==null?R("HubSeasonOver"):next.Name+" GP · "+FraWindow.T(office.Entries.Invitations.TryGetValue(next.Id,out var invitation)?invitation.Reply.ToString():"Scheduled");
-        cars=GarageList.OwnedCars();service=cars.Count(c=>c.Condition<.7);
+        roundState=rounds.Length==0?office.PlanningLabel:next==null?R("HubSeasonOver"):FraWindow.RoundName(next)+" GP · "+FraWindow.T(office.Entries.Invitations.TryGetValue(next.Id,out var invitation)?invitation.Reply.ToString():"Scheduled");
+        cars=GarageList.OwnedCars();service=cars.Count(c=>c.Condition<=VehicleCare.ServiceThreshold);
         gates=Find.Maps.Where(m=>m.IsPlayerHome).SelectMany(m=>m.listerBuildings.allBuildingsColonist.OfType<StartGate>()).ToArray();
+        foreach(var gate in gates)gate.RestoreRegistration();
         certified=gates.Count(g=>g.CurrentRegistration);
         var candidates=FraOffice.Candidates();var seats=TeamRegistry.Current.Pilots;
         var regular=seats.Select(id=>candidates.FirstOrDefault(p=>p.thingIDNumber==id)).OfType<Pawn>().Distinct().ToArray();
-        drivers=regular.Concat(candidates.Where(p=>!regular.Contains(p) && office.Book.Licences.ContainsKey(ColonyDrivers.Key(p)))).ToArray();
+        const int maxDrivers=6;
+        contracted=office.Market.For(year).Select(c=>c.Driver).Take(maxDrivers).ToArray();
+        drivers=regular.Concat(candidates.Where(p=>!regular.Contains(p) && office.Book.Licences.ContainsKey(ColonyDrivers.Key(p))))
+            .Take(maxDrivers-contracted.Length).ToArray();
         alerts.Clear();pending=0;
         void Add(string label,string target,Color color,Action open){if(alerts.Count<4)alerts.Add((label,target,color,open));}
         foreach(var r in remaining){
             if(RacingCareer.Team && r.Day>day && office.Entries.Invitations.TryGetValue(r.Id,out var inv) && !inv.Closed && inv.Reply==RoundReply.Invited){
-                pending++;Add("RR_HubInvite".Translate(r.Name),FraWindow.T("ChampionshipEntry"),Warn,()=>Find.WindowStack.Add(new ChampionshipDesk(r.Id)));
+                pending++;Add("RR_HubInvite".Translate(FraWindow.RoundName(r)),FraWindow.T("ChampionshipEntry"),Warn,()=>Find.WindowStack.Add(new ChampionshipDesk(r.Id)));
             }
             if(r.Home && r.Day-day<=3 && season?.OnSite.ContainsKey(r.Id)!=true && office.HostStatus(r)!="Ready")
                 Add("RR_HubHost".Translate(r.Name),FraWindow.T("OpenHost"),Warn,()=>Find.WindowStack.Add(new HostDesk(year,r.Id)));
@@ -133,7 +138,7 @@ internal sealed class FormulaRimHub : PitWallWindow {
             string message=v.classified>=needFinishes && v.metres>=needMetres?p.LabelShortCap+" · "+(v.fit?R("ApplyLicence"):RaceUI.T("Unfit")):"RR_HubLicence".Translate(p.LabelShortCap,need).ToString();
             Add(message,RaceUI.T("DriverCard"),Warn,()=>RaceWindows.OpenDriver(p));
         }
-        foreach(var c in cars.Where(c=>c.Condition<.7))
+        foreach(var c in cars.Where(c=>c.Condition<=VehicleCare.ServiceThreshold))
             Add("RR_HubCar".Translate(c.LabelCap,c.Condition.ToString("P0")),R("HubGarage"),Bad,()=>GarageList.Locate(c));
     }
     internal static void OpenHistory()=>Find.WindowStack.Add(new HistoryWindow());
@@ -149,7 +154,7 @@ internal sealed class FormulaRimHub : PitWallWindow {
         Label(new(x,0,165,25),"Formula Rim",Ink,TextAnchor.MiddleLeft,GameFont.Medium);
         Tiny(new(x,23,180,16),R("HubSub"),Muted);
         Tiny(new(r.width-133,0,125,40),FraOffice.Year+" · "+FraWindow.DayLabel(FraOffice.Day),Muted,TextAnchor.MiddleRight);
-        float height=40+24+Math.Max(1,alerts.Count)*30+24+3*56+24+drivers.Length*30+6;
+        float height=40+24+Math.Max(1,alerts.Count)*30+24+4*56+24+(drivers.Length+contracted.Length)*30+6;
         var body=new Rect(0,40,r.width,r.height-66);
         // V1.1: the hub hugs its content and stays anchored above the main button bar.
         FitHub(40+height+26);
@@ -162,7 +167,7 @@ internal sealed class FormulaRimHub : PitWallWindow {
                 FitLabel(new(58,b.y,w-206,20),value,Ink,GameFont.Small,true);
                 FitLabel(new(w-144,b.y,138,20),right,ink,GameFont.Tiny,false,TextAnchor.MiddleRight);
             }
-            Summary("HubNext",next==null?R("HubSeasonOver"):next.Name+" GP · "+FraWindow.DayLabel(next.Day),next==null?"":"RR_HubInDays".Translate(next.Day-FraOffice.Day).ToString(),Accent);
+            Summary("HubNext",next==null?R("HubSeasonOver"):FraWindow.RoundName(next)+" GP · "+FraWindow.DayLabel(next.Day),next==null?"":"RR_HubInDays".Translate(next.Day-FraOffice.Day).ToString(),Accent);
             Summary("HubTeam",ColonyTeam.Name+" · "+ColonyTeam.Code,entryState,rank>0?Accent:Warn);
             SectionBar(Row(24),R("HubAttention"));
             if(alerts.Count==0)Tiny(Row(30).ContractedBy(4),R("HubNothing"),Muted);
@@ -178,7 +183,7 @@ internal sealed class FormulaRimHub : PitWallWindow {
                 float half=w/2;var b=new Rect(cell%2*half+2,y+2,half-4,52);
                 Fill(b,open==null?Panel:Mouse.IsOver(b)?Hover:Control);
                 var image=new Rect(b.x+4,b.y+10,32,32);Fill(image,Panel);Border(image,Rule);
-                var texture=icon switch{"FRA"=>RaceUI.FRA,"Team"=>Icon("Team"),"Monza"=>Icon("Monza"),_=>null};
+                var texture=icon switch{"FRA"=>RaceUI.FRA,"Team"=>Icon("Team"),"Monza"=>Icon("Monza"),"G"=>Icon("BayUpgrade"),"H"=>Icon("History"),"E"=>Icon("Grid"),_=>null};
                 if(texture!=null)GUI.DrawTexture(image.ContractedBy(2),texture,ScaleMode.ScaleToFit);
                 else Label(image,icon,Accent,TextAnchor.MiddleCenter);
                 float tx=image.xMax+5;
@@ -201,7 +206,16 @@ internal sealed class FormulaRimHub : PitWallWindow {
             Tile("H",R("History"),"RR_HubHistorySub".Translate(archiveCount,lastDay?.ToString()??"—"),OpenHistory);
             if(RacingCareer.Team)Tile("E",FraWindow.T("ChampionshipEntry"),roundState,()=>Find.WindowStack.Add(new ChampionshipDesk(next?.Id)),pending);
             else Tile("E",FraWindow.T("ChampionshipEntry"),RacingCareer.Locked(CareerStage.Team),null);
+            Tile("R", "RR9_Research".Translate(),"RR9_HubTech".Translate(office.Research.Done),()=>Find.WindowStack.Add(new MotorsportWindow()));
+            Tile("M", "RR9_Market".Translate(),"RR9_HubMarket".Translate(contracted.Length),()=>Find.WindowStack.Add(new MotorsportWindow(1)));
             SectionBar(Row(24),R("HubDrivers"));
+            foreach(var driver in contracted){
+                var b=Row(30);Widgets.DrawHighlightIfMouseover(b);Fill(new(3,b.y+3,3,24),Accent);
+                int slot=Array.IndexOf(TeamRegistry.Current.Pilots,driver.Token);
+                FitLabel(new(9,b.y,w-123,30),FraOffice.DriverName(driver)+" · FR "+FraOffice.Year,Ink);
+                FitLabel(new(w-112,b.y,106,30),(slot<0?R("HubReserve"):"RR_RegularSeat".Translate(slot+1).ToString())+" ›",Muted,GameFont.Tiny,false,TextAnchor.MiddleRight);
+                if(Widgets.ButtonInvisible(b))Go(()=>RaceWindows.Career(driver.Key,FraOffice.DriverName(driver)));
+            }
             foreach(var p in drivers){
                 var b=Row(30);Widgets.DrawHighlightIfMouseover(b);Fill(new(3,b.y+3,3,24),Accent);
                 FitLabel(new(9,b.y,84,30),p.LabelShortCap,Ink);

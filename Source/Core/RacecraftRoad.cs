@@ -52,19 +52,32 @@ internal sealed class RacecraftRoad
                 room[i]=0;
                 if(side==0)continue;
                 V normal=p.F.Left*side;
-                double reach=Math.Min(2.3,course.Track.Surface.RayWidth(p.P,normal)-course.Track.BodyWidth/2-.20);
+                bool modern=spec.Version>=SimulationVersion.Endurance;
+                double margin=modern?.40:.20;
+                double reach=Math.Min(modern?1.86:2.3,
+                    course.Track.Surface.RayWidth(p.P,normal)-course.Track.BodyWidth/2-margin);
                 var before=line[(i+count-1)%count];var after=line[(i+1)%count];
                 double yaw=Math.Atan2(before.F.Cross(after.F),before.F.Dot(after.F));
-                if(side*yaw>0)reach=Math.Min(reach,.65*(after.P-before.P).Norm/(side*yaw));
+                if(side*yaw>0)reach=Math.Min(reach,(modern?.40:.65)*(after.P-before.P).Norm/(side*yaw));
                 for(double d=.12;d<=reach;d+=.12){
-                    if(!course.Track.Fits(p.P+normal*d,p.F,.20))break;
+                    if(!course.Track.Fits(p.P+normal*d,p.F,margin))break;
                     room[i]=d;
+                }
+                if(modern){
+                    double lo=room[i],hi=Math.Min(reach,lo+.12);
+                    for(int q=0;q<3 && hi>lo;q++){
+                        double d=q==0 && hi==reach?hi:.5*(lo+hi);
+                        if(course.Track.Fits(p.P+normal*d,p.F,margin))lo=d;
+                        else hi=d;
+                    }
+                    room[i]=lo;
                 }
             }
             // Bound lateral slope on both approaches to a pinch, including the lap seam.
             for(int j=0;j<2*count;j++){int i=j%count;room[i]=Math.Min(room[i],room[(i+count-1)%count]+.14*step);}
             for(int j=2*count-1;j>=0;j--){int i=j%count;room[i]=Math.Min(room[i],room[(i+1)%count]+.14*step);}
-            for(int i=0;i<count;i++){
+            if(side!=0 && spec.Version>=SimulationVersion.Endurance)points=SmoothRail(line,room,points,side);
+            else for(int i=0;i<count;i++){
                 double offset=(room[(i+count-1)%count]+4*room[i]+room[(i+1)%count])/6;
                 points[i]=line[i].P+line[i].F.Left*(side*offset);
             }
@@ -76,10 +89,14 @@ internal sealed class RacecraftRoad
                 double k=Math.Atan2(a.Cross(b),a.Dot(b))/Math.Max(.01,metres);
                 var pose=side==0?line[i]:new BodyPose(points[i],(a+b).Unit);
                 frames[i]=new(pose,metres/step,k,0,0);
-                caps[i]=side==0?.88*reference.BrakingSpeed(i*step):.84*spec.LateralSpeed(Math.Abs(k),1);
+                // The world spline already uses a 72% backward braking budget.
+                // Keep a distinct tracking reserve on offset rails and transitions.
+                double main=spec.Version>=SimulationVersion.Endurance?.97:.88;
+                caps[i]=side==0?main*reference.BrakingSpeed(i*step):
+                    (spec.Version>=SimulationVersion.Endurance?.91:.84)*spec.LateralSpeed(Math.Abs(k),1);
             }
             if(side!=0){
-                double brake=.50*Math.Min(spec.BrakeForce/spec.Mass,spec.Grip(0,1));
+                double brake=(spec.Version>=SimulationVersion.Endurance?.56:.50)*Math.Min(spec.BrakeForce/spec.Mass,spec.Grip(0,1));
                 for(int j=2*count-1;j>=0;j--){
                     int i=j%count,next=(i+1)%count;
                     caps[i]=Math.Min(caps[i],Math.Sqrt(caps[next]*caps[next]+2*brake*(points[i]-points[next]).Norm));
@@ -93,6 +110,41 @@ internal sealed class RacecraftRoad
                 frames[i]=frames[i] with {Limit=v,Feed=feed};
             }
         }
+    }
+
+    // A .12 m step in room on a .65 m mesh can otherwise look like an apex.
+    // Smooth the entire periodic offset. Reserve the overshoot of the filter
+    // on neighbouring samples too, so tight sections remain inside the corridor.
+    V[] SmoothRail(BodyPose[] line,double[] room,V[] points,int side){
+        const int radius=20;
+        double[] target=new double[count];
+        for(int i=0;i<count;i++){
+            double sum=0;
+            for(int j=-radius;j<=radius;j++)
+                sum+=(radius+1-Math.Abs(j))*room[(i+j+count)%count];
+            target[i]=sum/((radius+1)*(radius+1));
+        }
+        for(int i=0;i<count;i++){
+            double trim=0;
+            for(int j=-radius;j<=radius;j++){
+                int k=(i+j+count)%count;
+                trim=Math.Max(trim,target[k]-room[k]-.00055*j*j);
+            }
+            double offset=Math.Max(0,target[i]-trim);
+            points[i]=line[i].P+line[i].F.Left*(side*offset);
+        }
+        // The normal itself rotates quickly at the apex. Smooth small
+        // high-frequency deviations in world space while preserving curves.
+        var buffer=new V[count];
+        for(int pass=0;pass<4;pass++){
+            for(int i=0;i<count;i++){
+                var near=points[(i+count-1)%count]+points[(i+1)%count];
+                var far=points[(i+count-2)%count]+points[(i+2)%count];
+                buffer[i]=(points[i]*17+near*12-far*3)*(1d/35);
+            }
+            (points,buffer)=(buffer,points);
+        }
+        return points;
     }
 
     internal RoadFrame Sample(double station,int side){

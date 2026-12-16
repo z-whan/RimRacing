@@ -18,4 +18,11 @@
     <hideInvolvedFactionsInfo>true</hideInvolvedFactionsInfo>
     <root Class="QuestNode_Sequence"><nodes/></root>
   </QuestScriptDef>
+  <QuestScriptDef>
+    <defName>RR_GhostLap</defName>
+    <isRootSpecial>true</isRootSpecial><randomlySelectable>false</randomlySelectable>
+    <rootSelectionWeight>0</rootSelectionWeight><autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter><hideInvolvedFactionsInfo>true</hideInvolvedFactionsInfo>
+    <root Class="QuestNode_Sequence"><nodes/></root>
+  </QuestScriptDef>
 </Defs>

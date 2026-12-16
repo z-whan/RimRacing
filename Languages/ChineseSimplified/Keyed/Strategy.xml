@@ -2,4 +2,52 @@
   <RR_AutoStrategy>自动策略</RR_AutoStrategy>
   <RR_ManualStrategy>手动策略</RR_ManualStrategy>
   <RR_ModeStops>模式 / 停站</RR_ModeStops>
+  <RR_GuideTitle>轮胎选择与进站策略</RR_GuideTitle>
+  <RR_GuideLink>轮胎策略</RR_GuideLink>
+  <RR_GuideSelection>本站轮胎</RR_GuideSelection>
+  <RR_GuideRange>硬  →  软</RR_GuideRange>
+  <RR_GuideRangeTip>本赛季各站均使用 C2（硬）、C3（中）、C4（软）三款干胎。C1 与 C5 只表示软硬标尺两端。</RR_GuideRangeTip>
+  <RR_GuideLayout>{0} 圈  ·  {1} 公里</RR_GuideLayout>
+  <RR_GuideModel>Apex  /  标准车手</RR_GuideModel>
+  <RR_GuideReference>赛前参考</RR_GuideReference>
+  <RR_GuideSpectator>观赛</RR_GuideSpectator>
+  <RR_GuideLive>实时</RR_GuideLive>
+  <RR_GuidePreparing>正在计算本站策略…</RR_GuidePreparing>
+  <RR_GuideUnavailable>当前赛道暂时无法生成预测。</RR_GuideUnavailable>
+  <RR_GuidePitLoss>进站损失</RR_GuidePitLoss>
+  <RR_GuideClosed>无法进站</RR_GuideClosed>
+  <RR_GuidePitTip>相对正常行驶的预计损失。模型计入维修区路径、限速、换胎与绕过主赛道节省的时间。临近入口时还会检查交通和车位。</RR_GuidePitTip>
+  <RR_GuidePlan>正赛策略</RR_GuidePlan>
+  <RR_GuideAfter>本次换上{0}后</RR_GuideAfter>
+  <RR_GuideWindow>PIT 为进站圈数区间</RR_GuideWindow>
+  <RR_GuideElapsed>已完成圈数</RR_GuideElapsed>
+  <RR_GuideNow>当前</RR_GuideNow>
+  <RR_GuideStart>发车</RR_GuideStart>
+  <RR_GuideFastest>预计最快</RR_GuideFastest>
+  <RR_GuideStops>{0} 停</RR_GuideStops>
+  <RR_GuideStop>1 停</RR_GuideStop>
+  <RR_GuideNonstop>零停</RR_GuideNonstop>
+  <RR_GuideLaps>{0} 圈</RR_GuideLaps>
+  <RR_GuideLap>1 圈</RR_GuideLap>
+  <RR_GuideGate>第 {0} 圈进站  ·  建议第 {1} 圈</RR_GuideGate>
+  <RR_GuideDelta>相对预计最快方案的用时差。按起步胎和停站次数，比较模型估算的最佳配方与节奏组合。</RR_GuideDelta>
+  <RR_GuideRule>窗口按每次只调整一停估算，实际用时受交通与胎耗影响。</RR_GuideRule>
+  <RR_GuideSingle>当前仅有一种方案的预计用时有竞争力。</RR_GuideSingle>
+  <RR_GuideWindowTip>每个区间单独移动一次停站，预计损失不超过单圈用时的 2.5%。色条按实际距离比例绘制，含不完整圈。刻度表示已完成圈数。模型假设每段节奏恒定，车队会随比赛变化修订方案。</RR_GuideWindowTip>
+  <RR_GuideSelect>起步胎</RR_GuideSelect>
+  <RR_GuideSelectTip>仅指定起步胎。排位赛使用全新软胎。自动模式会在排位结束后由车队重新选择。</RR_GuideSelectTip>
+  <RR_GuidePace>驾驶节奏</RR_GuidePace>
+  <RR_GuidePaceTip>节奏指令在换胎后继续生效，选择自动即可交还车队。节奏与进站控制相互独立。</RR_GuidePaceTip>
+  <RR_GuideAuto>自动</RR_GuideAuto>
+  <RR_GuidePush>推进</RR_GuidePush>
+  <RR_GuideNormal>正常</RR_GuideNormal>
+  <RR_GuideConserve>保胎</RR_GuideConserve>
+  <RR_GuideAutoPit>自动进站</RR_GuideAutoPit>
+  <RR_GuideManualPit>手动进站</RR_GuideManualPit>
+  <RR_GuideUsage>磨损 {0}%</RR_GuideUsage>
+  <RR_GuideTread>磨损超过 100% 后，抓地力继续下降并逐渐接近下限。</RR_GuideTread>
+  <RR_GuideUnavailableDriver>该车手已无后续比赛段。</RR_GuideUnavailableDriver>
+  <RR_GuideReadOnly>仅供查看</RR_GuideReadOnly>
+  <RR_GuideNext>下一位车手</RR_GuideNext>
+  <RR_GuidePrevious>上一位车手</RR_GuidePrevious>
 </LanguageData>

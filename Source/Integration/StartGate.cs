@@ -276,6 +276,17 @@ public sealed partial class StartGate : TimingBuilding
     internal string CourseKey {get;private set;}
     string handBuiltName;
     TrackSketches.DesignSlot designSlot;
+    internal string CourseLabel{
+        get{
+            if(Map?.Parent is LocalMeetSite local && CircuitTemplates.Find(local.Track) is {} club)return CircuitLibrary.TemplateLabel(club);
+            if(Map?.Parent is AwayVenue away && CircuitTemplates.Find(away.Track) is {} gp)return CircuitLibrary.TemplateLabel(gp);
+            var name=designSlot?.Name??handBuiltName;
+            if(string.IsNullOrWhiteSpace(name) && Spawned)name=Registration()?.Name;
+            if(!string.IsNullOrWhiteSpace(name) && name!=LabelCap.ToString())return name;
+            if(surveyedDesign!=null && CircuitTemplates.Find(surveyedDesign.Id) is {} standard)return CircuitLibrary.TemplateLabel(standard);
+            return "RR_UnnamedCourse".Translate();
+        }
+    }
     internal string CircuitName{
         get{
             string name=designSlot?.Name??handBuiltName;

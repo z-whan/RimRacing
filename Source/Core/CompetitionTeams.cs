@@ -6,6 +6,7 @@ namespace RimRacing.Core;
 public sealed record RivalDriver(string Name,DriverProfile Talent);
 public sealed record RivalCar(string Id);
 public sealed record RivalTeam(string Id,string Name,string Code,int Color,FrozenCar Specification,RivalDriver[] Drivers,RivalCar[] Cars){
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public RaceDepartment Department {get;init;}
     // Null on teams saved before faction ownership existed; "fra" or a faction load ID afterwards.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string Owner {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string OwnerDef {get;init;}
@@ -27,7 +28,7 @@ public static class CompetitionTeams
             var pair=new RivalDriver[2];var cars=new RivalCar[2];
             for(int j=0;j<2;j++){
                 int index=i*2+j;
-                pair[j]=new(drivers[index],DriverTalent.Generate(100+index,worldSeed));
+                pair[j]=new(drivers[index],chassis[0].Version>=SimulationVersion.GrandPrix?DriverTalent.Professional(100+index,worldSeed):DriverTalent.Generate(100+index,worldSeed));
                 cars[j]=new("rr-chassis-"+(300+index));
             }
             teams[i]=new("rr-team-"+(10+i),names[i],codes[i],colors[i],spec,pair,cars);
@@ -40,6 +41,8 @@ public static class CompetitionTeams
     // talents are dealt by rank (two of the five best drivers start in midfield teams) and packages follow TeamPackage.Tiered.
     public static RivalTeam[] Tiered(CarSpec[] chassis,int worldSeed){
         var teams=Create(chassis,worldSeed);
+        for(int i=0;i<teams.Length;i++)teams[i]=teams[i] with {Tier=TierOf(i)};
+        var seat=EntryOffice.AcquisitionSeat(teams);
         var pool=teams.SelectMany(t=>t.Drivers).OrderByDescending(d=>Score(d.Talent)).ThenBy(d=>d.Talent.Id).ToList();
         var rng=new Random(unchecked(worldSeed*7919+17));
         var stars=pool.Take(5).OrderBy(_=>rng.Next()).Take(2).ToList();
@@ -51,11 +54,23 @@ public static class CompetitionTeams
         for(int i=0;i<teams.Length;i++){
             var source=i<=3?big:i>=9?bottom:mid;
             var pair=new[]{source[0],source[1]};source.RemoveRange(0,2);
-            var package=TeamPackage.Tiered(i);
+            var package=TeamPackage.Tiered(i,chassis[0].Version>=SimulationVersion.Endurance);
             var spec=FrozenCar.From(CarDevelopment.Compose(chassis[package.Model],package.Power,package.Aero,(WingSetup)package.Wing,1));
-            result[i]=teams[i] with {Drivers=pair,Specification=spec,Tier=TierOf(i)};
+            var dept=chassis[0].Version>=SimulationVersion.GrandPrix?RaceDepartment.Create(i,TierOf(i),worldSeed,0,teams[i].Id==seat?.Id):null;
+            if(dept!=null)spec=Package(chassis[package.Model],package,dept.Unit);
+            result[i]=teams[i] with {Drivers=pair,Specification=spec,Department=dept};
         }
         return result;
+    }
+    internal static FrozenCar Package(CarSpec chassis,TeamPackage package,int unit){
+        var setup=(WingSetup)package.Wing;
+        var car=CarDevelopment.Compose(chassis,true,package.Aero,setup,1);
+        double ratio=Engineering.Power(unit)/Engineering.Power(3);
+        return FrozenCar.From(car with {WheelPower=car.WheelPower*ratio,DriveForce=car.DriveForce*ratio});
+    }
+    internal static CarSpec RaceCar(RivalTeam t,SimulationVersion version,CircuitTraits traits){
+        var car=t.Specification.Thaw(version);
+        return version>=SimulationVersion.GrandPrix && t.Department!=null?t.Department.Prepare(car,traits):car;
     }
     public static RivalTeam[] Select(RivalTeam[] registry,int field,int seed){
         if(field<2 || field%2!=0 || field/2>registry.Length+1)throw new ArgumentOutOfRangeException(nameof(field));

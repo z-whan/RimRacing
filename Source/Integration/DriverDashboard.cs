@@ -12,6 +12,7 @@ internal sealed class DriverDashboard:PitWallWindow {
     readonly PitStrategy strategy;
     readonly RaceWeekend weekend;
     readonly PackRace initialRace;
+    readonly bool spectator;
     int selected,rank,rankTick=-100;
     bool following,fastest;
     TimedLap last,best;
@@ -20,14 +21,20 @@ internal sealed class DriverDashboard:PitWallWindow {
     internal static string T(string key)=>("RR_Dash"+key).Translate();
     internal DriverDashboard(RaceManager manager){
         this.manager=manager;weekend=manager.Weekend;initialRace=manager.Pack;strategy=new(manager,weekend);
+        spectator=weekend!=null && !weekend.Data.Seats.Any(strategy.OwnSeat);
         selected=Identity(Choices()[0]);draggable=true;doCloseX=false;forcePause=false;
         absorbInputAroundWindow=false;preventCameraMotion=false;layer=WindowLayer.GameUI;
     }
-    public override Vector2 InitialSize=>new(380,324);
-    protected override void SetInitialSizeAndPosition()=>windowRect=new Rect(UI.screenWidth-InitialSize.x-10,100,InitialSize.x,InitialSize.y);
+    public override Vector2 InitialSize=>new(380,350);
+    internal bool Displays(RaceManager m)=>manager==m && manager.Weekend==weekend && (weekend!=null || initialRace==m.Pack);
+    protected override void SetInitialSizeAndPosition(){
+        var area=RaceControlBar.ReportArea;
+        windowRect=new Rect(Math.Max(2,area.xMax-InitialSize.x-2),Math.Clamp(area.yMax-InitialSize.y,4,100),InitialSize.x,InitialSize.y);
+    }
     internal static int Identity(RaceEntry c)=>c.Driver?.Profile.Id??c.Id;
     RaceEntry[] Choices(){
         var all=manager.Pack.Cars;
+        if(spectator)return all;
         var home=all.Where(c=>weekend?.Data.Seats[c.Id].TeamId==ColonyTeam.Id).ToArray();
         return home.Length==0?all:home;
     }
@@ -35,7 +42,10 @@ internal sealed class DriverDashboard:PitWallWindow {
     internal void Next(){var choices=Choices();Select(choices[(Array.FindIndex(choices,c=>Identity(c)==selected)+1)%choices.Length]);}
     internal void Select(RaceEntry c){selected=Identity(c);rankTick=-100;if(following)Locate();}
     RaceEntry Subject=>manager.Pack?.Cars.FirstOrDefault(c=>Identity(c)==selected);
-    Vector3 WorldPosition(RaceEntry car)=>new(manager.RaceOrigin.x+(float)car.Pose.P.X,0,manager.RaceOrigin.z+(float)car.Pose.P.Z);
+    Vector3 WorldPosition(RaceEntry car){
+        var p=manager.RenderPose(car).P;
+        return new(manager.RaceOrigin.x+(float)p.X,0,manager.RaceOrigin.z+(float)p.Z);
+    }
     internal void Locate(){
         if(manager.map!=Find.CurrentMap || Subject is not {} car)return;
         cameraTarget=WorldPosition(car);
@@ -92,7 +102,8 @@ internal sealed class DriverDashboard:PitWallWindow {
             RaceUI.TyreRing(new(255,138,16,16),tyre.Compound);
             RaceUI.Tiny(new(275,133,52,25),("RR_"+tyre.Compound).Translate(),RaceUI.Ink);
             var ink=tyre.Remaining<.35?RaceUI.Warn:RaceUI.Rubber(tyre.Compound);
-            RaceUI.Label(new(326,133,44,25),tyre.Remaining.ToString("P0"),ink,TextAnchor.MiddleRight);
+            RaceUI.Tiny(new(319,133,51,25),TyreStrategyWindow.Life(tyre),ink,TextAnchor.MiddleRight);
+            TooltipHandler.TipRegion(new(255,133,115,34),TyreStrategyWindow.Condition(tyre,race));
             RaceUI.Meter(new(255,163,115,4),tyre.Remaining,ink);
         }
         double? delta=last?.Valid==true && best!=null?last.Seconds-best.Seconds:null;
@@ -117,9 +128,14 @@ internal sealed class DriverDashboard:PitWallWindow {
         string reason=eligible?null:weekend?.Data.Phase!=WeekendPhase.Race?"RR_PitRaceOnly".Translate().ToString():
             seat==null || !strategy.OwnSeat(seat)?"RR_PitNotEntrant".Translate().ToString():"RR_PitCarUnavailable".Translate().ToString();
         string pitLabel="RR_DashPitButton".Translate();
-        if(c.Pit!=PitPhase.Track)pitLabel+=" · "+T(c.Pit.ToString())+" → "+("RR_"+c.TargetTyre).Translate();
-        if(RaceUI.Button(new(10,286,360,28),pitLabel,!eligible?RaceUI.Style.Disabled:
+        if(eligible && c.Pit!=PitPhase.Track)pitLabel+=" · "+T(c.Pit.ToString())+" → "+("RR_"+c.TargetTyre).Translate();
+        bool guide=weekend?.StrategyAvailable==true && (spectator || strategy.OwnSeat(seat));
+        if(guide && TyreStrategyWindow.Link(new(10,286,111,28)))TyreStrategyWindow.Open(manager,seat);
+        if(RaceUI.Button(guide?new Rect(125,286,245,28):new Rect(10,286,360,28),pitLabel,!eligible?RaceUI.Style.Disabled:
             c.Pit!=PitPhase.Track || strategy.IsOpen(c)?RaceUI.Style.On:RaceUI.Style.Default,reason))strategy.StrategyMenu(c);
+        string age=tyre!=null && race.Version>=SimulationVersion.GrandPrix?"RR9_Age".Translate(Math.Max(0,c.Laps-tyre.FittedLap)).ToString():"";
+        RaceUI.TinyFit(new(10,317,360,24),string.Join(" · ",new[]{seat?.TeamName,age,"RR9_Stops".Translate(c.PitStops).ToString()}.Where(s=>!string.IsNullOrEmpty(s))),RaceUI.Muted);
+        TooltipHandler.TipRegion(new Rect(10,0,270,34),name+" · "+(seat?.TeamName??spec.Id));
         if(Widgets.CloseButtonFor(r))Close();
     }
 }

@@ -4,8 +4,6 @@
   <RR_StudioFront>Front wing</RR_StudioFront>
   <RR_StudioRear>Rear wing</RR_StudioRear>
   <RR_StudioTyre>Tire compound</RR_StudioTyre>
-  <RR_StudioHelmetOn>Driver · Helmet visible</RR_StudioHelmetOn>
-  <RR_StudioEmpty>Empty cockpit</RR_StudioEmpty>
   <RR_StudioInherit>Using team livery</RR_StudioInherit>
   <RR_StudioResetTeam>Use team livery</RR_StudioResetTeam>
   <RR_StudioView>Reset view</RR_StudioView>
@@ -18,7 +16,7 @@
   <RR_StudioAccent>Accent</RR_StudioAccent>
   <RR_StudioTrim>Trim</RR_StudioTrim>
   <RR_StudioHelmet>Helmet</RR_StudioHelmet>
-  <RR_StudioCarTitle>Car Livery Design</RR_StudioCarTitle>
+  <RR_StudioCarTitle>Car Studio</RR_StudioCarTitle>
   <RR_StudioTeamTitle>Team Livery Design</RR_StudioTeamTitle>
   <RR_StudioPattern_monochrome>Monochrome</RR_StudioPattern_monochrome>
   <RR_StudioPattern_racing_stripe>Racing Stripe</RR_StudioPattern_racing_stripe>
@@ -32,20 +30,17 @@
   <RR_StudioIndividual>Individual livery</RR_StudioIndividual>
   <RR_StudioConfiguration>Vehicle configuration</RR_StudioConfiguration>
   <RR_StudioRacePreview>Race preview</RR_StudioRacePreview>
-  <RR_StudioRacePreviewHelp>Preview only · Changes are temporary</RR_StudioRacePreviewHelp>
   <RR_StudioPreviewOnly>Preview only</RR_StudioPreviewOnly>
   <RR_StudioAeroInstalled>Aero upgrade installed</RR_StudioAeroInstalled>
   <RR_StudioAeroStandard>Aero upgrade not installed</RR_StudioAeroStandard>
   <RR_StudioAeroPerCar>Aero varies by car</RR_StudioAeroPerCar>
-  <RR_StudioSetup>Wing setup · {0}</RR_StudioSetup>
   <RR_StudioWingPreview>Preview alternate wings</RR_StudioWingPreview>
   <RR_StudioWingPreviewHelp>Turn off to restore the car’s fitted wing appearance.</RR_StudioWingPreviewHelp>
   <RR_StudioWingPreviewTag>Preview · Wings {0} · {1}</RR_StudioWingPreviewTag>
   <RR_StudioTeamLink>Manage team ›</RR_StudioTeamLink>
-  <RR_StudioCarLink>Open car profile for aero upgrades ›</RR_StudioCarLink>
-  <RR_StudioSeated>Driver seated</RR_StudioSeated>
-  <RR_StudioHelmetLink>Helmet color from driver profile ›</RR_StudioHelmetLink>
-  <RR_StudioHelmetDefault>No assigned driver · Default helmet color</RR_StudioHelmetDefault>
+  <RR_StudioCarLink>View car profile ›</RR_StudioCarLink>
+  <RR_StudioHelmetLink>Driver profile ›</RR_StudioHelmetLink>
+  <RR_StudioHelmetDefault>No assigned driver</RR_StudioHelmetDefault>
   <RR_StudioReadOnly>Read-only · Editing requires an available engineering workshop. Race preview is still available.</RR_StudioReadOnly>
   <RR_StudioUnsaved>Unsaved changes</RR_StudioUnsaved>
   <RR_StudioSavedWithPaint>Saved with livery</RR_StudioSavedWithPaint>
@@ -87,4 +82,5 @@
   <RR_StudioPresetModified>Edited · differs from preset {0}</RR_StudioPresetModified>
   <RR_StudioPresetSaved>Preset {0} overwritten</RR_StudioPresetSaved>
   <RR_StudioReadOnlyShort>Colors cannot be edited in read-only mode</RR_StudioReadOnlyShort>
+  <RR_StudioShowHelmet>Show helmet</RR_StudioShowHelmet>
 </LanguageData>

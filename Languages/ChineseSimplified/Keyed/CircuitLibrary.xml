@@ -8,7 +8,7 @@
   <RR_GradeRequirements>FRA 一级（Grade 1）认证要求：
 · 维修区通过认证，且至少有一个可用服务位
 · 20 个合法发车位
-· 单圈长度 280–480 m
+· 单圈长度 280–550 m
 · 维修区入口、出口连接处的主赛道路宽均不少于 5 m
 · 至少 95% 的赛道路宽不少于 5 m
 · 起跑直道长度不少于 100 m，宽度不少于 7 m
@@ -50,4 +50,22 @@
   <RR_Style_tern_coast>双直道</RR_Style_tern_coast>
   <RR_Style_orchard_park>综合收官</RR_Style_orchard_park>
   <RR_ReplaceEmptyTemplate>地图上保留了一份与预设完全相符的空设计，已无相关路面或施工订单。要用本次选择的模板替换它吗？</RR_ReplaceEmptyTemplate>
+  <RR_Template_catalan_valley>加泰山谷</RR_Template_catalan_valley>
+  <RR_Style_catalan_valley>长弯接主直道</RR_Style_catalan_valley>
+  <RR_Template_monza_nord>北蒙扎</RR_Template_monza_nord>
+  <RR_Style_monza_nord>尾流与减速弯</RR_Style_monza_nord>
+  <RR_Template_silver_heath>银原</RR_Template_silver_heath>
+  <RR_Style_silver_heath>高速连续弯</RR_Style_silver_heath>
+  <RR_Template_ardennes_heights>阿登高地</RR_Template_ardennes_heights>
+  <RR_Style_ardennes_heights>长圈重刹</RR_Style_ardennes_heights>
+  <RR_Template_st_lawrence>圣劳伦斯岛</RR_Template_st_lawrence>
+  <RR_Style_st_lawrence>发卡弯与长直道</RR_Style_st_lawrence>
+  <RR_Template_sakhir_ridge>萨基尔岭</RR_Template_sakhir_ridge>
+  <RR_Style_sakhir_ridge>低速弯牵引</RR_Style_sakhir_ridge>
+  <RR_Template_caspian_coast>里海之滨</RR_Template_caspian_coast>
+  <RR_Style_caspian_coast>海滨街道</RR_Style_caspian_coast>
+  <RR_Template_twin_lakes>双湖公园</RR_Template_twin_lakes>
+  <RR_Style_twin_lakes>内场组合弯</RR_Style_twin_lakes>
+  <RR_Template_styrian_ring>施蒂里亚环道</RR_Template_styrian_ring>
+  <RR_Style_styrian_ring>发卡弯与双左弯</RR_Style_styrian_ring>
 </LanguageData>

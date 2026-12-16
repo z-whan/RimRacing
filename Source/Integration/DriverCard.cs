@@ -23,6 +23,8 @@ internal sealed class DriverCard:ProfileWindow<Pawn> {
     internal enum Page {Overview,Career}
     internal Page Selected;
     readonly DriverRecord record=new();
+    CircuitLabels circuitLabels;
+    CircuitLabels Circuits=>circuitLabels??=new();
     Vector2 scroll,overviewScroll;
     Dictionary<string,GarageCar> vehicles;
     int vehiclesTick;
@@ -169,13 +171,16 @@ internal sealed class DriverCard:ProfileWindow<Pawn> {
             var gates=Subject.Map?.listerBuildings.allBuildingsColonist.OfType<StartGate>().Take(2).ToArray();
             var gate=Find.Selector.SingleSelectedThing as StartGate ?? (gates?.Length==1?gates[0]:null);
             var key=gate?.CourseKey;
-            var courses=string.Join("\n",xp.Courses.OrderByDescending(e=>e.Value).Select(e=>$"{e.Key}  {e.Value/1000d:F2} km"));
             RaceUI.Tiny(new(10,342,left-20,36),Subject.story.Childhood?.TitleCapFor(Subject.gender)+" / "+Subject.story.Adulthood?.TitleCapFor(Subject.gender),RaceUI.Ink);
             RaceUI.Tiny(new(10,376,left-20,24),"RR_BackgroundKm".Translate(bg.Practice/1000d,bg.Race/1000d),RaceUI.Muted);
             RaceUI.Tiny(new(10,400,left-20,24),"RR_LearnedKm".Translate(((xp.LearnedPractice??xp.PracticeMetres)/1000).ToString("F2"),((xp.LearnedRace??xp.RaceMetres)/1000).ToString("F2")),RaceUI.Muted);
             var familiarity=new Rect(10,424,left-20,26);
-            RaceUI.Tiny(familiarity,"RR_FamiliarKm".Translate(key??"—",(xp.Known(key,gate?.FraId)/1000d).ToString("F2")),RaceUI.Muted);
-            TooltipHandler.TipRegion(familiarity,courses);
+            var nameBox=familiarity;nameBox.width*=.52f;
+            RaceUI.TinyFit(nameBox,gate?.CourseLabel??"RR_NoCourse".Translate().ToString(),RaceUI.Muted);
+            RaceUI.Tiny(familiarity,"RR_FamiliarKm".Translate((xp.Known(key,gate?.FraId)/1000d).ToString("F2")),RaceUI.Muted,TextAnchor.MiddleRight);
+            if(xp.Courses.Count>0 && Mouse.IsOver(familiarity))
+                TooltipHandler.TipRegion(familiarity,string.Join("\n",xp.Courses.OrderByDescending(e=>e.Value)
+                    .Select(e=>$"{Circuits.Resolve(e.Key)}  {e.Value/1000d:F2} km")));
             var start=data.Talent(Subject);
             var baseCareer=new DriverExperience().Apply(start,null,bg.Practice,bg.Race);
             var career=ColonyDrivers.Permanent(Subject,null);
@@ -234,9 +239,9 @@ internal sealed class DriverCard:ProfileWindow<Pawn> {
                 RaceUI.Label(cell,bold?"<b>"+value+"</b>":value,ink,align);if(label!=null)TooltipHandler.TipRegion(cell,label);x+=width;
             }
             Cell(row.Day.HasValue?"RR_HistDay".Translate(row.Day.Value).ToString():"—",RaceUI.Muted);
-            string circuit=row.Circuit?.Split('@')[0];
+            string circuit=Circuits.Resolve(row.Circuit);
             Cell(HistoryWindow.TypeName(row.Meeting)+(string.IsNullOrEmpty(circuit)?"":" · "+circuit),row.Meeting==MeetingType.FraGrandPrix?RaceUI.Accent:RaceUI.Ink);
-            Cell(row.TeamCode??row.TeamId,RaceUI.Muted);Cell(row.VehicleId!=null && vehicles.TryGetValue(row.VehicleId,out var car) && car.Spawned?car.VehicleName:row.VehicleId,RaceUI.Muted);Cell(row.Grid>0?"P"+row.Grid:"—",RaceUI.Ink);
+            Cell(row.TeamCode??row.TeamId,RaceUI.Muted);Cell(row.VehicleId!=null && vehicles.TryGetValue(row.VehicleId,out var car) && car.Spawned?car.VehicleName:"—",RaceUI.Muted);Cell(row.Grid>0?"P"+row.Grid:"—",RaceUI.Ink);
             Cell(row.Rank.HasValue?"P"+row.Rank:"—",row.Rank==1?RaceUI.Yellow:row.Rank<=3?RaceUI.Ink:RaceUI.TeamInk,TextAnchor.MiddleRight,true);
             Cell(row.Best.HasValue?TimeSpan.FromSeconds(row.Best.Value).ToString(@"m\:ss\.fff"):"—",row.Best.HasValue && record.Best[row.EventId]==row.Best?RaceUI.Purple:RaceUI.Ink);
             Cell(("RR_Hist"+row.Status).Translate(),row.Status is EntryStatus.Finished or EntryStatus.Lapped?RaceUI.Muted:RaceUI.Bad);

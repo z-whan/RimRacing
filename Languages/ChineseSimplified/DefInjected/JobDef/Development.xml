@@ -4,4 +4,8 @@
   <RR_FitAero.reportString>正在升级 TargetA 的空气动力套件。</RR_FitAero.reportString>
   <RR_InstallComponent.reportString>正在为 TargetA 安装赛车部件。</RR_InstallComponent.reportString>
   <RR_ContactFra.reportString>正在联系 FRA。</RR_ContactFra.reportString>
+  <RR_FitSuspension.reportString>正在改装TargetA的悬架。</RR_FitSuspension.reportString>
+  <RR_FitBrakes.reportString>正在升级TargetA的制动系统。</RR_FitBrakes.reportString>
+  <RR_FitTransmission.reportString>正在改装TargetA的传动系统。</RR_FitTransmission.reportString>
+  <RR_RaceDevelopment.reportString>正在TargetA测试赛车设计。</RR_RaceDevelopment.reportString>
 </LanguageData>

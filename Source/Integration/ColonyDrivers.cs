@@ -49,7 +49,7 @@ public sealed class ColonyDrivers : GameComponent
     public ColonyDrivers(Game game){}
     internal DriverProfile Talent(Pawn pawn){
         if(ProfessionalId(pawn) is int pro){
-            if(!profiles.TryGetValue(pro,out var innate))profiles[pro]=innate=Pro(pro).Innate;
+            if(!profiles.TryGetValue(pro,out var innate))profiles[pro]=innate=Pro(pro).Fixed??Pro(pro).Innate;
             return innate;
         }
         int id=checked(1000+pawn.thingIDNumber);

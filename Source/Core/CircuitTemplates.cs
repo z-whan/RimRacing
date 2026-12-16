@@ -9,7 +9,8 @@ public sealed record CircuitTemplate(string Id,bool Formula,int PreviewMetres,in
     public string VersionedId=>Id+"@2";
     // V3.2: the official Grand Prix layout with the standard safety gravel (SafetyGravel). "@2" rounds keep the
     // single legacy trap, so frozen calendars, background results and saves replay unchanged.
-    public string SafetyId=>Id+"@3";
+    public int MapSize {get;init;}=155;
+    public string SafetyId=>Id+(MapSize==175?"@4":"@3");
     // Preview figures baked from the same certified controls; CircuitLibraryRuns checks them.
     public string PitStyle=>(PitEnd-PitStart) switch {0=>"None",<46=>"Compact",<60=>"Standard",_=>"Long"};
     public IEnumerable<Cell> ViewingStrip(){
@@ -63,7 +64,7 @@ public sealed record CircuitTemplate(string Id,bool Formula,int PreviewMetres,in
     public HashSet<Cell> SafetyTraps(Circuit track,HashSet<Cell> road,HashSet<Cell> pit){
         var blocked=new HashSet<Cell>(pit);blocked.UnionWith(ViewingStrip());
         if(PitEnd>PitStart)foreach(var bay in Facilities(road).Bays)blocked.UnionWith(bay.Cells());
-        return SafetyGravel.Recommend(track,road,c=>blocked.Contains(c) || Math.Max(Math.Abs(c.X),Math.Abs(c.Z))>73);
+        return SafetyGravel.Recommend(track,road,c=>blocked.Contains(c) || Math.Max(Math.Abs(c.X),Math.Abs(c.Z))>MapSize/2-4);
     }
     public TrafficCourse Build(out HashSet<Cell> road,out HashSet<Cell> pit,out Cell[] marks,bool modular=true,bool safety=false){
         if(!modular && Id=="training-oval" && PitEnd!=0)
@@ -83,7 +84,7 @@ public sealed record CircuitTemplate(string Id,bool Formula,int PreviewMetres,in
         return course;
     }
 }
-public static class CircuitTemplates{
+public static partial class CircuitTemplates{
     public static readonly CircuitTemplate[] Library={
         new("training-oval",false, 122, 14, 5, 8, 4, 1, -15, 14,
             [new(-23, -11), new(23, -11), new(23, 11), new(-23, 11)]),
@@ -98,7 +99,7 @@ public static class CircuitTemplates{
         new("apex-gp",true, 455, 20, 7, 6, 20, 29, -26, 37,
             [new(-64, 31), new(64, 31), new(52, 12), new(55, -8), new(26, -33), new(1, -29), new(-9, -12), new(-28, -10), new(-43, -21), new(-50, -4), new(-22, 1), new(1, -7), new(22, 1), new(23, 12), new(-49, 13)])
     };
-    public static readonly CircuitTemplate[] Calendar={
+    public static readonly CircuitTemplate[] LegacyCalendar={
         new("copper-valley",true, 423, 20, 7, 6, 20, 29, -34, 16,
             [new(-65, 29), new(63, 29), new(67, -9), new(51, -29), new(19, -29), new(25, -13), new(46, -6), new(21, 9), new(-4, -22), new(-38, 4), new(-28, -30), new(-59, -14)]),
         new("north-reach",true, 349, 20, 9, 5, 20, 29, -48, 22,
@@ -116,12 +117,15 @@ public static class CircuitTemplates{
         new("orchard-park",true, 464, 20, 7, 5, 20, 29, -25, 34,
             [new(-64, -35), new(63, -35), new(58, -20), new(62, -5), new(43, 7), new(-16, 39), new(-23, 23), new(12, -9), new(0, -17), new(-26, -12), new(-13, 2), new(-38, 12), new(-52, 33), new(-65, 16), new(-60, -8)])
     };
-    public static CircuitTemplate Find(string id)=>Calendar.Concat(Library).FirstOrDefault(t=>t.Id==id || t.VersionedId==id || t.SafetyId==id);
+    public static CircuitTemplate Find(string id)=>Official.Concat(LegacyCalendar).Concat(Library).FirstOrDefault(t=>t.Id==id || t.VersionedId==id || t.SafetyId==id);
     // The layout version new official seasons are planned on.
     public static string CurrentGrandPrix(CircuitTemplate t)=>t.SafetyId;
 }
 public static class FormulaStandard{
-    public static int Laps(double length)=>(int)Math.Ceiling(4000/length);
+    public const SimulationVersion Current=SimulationVersion.GrandPrix;
+    public static int Distance(SimulationVersion version)=>version>=SimulationVersion.GrandPrix?8600:version>=SimulationVersion.Endurance?8000:4000;
+    public static int Laps(double length,SimulationVersion version=Current)=>
+        (int)Math.Ceiling(Distance(version)/length);
     // Itemised form of GradeOne for planner previews and validation reports.
     // GradeOne itself stays the authority; tests require both to agree.
     public static List<PlanCheck> GradeOneReport(TrafficCourse course){
@@ -131,7 +135,7 @@ public static class FormulaStandard{
         bool pit=course.Pit!=null && !(course.Pit.Modular && course.Pit.Bays.Count==0);
         list.Add(new("Pit",pit?PlanStatus.Pass:PlanStatus.Fail,course.Pit?.Bays.Count??0,1));
         list.Add(new("Slots",course.Slots.Count==20?PlanStatus.Pass:PlanStatus.Fail,course.Slots.Count,20));
-        list.Add(new("Length",track.Length is <280 or >480?PlanStatus.Fail:PlanStatus.Pass,track.Length,track.Length<280?280:480));
+        list.Add(new("Length",track.Length is <280 or >550?PlanStatus.Fail:PlanStatus.Pass,track.Length,track.Length<280?280:550));
         if(course.Pit!=null){
             double w=Math.Min(track.Sample(course.Pit.Entry).Width,track.Sample(course.Pit.Exit).Width);
             list.Add(new("PitWidth",w<5?PlanStatus.Fail:PlanStatus.Pass,w,5));
@@ -155,7 +159,7 @@ public static class FormulaStandard{
         return list;
     }
     public static bool GradeOne(TrafficCourse course){
-        if(course?.Pit==null || course.Pit.Modular && course.Pit.Bays.Count==0 || course.Slots.Count!=20 || course.Track.Length is <280 or >480)return false;
+        if(course?.Pit==null || course.Pit.Modular && course.Pit.Bays.Count==0 || course.Slots.Count!=20 || course.Track.Length is <280 or >550)return false;
         var track=course.Track;var start=track.Sample(course.GridOrigin);
         bool WideStraight(int offset){
             var p=track.Sample(course.GridOrigin+offset);

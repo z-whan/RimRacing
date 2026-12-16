@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <RR_FraNoLicenceShort>无执照</RR_FraNoLicenceShort>
   <RR_FraNoBay>赛车需停在车位上</RR_FraNoBay>
   <RR_FraNoBayShort>未停入车位</RR_FraNoBayShort>
   <RR_FraAwayCar>在外参赛</RR_FraAwayCar>

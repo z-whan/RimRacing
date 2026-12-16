@@ -9,18 +9,24 @@ namespace RimRacing.Integration;
 
 public sealed class RacingCarDef : Def
 {
+    public sealed class EnduranceSpec {
+        public double driveForce,wheelPower,racingDrag,brakeForce,lateralGrip,downforce,maxYawRate;
+    }
+    public EnduranceSpec endurance,grandPrix;
     public string bodyPath="RimRacing/Sprint";
     public double mass, maximumSpeed, driveForce, brakeForce, lateralGrip, drag, downforce, maxYawRate;
-    public CarSpec Spec => ForVersion(SimulationVersion.RaceDynamics);
+    public CarSpec Spec => ForVersion(FormulaStandard.Current);
     public double wheelPower, racingDrag;
-    public CarSpec ForVersion(SimulationVersion version) => new CarSpec(defName, mass, maximumSpeed, driveForce, brakeForce, lateralGrip, version==SimulationVersion.Legacy || racingDrag==0 ? drag : racingDrag, downforce, maxYawRate){
+    public CarSpec ForVersion(SimulationVersion version) => version>=SimulationVersion.Endurance && (version>=SimulationVersion.GrandPrix?grandPrix??endurance:endurance) is {} e
+        ? new CarSpec(defName,mass,maximumSpeed,e.driveForce,e.brakeForce,e.lateralGrip,e.racingDrag,e.downforce,e.maxYawRate){Version=version,WheelPower=e.wheelPower}
+        : new CarSpec(defName, mass, maximumSpeed, driveForce, brakeForce, lateralGrip, version==SimulationVersion.Legacy || racingDrag==0 ? drag : racingDrag, downforce, maxYawRate){
         Version=version,WheelPower=wheelPower==0 || version==SimulationVersion.Legacy ? CarSpec.MigrationPower(driveForce,drag,maximumSpeed) : wheelPower
     };
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (var error in base.ConfigErrors()) yield return error;
         string problem = null;
-        try { Spec.Validate(1); }
+        try { ForVersion(SimulationVersion.RaceDynamics).Validate(1);ForVersion(SimulationVersion.Endurance).Validate(1);Spec.Validate(1); }
         catch (ArgumentException ex) { problem = ex.Message; }
         if (problem != null) yield return problem;
     }
@@ -33,6 +39,7 @@ public sealed partial class RaceManager
     private int savedEdge, savedSteps;
     private double savedEdgeTime;
     private long savedSignature;
+    private int trialSignatureVersion;
     private SimulationVersion trialVersion;
     private string trialDriver;
     private int trialWear=-1;
@@ -111,7 +118,7 @@ public sealed partial class RaceManager
                 track=RestoreCourse(trialGeometry)?.Track;
             if(track==null){if(Practising)Log.Warning("RimRacing: practice surface unavailable during restore");trialGate=null;model=null;Messages.Message("RR_TrialChanged".Translate(),RimWorld.MessageTypeDefOf.NeutralEvent,false);return;}
             var plan = tracking ? RacingLine.Plan(track,spec,lineMode,3) : new SpeedPlan(track,spec,3);
-            if (plan.Signature() == savedSignature)
+            if (trialSignatureVersion==2?plan.TrialSignature()==savedSignature:trialSignatureVersion==0 && plan.Signature()==savedSignature)
             {
                 if(tracking)
                 {
@@ -166,7 +173,8 @@ public sealed partial class RaceManager
             savedSteps = Trial.Steps;
             savedSplits = Trial.Splits.ToList();
             trialVersion=Trial.Plan.Car.Version;
-            savedSignature = Trial.Plan.Signature();
+            trialSignatureVersion=2;
+            savedSignature = Trial.Plan.TrialSignature();
         }
         string geometry=Scribe.mode==LoadSaveMode.Saving && Trial!=null && trialGeometry!=null?
             System.Text.Json.JsonSerializer.Serialize(trialGeometry):null;
@@ -191,6 +199,7 @@ public sealed partial class RaceManager
         Scribe_Values.Look(ref savedEdgeTime, "rrTrialEdgeTime");
         Scribe_Values.Look(ref savedSteps, "rrTrialSteps");
         Scribe_Values.Look(ref trialVersion,"rrTrialSimulation",SimulationVersion.Legacy);
+        Scribe_Values.Look(ref trialSignatureVersion,"rrTrialSignatureVersion");
         Scribe_Values.Look(ref savedSignature, "rrTrialSignature");
         Scribe_Collections.Look(ref trialGravel,"rrTrialGravel",LookMode.Value);
         Scribe_Collections.Look(ref savedSplits, "rrTrialSplits", LookMode.Value);

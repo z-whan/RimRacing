@@ -4,13 +4,16 @@ using System.Linq;
 
 namespace RimRacing.Core;
 
-public enum SimulationVersion { Legacy, NaturalPower, Corridor, Racecraft, RaceStart, DriverStyles, DriverBalance, DriverCareers, ModularPits, PitLane2, PitMerge, RaceDynamics }
+public enum SimulationVersion { Legacy, NaturalPower, Corridor, Racecraft, RaceStart, DriverStyles, DriverBalance, DriverCareers, ModularPits, PitLane2, PitMerge, RaceDynamics, Endurance, GrandPrix }
 
 // Distances in metres (one model metre per map cell), time in simulated seconds.
 public sealed record CarSpec(string Id, double Mass, double MaximumSpeed, double DriveForce,
     double BrakeForce, double LateralGrip, double Drag, double Downforce, double MaxYawRate)
 {
     public SimulationVersion Version {get;init;} = SimulationVersion.RaceDynamics;
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int Crew {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int StrategyBias {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int ScrubPercent {get;init;}
     // Nine-field chassis migrate once, when constructed. Setups never recalculate power from a speed.
     public double WheelPower {get;init;} = MigrationPower(DriveForce,Drag,MaximumSpeed);
     internal static double MigrationPower(double force,double drag,double speed) =>
@@ -24,7 +27,7 @@ public sealed record CarSpec(string Id, double Mass, double MaximumSpeed, double
     public void Validate(double surface)
     {
         double[] positive = { Mass, MaximumSpeed, WheelPower, DriveForce, BrakeForce, LateralGrip, MaxYawRate, surface };
-        if (Array.Exists(positive, v => !double.IsFinite(v) || v <= 0) ||
+        if (Crew is <0 or >5 || StrategyBias is <-1 or >1 || ScrubPercent is <-30 or >30 || Array.Exists(positive, v => !double.IsFinite(v) || v <= 0) ||
             !double.IsFinite(Drag + Downforce) || Drag < 0 || Downforce < 0)
             throw new ArgumentException("Invalid car specification or surface grip: " + Id);
     }
@@ -281,6 +284,24 @@ public sealed class SpeedPlan
         return found>=0?limitSources[found]:limitSources[acceleration[edge]>0?edge+1:edge];
     }
 
+    // For time trials, bind the chosen line and sector timing to the
+    // exact frozen car without signing the numerical integration results.
+    internal long TrialSignature(){
+        long h=1469598103934665603L;
+        void Mix(long x)=>h=unchecked((h^x)*1099511628211L);
+        void Metric(double value)=>Mix(checked((long)Math.Round(value*1e6)));
+        Mix(2);Mix((int)Car.Version);Mix(Laps);Mix(Finish);Metric(Surface);
+        foreach(char ch in Car.Id)Mix(ch);
+        foreach(var bits in FrozenCar.From(Car).Bits)Mix(bits);
+        Mix(Car.Crew);Mix(Car.StrategyBias);Mix(Car.ScrubPercent);
+        Metric(Track.BodyWidth);Metric(Track.BodyLength);
+        foreach(var p in Track.Controls){Metric(p.X);Metric(p.Z);}
+        foreach(var p in Track.TimingPlanes){
+            Metric(p.Point.X);Metric(p.Point.Z);Metric(p.Normal.X);Metric(p.Normal.Z);
+        }
+        foreach(var cell in Track.Surface.Cells.OrderBy(c=>c.X).ThenBy(c=>c.Z)){Mix(cell.X);Mix(cell.Z);}
+        return h;
+    }
     internal long Signature()
     {
         long hash = 1469598103934665603L;

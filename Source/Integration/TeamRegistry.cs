@@ -21,7 +21,19 @@ public sealed class TeamRegistry : GameComponent
     internal int[] Pilots={-1,-1},Vehicles={-1,-1};
     internal bool DefaultsSet;
     private RivalTeam[] rivals;
-    internal RivalTeam[] Rivals(CarSpec[] chassis)=>rivals??=FactionSeats.Initial(chassis);
+    internal RivalTeam[] Rivals(CarSpec[] chassis){
+        rivals??=FactionSeats.Initial(chassis);
+        var modern=chassis[0].Version;
+        if(rivals.All(t=>t.Specification.Generation==modern))return rivals;
+        return rivals.Select(t=>{
+            var saved=t.Specification;
+            var target=chassis.FirstOrDefault(c=>c.Id==saved.Id);
+            var def=DefDatabase<RacingCarDef>.GetNamedSilentFail(saved.Id);
+            if(target==null || def==null || saved.Generation==modern)return t;
+            var source=def.ForVersion(saved.Generation);
+            return t with {Specification=CarDevelopment.Rebase(saved,source,target)};
+        }).ToArray();
+    }
     internal RivalTeam[] Known=>rivals;
     internal void SetRivals(RivalTeam[] roster)=>rivals=roster;
     public override void FinalizeInit()=>FactionSeats.EnsureFra();

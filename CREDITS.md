@@ -7,6 +7,9 @@
 - Source: [https://besho2000.itch.io/low-poly-formula1](https://besho2000.itch.io/low-poly-formula1)
 - Modified and adapted for RimRacing.
 
+### Team and circuit commands
+- Original RimRacing management and circuit drafting icons. The legacy Team and Monza filenames remain for compatibility.
+
 ### Track data and audio
 - Circuit data by Tomislav Bacinger. [MIT license](docs/F1_CIRCUITS_LICENSE.md)
 - Pit wheel-nut recordings and edits. [Attribution and CC BY 4.0 license](Sounds/RimRacing/Pit/LICENSE.md)

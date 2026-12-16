@@ -14,9 +14,12 @@ internal sealed class PitRoute {
     readonly double[] speed,scale;
     readonly double interval;
     readonly PitLane lane;
+    readonly System.Collections.Generic.Dictionary<string,double> dockSpeeds;
+    internal double DockSpeed(ServiceBay bay)=>dockSpeeds[bay.Id];
 
     internal PitRoute(TrafficCourse course,TrafficReference reference,CarSpec car,PitLane branch){
         lane=branch;var track=course.Track;
+        if(car.Version>=SimulationVersion.Endurance)dockSpeeds=new();
         double join=Math.Min(24,(track.Length-(lane.Exit-lane.Entry))*.22);
         Start=lane.Entry-join;End=lane.Exit+join;
         int n=(int)Math.Ceiling((End-Start)/.25);
@@ -83,11 +86,15 @@ internal sealed class PitRoute {
             if(!double.IsFinite(enter) || leave-enter<3)Fault??="Dedicated pavement lacks a continuous full-car lane";
             if(Fault==null)foreach(var bay in lane.Bays){
                 var prev=At(bay.Station-PitLane.Maneuver,bay);
+                double peak=0;
                 for(int j=1;j<=80;j++){
                     var next=At(bay.Station-PitLane.Maneuver+2*PitLane.Maneuver*j/80,bay);
                     if(!lane.Fits(prev,next)){Fault=$"Widen the docking approach at {next.P.Cell}";break;}
+                    if(dockSpeeds!=null)peak=Math.Max(peak,Math.Abs(Math.Atan2(prev.F.Cross(next.F),prev.F.Dot(next.F)))/
+                        Math.Max(.001,(next.P-prev.P).Norm));
                     prev=next;
                 }
+                if(dockSpeeds!=null)dockSpeeds[bay.Id]=Math.Min(Limit,.84*car.CornerSpeed(peak,1));
                 if((At(bay.Station,bay).P-bay.Parked.P).Norm>.10)Fault=$"Move bay {bay.Id} clear of the transition";
                 if(Fault!=null)break;
             }

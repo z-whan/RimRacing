@@ -9,7 +9,7 @@ using Verse;
 
 namespace RimRacing.Integration;
 
-internal sealed class CarStudio : PitWallWindow
+internal sealed partial class CarStudio : PitWallWindow
 {
     internal static string T(string key)=>("RR_Studio"+key).Translate();
     internal static string PatternName(string id)
@@ -24,16 +24,20 @@ internal sealed class CarStudio : PitWallWindow
     static readonly Compound[] Compounds={Compound.Soft,Compound.Medium,Compound.Hard};
     static readonly Color Overlay=new(.078f,.094f,.106f,.78f);
     static readonly Color PreviewFrame=TeamRegistry.Tint(0x6B4A24);
-    const int Gap=8, CardHeight=117, PaletteWidth=284;
+    const int Gap=8, CardHeight=78, PaletteWidth=426;
 
-    readonly GarageCar car;
+    GarageCar car;
+    bool engineering;
+    internal GarageCar SelectedCar=>car;
+    internal bool EngineeringTab=>engineering;
+    static bool PaintUnlocked=>RacingGarage.Researched(RacingGarage.WorkshopTech);
     Map map;
     TeamRegistry team;
     StudioPaint original, draft;
     StudioColorPicker picker;
     bool dragging, previewWings, autoRotate;
     Vector2 screen;
-    Vector2 paintScroll, contentScroll, narrowScroll;
+    Vector2 paintScroll, contentScroll, engineeringScroll;
     string error;
     // V3.1: the preset slot the player picked in this window. Never chosen automatically on open.
     int selectedPreset=-1;
@@ -53,13 +57,14 @@ internal sealed class CarStudio : PitWallWindow
     internal bool PresetModified=>View!=null && selectedPreset>=0 && !View.Colors.SequenceEqual(Prefs3D.StudioPreset(selectedPreset));
     StudioPaint EffectivePaint=>draft??team.DefaultPaint;
 
-    internal CarStudio(GarageCar car=null)
+    internal CarStudio(GarageCar car=null,bool engineering=false)
     {
         this.car=car;
-        doCloseX=false;
+        this.engineering=engineering;
+        doCloseX=false;draggable=true;closeOnClickedOutside=false;
     }
 
-    public override Vector2 InitialSize=>new(Math.Min(1020,UI.screenWidth-12),Math.Min(660,UI.screenHeight-12));
+    public override Vector2 InitialSize=>new(Math.Min(1090,UI.screenWidth-12),Math.Min(680,UI.screenHeight-12));
 
     public override void PostOpen()
     {
@@ -67,6 +72,8 @@ internal sealed class CarStudio : PitWallWindow
         map=Find.CurrentMap;
         screen=new(UI.screenWidth,UI.screenHeight);
         team=TeamRegistry.Current;
+        if(!PaintUnlocked){engineering=true;car??=FraOffice.Assets().FirstOrDefault();}
+        SelectUpcomingTrack();
         original=draft=car==null?team.DefaultPaint:car.CustomPaint;
         try
         {
@@ -165,6 +172,7 @@ internal sealed class CarStudio : PitWallWindow
         if(!Editable || View==null || !HasChanges) return;
         if(car==null) team.DefaultPaint=draft;
         else car.CustomPaint=draft;
+        original=draft;
         Close();
     }
 
@@ -182,8 +190,12 @@ internal sealed class CarStudio : PitWallWindow
         base.WindowUpdate();
         if(Current.ProgramState!=ProgramState.Playing || Find.CurrentMap!=map || car is {Destroyed:true})
         {
+            draft=original;
             Close(false);
             return;
+        }
+        if(car!=null && View!=null && !previewWings && (View.Front!=car.Front || View.Rear!=car.Rear)){
+            (View.Front,View.Rear)=(car.Front,car.Rear);View.Dirty=true;
         }
         if(autoRotate && !dragging && View!=null)
         {
@@ -304,82 +316,107 @@ internal sealed class CarStudio : PitWallWindow
         return Widgets.ButtonInvisible(r);
     }
 
+    void ConfirmDiscard(Action accept){
+        if(!HasChanges){accept();return;}
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(L("Discard"),accept,true));
+    }
+
+    public override bool OnCloseRequest(){
+        if(!HasChanges)return base.OnCloseRequest();
+        ConfirmDiscard(()=>{draft=original;Close();});
+        return false;
+    }
+
+    void SelectCar(GarageCar next,bool openEngineering=false){
+        if(car==next)return;
+        ConfirmDiscard(()=>{
+            if(next!=null && (!next.Spawned || next.Destroyed || next.Faction!=Faction.OfPlayer))return;
+            picker?.Close(false);
+            car=next;
+            if(car==null)engineering=false;
+            else if(openEngineering)engineering=true;
+            original=draft=car==null?team.DefaultPaint:car.CustomPaint;
+            selectedPreset=-1;presetSavedAt=-10;previewWings=dragging=false;
+            paintScroll=engineeringScroll=contentScroll=default;
+            if(View==null)return;
+            SetChassis(car==null?Models[0]:StudioPaint.Model(car.Chassis.defName));
+            LoadPaint();
+        });
+    }
+
     public override void DoWindowContents(Rect rect)
     {
         RaceUI.Fill(rect,RaceUI.Panel);
-        string title=T(car==null?"TeamTitle":"CarTitle")+"  /  "+(car?.VehicleName??team.Name);
-        string status=T(car==null?"TeamDefault":draft==null?"Inherit":"Individual");
-        var statusColor=car!=null && draft==null?RaceUI.Muted:RaceUI.Accent;
-        float statusWidth=Measure(status)+12;
-        bool statusBelow=Measure(title,GameFont.Medium)+statusWidth+124>rect.width;
-        float headerHeight=statusBelow?62:40;
         float titleX=RaceUI.WindowHeader(new(0,0,rect.width,40),null);
-        RaceUI.FitLabel(new(titleX,0,rect.width-titleX-30-(statusBelow?0:statusWidth+8),40),title,RaceUI.Ink,GameFont.Medium);
-        if(statusBelow)
-            RaceUI.FitLabel(new(titleX,41,rect.width-titleX-8,20),status,statusColor,GameFont.Tiny);
-        else
-            RaceUI.Tag(new(rect.width-30-statusWidth,10,statusWidth,20),status,statusColor);
+        var choice=new Rect(rect.width-Math.Min(258,rect.width*.36f)-41,5,Math.Min(258,rect.width*.36f),30);
+        RaceUI.FitLabel(new(titleX,0,choice.x-titleX-6,40),T("CarTitle"),RaceUI.Ink,GameFont.Medium);
+        if(Button(choice,(car?.VehicleName??team.Name)+" ▾")){
+            var items=FraOffice.Assets().Select(c=>new FloatMenuOption(c.VehicleName,()=>SelectCar(c))).ToList();
+            if(PaintUnlocked)items.Add(new FloatMenuOption(T("TeamTitle"),()=>SelectCar(null)));
+            if(items.Count>0)Find.WindowStack.Add(new FloatMenu(items));
+        }
         if(Widgets.CloseButtonFor(rect)){Close();return;}
 
-        if(View==null)
-        {
-            RaceUI.FitLabel(new(12,headerHeight+4,rect.width-24,34),error??T("Missing"),RaceUI.Warn);
-            var legacy=car?.Graphic.MatSingle.mainTexture??ContentFinder<Texture2D>.Get("RimRacing/Sprint");
-            GUI.DrawTexture(new Rect(12,headerHeight+45,rect.width-24,Math.Min(330,rect.height-headerHeight-100)),legacy,ScaleMode.ScaleToFit);
-            Footer(rect);
-            return;
-        }
-
-        bool editable=Editable;
         var driver=PreviewDriver();
-        string helmet="#"+(driver?.TryGetComp<DriverCardCommand>()?.Helmet??0xedf1f5).ToString("X6");
-        if(View.HelmetColor!=helmet)
-        {
-            View.HelmetColor=helmet;
-            if(View.Driver) View.Dirty=true;
+        if(View!=null){
+            string helmet="#"+(driver?.TryGetComp<DriverCardCommand>()?.Helmet??0xedf1f5).ToString("X6");
+            if(View.HelmetColor!=helmet){
+                View.HelmetColor=helmet;
+                if(View.Driver)View.Dirty=true;
+            }
         }
-
-        var body=new Rect(Gap,headerHeight+Gap,rect.width-Gap*2,rect.height-headerHeight-FooterHeight(rect)-Gap*2);
-        if(body.width<686)
-            Stacked(body,editable,driver);
-        else
-        {
-            float leftWidth=body.width-PaletteWidth-Gap;
-            DrawLeft(new(body.x,body.y,leftWidth,body.height),driver);
-            if(View!=null) DrawPaint(new(body.x+leftWidth+Gap,body.y,PaletteWidth,body.height),editable,ref paintScroll);
+        var body=new Rect(Gap,40+Gap,rect.width-Gap*2,rect.height-40-44-Gap*2);
+        bool narrow=body.width<690;
+        float panelWidth=narrow?body.width:Math.Min(PaletteWidth,body.width*.51f);
+        var panel=new Rect(body.xMax-panelWidth,body.y,panelWidth,body.height);
+        if(!narrow){
+            var left=new Rect(body.x,body.y,panel.x-body.x-Gap,body.height);
+            if(View!=null)DrawLeft(left,driver);
+            else{
+                RaceUI.FitLabel(new(left.x,left.y,left.width,30),error??T("Missing"),RaceUI.Warn);
+                var legacy=car?.Graphic.MatSingle.mainTexture??ContentFinder<Texture2D>.Get("RimRacing/Sprint");
+                GUI.DrawTexture(new Rect(left.x,left.y+34,left.width,left.height-34),legacy,ScaleMode.ScaleToFit);
+            }
         }
+        var paint=new Rect(panel.x,panel.y,panel.width*.43f,31);
+        var tune=new Rect(paint.xMax,paint.y,panel.width-paint.width,31);
+        if(PaintUnlocked && View!=null){
+            if(RaceUI.Tab(paint,L("Paint"),!engineering))engineering=false;
+        }else{
+            RaceUI.Fill(paint,RaceUI.Surface);
+            RaceUI.Tiny(paint,L("Paint"),RaceUI.Disabled,TextAnchor.MiddleCenter);
+            TooltipHandler.TipRegion(paint,!PaintUnlocked?L("PaintLocked"):T("Missing"));
+            engineering=true;
+        }
+        if(RaceUI.Tab(tune,L("Engineering"),engineering)){
+            picker?.Close(false);
+            if(car==null && FraOffice.Assets().FirstOrDefault() is {} first)SelectCar(first,true);
+            else engineering=true;
+        }
+        panel.yMin+=35;
+        if(narrow && View!=null){
+            // Leave the controls usable even at extreme UI scale.
+            float h=panel.height*.35f;
+            DrawViewport(new(panel.x,panel.y,panel.width,h),driver);
+            panel.yMin+=h+Gap;
+        }
+        if(engineering)DrawEngineering(panel);
+        else if(View!=null)DrawPaint(panel,Editable,ref paintScroll);
         Footer(rect);
-    }
-
-    private void Stacked(Rect area,bool editable,Pawn driver)
-    {
-        // The stacked layout nearly always overflows; size content for the thin bar's gutter.
-        float w=area.width-RaceUI.ScrollGutter;
-        float h=Math.Min(w/ShowroomRenderer.Aspect,350);
-        float leftHeight=h+Gap+CardHeight+(w<394?Gap+CardHeight:0);
-        float paintHeight=PaintHeight(w,editable);
-        float total=leftHeight+Gap+paintHeight;
-        float used=RaceUI.BeginScroll(area,ref narrowScroll,total);
-        try
-        {
-            DrawLeft(new(0,0,used,leftHeight),driver);
-            if(View!=null) PaintContents(new(0,leftHeight+Gap,used,paintHeight),editable);
-        }
-        finally {RaceUI.EndScroll(ref narrowScroll);}
     }
 
     private void DrawLeft(Rect area,Pawn driver)
     {
-        float cardsHeight=area.width<394?2*CardHeight+Gap:CardHeight;
-        float ideal=Math.Min(area.width/ShowroomRenderer.Aspect,Math.Max(200,area.height-cardsHeight-Gap));
+        float cardsHeight=(area.width<394?2*CardHeight+Gap:CardHeight)+(car==null?0:92+Gap);
+        float ideal=Math.Max(170,area.height-cardsHeight-Gap);
         if(ideal+cardsHeight+Gap<=area.height+.01f)
         {
             LeftContents(area,ideal,driver);
             return;
         }
         float width=area.width-RaceUI.ScrollGutter;
-        float h=Math.Min(width/ShowroomRenderer.Aspect,ideal);
-        float height=h+Gap+(width<394?2*CardHeight+Gap:CardHeight);
+        float h=ideal;
+        float height=h+Gap+(width<394?2*CardHeight+Gap:CardHeight)+(car==null?0:92+Gap);
         float used=RaceUI.BeginScroll(area,ref contentScroll,height);
         try {LeftContents(new(0,0,used,height),h,driver);}
         finally {RaceUI.EndScroll(ref contentScroll);}
@@ -387,8 +424,7 @@ internal sealed class CarStudio : PitWallWindow
 
     private void LeftContents(Rect area,float height,Pawn driver)
     {
-        float width=height*ShowroomRenderer.Aspect;
-        var viewport=new Rect(area.x+(area.width-width)/2,area.y,width,height);
+        var viewport=new Rect(area.x,area.y,area.width,height);
         DrawViewport(viewport,driver);
         if(View==null) return;
         float top=viewport.yMax+Gap;
@@ -396,6 +432,7 @@ internal sealed class CarStudio : PitWallWindow
         float column=stacked?area.width:(area.width-Gap)/2;
         Configuration(new(area.x,top,column,CardHeight));
         RacePreview(new(stacked?area.x:area.x+column+Gap,stacked?top+CardHeight+Gap:top,column,CardHeight),driver);
+        if(car!=null)Performance(new(area.x,top+(stacked?2:1)*(CardHeight+Gap),area.width,92),car);
     }
 
     private void DrawViewport(Rect bounds,Pawn driver)
@@ -416,7 +453,7 @@ internal sealed class CarStudio : PitWallWindow
         {
             try
             {
-                v.SizeTarget(bounds.width*Prefs.UIScale);
+                v.SizeTarget(bounds.width*Prefs.UIScale,bounds.width/bounds.height);
                 v.Refresh();
                 GUI.DrawTexture(bounds,v.Target,ScaleMode.StretchToFill);
             }
@@ -435,15 +472,15 @@ internal sealed class CarStudio : PitWallWindow
             v.Dirty=true;
         }
 
-        Chip(new(bounds.x+8,bounds.y+8,smoothRect.x-bounds.x-14,22),
-            $"{v.Chassis.ToUpperInvariant()} · {WingName(true,v.Front)} · {WingName(false,v.Rear)}",RaceUI.Muted);
+        float chipWidth=smoothRect.x-bounds.x-14;
+        string model=v.Chassis.ToUpperInvariant();
+        string modelParts=$"{model} · {WingName(true,v.Front)} · {WingName(false,v.Rear)}";
+        if(chipWidth>=Measure(model)+10)
+            Chip(new(bounds.x+8,bounds.y+8,chipWidth,22),Measure(modelParts)+10<=chipWidth?modelParts:model,RaceUI.Muted);
         if(previewWings)
             Chip(new(bounds.x+8,bounds.y+33,bounds.width-16,20),
                 "RR_StudioWingPreviewTag".Translate(WingName(true,v.Front),WingName(false,v.Rear)),RaceUI.Warn);
-        string seated=v.Driver?T("Seated")+(driver==null?"":" · "+driver.LabelShortCap):null;
-        float seatedWidth=seated==null?0:Math.Min(bounds.width*.46f,Measure(seated)+14);
-        Chip(new(bounds.x+8,bounds.yMax-27,bounds.width-16-seatedWidth-(seated==null?0:4),19),T("Hint"),RaceUI.Muted);
-        if(seated!=null) Chip(new(bounds.xMax-8-seatedWidth,bounds.yMax-27,seatedWidth,19),seated,RaceUI.Accent);
+        Chip(new(bounds.x+8,bounds.yMax-27,bounds.width-16,19),T("Hint"),RaceUI.Muted);
     }
 
     static void Chip(Rect r,string text,Color color)
@@ -466,36 +503,10 @@ internal sealed class CarStudio : PitWallWindow
         Card(area,T("Configuration"));
         var v=View;
         float x=area.x+6,w=area.width-12,y=area.y+25;
-        if(car==null)
-        {
-            float label=Math.Min(Measure(T("PreviewOnly"))+8,w*.36f);
-            float left=x+w-label;
-            RaceUI.FitLabel(new(left,y,label,21),T("PreviewOnly"),RaceUI.Muted,GameFont.Tiny,align:TextAnchor.MiddleRight);
-            float modelWidth=(w-label-2*3)/3;
-            for(int i=0;i<Models.Length;i++)
-                if(Segment(new(x+i*(modelWidth+3),y,modelWidth,21),Models[i],v.Chassis==Models[i])) SetChassis(Models[i]);
-        }
-        else
-        {
-            var (front,rear)=Wings(v.Chassis);
-            string real=WingName(true,front)+" · "+WingName(false,rear);
-            RaceUI.FitLabel(new(x,y,w,21),real,RaceUI.Ink,GameFont.Tiny,true);
-        }
-
-        y+=23;
-        string wingsPrompt=T("WingPreview");
-        if(Segment(new(x,y,w,20),(previewWings?"✓  ":"")+wingsPrompt,previewWings,previewWings?PreviewFrame:null,tip:T("WingPreviewHelp")))
-        {
-            previewWings=!previewWings;
-            if(!previewWings) (v.Front,v.Rear)=Wings(v.Chassis);
-            v.Dirty=true;
-        }
-        y+=22;
-        if(previewWings)
-        {
+        if(previewWings){
             foreach(bool front in new[]{true,false}){
                 int current=front?v.Front:v.Rear;
-                var r=new Rect(front?x:x+w/2,y,w/2-2,20);
+                var r=new Rect(front?x:x+w/2+1,y,w/2-1,21);
                 if(Segment(r,WingName(front,current),true,PreviewFrame)){
                     var options=(front?GarageCar.FrontParts:GarageCar.RearParts).Select((id,index)=>
                         new FloatMenuOption(GarageCar.Material(id).LabelCap,()=>{
@@ -505,23 +516,28 @@ internal sealed class CarStudio : PitWallWindow
                     Find.WindowStack.Add(new FloatMenu(options));
                 }
             }
-        }
-        else
-        {
+        }else if(car==null){
+            float modelWidth=(w-6)/3;
+            for(int i=0;i<Models.Length;i++)
+                if(Segment(new(x+i*(modelWidth+3),y,modelWidth,21),Models[i],v.Chassis==Models[i]))SetChassis(Models[i]);
+        }else{
             var (front,rear)=Wings(v.Chassis);
-            string text=car==null?$"{WingName(true,front)} · {WingName(false,rear)}  ·  "+T("AeroPerCar"):
-                "RR_StudioSetup".Translate(("RR_SetupChoice"+car.Setup).Translate());
-            RaceUI.FitLabel(new(x,y,w,20),text,RaceUI.Muted,GameFont.Tiny);
+            string real=WingName(true,front)+" · "+WingName(false,rear);
+            RaceUI.FitLabel(new(x,y,w,21),real,RaceUI.Ink,GameFont.Tiny);
         }
-        string link=T(car==null?"TeamLink":"CarLink");
-        if(SmallLink(new(x,y+20,w,17),link))
-        {
-            if(car!=null) RaceWindows.OpenCar(car);
-            else if(Find.WindowStack.WindowOfType<TeamOffice>() is {} office)
-                Find.WindowStack.Notify_ClickedInsideWindow(office);
-            else
-                Find.WindowStack.Add(new TeamOffice(map.GetComponent<RaceManager>()){layer=layer});
+        if(Segment(new(x,y+24,w,22),(previewWings?"✓  ":"")+T("WingPreview"),previewWings,previewWings?PreviewFrame:null,tip:T("WingPreviewHelp"))){
+            previewWings=!previewWings;
+            if(!previewWings)(v.Front,v.Rear)=Wings(v.Chassis);
+            v.Dirty=true;
         }
+    }
+
+    void ProfileLink(Rect link){
+        if(!SmallLink(link,T(car==null?"TeamLink":"CarLink")))return;
+        if(car!=null)RaceWindows.OpenCar(car);
+        else if(Find.WindowStack.WindowOfType<TeamOffice>() is {} office)
+            Find.WindowStack.Notify_ClickedInsideWindow(office);
+        else Find.WindowStack.Add(new TeamOffice(map.GetComponent<RaceManager>()){layer=layer});
     }
 
     private static bool SmallLink(Rect r,string label)
@@ -536,31 +552,26 @@ internal sealed class CarStudio : PitWallWindow
     {
         Card(area,T("RacePreview"));
         var v=View;
-        float x=area.x+6,w=area.width-12,y=area.y+24;
-        RaceUI.FitLabel(new(x,y,w,18),T("RacePreviewHelp"),RaceUI.Muted,GameFont.Tiny);
-        y+=20;
+        float x=area.x+6,w=area.width-12,y=area.y+25;
+        RaceUI.Tiny(new(x,area.y+1,w-2,21),T("PreviewOnly"),RaceUI.Muted,TextAnchor.MiddleRight);
+        string helmet=T("ShowHelmet");
+        float unit=Math.Min(w*.43f,Math.Max(w*.29f,Measure(helmet)+14));
+        float tyreWidth=(w-unit-9)/3;
         var names=Tyres.Select(k=>k.Translate().ToString()).ToArray();
-        float tyreWidth=Math.Min((w-6)/3,names.Max(n=>Measure(n))+27);
-        for(int i=0;i<names.Length;i++)
-        {
-            var tire=new Rect(x+i*(tyreWidth+3),y,tyreWidth,21);
-            if(Segment(tire,names[i],v.Compound==i,tyre:Compounds[i],tip:names[i]))
-            {
-                v.Compound=i;
-                v.Dirty=true;
-            }
+        bool compact=names.Max(n=>Measure(n))+22>tyreWidth;
+        for(int i=0;i<names.Length;i++){
+            var tire=new Rect(x+i*(tyreWidth+3),y,tyreWidth,22);
+            Mark(Layout,"tyre"+i,tire);
+            bool clicked=Segment(tire,compact?"":names[i],v.Compound==i,tyre:compact?null:Compounds[i],tip:names[i]);
+            if(compact)RaceUI.TyreRing(new(tire.center.x-8,tire.y,16,tire.height),Compounds[i],14);
+            if(clicked){v.Compound=i;v.Dirty=true;}
         }
-        y+=24;
-        string empty=T("Empty"), seated=T("Seated");
-        float unit=Math.Min((w-3)/2,Math.Max(Measure(empty),Measure(seated))+16);
-        if(Segment(new(x,y,unit,21),empty,!v.Driver)){v.Driver=false;v.Dirty=true;}
-        if(Segment(new(x+unit+3,y,unit,21),seated,v.Driver)){v.Driver=true;v.Dirty=true;}
-        var source=new Rect(x,y+23,w,17);
-        if(driver!=null)
-        {
-            if(SmallLink(source,T("HelmetLink"))) RaceWindows.OpenDriver(driver);
-        }
-        else RaceUI.FitLabel(source,T("HelmetDefault"),RaceUI.Muted,GameFont.Tiny);
+        var toggle=new Rect(x+w-unit,y,unit,22);
+        Mark(Layout,"helmet",toggle);
+        if(Segment(toggle,helmet,v.Driver)){v.Driver=!v.Driver;v.Dirty=true;}
+        var source=new Rect(x,y+24,w,22);
+        if(driver==null)RaceUI.TinyFit(source,T("HelmetDefault"),RaceUI.Muted);
+        else if(SmallLink(source,T("HelmetLink")))RaceWindows.OpenDriver(driver);
     }
 
     private static float Luminance(string color)
@@ -581,7 +592,7 @@ internal sealed class CarStudio : PitWallWindow
     {
         ColorWarnings(out bool dark,out bool contrast);
         float warning=(dark?Height(T("DarkWarning"),width-16)+4:0)+(contrast?Height(T("ContrastWarning"),width-16)+4:0);
-        return 335+PresetToolsHeight+warning+(editable?0:Height(T("ReadOnly"),width-16)+12);
+        return 335+PresetToolsHeight+(car==null?0:35)+warning+(editable?0:Height(T("ReadOnly"),width-16)+12);
     }
 
     private void DrawPaint(Rect area,bool editable,ref Vector2 scroll)
@@ -607,6 +618,14 @@ internal sealed class CarStudio : PitWallWindow
             RaceUI.Fill(new(x,y,w,h),PreviewFrame);
             Wrapped(new(x+2,y+4,w-4,h-4),T("ReadOnly"),RaceUI.Ink);
             y+=h+4;
+        }
+        if(car!=null){
+            if(Button(new(x,y,w,30),T("ResetTeam"),editable && draft!=null?RaceUI.Style.Default:RaceUI.Style.Disabled,L("ResetHint")))
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(L("ResetConfirm"),()=>{
+                    if(!Editable || View==null)return;
+                    draft=null;selectedPreset=-1;LoadPaint();
+                }));
+            y+=35;
         }
         PaintSection(new(x,y,w,23),T("Pattern"));
         y+=28;
@@ -740,41 +759,24 @@ internal sealed class CarStudio : PitWallWindow
 
     private static Color Swatch(string hex,bool enabled)=>enabled?ShowroomRenderer.Parse(hex):Color.Lerp(ShowroomRenderer.Parse(hex),RaceUI.Panel,.51f);
 
-    private float FooterHeight(Rect r)
-    {
-        float left=car==null?0:Math.Max(Measure(T("ResetTeam"),GameFont.Small),Measure(T("Inherit"),GameFont.Small))+20;
-        float rest=Measure(T("Unsaved"))+Measure(T("Save"),GameFont.Small)+Measure("Cancel".Translate(),GameFont.Small)+76;
-        return left+rest>r.width?62:44;
-    }
-
     private void Footer(Rect rect)
     {
-        float height=FooterHeight(rect);
-        float y=rect.yMax-height, x=Gap;
-        RaceUI.Fill(new(0,y,rect.width,height),RaceUI.TitleBar);
+        float y=rect.yMax-44,row=y+5;
+        RaceUI.Fill(new(0,y,rect.width,44),RaceUI.TitleBar);
         RaceUI.Fill(new(0,y,rect.width,1),RaceUI.Rule);
-        float saveWidth=Math.Min(rect.width*.4f,Math.Max(110,Measure(T("Save"),GameFont.Small)+20));
-        float cancelWidth=Math.Min(rect.width*.25f,Math.Max(66,Measure("Cancel".Translate(),GameFont.Small)+20));
-        float cancelX=rect.xMax-Gap-saveWidth-cancelWidth-6;
-        float row=rect.yMax-39;
-        if(car!=null && View!=null)
-        {
-            string text=T(draft==null?"Inherit":"ResetTeam");
-            float width=Math.Min(cancelX-x-5,Measure(text,GameFont.Small)+20);
-            if(Button(new(x,row,width,30),text,draft!=null && Editable?RaceUI.Style.Default:RaceUI.Style.Disabled))
-            {
-                draft=null;
-                LoadPaint();
-            }
-            x+=width+Gap;
-        }
-        if(HasChanges)
-        {
-            var warning=height>44?new Rect(Gap,y+2,rect.width-Gap*2,19):new Rect(x,row,cancelX-x-4,30);
-            RaceUI.FitLabel(warning,"●  "+T("Unsaved"),RaceUI.Warn,GameFont.Tiny);
-        }
-        if(Button(new(cancelX,row,cancelWidth,30),"Cancel".Translate())) Close();
-        if(Button(new(rect.xMax-Gap-saveWidth,row,saveWidth,30),T("Save"),HasChanges && Editable && View!=null?RaceUI.Style.Primary:RaceUI.Style.Disabled))
+        bool save=!engineering || HasChanges;
+        float saveWidth=save?Math.Min(rect.width*.35f,Math.Max(110,Measure(T("Save"),GameFont.Small)+20)):0;
+        string exit=HasChanges?"Cancel".Translate():"Close".Translate();
+        float cancelWidth=Math.Max(78,Measure(exit,GameFont.Small)+20);
+        float cancelX=rect.xMax-Gap-saveWidth-cancelWidth-(save?6:0);
+        string state=HasChanges?"●  "+T("Unsaved"):engineering?L(car?.AutoTune==true?"AutoWarning":"TuneHelp"):T(car==null?"TeamDefault":draft==null?"Inherit":"Individual");
+        float linkWidth=Math.Min(cancelX*.45f,Measure(T(car==null?"TeamLink":"CarLink"))+12);
+        var link=new Rect(Gap,row,linkWidth,30);
+        Mark(Layout,"profile",link);
+        ProfileLink(link);
+        RaceUI.TinyFit(new(link.xMax+Gap,row,cancelX-link.xMax-Gap*2,30),state,HasChanges?RaceUI.Warn:RaceUI.Muted);
+        if(Button(new(cancelX,row,cancelWidth,30),exit))Close();
+        if(save && Button(new(rect.xMax-Gap-saveWidth,row,saveWidth,30),T("Save"),HasChanges && Editable && View!=null?RaceUI.Style.Primary:RaceUI.Style.Disabled))
             Save();
     }
 }

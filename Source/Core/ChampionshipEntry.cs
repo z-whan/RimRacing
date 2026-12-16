@@ -58,10 +58,13 @@ public sealed class EntryOffice {
     public bool Holds=>Seat!=null && Seat.Sold==null;
     // The seat the colony races in that season, if any. A seat sold in a season is kept to the end of that season.
     public string Owned(int year)=>Seat==null || year<Seat.Effective || Seat.Sold<year?null:Seat.Team;
+    // The designated FRA seat is unique even when several teams share its resource tier.
+    // An untiered save's fallback offer must not lock a different team every season.
+    internal static RivalTeam AcquisitionSeat(RivalTeam[] teams)=>teams?.LastOrDefault(t=>t.Tier==0);
     // The seat on sale: the FRA's back-of-grid team (K1 tier 0). Untiered rosters offer the last team of the last standings.
     public static string Target(RivalTeam[] teams,AnnualResult last){
         if(teams==null || teams.Length==0)return null;
-        var bottom=teams.LastOrDefault(t=>t.Tier==0);
+        var bottom=AcquisitionSeat(teams);
         if(bottom!=null)return bottom.Id;
         var order=last?.Teams;
         return order!=null && order.Any(s=>s.Places.Any(n=>n>0)) && order.Any(s=>teams.Any(t=>t.Id==s.Id))?

@@ -54,6 +54,9 @@ public sealed partial class FraOffice {
             if(s==null)continue;
             var pawn=gate.Map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p=>ColonyDrivers.Key(p)==s.Driver);
             var car=manager.Entries().FirstOrDefault(c=>c.VehicleId==s.Vehicle);
+            if(s.Pawn< -1 && Contract(s.Pawn,Year)?.Key==s.Driver && CarReady(car)=="Ready"){
+                ConfirmArrival(r.Id,s.Driver,s.Vehicle);continue;
+            }
             if(Readiness(pawn,car)=="Ready" && ConfirmArrival(r.Id,s.Driver,s.Vehicle))
                 members.Add(new(){Id=s.Profile.Id,Pawn=pawn,Name=s.Name});
         }
@@ -68,9 +71,12 @@ public sealed partial class FraOffice {
     }
     internal bool SettleHost(int year,CalendarRound r,RaceWeekend w){
         var season=Championships[year];
-        if(season.Admission!=null && Entries.Invitations.ContainsKey(r.Id))return SettleVenue(year,r,w);
         var absent=new RoundInvitation{EventId=r.Id,Closed=true};
-        return season.Confirm(r,w,()=>Verse.Current.Game.GetComponent<RaceArchive>().Store(w,r.Venue+"/"+r.Track,absent.Absences(r.Id,season.Admission)),true);
+        bool settled=season.Admission!=null && Entries.Invitations.ContainsKey(r.Id)
+            ?SettleVenue(year,r,w)
+            :season.Confirm(r,w,()=>Verse.Current.Game.GetComponent<RaceArchive>().Store(w,r.Venue+"/"+r.Track,absent.Absences(r.Id,season.Admission)),true);
+        if(settled && w.Data.Phase==WeekendPhase.Complete)Sport.Track(r.Venue).GrandsPrix.Add(r.Id);
+        return settled;
     }
 }
 
@@ -96,7 +102,7 @@ public sealed partial class RaceManager {
         if(frozenCells.Contains(new(c.x,c.z)))geometryDirty=true;
     }
     List<Pawn> guests=new();
-    internal int ProtectionEnd=>homeRound!=null && Weekend?.Data.Phase is not (WeekendPhase.Aborted or WeekendPhase.Complete)?homeStart+30000:0;
+    internal int ProtectionEnd=>homeRound!=null && Weekend?.Data.Phase is not (WeekendPhase.Aborted or WeekendPhase.Complete)?homeStart+(homeRound.Rules>=SimulationVersion.GrandPrix?42000:30000):0;
     internal IEnumerable<Cell> ClosedPavement=>map.Parent is AwayVenue?VenuePavement:frozenGeometry?.Footprint()??packGate.Pavement;
     IEnumerable<Cell> VenuePavement=>map.AllCells.Where(c=>c.GetTerrain(map).defName is "RR_Asphalt" or "RR_PitAsphalt").Select(c=>new Cell(c.x,c.z));
     internal bool CourseChanged(StartGate g){

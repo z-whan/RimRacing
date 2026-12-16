@@ -1,5 +1,5 @@
 <LanguageData>
-  <RR_UIPerformance>底盘与升级</RR_UIPerformance>
+  <RR_UIPerformance>当前性能</RR_UIPerformance>
   <RR_UISpeedCap>预计极速</RR_UISpeedCap>
   <RR_UIDrive>驱动力</RR_UIDrive>
   <RR_UIUpgradeCost>安装部件消耗对应的前翼、尾翼或动力单元升级套件；赛车维修包仅用于维修赛车 · 工作量 {0}</RR_UIUpgradeCost>
@@ -9,6 +9,6 @@
   <RR_UILowDrag>调校 · 低阻</RR_UILowDrag>
   <RR_UIHighLoad>调校 · 高下压力</RR_UIHighLoad>
   <RR_UIHintBalanced>采用底盘标准翼角。</RR_UIHintBalanced>
-  <RR_UIHintLowDrag>空气阻力 −22%，下压力 −30%</RR_UIHintLowDrag>
-  <RR_UIHintHighLoad>下压力 +40%，空气阻力 +30%</RR_UIHintHighLoad>
+  <RR_UIHintLowDrag>空气阻力 −34%，下压力 −30%</RR_UIHintLowDrag>
+  <RR_UIHintHighLoad>下压力 +40%，空气阻力 +46%</RR_UIHintHighLoad>
 </LanguageData>

@@ -14,6 +14,7 @@ public sealed class RaceAudioSettings : ModSettings {
     internal bool Enabled=true, CycleCircuitPresets=true;
     // X1: read once when a new game starts; saves already running keep whatever they started with.
     internal bool QuickStart,ShowGuide=true;
+    internal string GuideVersionSeen;
     // V2: visual only. Smooth circuit edges never change construction, pathing, certification or physics.
     internal bool SmoothCircuitEdges=true, RacingMoods=true;
     // V3.1: player-level Car Studio preferences, shared by every save. Never part of a livery.
@@ -57,6 +58,7 @@ public sealed class RaceAudioSettings : ModSettings {
         Scribe_Values.Look(ref mainButtonFr,"mainButtonFr",true);
         Scribe_Values.Look(ref CycleCircuitPresets,"cycleCircuitPresets",true);
         Scribe_Values.Look(ref ShowGuide,"rrShowGuide",true);
+        Scribe_Values.Look(ref GuideVersionSeen,"rrGuideVersionSeen");
         Scribe_Values.Look(ref SmoothCircuitEdges,"rrSmoothCircuitEdges",true);
         Scribe_Values.Look(ref RacingMoods,"rrRacingMoods",true);
         Scribe_Values.Look(ref StudioSmoothShading,"rrStudioSmoothShading",true);

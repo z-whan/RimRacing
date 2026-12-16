@@ -17,7 +17,7 @@ public sealed partial class FraOffice {
     string savedMotion,failedMotion,failedRound;
     RaceWeekend motion;
     Task<RaceWeekend> job;
-    Task<int[]> planning;
+    Task<double[]> planning;
     internal int PublishedTicks {get;private set;}
     internal string PublishedPhase {get;private set;}
     long nextCheck;
@@ -53,7 +53,7 @@ public sealed partial class FraOffice {
             int worldSeed=Find.World.info.Seed;
             if(Championships.Count==0){
                 if(Calendar(initializedYear).Length==0)return;
-                Championships[initializedYear]=new(){Teams=Rivals,FirstDay=initializedDay};
+                Championships[initializedYear]=new(){Teams=TeamRegistry.Current.Rivals(ModelsFor(initializedYear)),FirstDay=initializedDay};
             }
             for(int y=Championships.Keys.First();y<=Year;y++){
                 var seasonAt=Championships[y];
@@ -68,13 +68,16 @@ public sealed partial class FraOffice {
                     Round=due;activeYear=y;break;
                 }
                 if(y==Year || rounds.Any(r=>r.Home && seasonAt.OnSite.GetValueOrDefault(r.Id) && !seasonAt.Decisions.ContainsKey(r.Id) && HostStillRunning(r)))break;
-                var models=new[]{"RR_A","RR_B","RR_C"}.Select(k=>DefDatabase<RacingCarDef>.GetNamed(k).Spec).ToArray();
+                var models=ModelsFor(y+1);
                 var results=Verse.Current.Game.GetComponent<RaceArchive>().History().ToArray();
-                var next=Evolution.Close(y,worldSeed,seasonAt,rounds,results,models,Championships.ContainsKey(y+1));
+                var next=Evolution.Close(y,worldSeed,seasonAt,rounds,results,models,Championships.ContainsKey(y+1),Market);
+                AnnualPayment(y,seasonAt);
                 if(next!=null){
                     next.Teams=FactionSeats.Rebrand(next.Teams,seasonAt.Final);
+                    Sport.PendingSilver+=Market.Open(y+1,next);
+                    ClearExpiredPilots();
                     var app=Entries.Applications.GetValueOrDefault(y+1);
-                    bool eligible=TravelAvailable && app!=null && Book.Teams.Contains(app.Team) && app.Regulars.All(s=>Nominate(s.Pawn,s.Car)!=null);
+                    bool eligible=TravelAvailable && app!=null && Book.Teams.Contains(app.Team) && app.Regulars.All(s=>Nominate(s.Pawn,s.Car,contractYear:y+1)!=null);
                     next.Admission=Entries.Allocate(y+1,next.Teams.Select(t=>t.Id).ToArray(),seasonAt.Final,TravelAvailable,eligible);
                     Championships.Add(y+1,next);TeamRegistry.Current.SetRivals(next.Teams);
                 }
@@ -90,7 +93,7 @@ public sealed partial class FraOffice {
                 throw new System.IO.InvalidDataException("Missing or closed championship season");
             if(w==null){
                 var course=ChampionshipTracks.Build(r.Track);
-                w=snapshot==null?season.Start(r,course,seed):RaceWeekend.Load(course,snapshot);
+                w=snapshot==null?season.Start(r,course,seed):RaceWeekend.Read(course,snapshot,null,true);
                 if(w.Data.EventId!=r.Id || w.Data.Meeting!=MeetingType.FraGrandPrix)
                     throw new System.IO.InvalidDataException("World round identity mismatch");
             }
@@ -116,11 +119,18 @@ public sealed partial class FraOffice {
             Messages.Message("RR_FactionTeamLost".Translate(before.Name,after.Name),MessageTypeDefOf.NeutralEvent,false);
         }
     }
-    static int[] PlanTemplates()=>CircuitTemplates.Calendar.Select(t=>{
-        var course=ChampionshipTracks.Build(t.VersionedId);
+    CarSpec[] ModelsFor(int year){
+        var rules=Book.Seasons.TryGetValue(year,out var rounds) && rounds.Length>0?
+            rounds[0].Rules??SimulationVersion.DriverCareers:FormulaStandard.Current;
+        return new[]{"RR_A","RR_B","RR_C"}.Select(k=>DefDatabase<RacingCarDef>.GetNamed(k).ForVersion(rules)).ToArray();
+    }
+    internal static readonly System.Collections.Concurrent.ConcurrentDictionary<string,CircuitTraits> Traits=new();
+    static double[] PlanTemplates()=>CircuitTemplates.Official.Select(t=>{
+        var course=ChampionshipTracks.Build(CircuitTemplates.CurrentGrandPrix(t));
         if(!FormulaStandard.GradeOne(course))throw new InvalidOperationException("Grade 1: "+t.Id);
-        return FormulaStandard.Laps(course.Track.Length);
-    }).ToArray();
+        Traits[t.Id]=CircuitTraits.Measure(course.Track);
+        return course.Track.Length;
+    }).ToArray()[..CircuitTemplates.Calendar.Length];
     void ExposeWorld(){
         if(Scribe.mode==LoadSaveMode.Saving)ObserveJob();
         string careers=Scribe.mode==LoadSaveMode.Saving?JsonSerializer.Serialize(Evolution):null;

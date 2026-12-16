@@ -2,7 +2,7 @@
 <LanguageData>
   <RR_GuideDismiss>不再显示</RR_GuideDismiss>
   <RR_SettingsShowGuide>开局自动显示玩法介绍</RR_SettingsShowGuide>
-  <RR_SettingsShowGuideHelp>适用于此后创建的新游戏，包括快速体验模式。</RR_SettingsShowGuideHelp>
+  <RR_SettingsShowGuideHelp>适用于新游戏和快速体验。更新玩法介绍后，首次进入游戏时会额外显示一次。</RR_SettingsShowGuideHelp>
   <RR_SettingsViewGuide>查看玩法介绍</RR_SettingsViewGuide>
   <RR_DashPitButton>进站</RR_DashPitButton>
   <RR_PitCommitted>进站指令已开始执行</RR_PitCommitted>

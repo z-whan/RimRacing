@@ -28,6 +28,7 @@ public sealed partial class RaceManager
         var circuit=LocalCircuit.Current;
         if(circuit==null)return;
         var weekend=LocalRacing.Build(gate.Traffic,plan,count,laps,circuit.Pool,registry.Rivals(bases),bases,colony,eventId??Guid.NewGuid().ToString("N"));
+        weekend.Data.Promotion=plan.Promotion;weekend.Data.Advertised=plan.Advertised;
         if(trialGate!=null)Cancel(trialGate);
         StopPack();packGate=gate;Weekend=weekend;FreezeCourse(gate);BindOdometers();teamGrid=true;Array.Clear(liveries);
     }
@@ -45,7 +46,7 @@ public sealed partial class RaceManager
 
 
     // Prize money for colony podiums. Away meets always pay at the venue; at home only the
-    // first qualifying Open of a year pays, sent by the FRA.
+    // first qualifying Open can pay podiums. Each tier has a single annual host bonus.
     void SettleLocal(){
         var w=Weekend;
         if(w?.Data.Phase!=WeekendPhase.Complete || w.Data.Meeting is not (MeetingType.Club or MeetingType.Open) || packGate==null)return;
@@ -55,14 +56,14 @@ public sealed partial class RaceManager
         int cars=w.Data.Seats.Length;
         var rows=Classification.Capture(w,null,0).Where(r=>r.TeamId==ColonyTeam.Id).ToArray();
         int total=rows.Sum(r=>LocalRacing.Prize(w.Data.Meeting,r.Rank,r.Status is EntryStatus.Finished or EntryStatus.Lapped));
-        if(total<=0)return;
         if(site==null){
-            if(w.Data.Meeting!=MeetingType.Open || !LocalRacing.Qualifying(MeetingType.Open,cars) ||
-                LocalCircuit.Current?.Schedule.ClaimHomeOpenPrize(GenLocalDate.Year(map))!=true)return;
+            total=LocalCircuit.Current?.Schedule.HomePayment(FraOffice.Year,w.Data.Meeting,w.Data.Promotion,cars,total,w.Data.Advertised)??0;
+            if(total<=0)return;
             DropPodUtility.DropThingsNear(packGate.Position,map,Silver(total),forbid:false);
-            Find.LetterStack.ReceiveLetter("RR_LocalPrizeTitle".Translate(),"RR_LocalHomePrize".Translate(total),LetterDefOf.PositiveEvent,new TargetInfo(packGate.Position,map));
+            Find.LetterStack.ReceiveLetter("RR_LocalPrizeTitle".Translate(),(w.Data.Advertised || w.Data.Promotion>0?"RR9_HomeAward":"RR_LocalHomePrize").Translate(total),LetterDefOf.PositiveEvent,new TargetInfo(packGate.Position,map));
             return;
         }
+        if(total<=0)return;
         foreach(var silver in Silver(total))GenPlace.TryPlaceThing(silver,packGate.Position,map,ThingPlaceMode.Near);
         Messages.Message("RR_LocalPrize".Translate(total),new TargetInfo(packGate.Position,map),MessageTypeDefOf.PositiveEvent,false);
     }

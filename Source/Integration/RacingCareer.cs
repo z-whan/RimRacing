@@ -32,11 +32,12 @@ public sealed class RacingCareer : GameComponent
     public override void StartedNewGame(){
         version=Version;
         if(RimRacingMod.Audio?.QuickStart==true)BeginQuickStart();
-        if(RimRacingMod.Audio?.ShowGuide==true)LongEventHandler.ExecuteWhenFinished(GameplayGuide.Open);
+        GameplayGuide.Schedule(true);
         CheckResearch(false);
         RacingMainButton.ApplyVisibility();
     }
     public override void LoadedGame(){
+        GameplayGuide.Schedule(false);
         if(version<Version){
             var stage=CareerProgress.Infer(RacingGarage.Researched(RacingGarage.BasicTech),RacingActivity(),Admission());
             Progress.Advance(stage,Find.TickManager.TicksGame);

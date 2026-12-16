@@ -19,7 +19,7 @@ internal sealed partial class FraWindow {
         var people=FraOffice.Candidates();var closed=office.Championships.Where(p=>p.Value.Final!=null).OrderByDescending(p=>p.Key).ToArray();
         var featured=season??office.Championships.LastOrDefault().Value;
         var field=featured?.Teams??rivals;
-        float height=tab==0?80+44*people.Length+26*rivals.Length:tab==1?222+30*(field.Length+1):
+        float height=tab==0?52+44*people.Length:tab==1?222+30*(field.Length+1):
             208+30*(closed.Length+field.Length+office.Evolution.Drivers.Count);
         float w=RaceUI.ContentWidth(body,height),y=0;
         Rect Row(float h){var box=new Rect(0,y,w,h);y+=h;return box;}
@@ -57,11 +57,6 @@ internal sealed partial class FraWindow {
                     if(!issued && RaceUI.Button(new(x,r.y+7,bw,30),T("Apply"),eligible?RaceUI.Style.Primary:RaceUI.Style.Disabled,eligible?null:missing+(v.fit || !open?"":" "+RaceUI.T("Unfit"))))office.Book.Apply(key,v.classified,v.metres,v.fit,FraOffice.Year,FraOffice.Day,needFinishes,needMetres);
                     if(RaceUI.Button(new(x+bw+3,r.y+7,bw,30),RaceUI.T("DriverCard")))RaceWindows.OpenDriver(p);
                 }
-                Section(T("Professionals"));
-                foreach(var t in rivals){
-                    var r=Row(26);RaceUI.Fill(new(4,r.y+4,4,18),TeamRegistry.Tint(t.Color));
-                    Columns(r,new[]{t.Code,t.Name,string.Join(" / ",t.Drivers.Select(d=>d.Name))},new[]{.12f,.34f,.54f},RaceUI.Ink);
-                }
             }else if(tab==1){
                 float half=w/2;
                 RaceUI.Fill(new(10,11,6,53),ColonyTeam.Paint(0));RaceUI.Label(new(24,7,half-26,32),ColonyTeam.Name,RaceUI.Ink,TextAnchor.MiddleLeft,GameFont.Medium);
@@ -85,10 +80,12 @@ internal sealed partial class FraWindow {
                 var home=Find.CurrentMap?.IsPlayerHome==true?Find.CurrentMap:Find.AnyPlayerHomeMap;
                 if(RaceUI.Button(new(24,103,half-42,28),RaceUI.T("TeamOffice"),home!=null && RacingCareer.Local?RaceUI.Style.Primary:RaceUI.Style.Disabled))
                     Find.WindowStack.Add(new TeamOffice(home.GetComponent<RaceManager>()));
+                if(RaceUI.Button(new(half+8,103,half-22,28),"RR9_Operations".Translate(),RaceUI.Style.Primary))
+                    Find.WindowStack.Add(new MotorsportWindow(1));
                 y=139;Section(T("Teams"),T("Slots"));float[] parts={.12f,.31f,.34f,.23f};
                 Header(new[]{RaceUI.T("TeamCode"),RaceUI.T("Team"),RaceUI.T("Driver"),RaceUI.T("State")},parts);
                 int n=0;
-                if(office.Book.Teams.Contains(ColonyTeam.Id))Line(n++,new[]{ColonyTeam.Code,ColonyTeam.Name,string.Join(" / ",TeamRegistry.Current.Pilots.Select(id=>people.FirstOrDefault(p=>p.thingIDNumber==id)?.LabelShort??"—")),T("Registered")},parts,()=>Find.WindowStack.Add(new HistoryWindow(team:ColonyTeam.Id)),TeamRegistry.Current.Color,true);
+                if(office.Book.Teams.Contains(ColonyTeam.Id))Line(n++,new[]{ColonyTeam.Code,ColonyTeam.Name,string.Join(" / ",TeamRegistry.Current.Pilots.Select(id=>people.FirstOrDefault(p=>p.thingIDNumber==id)?.LabelShort??FraOffice.DriverName(office.Contract(id,FraOffice.Year))??"—")),T("Registered")},parts,()=>Find.WindowStack.Add(new HistoryWindow(team:ColonyTeam.Id)),TeamRegistry.Current.Color,true);
                 foreach(var t in (current?.Teams??rivals).OrderBy(t=>t.Id==current?.Admission?.Replaced)){
                     bool replaced=t.Id==current?.Admission?.Replaced;
                     Line(n++,new[]{t.Code,t.Name,string.Join(" / ",t.Drivers.Select(d=>d.Name)),replaced?"RR_FraReplaced".Translate(app.Code).ToString():T("Registered")},parts,()=>Find.WindowStack.Add(new HistoryWindow(team:t.Id)),t.Color,false,replaced);
@@ -123,7 +120,10 @@ internal sealed partial class FraWindow {
                 parts=new[]{.31f,.10f,.23f,.14f,.14f,.08f};Header(new[]{RaceUI.T("Driver"),T("Age"),RaceUI.T("State"),T("QualifyingKm"),"RR_ProfileRaceKm".Translate().ToString(),T("TitleCount")},parts);
                 foreach(var p in office.Evolution.Drivers.Values.OrderBy(d=>d.Retired.HasValue || d.Departed.HasValue).ThenBy(d=>d.Name)){
                     string id="rr-driver-"+p.Innate.Id;
-                    Line(n++,new[]{p.Name,((p.Died??FraOffice.Year)-p.Born).ToString(),p.Died.HasValue?"RR_FraDeceased".Translate(p.Died.Value).ToString():p.Departed.HasValue?"RR_FraJoinedColony".Translate(p.Departed.Value).ToString():p.Retired.HasValue?"RR_FraRetiredYear".Translate(p.Retired.Value).ToString():T("Active"),(p.Experience.PracticeMetres/1000d).ToString("F1"),(p.Experience.RaceMetres/1000d).ToString("F1"),Titles(id,false).ToString()},parts,()=>RaceWindows.Career(id),disabled:p.Retired.HasValue || p.Departed.HasValue);
+                    bool legend=p.Innate.Id==DriverMarket.Legend;
+                    string name=legend?"RR9_Legend".Translate().ToString():p.Name;
+                    int age=legend?DriverMarket.CalendarAge(FraOffice.Year,FraOffice.Day):(p.Died??FraOffice.Year)-p.Born;
+                    Line(n++,new[]{name,age.ToString(),office.Market.Protected(p.Innate.Id,FraOffice.Year)?ColonyTeam.Name:p.Died.HasValue?"RR_FraDeceased".Translate(p.Died.Value).ToString():p.Departed.HasValue?"RR_FraJoinedColony".Translate(p.Departed.Value).ToString():p.Retired.HasValue?"RR_FraRetiredYear".Translate(p.Retired.Value).ToString():T("Active"),(p.Experience.PracticeMetres/1000d).ToString("F1"),(p.Experience.RaceMetres/1000d).ToString("F1"),Titles(id,false).ToString()},parts,()=>RaceWindows.Career(id),disabled:p.Retired.HasValue || p.Departed.HasValue);
                 }
             }
         }finally{RaceUI.EndScroll(ref scroll);}
@@ -172,7 +172,7 @@ internal sealed partial class FraWindow {
             var c=all[i];var g=Find.Maps.FirstOrDefault(m=>m.uniqueID==c.Map)?.listerBuildings.allBuildingsColonist.OfType<StartGate>().FirstOrDefault(a=>a.FraId==c.Id);
             g?.Refresh();bool valid=g?.CurrentRegistration==true;
             TextCell(new(7,i*84,right-124,27),c.Name,RaceUI.Ink,true);RaceUI.Tag(new(right-117,i*84+4,96,20),T(valid?"Registered":"Review"),valid?RaceUI.Good:RaceUI.Warn);
-            RaceUI.Tiny(new(8,i*84+28,right-28,23),c.Laps+" "+T("Laps")+" · "+c.Id,RaceUI.Muted);
+            RaceUI.Tiny(new(8,i*84+28,right-28,23),c.Laps+" "+T("Laps")+" · "+"RR9_Renown".Translate(g==null?Math.Min(100,office.Sport.Track(c.Id).GrandsPrix.Count*20):office.Reputation(g)),RaceUI.Muted);
             bool release=office.CanRelease(c.Id);
             if(RaceUI.Button(new(7,i*84+51,right-30,26),"RR_Unregister".Translate(),release?RaceUI.Style.Default:RaceUI.Style.Disabled,"RR_HostLocked".Translate()))
                 office.Release(c.Id);

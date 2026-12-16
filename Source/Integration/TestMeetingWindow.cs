@@ -42,7 +42,7 @@ internal sealed class TestMeetingWindow : Window {
         this.gate=gate;forcePause=true;doCloseX=true;absorbInputAroundWindow=true;
         var bases=DefDatabase<RacingCarDef>.AllDefsListForReading.OrderBy(d=>d.defName,StringComparer.Ordinal).Select(d=>d.Spec).ToArray();
         var teams=CompetitionTeams.Tiered(bases,42);
-        var models=teams.Select(t=>t.Specification.Thaw(SimulationVersion.RaceDynamics)).ToArray();
+        var models=teams.Select(t=>t.Specification.Thaw()).ToArray();
         var grid=teams.SelectMany((team,i)=>team.Drivers.Select(d=>TestGridSeat.From(d.Talent,i))).Take(gate.Traffic.Slots.Count).ToArray();
         draft=JsonSerializer.Serialize(new TestMeeting(42,FormulaStandard.Laps(gate.Track.Length),models,grid,new()),editor);
     }

@@ -19,10 +19,10 @@
   <RR_HubHistorySub>{0} 场 · 最近第 {1} 天</RR_HubHistorySub>
   <RR_HubFoot>点击底栏左侧 FRA 或右侧 FR 标志，打开相应面板。也可通过起跑门架进入。</RR_HubFoot>
   <RR_HistAll>全部</RR_HistAll>
-  <RR_HistOwnOnly>只看本队参赛</RR_HistOwnOnly>
+  <RR_HistOwnOnly>只看 {0} 参赛</RR_HistOwnOnly>
   <RR_HistEvents>{0} 场赛事</RR_HistEvents>
-  <RR_HistOwnBest>本队最佳 P{0}</RR_HistOwnBest>
-  <RR_HistNoOwn>本队未参赛</RR_HistNoOwn>
+  <RR_HistOwnBest>{1} 最佳 P{0}</RR_HistOwnBest>
+  <RR_HistNoOwn>{0} 未参赛</RR_HistNoOwn>
   <RR_HistNoMatch>没有符合条件的赛事。</RR_HistNoMatch>
   <RR_HistKindDriver>车手 · {0}</RR_HistKindDriver>
   <RR_HistKindTeam>车队</RR_HistKindTeam>
@@ -47,7 +47,7 @@
   <RR_FleetNoBay>当前位置没有车库</RR_FleetNoBay>
   <RR_FleetAway>赛车目前在 FRA 穿梭机内。</RR_FleetAway>
   <RR_FleetShuttle>FRA 穿梭机</RR_FleetShuttle>
-  <RR_FleetReservedBay>预留车位 · {0} #{1}</RR_FleetReservedBay>
+  <RR_FleetReservedBay>预留车位 · {0}</RR_FleetReservedBay>
   <RR_FleetLocate>点击定位并打开车辆档案</RR_FleetLocate>
   <RR_HistPerson>查看人物</RR_HistPerson>
 </LanguageData>

@@ -1,6 +1,6 @@
-# RimRacing 0.2.0 · 从源码编译 / Building from source
+# RimRacing 0.3.0 · 从源码编译 / Building from source
 
-[安装已编译版本 / Install the release](https://github.com/z-whan/RimRacing/releases/tag/v0.2.0) · [素材署名 / Credits](CREDITS.md)
+[安装已编译版本 / Install the release](https://github.com/z-whan/RimRacing/releases/tag/v0.3.0) · [素材署名 / Credits](CREDITS.md)
 
 ## 简体中文
 

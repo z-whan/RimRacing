@@ -15,6 +15,8 @@ public sealed class RaceEntry
     public bool SessionStopped;
     [JsonIgnore] public bool Inactive=>SessionStopped || Finish>=0;
     public TyreSet Tyre;
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public StintPace PaceMode;
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool HoldPace;
     public List<Compound> Stints;
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public PitVisit Visit;
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public List<PitStopTime> PitHistory;
@@ -47,6 +49,10 @@ public sealed class RaceEntry
     [JsonIgnore] internal bool BlueLift;
     public int NextCornerCheck;
     public double LastCorner=-1e8,ObservedAcceleration;
+    // Previous 60 Hz sample in m/s². Unlike the smoothed pace observation
+    // this carries the onset and magnitude of a sudden stop across a save.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)]
+    public double HardBraking;
     public bool Recovering,FollowingReference;
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)]
     public bool LeavingTrajectory;
@@ -95,10 +101,13 @@ public sealed partial class PackRace
     private readonly CornerPlanner[] cornerPlanners;
     private readonly SpeedPlan[] plans;
     private readonly TrafficSpeed[] trafficSpeeds;
+    internal int Water {get;set;}
     private void PrepareGrip(){
         foreach(var c in Cars){
             var chassis=Models[c.Model];
-            int band=c.Tyre==null?1000:(int)Math.Round(c.Tyre.Grip*1000);
+            if(c.Tyre!=null)c.Tyre.Endurance=Version>=SimulationVersion.Endurance;
+            int band=c.Tyre==null?1000:(int)Math.Round((Water==0?c.Tyre.Grip:
+                TyreSet.GripAt(c.Tyre.Compound,c.Tyre.Used/1e9,true,Water))*1000);
             if(c.GripBand==band && ReferenceEquals(c.BaseChassis,chassis))continue;
             c.GripBand=band;c.BaseChassis=chassis;
             c.Handling=band==1000?chassis:chassis with {LateralGrip=chassis.LateralGrip*band/1000d};
@@ -189,6 +198,8 @@ public sealed partial class PackRace
             foreach(var cell in course.Pit.PitSurface.Cells.OrderBy(p=>p.X).ThenBy(p=>p.Z))
                 hash=unchecked(hash*31+cell.X*65537L+cell.Z);
         }
+        if(Version>=SimulationVersion.GrandPrix)foreach(var model in models)
+            hash=unchecked(((hash*31+model.Crew)*31+model.StrategyBias)*67+model.ScrubPercent);
         Signature=hash;
         Cars=new RaceEntry[count];moves=new Motion[count];halted=new bool[count];straightened=new bool[count];roadStopped=new bool[count];
         clearOrder=new int[count*count];crossedOnLeft=new bool[count*count];
@@ -908,7 +919,7 @@ public sealed partial class PackRace
     {
         if(Finished)return;
         PrepareGrip();
-        if(testSeats!=null && Ticks%60==0)foreach(var car in Cars)ConsiderStop(car,testSeats[car.Id]);
+        if(testSeats!=null)ReviewStrategy(testSeats,true);
         if(Ticks%30==0 && pitRoutes!=null && Array.Exists(Cars,c=>c.Visit?.Until>0))RefreshWindows();
         Array.Clear(halted);Array.Clear(straightened);
         Array.Clear(roadStopped);
@@ -918,6 +929,9 @@ public sealed partial class PackRace
                 Course.Pit.PitSurface.Fits(car.Pose.P,car.Pose.F,Course.Track.BodyWidth,Course.Track.BodyLength);
         }
         if(AirActive)SampleAir();
+#if S8_TIMING
+        Meter?.Phase(LabPhase.AI);
+#endif
         if(BlueActive)foreach(var car in Cars){
             if((Ticks+car.Id)%6==0 || car.BlueFor>0)UpdateBlue(car);
             car.BlueLift=car.BlueFor>0 && car.Join?.Side is -1 or 1 && BlueRoom(car,Cars[car.BlueFor-1],car.Join,car.S);
@@ -926,12 +940,16 @@ public sealed partial class PackRace
         {
             c.Reference=references[c.Model];
             if(c.Inactive)continue;
-            if(Version>=SimulationVersion.DriverStyles)c.Driver?.StepStyle(Version>=SimulationVersion.DriverBalance,TestRules?.SessionNoise??true,TestRules?.ShortNoise??true);
+            if(Version>=SimulationVersion.DriverStyles)c.Driver?.StepStyle(Version>=SimulationVersion.DriverBalance,
+                TestRules?.SessionNoise??true,TestRules?.ShortNoise??true,Version>=SimulationVersion.Endurance);
             else c.Driver?.Step();
             if(c.OnGravel){if(c.Corner!=null)EndCorner(c);continue;}
             UpdatePit(c);if(c.Pit>=PitPhase.Inbound)continue;
             if(c.Cooldown>0)c.Cooldown--;
             bool caution=YellowDistance(c)<=Math.Max(2,c.Speed);
+#if S8_LAB
+            if(PendingFork!=null && TryFork(c,caution))continue;
+#endif
             if(roads!=null){PlanTraffic(c,caution);continue;}
             if(c.Corner!=null && (caution || c.S>=c.Corner.End || c.Recovering || c.RoadBlocks>0))EndCorner(c);
             if(c.Corner!=null && c.Corner.Move!=CornerMove.Switchback && (Ticks+c.Id)%9==0 &&
@@ -949,6 +967,9 @@ public sealed partial class PackRace
                 else Decide(c,caution);
             }
         }
+#if S8_TIMING
+        Meter?.Phase(LabPhase.Physics);
+#endif
         for(int i=0;i<Cars.Length;i++){
             moves[i]=Propose(Cars[i]);
             if(LiveInputs!=null)LiveInputs[i]=moves[i].Inputs;
@@ -959,6 +980,9 @@ public sealed partial class PackRace
             Ticks++;
             return;
         }
+#if S8_TIMING
+        Meter?.Phase(LabPhase.Contact);
+#endif
         // Reject an unsafe trailing motion first. Recheck neighbours when a proposal
         // changes. Each car gets at most one straight release, one truncation and one halt.
         bool changed;
@@ -979,7 +1003,8 @@ public sealed partial class PackRace
                 if(moves[front].Pose!=Cars[front].Pose && Hit()){
                     var lead=Cars[front];var tail=Cars[rear];var proposal=moves[front];
                     bool clear=false;
-                    if(!straightened[front] && lead.Pit<PitPhase.Inbound && !lead.Reversing &&
+                    bool visiting=Version>=SimulationVersion.GrandPrix && lead.Pit is PitPhase.Inbound or PitPhase.Outbound;
+                    if(!straightened[front] && (lead.Pit<PitPhase.Inbound || visiting) && !lead.Reversing &&
                         proposal.Speed>0 && (lead.Pose.P-tail.Pose.P).Dot(lead.Pose.F)>0 &&
                         lead.Pose.F.Dot(tail.Pose.F)>.8 && moves[rear].Speed==0){
                         straightened[front]=true;
@@ -987,7 +1012,16 @@ public sealed partial class PackRace
                         // rear corner would catch the stationary car behind.
                         double travel=(lead.Speed+proposal.Speed)*.5*TimeTrial.StepSeconds;
                         var straight=new BodyPose(lead.Pose.P+lead.Pose.F*travel,lead.Pose.F);
-                        if(Course.DrivingSweep(lead.Pose,straight)){
+                        if(visiting){
+                            // On a curved pit join, even the first millimetre
+                            // of steering can pinch a stationary car behind.
+                            // Keep the route's physical advance, test the actual
+                            // lane and both hulls, then decay the offset as usual.
+                            if(Course.Pit.Fits(lead.Pose,straight)){
+                                moves[front]=new(proposal.S,proposal.Speed,straight,proposal.Inputs);
+                                clear=!Hit();
+                            }
+                        }else if(Course.DrivingSweep(lead.Pose,straight)){
                             var frame=At(lead,lead.S);
                             double advance=Math.Max(0,travel*lead.Pose.F.Dot(frame.F));
                             moves[front]=new(lead.S+advance,proposal.Speed,straight);
@@ -999,6 +1033,9 @@ public sealed partial class PackRace
                 }
             }
         }while(changed);
+#if S8_TIMING
+        Meter?.Phase(LabPhase.Other);
+#endif
         for(int i=0;i<Cars.Length;i++)
         for(int j=i+1;j<Cars.Length;j++)
         {
@@ -1084,7 +1121,7 @@ public sealed partial class PackRace
             double longitudinal=contact?0:(m.Speed-c.Speed)/dt+c.Handling.DragDeceleration(mean,c.Air);
             double yaw=Math.Atan2(c.Pose.F.Cross(m.Pose.F),c.Pose.F.Dot(m.Pose.F));
             c.Tyre.Roll((m.Pose.P-c.Pose.P).Norm,longitudinal,mean*yaw/dt,c.Handling.Grip(mean,1,c.Air),
-                Version>=SimulationVersion.DriverBalance?c.Driver:null,c.Join is {Side: not 0}?c.Driver?.Profile.Aggression??0:0);
+                Version>=SimulationVersion.DriverBalance?c.Driver:null,c.Join is {Side: not 0}?c.Driver?.Profile.Aggression??0:0,c.PaceMode,Version>=SimulationVersion.GrandPrix,c.Handling.ScrubPercent);
         }
         if(!c.Reversing && m.S>c.S && (c.TrailCount==0 || c.S-c.Trail[(c.TrailHead+c.Trail.Length-1)%c.Trail.Length].S>=0.25)){
             c.Trail[c.TrailHead]=new(c.S,c.Pose.P.X,c.Pose.P.Z,c.Pose.F.X,c.Pose.F.Z);
@@ -1153,6 +1190,10 @@ public sealed partial class PackRace
             c.NextGate++;
             if(c.NextGate==Laps*3+1)c.Finish=(Ticks-before/(after-before))/60;
         }
+        if(Version>=SimulationVersion.GrandPrix){
+            double decel=60*(c.Speed-m.Speed);
+            c.HardBraking=decel>8?decel:0;
+        }
         double measured=Math.Clamp(60*(m.Speed-c.Speed),-10,10);
         c.ObservedAcceleration+=(measured-c.ObservedAcceleration)*0.08;
         if(Diagnostics?.Motion is { } observe)
@@ -1214,7 +1255,7 @@ public sealed partial class PackRace
                 Version<SimulationVersion.RaceStart && (join.Grid!=null || join.Approach?.Grid!=null));
             if(c?.YieldingTraffic==true && (Version<SimulationVersion.DriverStyles || c.Join==null ||
                 c.DefendedAgainst<0 || c.DefendedAgainst==i))throw new System.IO.InvalidDataException("Invalid traffic yield");
-            if(c==null || !Enum.IsDefined(c.Pit) || c.Pit!=PitPhase.Track && (Course.Pit==null || !double.IsFinite(c.PitOrigin) || !Enum.IsDefined(c.TargetTyre) || (c.ServiceTicks<0 || c.ServiceTicks>(ModernPits?204:181))) || c.Tyre!=null && (!Enum.IsDefined(c.Tyre.Compound) || c.Tyre.Used is <0 or >1000000000) || c.Driver!=null && !c.Driver.Valid() || c.GateTimes!=null && c.GateTimes.Length!=3*Laps+1 || invalidJoin || c.Corner!=null && !c.Corner.Valid(n) || c.Trail?.Length!=12 || c.TrailHead<0 || c.TrailHead>=12 || c.TrailCount<0 || c.TrailCount>12 || c.Id!=i || c.DefendedAgainst< -1 || c.DefendedAgainst>=n || c.Model<0 || c.Model>=Models.Length || p?.Length!=4 ||
+            if(c==null || !Enum.IsDefined(c.Pit) || c.Pit!=PitPhase.Track && (Course.Pit==null || !double.IsFinite(c.PitOrigin) || !Enum.IsDefined(c.TargetTyre) || (c.ServiceTicks<0 || c.ServiceTicks>(ModernPits?204:181))) || c.Tyre!=null && (!Enum.IsDefined(c.Tyre.Compound) || c.Tyre.Used<0 || c.Tyre.Used>TyreSet.WearLimit(Version)) || c.Driver!=null && !c.Driver.Valid() || c.GateTimes!=null && c.GateTimes.Length!=3*Laps+1 || invalidJoin || c.Corner!=null && !c.Corner.Valid(n) || c.Trail?.Length!=12 || c.TrailHead<0 || c.TrailHead>=12 || c.TrailCount<0 || c.TrailCount>12 || c.Id!=i || c.DefendedAgainst< -1 || c.DefendedAgainst>=n || c.Model<0 || c.Model>=Models.Length || p?.Length!=4 ||
                 !Array.TrueForAll(p,double.IsFinite) || Math.Abs(p[2]*p[2]+p[3]*p[3]-1)>1e-7 ||
                 c.NextGate<0 || c.NextGate>Laps*3+1 || (c.Finish>=0)!=(c.NextGate==Laps*3+1) ||
                 !double.IsFinite(c.From) || (Version<SimulationVersion.Corridor && Math.Abs(c.From)>2.000001) || Math.Abs(c.To)>2.000001 || c.TransitionLimits!=null && (Version<SimulationVersion.Corridor || c.TransitionLimits.Length<2 || c.TransitionLimits.Any(v=>!double.IsFinite(v) || v<0)) || !double.IsFinite(c.Speed) || Models[c.Model].Legacy && c.Speed>Models[c.Model].MaximumSpeed ||
@@ -1224,10 +1265,19 @@ public sealed partial class PackRace
         if(snapshot.ServiceDuration is <144 or >204 || !ModernPits && (snapshot.ServiceDuration!=null || snapshot.ServiceSeed!=null))
             throw new System.IO.InvalidDataException("Invalid pit service configuration");
         foreach(var car in snapshot.Cars){
+            if(!Enum.IsDefined(car.PaceMode) || Version<SimulationVersion.Endurance && (car.HoldPace || car.PaceMode!=StintPace.Normal))
+                throw new System.IO.InvalidDataException("Invalid pace instruction");
+            if(car.Tyre!=null){
+                if(car.Tyre.AtLine<0 || car.Tyre.AtLine>car.Tyre.Used || !Enum.IsDefined(car.Tyre.LineMode) ||
+                   Version<SimulationVersion.Endurance && (car.Tyre.AtLine!=0 || car.Tyre.LineMode!=StintPace.Normal))
+                    throw new System.IO.InvalidDataException("Invalid tyre reading");
+                car.Tyre.Endurance=Version>=SimulationVersion.Endurance;
+            }
             var v=car.Visit;
             if(v==null && ModernPits && !car.Inactive && car.Pit!=PitPhase.Track || v!=null &&
                 (!ModernPits || !Enum.IsDefined(v.Task) || !double.IsFinite(v.StartS+v.ArrivalOffset+v.ArrivalSlope) ||
                 v.Blocker< -1 || v.Blocker>=n || v.Blocker==car.Id || v.Queue<0 || v.Requested<0 || v.Service<0 ||
+                v.WaitingInBay && (Version<SimulationVersion.Endurance || car.Pit!=PitPhase.Outbound || v.Blocker<0) ||
                 v.Service>204 || car.Pit==PitPhase.Service && (v.Service<144 || car.ServiceTicks>v.Service)))
                 throw new System.IO.InvalidDataException("Invalid pit visit");
         }

@@ -8,11 +8,43 @@ using static RimRacing.Integration.RaceUI;
 
 namespace RimRacing.Integration;
 
+// Display names are local to a window. Save keys, timing planes and record groups stay intact.
+internal sealed class CircuitLabels {
+    readonly Dictionary<string,string> names=new();
+    internal CircuitLabels(){
+        var book=FraOffice.Current.Book;
+        foreach(var round in book.Seasons.Values.SelectMany(s=>s)){
+            string label=FraWindow.RoundName(round);
+            names[round.Venue]=label;
+            names[round.Venue+"/"+round.Track]=label;
+        }
+        foreach(var entry in book.FormerCertificates.Values.Concat(book.Circuits.Values))
+            names[entry.Id]=entry.Name;
+        foreach(var map in Find.Maps)
+            foreach(var gate in map.listerBuildings.allBuildingsColonist.OfType<StartGate>())
+                if(gate.CourseKey!=null)names[gate.CourseKey]=gate.CourseLabel;
+    }
+    internal string Resolve(string key){
+        if(string.IsNullOrEmpty(key))return null;
+        if(names.TryGetValue(key,out var cached))return cached;
+        // A venue may include a template revision (@4), then a timing-plane suffix (@...).
+        int at=key.LastIndexOf('@');
+        string course=at<0?key:key[..at];
+        if(!names.TryGetValue(course,out var label)){
+            int slash=course.IndexOf('/');
+            string track=slash<0?course:course[(slash+1)..];
+            if(CircuitTemplates.Find(track) is {} template)label=CircuitLibrary.TemplateLabel(template);
+            else if(slash>0)names.TryGetValue(course[..slash],out label);
+        }
+        return names[key]=string.IsNullOrWhiteSpace(label)?"RR_PastCourse".Translate().ToString():label;
+    }
+}
+
 internal sealed class HistoryWindow : PitWallWindow {
-    sealed class Meeting(FinishRow[] rows){
+    sealed class Meeting(FinishRow[] rows,CircuitLabels labels){
         internal readonly FinishRow[] Rows=rows;
         internal FinishRow First=>Rows[0];
-        internal readonly string Circuit=rows[0].Circuit?.Split('@')[0]??TypeName(rows[0].Meeting);
+        internal readonly string Circuit=labels.Resolve(rows[0].Circuit)??TypeName(rows[0].Meeting);
         internal readonly double? Best=rows.Min(r=>r.Best);
         internal readonly FinishRow Home=rows.FirstOrDefault(r=>r.TeamId==ColonyTeam.Id);
         internal readonly string Winner=rows.All(r=>r.Status==EntryStatus.DNS)?R("HistDNS"):
@@ -41,11 +73,14 @@ internal sealed class HistoryWindow : PitWallWindow {
     string Vehicle(string id)=>id!=null && garage.TryGetValue(id,out var c)?c.LabelCap.ToString():id??"—";
     static Color TypeColor(MeetingType m)=>m==MeetingType.FraGrandPrix?Accent:m==MeetingType.Open?TeamInk:Muted;
     static Color TeamColor(FinishRow r)=>r?.TeamColor is int c?TeamRegistry.Tint(c):Muted;
-    internal HistoryWindow(string driver=null,string team=null,string car=null,string eventId=null){
+    string driverLabel,initialKey,initialLabel;
+    internal HistoryWindow(string driver=null,string team=null,string car=null,string eventId=null,string displayName=null){
+        initialKey=driver;initialLabel=displayName;
         draggable=true;forcePause=false;doCloseX=false;absorbInputAroundWindow=false;preventCameraMotion=false;
         closeOnClickedOutside=false;layer=Find.WindowStack.Windows.Any(w=>w.layer==WindowLayer.Dialog)?WindowLayer.Dialog:WindowLayer.GameUI;
         all=Current.Game.GetComponent<RaceArchive>().History().ToArray();
-        meetings=all.GroupBy(r=>r.EventId).Reverse().Select(g=>new Meeting(g.OrderBy(r=>r.Rank??int.MaxValue).ToArray())).ToArray();
+        var labels=new CircuitLabels();
+        meetings=all.GroupBy(r=>r.EventId).Reverse().Select(g=>new Meeting(g.OrderBy(r=>r.Rank??int.MaxValue).ToArray(),labels)).ToArray();
         records=all.Where(r=>r.Circuit!=null && (r.Best.HasValue || r.QualifyingBest.HasValue)).GroupBy(r=>r.Circuit)
             .ToDictionary(g=>g.Key,g=>g.OrderBy(RecordTime).First());
         garage=FraOffice.Assets().ToDictionary(c=>c.VehicleId);
@@ -56,7 +91,8 @@ internal sealed class HistoryWindow : PitWallWindow {
     bool Match(FinishRow r)=>(driver==null || r.CompetitorKey==driver) && (team==null || r.TeamId==team) && (car==null || r.VehicleId==car);
     void Filter(string driver=null,string team=null,string car=null){
         this.driver=driver;this.team=team;this.car=car;
-        var office=Verse.Current.Game.GetComponent<FraOffice>();person=office?.PawnOf(office.ProfessionalOf(driver));
+        var office=Verse.Current.Game.GetComponent<FraOffice>();var pro=office?.ProfessionalOf(driver);person=office?.PawnOf(pro);
+        driverLabel=driver==initialKey && initialLabel!=null?initialLabel:pro?.Name;
         var entries=all.Where(Match).ToArray();identity=entries.LastOrDefault();
         totals=Filtered?CareerTotals.Calculate(all,entries):null;Refresh();
     }
@@ -80,7 +116,7 @@ internal sealed class HistoryWindow : PitWallWindow {
         if(Widgets.ButtonInvisible(titleRect))Reset();
         if(Filtered){
             x=titleRect.xMax;Tiny(new(x,0,12,40),"/",Muted);x+=14;
-            string name=driver!=null?identity?.DriverName??driver:team!=null?identity?.TeamName??team:Vehicle(car);
+            string name=driver!=null?driverLabel??identity?.DriverName??driver:team!=null?identity?.TeamName??team:Vehicle(car);
             float w=Math.Min(Math.Max(64,Text.CalcSize(name).x+34),r.width*.26f);
             var chip=new Rect(x,8,w,24);Fill(chip,Home);Border(chip,TeamRegistry.Tint(0x2F6A63));Fill(new(x,8,3,24),TeamColor(identity));
             FitLabel(new(x+7,8,w-26,24),name,Ink);Label(new(x+w-19,8,18,24),"×",Ink);

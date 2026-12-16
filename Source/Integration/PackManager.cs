@@ -19,7 +19,7 @@ public sealed partial class RaceManager
         var frozen=System.Text.Json.JsonSerializer.Serialize(meeting,RacePersistence.Weekend);
         StopPack();packGate=gate;quickPack=race;teamGrid=false;Array.Clear(liveries);
         frozenTest=frozen;fieldSize=race.Cars.Length;packSeed=race.Seed;modelList=null;
-        FreezeCourse(gate);courseSignature=race.Signature;InstallClosure(ClosedPavement);
+        FreezeCourse(gate);packSignatureVersion=2;courseSignature=race.PortableSignature;InstallClosure(ClosedPavement);
         StartTestLog();return true;
     }
     private void StartTestLog(){
@@ -39,6 +39,7 @@ public sealed partial class RaceManager
     private bool teamGrid;
     private int fieldSize,packSeed;
     private long courseSignature;
+    private int packSignatureVersion;
     private string packState,modelList;
     private readonly Graphic[] liveries=new Graphic[20];
     public bool OwnsPack(StartGate gate)=>(map.Parent is AwayVenue || packGate==gate) && Pack!=null;
@@ -56,7 +57,7 @@ public sealed partial class RaceManager
         if(trialGate!=null)Cancel(trialGate);
         StopPack();packGate=gate;quickPack=race;FreezeCourse(gate);fieldSize=count;packSeed=seed;
         modelList=string.Join("|",models.Select(d=>d.defName));
-        courseSignature=race.Signature;InstallClosure(ClosedPavement);
+        packSignatureVersion=2;courseSignature=race.PortableSignature;InstallClosure(ClosedPavement);
     }
     public void PrepareWeekend(StartGate gate,int count,int laps,int seed,GarageCar[] nominated=null){
         if(!MayStart(gate))return;
@@ -93,6 +94,26 @@ public sealed partial class RaceManager
         if(Weekend!=null && Weekend.Data.Phase is not (WeekendPhase.Complete or WeekendPhase.Aborted))AbortWeekend();
         ClearHost();odometerCars=null;ReleaseAll();Members.Clear();packGate=null;Weekend=null;weekendData=null;quickPack=null;packState=null;
     }
+    // Presentation lags the leading sample by at most .75 of a fixed step.
+    // Never write interpolated position, grip or speed into the simulation.
+    BodyPose[] renderHistory;
+    PackRace renderRace;
+    int renderTick;
+    void CapturePose(RaceWeekend w){
+        renderRace=null;
+        if(!w.Accelerated || RaceWeekend.RenderFraction(w.Run.Ticks+1)==1)return;
+        renderRace=w.Run;renderTick=w.Run.Ticks+1;
+        if(renderHistory==null || renderHistory.Length!=w.Run.Cars.Length)renderHistory=new BodyPose[w.Run.Cars.Length];
+        foreach(var c in w.Run.Cars)renderHistory[c.Id]=c.Pose;
+    }
+    internal BodyPose RenderPose(RaceEntry car){
+        var current=car.Pose;
+        if(renderRace==null || renderRace!=Pack || renderTick!=renderRace.Ticks ||
+            Weekend?.Accelerated!=true)return current;
+        var prior=renderHistory[car.Id];
+        double t=RaceWeekend.RenderFraction(renderTick);
+        return new(prior.P+(current.P-prior.P)*t,(prior.F+(current.F-prior.F)*t).Unit);
+    }
     private void DrawPack()
     {
         if(Pack==null || Find.CurrentMap!=map)return;
@@ -105,7 +126,7 @@ public sealed partial class RaceManager
             if(seat?.TeamColor is int rgb)paint=seat.TeamId==ColonyTeam.Id && seat.PaintIndex==1?ColonyTeam.Paint(1):TeamRegistry.Tint(rgb);
             else if(seat?.TeamId==ColonyTeam.Id)paint=ColonyTeam.Paint(seat.PaintIndex);
             var g=liveries[id]??=GraphicDatabase.Get<Graphic_Single>(seat?.VehicleId!=null?DefDatabase<RacingCarDef>.GetNamed(Pack.Models[c.Model].Id).bodyPath:"RimRacing/Sprint",ShaderDatabase.CutoutComplex,new Vector2(1,3),paint);
-            var p=c.Pose;
+            var p=RenderPose(c);
             var pos=new Vector3((float)p.P.X+RaceOrigin.x,AltitudeLayer.Pawn.AltitudeFor(),(float)p.P.Z+RaceOrigin.z);
             var yaw=(float)(Math.Atan2(p.F.X,p.F.Z)*180/Math.PI);
             var sprites=StudioSprites.Current;
@@ -140,6 +161,7 @@ public sealed partial class RaceManager
         Scribe_Values.Look(ref packSeed,"rrPackSeed");
         Scribe_Values.Look(ref fieldSize,"rrFieldSize");
         Scribe_Values.Look(ref modelList,"rrPackModels");
+        Scribe_Values.Look(ref packSignatureVersion,"rrPackSignatureVersion");
         Scribe_Values.Look(ref courseSignature,"rrPackSignature");
         Scribe_Values.Look(ref packState,"rrPackState");
     }
@@ -167,13 +189,16 @@ public sealed partial class RaceManager
             Messages.Message("RR_TrialChanged".Translate(),MessageTypeDefOf.NeutralEvent,false);
         }finally{savedHostRound=savedGeometry=null;}
     }
+    bool MatchesPack(PackRace race)=>packSignatureVersion switch {
+        0=>race.Signature==courseSignature,2=>race.PortableSignature==courseSignature,_=>false
+    };
     private void RestorePack()
     {
         if(weekendData!=null && packGate!=null){
             packGate.Refresh();
             var storedCourse=RestoredPackCourse();
             if(storedCourse!=null){
-                Weekend=RaceWeekend.Load(storedCourse,weekendData);
+                Weekend=RaceWeekend.Read(storedCourse,weekendData,null,true);
                 if(homeRound!=null && (Weekend.Data.EventId!=homeRound.Id || Weekend.Data.Meeting!=MeetingType.FraGrandPrix))
                     throw new System.IO.InvalidDataException("Home round identity mismatch");
                 if(frozenGeometry==null){
@@ -191,7 +216,7 @@ public sealed partial class RaceManager
         if(course!=null && frozenTest!=null){
             var meeting=System.Text.Json.JsonSerializer.Deserialize<TestMeeting>(frozenTest,RacePersistence.Weekend);
             var race=meeting.Start(course);
-            if(race.Signature!=courseSignature)throw new System.IO.InvalidDataException("Test course signature mismatch");
+            if(!MatchesPack(race))throw new System.IO.InvalidDataException("Test course signature mismatch");
             race.Restore(packState);quickPack=race;if(!race.Finished)StartTestLog();return;
         }
         if(course!=null && fieldSize>=2 && modelList!=null)
@@ -206,7 +231,7 @@ public sealed partial class RaceManager
                 {
                     if(fieldSize>candidate.Slots.Count)return null;
                     var race=new PackRace(candidate,specs,fieldSize,3,packSeed);
-                    return race.Signature==courseSignature ? race : null;
+                    return MatchesPack(race) ? race : null;
                 }
                 // Older active races signed the original traffic lanes. Only
                 // restore one if its original course and model signature match.

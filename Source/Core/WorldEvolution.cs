@@ -17,7 +17,9 @@ public sealed record Professional(string Name,DriverProfile Innate,int Born,int 
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public bool Released {get;set;}
     // F2.1: the year the driver left FR without retiring (joined the colony). The career, abilities and history stay.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public int? Departed {get;set;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public DriverProfile Fixed {get;set;}
     public DriverProfile Effective(int year){
+        if(Fixed!=null)return Fixed;
         var profile=Experience.Apply(Innate,null);
         int age=year-Born;
         double ageLoss=Math.Clamp((age-32)*.008,0,.10);
@@ -35,7 +37,14 @@ public sealed record TeamPackage(int Model,bool Power,bool Aero,int Wing){
     // K1 opening packages by rank: big four carry both kits on varied chassis, the FRA bottom team none on RR_A.
     static readonly TeamPackage[] tiered={new(1,true,true,0),new(1,true,true,1),new(1,true,true,1),new(1,true,false,0),
         new(1,true,false,1),new(1,false,false,0),new(0,true,true,0),new(1,true,true,2),new(1,false,true,0),new(0,false,false,0)};
-    internal static TeamPackage Tiered(int index)=>tiered[index%tiered.Length];
+    static readonly TeamPackage[] endurance={
+        new(1,true,true,0),new(0,true,true,1),new(2,true,true,0),new(1,true,true,2),
+        new(2,true,false,1),new(1,false,false,0),new(0,true,true,0),new(2,false,true,2),
+        new(1,false,true,0),new(0,false,false,0)};
+    internal static TeamPackage Tiered(int index,bool modern=false){
+        var pool=modern?endurance:tiered;
+        return pool[index%pool.Length];
+    }
     // Fixed development resources (Q26 A): kits are gained and lost at tier rates, independent of results.
     internal TeamPackage Grow(Random random,int tier){
         double gain=tier switch{2=>.60,1=>.20,_=>.10},loss=tier switch{2=>.03,1=>.20,_=>.30};
@@ -54,12 +63,17 @@ public sealed class WorldEvolution {
     public Dictionary<int,Professional> Drivers {get;set;}=new();
     public int NextDriver {get;set;}=1000000;
     public void Prepare(ChampionshipSeason season,int year,int seed){
-        season.Packages??=Enumerable.Range(0,season.Teams.Length).Select(i=>season.Teams[i].Tier!=null?TeamPackage.Tiered(i):TeamPackage.Initial(i)).ToArray();
+        season.Packages??=Enumerable.Range(0,season.Teams.Length).Select(i=>season.Teams[i].Tier!=null?
+            TeamPackage.Tiered(i,season.Teams[i].Specification.Endurance):TeamPackage.Initial(i)).ToArray();
+        for(int i=0;i<season.Teams.Length;i++){
+            var t=season.Teams[i];
+            if(t.Department is {Since:0} d)season.Teams[i]=t with {Department=d with {Since=year}};
+        }
         foreach(var pilot in season.Teams.SelectMany(t=>t.Drivers)){
-            if(Drivers.ContainsKey(pilot.Talent.Id))continue;
+            if(pilot.Talent.Id>=DriverMarket.ReserveStart || Drivers.ContainsKey(pilot.Talent.Id))continue;
             var rng=new Random(unchecked(seed*397+pilot.Talent.Id));
             int end=rng.Next(37,44);
-            Drivers.Add(pilot.Talent.Id,new(pilot.Name,pilot.Talent,year-rng.Next(20,end),end));
+            Drivers.Add(pilot.Talent.Id,new(pilot.Name,pilot.Talent,year-rng.Next(20,end),end){Fixed=season.Teams[0].Specification.GrandPrix?pilot.Talent:null});
         }
     }
     static readonly string[] given={"Alba","Sorin","Tess","Ivo","Sena","Neri","Arin","Vera","Elio","Ona","Ravi","Una","Lior","Tala","Nico","Asha"};
@@ -77,12 +91,13 @@ public sealed class WorldEvolution {
         var rng=new Random(unchecked(seed*991+year*31+talentId));
         int id=NextDriver++;
         var pro=new Professional(given[rng.Next(given.Length)]+" "+family[rng.Next(family.Length)],DriverTalent.Generate(id,seed),year-rng.Next(20,26),rng.Next(37,44));
+        if(team.Specification.GrandPrix)pro.Fixed=DriverTalent.Professional(id,seed);
         Drivers.Add(id,pro);
         var pair=team.Drivers.ToArray();pair[slot]=new(pro.Name,pro.Effective(year));
         season.Teams=season.Teams.Select((t,k)=>k==i?t with {Drivers=pair}:t).ToArray();
         return pair[slot];
     }
-    public ChampionshipSeason Close(int year,int seed,ChampionshipSeason old,CalendarRound[] rounds,FinishRow[] archive,CarSpec[] chassis,bool successorExists=false){
+    public ChampionshipSeason Close(int year,int seed,ChampionshipSeason old,CalendarRound[] rounds,FinishRow[] archive,CarSpec[] chassis,bool successorExists=false,DriverMarket market=null){
         if(old.Final!=null || old.Due(rounds,60)!=null)return null;
         Prepare(old,year,seed);
         foreach(var r in rounds)if(!old.Decisions.ContainsKey(r.Id))old.Decisions[r.Id]=r.Home?"NotHeld":"Skipped";
@@ -90,43 +105,61 @@ public sealed class WorldEvolution {
         var final=new AnnualResult(old.Table(rows,false),old.Table(rows,true),rounds.Any(r=>old.Decisions[r.Id]!="Complete"));
         var lengths=new Dictionary<string,double>();
         foreach(var row in rows){
-            if(row.TeamId==old.Admission?.Application.Team || !Drivers.TryGetValue(row.DriverId,out var driver))continue;
+            if(!Drivers.TryGetValue(row.DriverId,out var driver))continue;
+            // Colony pawns get mileage from ColonyDrivers at the flag. A paid
+            // professional has no colony pawn, so keep their official odometer here.
+            if(row.TeamId==old.Admission?.Application.Team &&
+               market?.Contracts.Any(c=>c.Year==year && c.Activated && c.Driver.Id==row.DriverId &&
+                   c.Driver.Key==row.CompetitorKey)!=true)continue;
             double length=0;
             if(!row.PracticeMetres.HasValue || !row.RaceMetres.HasValue){
                 var track=rounds.First(r=>r.Id==row.EventId).Track;
                 if(!lengths.TryGetValue(track,out length))lengths[track]=length=ChampionshipTracks.Build(track).Track.Length;
             }
             // Old rows prove at least one valid qualifying lap when a best exists.
+            // Keep an odometer for profiles. Fixed professionals never apply it to ability.
             driver.Experience.Credit(row.Circuit??row.EventId,
                 row.PracticeMetres??(row.QualifyingBest.HasValue?(long)Math.Round(length):0),
                 row.RaceMetres??(long)Math.Round(length*(row.CompletedLaps??0)));
         }
         if(successorExists){old.Final=final;return null;} // Keep an existing 8B.1 roster frozen.
+        var seat=EntryOffice.AcquisitionSeat(old.Teams);
         var next=new ChampionshipSeason{FirstDay=1,Teams=new RivalTeam[old.Teams.Length],Packages=new TeamPackage[old.Teams.Length]};
         for(int i=0;i<old.Teams.Length;i++){
-            var team=old.Teams[i];var previous=old.Packages[i];
+            var team=market?.Returned(old.Teams[i],year)??old.Teams[i];var previous=old.Packages[i];
             var rng=new Random(unchecked(seed*397+year*997+i*53));
             var package=next.Packages[i]=team.Tier is int tier?previous.Grow(rng,tier):previous.Develop(rng);
             var cars=package.Model==previous.Model?team.Cars:Enumerable.Range(0,2).Select(j=>new RivalCar($"{team.Id}-{year+1}-{j+1}")).ToArray();
             var pair=new RivalDriver[2];
             for(int j=0;j<2;j++){
                 var driver=Drivers[team.Drivers[j].Talent.Id];
-                if(year+1-driver.Born>=driver.RetirementAge){
+                if(year+1-driver.Born>=driver.RetirementAge && market?.Protected(driver.Innate.Id,year+1)!=true){
                     driver.Retired=year+1;
-                    int id=NextDriver++;var talent=DriverTalent.Generate(id,seed);
+                    DriverProfile Scout(int value)=>chassis[0].Version>=SimulationVersion.GrandPrix?DriverTalent.Professional(value,seed):DriverTalent.Generate(value,seed);
+                    int id=NextDriver++;var talent=Scout(id);
                     // Tiered teams scout: big four take the best of three prospects, back-of-grid teams the weaker of two.
                     if(team.Tier is int scout && scout!=1){
-                        var prospects=Enumerable.Range(0,scout==2?3:2).Select(k=>k==0?talent:DriverTalent.Generate(NextDriver++,seed)).ToArray();
+                        var prospects=Enumerable.Range(0,scout==2?3:2).Select(k=>k==0?talent:Scout(NextDriver++)).ToArray();
                         var pick=scout==2?prospects.OrderByDescending(CompetitionTeams.Score).First():prospects.OrderBy(CompetitionTeams.Score).First();
                         talent=pick;id=pick.Id;
                     }
                     driver=new(given[rng.Next(given.Length)]+" "+family[rng.Next(family.Length)],talent,year+1-rng.Next(18,23),rng.Next(37,44));
+                    if(chassis[0].Version>=SimulationVersion.GrandPrix)driver.Fixed=talent;
                     Drivers.Add(id,driver);
                 }
                 pair[j]=new(driver.Name,driver.Effective(year+1));
             }
             var spec=CarDevelopment.Compose(chassis[package.Model],package.Power,package.Aero,(WingSetup)package.Wing,1);
-            next.Teams[i]=team with {Drivers=pair,Cars=cars,Specification=FrozenCar.From(spec)};
+            var department=team.Department;
+            if(chassis[0].Version>=SimulationVersion.GrandPrix){
+                bool acquisition=team.Id==seat?.Id;
+                department??=RaceDepartment.Create(i,team.Tier??1,seed,year,acquisition);
+                int place=Array.FindIndex(final.Teams,s=>s.Id==team.Id);
+                int income=place<0?900:Motorsport.Prize(year,final,team.Id)?.Total??500;
+                department=department.Renew(year+1,seed,i,income,acquisition);
+            }
+            next.Teams[i]=team with {Drivers=pair,Cars=cars,Department=department,Specification=department==null?
+                FrozenCar.From(spec):CompetitionTeams.Package(chassis[package.Model],package,department.Unit)};
         }
         old.Final=final;return next;
     }

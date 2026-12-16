@@ -1,0 +1,173 @@
+<LanguageData>
+  <RR9_Operations>车队经营</RR9_Operations>
+  <RR9_Engineering>工程与调校</RR9_Engineering>
+  <RR9_Market>车手市场</RR9_Market>
+  <RR9_Accounts>车队账目</RR9_Accounts>
+  <RR9_Archives>FRA 档案</RR9_Archives>
+  <RR9_Engineer>赛车工程师</RR9_Engineer>
+  <RR9_Development>研发进度 {0} / 12</RR9_Development>
+  <RR9_Finished>研发完成</RR9_Finished>
+  <RR9_Assign>任命工程师</RR9_Assign>
+  <RR9_Prerequisite>需先完成先进部件研发</RR9_Prerequisite>
+  <RR9_Senior>需要更高的工程师等级</RR9_Senior>
+  <RR9_Cooling>距下次试验 {0} 天</RR9_Cooling>
+  <RR9_Ready>下一项试验 · {0}</RR9_Ready>
+  <RR9_Grade>{0} 级</RR9_Grade>
+  <RR9_Clear>解除任命</RR9_Clear>
+  <RR9_Focus>优先 · {0}</RR9_Focus>
+  <RR9_Auto>自动研发 · {0}</RR9_Auto>
+  <RR9_Yes>开</RR9_Yes>
+  <RR9_No>关</RR9_No>
+  <RR9_ResearchHelp>启用赛车工程师的研究工作，每 4.5 天可进行一次研发。</RR9_ResearchHelp>
+  <RR9_Influence>{0}   动力 {1}   损耗 {2}   换胎 {3} 步</RR9_Influence>
+  <RR9_Setup>赛道调校</RR9_Setup>
+  <RR9_UnitLimit>动力单元上限 · {0} / 6</RR9_UnitLimit>
+  <RR9_PickCar>选择已停放的赛车</RR9_PickCar>
+  <RR9_Recommend>应用推荐调校</RR9_Recommend>
+  <RR9_TuneHelp>点击档位立即调校。分站报名已确认时，需重新提交才会变更该站配置。</RR9_TuneHelp>
+  <RR9_Telemetry>功率 {0} kW   驱动力 {1} kN   制动力 {2} kN   抓地 {3}   轮胎滑磨 {4}</RR9_Telemetry>
+  <RR9_NextGrade>下一项试验需要 {0} 级工程师</RR9_NextGrade>
+  <RR9_Output>额定输出 {0}</RR9_Output>
+  <RR9_Neutral>均衡</RR9_Neutral>
+  <RR9_Front>前翼</RR9_Front>
+  <RR9_Rear>尾翼</RR9_Rear>
+  <RR9_Power>动力单元</RR9_Power>
+  <RR9_Suspension>悬架</RR9_Suspension>
+  <RR9_Brakes>制动</RR9_Brakes>
+  <RR9_Signal>一艘冷冻休眠运输船的深空应答器一直在申请排位。执照上的出生日期为 1981 年 7 月 29 日，按历法算，持证人已经 {0} 岁。舱单上有一行手写备注，说他在星际转运途中休眠，只在比赛周末醒来。FRA 需要一份本地车队的有效完赛记录，才能核验这段信号。</RR9_Signal>
+  <RR9_FrontHigh>大迎角</RR9_FrontHigh>
+  <RR9_FrontLow>小迎角</RR9_FrontLow>
+  <RR9_RearHigh>高下压力</RR9_RearHigh>
+  <RR9_RearLow>低阻</RR9_RearLow>
+  <RR9_SuspensionHigh>偏硬</RR9_SuspensionHigh>
+  <RR9_SuspensionLow>偏软</RR9_SuspensionLow>
+  <RR9_BrakesHigh>晚刹</RR9_BrakesHigh>
+  <RR9_BrakesLow>柔和</RR9_BrakesLow>
+  <RR9_TransmissionHigh>长齿比</RR9_TransmissionHigh>
+  <RR9_TransmissionLow>短齿比</RR9_TransmissionLow>
+  <RR9_FrontHelp>加大迎角改善入弯转向，也会增加阻力。前后翼设定相差过大会增加轮胎滑磨。</RR9_FrontHelp>
+  <RR9_RearHelp>提高后翼负荷会同时增加下压力和阻力。长直道可以适当减小负荷。</RR9_RearHelp>
+  <RR9_SuspensionHelp>硬悬架有利于高速变向。软悬架有利于牵引和保胎。</RR9_SuspensionHelp>
+  <RR9_BrakesHelp>晚刹设定提高峰值制动力，代价是横向抓地和轮胎寿命。</RR9_BrakesHelp>
+  <RR9_TransmissionHelp>短齿比改善起步牵引。长齿比在高速时提供更多功率，减少车轮空转。</RR9_TransmissionHelp>
+  <RR9_FitKit>安装套件</RR9_FitKit>
+  <RR9_Wings>更换翼片</RR9_Wings>
+  <RR9_Convert>改装 · {0} 零部件</RR9_Convert>
+  <RR9_AtLimit>已达当前上限</RR9_AtLimit>
+  <RR9_ConvertHelp>需 {0} 个零部件，工时 {1} 刻。地图上可用 {2} 个。</RR9_ConvertHelp>
+  <RR9_Developed>赛车研发完成 · {0}，第 {1} 级。</RR9_Developed>
+  <RR9_ResearchCap>当前上限为 {0} 级，可继续研发。</RR9_ResearchCap>
+  <RR9_LowPower>FR 职业车队通常使用三级以上动力单元。低等级赛车仍可报名。</RR9_LowPower>
+  <RR9_Signed>车手合同</RR9_Signed>
+  <RR9_Places>本赛季 {0}/2   下赛季 {1}/2</RR9_Places>
+  <RR9_Terms>每份合同为期一季，费用预付。立即签约收取双倍年费，挖人另付补偿。签约后请在阵容中选用。</RR9_Terms>
+  <RR9_BuySeat>收购 FR 席位后可雇用职业车手。</RR9_BuySeat>
+  <RR9_Release>赛季末解约</RR9_Release>
+  <RR9_Ending>季末离队</RR9_Ending>
+  <RR9_CancelDeal>取消预签 · +{0}</RR9_CancelDeal>
+  <RR9_ReleaseNow>即时解约 · +{0}</RR9_ReleaseNow>
+  <RR9_RefundHelp>取消未生效预签可全额退款。立即解约按标准年费乘剩余分站比例退还 30%，溢价及补偿不退。已锁定行程需先完成。</RR9_RefundHelp>
+  <RR9_Drivers>车手与车队</RR9_Drivers>
+  <RR9_RatingOrder>速度 · 稳定性 · 判断力 · 进攻性 · 轮胎管理</RR9_RatingOrder>
+  <RR9_Free>自由车手</RR9_Free>
+  <RR9_Bill>{0} · FR {1}\n\n标准年费    {2} 白银\n立即生效溢价    +{3}\n原车队补偿    +{4}\n\n确认支付 {5} 白银？</RR9_Bill>
+  <RR9_Now>立即 {0}</RR9_Now>
+  <RR9_Next>预签 {0}</RR9_Next>
+  <RR9_Changed>交易未完成。请核对单张主场地图的白银、空余席位和当前比赛名单。</RR9_Changed>
+  <RR9_SignedTip>已签约 {0}。可在车队办公室或分站邀请中选用。</RR9_SignedTip>
+  <RR9_Refund>确认解除 {0} 在 FR {1} 的合同？本次退回 {2} 白银。</RR9_Refund>
+  <RR9_PrizeScale>车队年度锦标赛</RR9_PrizeScale>
+  <RR9_Prizes>FRA 在赛季结束后向取得有效名次的车队统一结算。年度前三名的基础奖金分别为 2800、2275、1850 白银。每辆赛车每次登上分站领奖台，另得 120、75 或 45 白银。车手个人保留荣誉。</RR9_Prizes>
+  <RR9_Payment>FR {0} · 年度结算</RR9_Payment>
+  <RR9_Award>第 {0} 名 · 基础 {1} + 分站领奖台 {2} = {3} 白银</RR9_Award>
+  <RR9_Staff>对手工程师</RR9_Staff>
+  <RR9_Balance>策略倾向 · 动力单元 · 车队资金</RR9_Balance>
+  <RR9_Policy0>倾向长距离</RR9_Policy0>
+  <RR9_Policy1>均衡</RR9_Policy1>
+  <RR9_Policy2>倾向早进攻</RR9_Policy2>
+  <RR9_Since>自 {0} 年起任职 · 已更替 {1} 次</RR9_Since>
+  <RR9_Death>去世</RR9_Death>
+  <RR9_Left>离职</RR9_Left>
+  <RR9_Ledger>年费 / 溢价 / 补偿 / 退款</RR9_Ledger>
+  <RR9_LedgerLine>{0}   {1}    {2} / {3} / {4} / +{5}</RR9_LedgerLine>
+  <RR9_Age>胎龄 {0} 圈</RR9_Age>
+  <RR9_Stops>进站 {0} 次</RR9_Stops>
+  <RR9_Renown>声望 {0}/100</RR9_Renown>
+  <RR9_Promote>赛事宣传 · {1}　赛道声望 {0}</RR9_Promote>
+  <RR9_Publicity>预计职业车手 {0} 人 · 宣传奖励 {1} 银，每年一次</RR9_Publicity>
+  <RR9_Federation>边缘赛车管理局</RR9_Federation>
+  <RR9_Founding>一切都始于几个闲得发慌的殖民者。他们酷爱赛车，可翻来覆去总是那几个人比，连谁会在哪个弯冲出去都能猜个八九不离十。\n\n为了找些新对手，他们从旧世界的档案里翻出一个叫「国际汽联」的组织，照葫芦画瓢，成立了 FRA。\n\n最早的 FRA 只有一张赛程表和几辆借来的赛车，靠这点家当在附近几个聚落之间办起了巡回赛。来看的人越来越多，来比的人也越来越多。等那几个殖民者回过神来，这颗星球上的赛车比赛已经离不开他们了。</RR9_Founding>
+  <RR9_Rules>如今，FRA 制定赛车和赛道的技术规范，认证并监管各地赛道，也出钱赞助、操办赛事。不过，他们最爱干的事，还是穿上靴子，去泥地里找下一个天才车手。</RR9_Rules>
+  <RR9_WorldTracks>测绘员档案</RR9_WorldTracks>
+  <RR9_TrackOrigins>旧世界那些赫赫有名的赛道，一条也没留下。翻遍档案，往往也只能找到一张潦草的草图，外加几行零星的记述。\n\nFRA 的测绘员带着这些残页走遍边缘世界，量出一段段直道，再开着车反复试跑，琢磨每一道弯该怎么铺。就这样，旧世界的赛道一条条在这里重现，成了 FR 大奖赛的正式赛场。\n\n发车灯一灭，这颗星球上最快的车手，争的还是当年那个弯。</RR9_TrackOrigins>
+  <RR9_Legend>费尔南多·阿隆索·迪亚斯</RR9_Legend>
+  <RR9_Beacon>再跑一个赛季</RR9_Beacon>
+  <RR9_QuestGoal>收到信号后，让本队在俱乐部赛、公开赛或正式大奖赛中取得一次有效完赛。核验后，这名车手会在车手市场接受有偿签约。</RR9_QuestGoal>
+  <RR9_Found>费尔南多·阿隆索·迪亚斯，生于 1981 年 7 月 29 日。历法年龄 {0} 岁，生理年龄 {1} 岁。运输船在封条底下又翻出了一份合同，年费 {2} 白银。附言只有一句：“我还有时间。”</RR9_Found>
+  <RR9_Transmission>传动系统</RR9_Transmission>
+  <RR9_HomeAward>FRA 已为本次主场赛事空投奖金 {0} 白银。各级宣传奖励和公开赛领奖台奖金分别每年限领一次。</RR9_HomeAward>
+  <RR9_Preserved>FRA 已为原有访客或物资保留 {0}，本站移至 {1} 举办。</RR9_Preserved>
+  <RR9_ContractVoid>{0} 已无法继续参赛。FRA 已解除合同并退还 {1} 白银。</RR9_ContractVoid>
+  <RR9_FutureOnly>本季已无可用出赛席位，仍可预签下赛季。</RR9_FutureOnly>
+  <RR9_RosterLocked>本站仍在比赛中，成绩入档后将重新开放立即签约。</RR9_RosterLocked>
+  <RR9_HubTech>工程师 · 研发进度 {0}/12</RR9_HubTech>
+  <RR9_HubMarket>已签约 {0}/2 · 车队账目</RR9_HubMarket>
+  <RR9_Renewed>已续签</RR9_Renewed>
+  <RR9_RenewalHelp>解约同时取消已付款的续约并全额退还预签费用。</RR9_RenewalHelp>
+  <RR9_KeepsNext>同时取消 FR {0} 续约。预签全额退 {1}，当季退 {2} 白银。</RR9_KeepsNext>
+  <RR9_Reapply>此变更会撤回 FR {0} 赛季的报名。请换人后重新提交阵容，参赛席位保留。</RR9_Reapply>
+  <RR9_Independent>自行前往赛场</RR9_Independent>
+  <RR9_Points>{0} 分</RR9_Points>
+  <RR9_Confirmed>已签约</RR9_Confirmed>
+  <RR9_Damp>路面湿度 {0}%</RR9_Damp>
+  <RR9_Surface>赛道湿滑会降低抓地力，硬胎和磨损严重的轮胎受影响更大。预测按当前路况计算，无法预知后续降雨。</RR9_Surface>
+  <RR9_Vacant>空缺</RR9_Vacant>
+  <RR9_Life>标称剩余寿命 {0}</RR9_Life>
+  <RR9_Over>标称寿命耗尽 · 超限磨损 {0}%。继续行驶会降低抓地，制动距离可能增加。</RR9_Over>
+  <RR9_Grip>侧向抓地</RR9_Grip>
+  <RR9_Extra>超限 {0}</RR9_Extra>
+  <RR9_ShortLife>剩余 {0}</RR9_ShortLife>
+  <RR9_GripNow>实际抓地 {0}</RR9_GripNow>
+  <RR9_DebugNext>立即完成当前研发</RR9_DebugNext>
+  <RR9_DebugReady>重置冷却</RR9_DebugReady>
+  <RR9_DebugAll>立即完成全部研发</RR9_DebugAll>
+  <RR9_Custom>自定义</RR9_Custom>
+  <RR9_TuneSkipped>{0} 保留原调校。自动推荐需要可履职的工程师、可用的工程车库和有效赛道。</RR9_TuneSkipped>
+  <RR9_Research>工程研发</RR9_Research>
+  <RR9_Active>现役车手</RR9_Active>
+  <RR9_AllLicensed>市场中的车手均持有超级驾照。</RR9_AllLicensed>
+  <RR9_StudioHint>在赛车工作室选择赛车、调校参数并分配安装工作。</RR9_StudioHint>
+  <RR9_Paint>涂装设计</RR9_Paint>
+  <RR9_PaintLocked>完成赛车工程车库研究后解锁涂装设计。</RR9_PaintLocked>
+  <RR9_Discard>尚有未保存的涂装改动，确定要放弃吗？已应用的调校与工单会保留。</RR9_Discard>
+  <RR9_ResetHint>恢复后将随车队默认涂装同步。</RR9_ResetHint>
+  <RR9_ResetConfirm>放弃这辆车的专属配色并改用车队涂装？保存涂装后生效。</RR9_ResetConfirm>
+  <RR9_Applied>已应用</RR9_Applied>
+  <RR9_Locked>尚未解锁或安装</RR9_Locked>
+  <RR9_Available>可用，未应用</RR9_Available>
+  <RR9_FrSpec>前三级为常规动力，第 4–6 级为 FR 规格。每一级都需要安装套件。</RR9_FrSpec>
+  <RR9_BrakeForce>制动力</RR9_BrakeForce>
+  <RR9_Performance>动力 {0} kW　磨耗 {1}　风阻 {2}　下压力 {3}</RR9_Performance>
+  <RR9_AutoTune>大奖赛前自动应用推荐调校  ·  {0}</RR9_AutoTune>
+  <RR9_AutoBadge>自动推荐</RR9_AutoBadge>
+  <RR9_AutoHelp>仅对本车生效。确认分站报名时按实际赛道重新调校。需要可履职的工程师和空闲工程车库，不会自动安装配件。</RR9_AutoHelp>
+  <RR9_AutoWarning>自动推荐已开。下次确认分站报名时将按该站赛道覆盖手动调校。</RR9_AutoWarning>
+  <RR9_PresetHelp>按本车已解锁的前后翼范围应用预设，其他调校恢复默认。可直接点击下方各档微调。</RR9_PresetHelp>
+  <RR9_Upgrade>改装 · {0} 零部件</RR9_Upgrade>
+  <RR9_NotOpen>未解锁</RR9_NotOpen>
+  <RR9_FR>FR 规格</RR9_FR>
+  <RR9_RefreshEntry>更新报名配置</RR9_RefreshEntry>
+  <RR9_RefreshHelp>重新按当前车辆和车手确认本站报名，启用自动推荐的赛车将按本站赛道调校。</RR9_RefreshHelp>
+  <RR9_DebugNextHelp>立即完成当前可研发项目。无可用工程师时按研发方向选择下一项。</RR9_DebugNextHelp>
+  <RR9_DebugReadyHelp>清除本车队的研发等待时间。</RR9_DebugReadyHelp>
+  <RR9_DebugAllHelp>完成全部赛车研发，不会自动安装任何部件。</RR9_DebugAllHelp>
+  <RR9_CriticalWear>低于60%时，动力和驱动力急剧下降。\n建议尽快维修。</RR9_CriticalWear>
+  <RR9_CautionWear>低于80%时，动力和驱动力衰减加倍。\n大部分车队会在70%时维修。</RR9_CautionWear>
+  <RR9_FreeAgents>自由车手</RR9_FreeAgents>
+  <RR9_EmptyMarket>此分类暂无车手。</RR9_EmptyMarket>
+  <RR9_TemporaryHelp>殖民地车手不足或尚未指派。\n受雇车手只代表车队参加 FR 大奖赛。</RR9_TemporaryHelp>
+  <RR9_PodiumPaid>本年度已领取主场公开赛领奖台奖金</RR9_PodiumPaid>
+  <RR9_PodiumYear>主场领奖台奖金每年一次，至少 {0} 辆车</RR9_PodiumYear>
+  <RR9_SwapDriver>与席位 {0} 对调</RR9_SwapDriver>
+  <RR9_ChooseDriver>更换车手</RR9_ChooseDriver>
+</LanguageData>

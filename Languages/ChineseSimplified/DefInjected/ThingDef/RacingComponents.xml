@@ -10,5 +10,5 @@
   <RR_Arc.label>R2 弧面尾翼</RR_Arc.label>
   <RR_Arc.description>线条圆顺的低阻弧面尾翼，通过更平缓的气流引导大幅降低风阻，代价是车尾下压力随之减弱。适合追求极速的赛道，但车手出弯时得对油门更温柔些。</RR_Arc.description>
   <RR_PowerUnitKit.label>动力单元升级套件</RR_PowerUnitKit.label>
-  <RR_PowerUnitKit.description>高度集成的混合动力总成升级件，凝聚了边缘世界工业制造的精细水准。每安装一套即可为赛车提升一级动力输出（最高三级），把更充沛的马力直接送向后轮。</RR_PowerUnitKit.description>
+  <RR_PowerUnitKit.description>高度集成的混合动力总成升级件，凝聚了边缘世界工业制造的精细水准。每安装一套即可为赛车提升一级动力输出（研发后最高六级），把更充沛的马力直接送向后轮。</RR_PowerUnitKit.description>
 </LanguageData>

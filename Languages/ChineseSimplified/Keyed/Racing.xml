@@ -2,7 +2,7 @@
   <RR_PresetExisting>本地图已有赛车沥青或发车门。请在空白测试地图铺设预设赛道。</RR_PresetExisting>
   <RR_PresetBlocked>赛道范围内有建筑或岩壁，请先清理空地。</RR_PresetBlocked>
   <RR_IdealDriver>基准车手（关闭驾驶扰动）</RR_IdealDriver>
-  <RR_Weekend>筹备 Formula Rim 赛事</RR_Weekend>
+  <RR_Weekend>筹备赛事</RR_Weekend>
   <RR_WeekendDistance>正赛圈数</RR_WeekendDistance>
   <RR_AbortWeekend>中止赛事</RR_AbortWeekend>
   <RR_CloseWeekend>关闭成绩</RR_CloseWeekend>

@@ -5,7 +5,7 @@
   <RR_NativePlacementKeys>Middle click / {0} / {1} rotate · M mirror · Click to place</RR_NativePlacementKeys>
   <RR_OfficialPlacementKeys>Middle click rotate · M mirror · Click to place</RR_OfficialPlacementKeys>
   <RR_LibraryBlocked>Cannot build at ({0}, {1}). Check terrain, structures and fog.</RR_LibraryBlocked>
-  <RR_GradeRequirements>FRA Grade 1 certification requires:\n· A certified pit lane with at least one usable service position\n· 20 legal grid slots\n· Lap length 280–480 m\n· Main road at least 5 m wide at both the pit entry and pit exit connections\n· At least 95% of the lap at least 5 m wide\n· Start straight at least 100 m long and at least 7 m wide\n· At least 20 m of straight ahead of the start gantry\n· Enough straight behind the gantry for the whole grid</RR_GradeRequirements>
+  <RR_GradeRequirements>FRA Grade 1 certification requires:\n· A certified pit lane with at least one usable service position\n· 20 legal grid slots\n· Lap length 280–550 m\n· Main road at least 5 m wide at both the pit entry and pit exit connections\n· At least 95% of the lap at least 5 m wide\n· Start straight at least 100 m long and at least 7 m wide\n· At least 20 m of straight ahead of the start gantry\n· Enough straight behind the gantry for the whole grid</RR_GradeRequirements>
   <RR_Template_training_oval>Training Oval</RR_Template_training_oval>
   <RR_Use_training_oval>First practice · {0} m</RR_Use_training_oval>
   <RR_Template_club_sprint>Club Sprint</RR_Template_club_sprint>
@@ -42,4 +42,22 @@
   <RR_Style_tern_coast>Twin straights</RR_Style_tern_coast>
   <RR_Style_orchard_park>Technical finale</RR_Style_orchard_park>
   <RR_ReplaceEmptyTemplate>A saved design matches a preset, but has no remaining pavement or construction orders. Replace it with the selected circuit?</RR_ReplaceEmptyTemplate>
+  <RR_Template_catalan_valley>Catalan Valley</RR_Template_catalan_valley>
+  <RR_Style_catalan_valley>Long final sweep</RR_Style_catalan_valley>
+  <RR_Template_monza_nord>Monza Nord</RR_Template_monza_nord>
+  <RR_Style_monza_nord>Slipstream and chicanes</RR_Style_monza_nord>
+  <RR_Template_silver_heath>Silver Heath</RR_Template_silver_heath>
+  <RR_Style_silver_heath>Fast linked turns</RR_Style_silver_heath>
+  <RR_Template_ardennes_heights>Ardennes Heights</RR_Template_ardennes_heights>
+  <RR_Style_ardennes_heights>Long lap and heavy braking</RR_Style_ardennes_heights>
+  <RR_Template_st_lawrence>St Lawrence Island</RR_Template_st_lawrence>
+  <RR_Style_st_lawrence>Hairpin and fast straights</RR_Style_st_lawrence>
+  <RR_Template_sakhir_ridge>Sakhir Ridge</RR_Template_sakhir_ridge>
+  <RR_Style_sakhir_ridge>Traction out of slow turns</RR_Style_sakhir_ridge>
+  <RR_Template_caspian_coast>Caspian Coast</RR_Template_caspian_coast>
+  <RR_Style_caspian_coast>Seafront and city blocks</RR_Style_caspian_coast>
+  <RR_Template_twin_lakes>Twin Lakes Park</RR_Template_twin_lakes>
+  <RR_Style_twin_lakes>Technical infield</RR_Style_twin_lakes>
+  <RR_Template_styrian_ring>Styrian Ring</RR_Template_styrian_ring>
+  <RR_Style_styrian_ring>Hairpin and double left</RR_Style_styrian_ring>
 </LanguageData>

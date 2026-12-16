@@ -2,7 +2,7 @@
 <LanguageData>
   <RR_GuideDismiss>Don't show again</RR_GuideDismiss>
   <RR_SettingsShowGuide>Show guide when starting a new game</RR_SettingsShowGuide>
-  <RR_SettingsShowGuideHelp>Applies to future new games, including Quick Start.</RR_SettingsShowGuideHelp>
+  <RR_SettingsShowGuideHelp>Applies to new games and Quick Start. An updated guide also appears once when you first start or load a game.</RR_SettingsShowGuideHelp>
   <RR_SettingsViewGuide>View gameplay guide</RR_SettingsViewGuide>
   <RR_DashPitButton>Pit</RR_DashPitButton>
   <RR_PitCommitted>Pit stop in progress</RR_PitCommitted>

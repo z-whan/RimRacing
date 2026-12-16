@@ -12,31 +12,43 @@ public sealed partial class FraOffice {
     internal EntryOffice Entries=>Book.ChampionshipEntries;
     internal static Pawn[] Candidates()=>Find.Maps.SelectMany(m=>m.mapPawns.FreeColonistsSpawned).OrderBy(p=>p.thingIDNumber).ToArray();
     internal static GarageCar[] Assets()=>Find.Maps.SelectMany(m=>m.GetComponent<RaceManager>().Entries()).ToArray();
-    internal string Readiness(Pawn p,GarageCar car){
+    internal string Readiness(Pawn p,GarageCar car,int token=-1,int year=0){
+        if(Contract(token,year==0?Year:year)!=null)return CarReady(car);
         if(p==null)return "NoDriver";
         if(!Book.Licences.ContainsKey(ColonyDrivers.Key(p)))return "NoLicence";
         if(!ColonyDrivers.Fit(p) || !p.Spawned || !p.Map.GetComponent<RaceManager>().Eligible(p) || p.Map.GetComponent<RaceManager>().OnDuty(p))return "Unfit";
+        return CarReady(car);
+    }
+    internal static string CarReady(GarageCar car){
         if(car==null || !car.Spawned || car.TeamId!=ColonyTeam.Id)return "NoCar";
         if(!RaceManager.OnBay(car))return "NoBay";
         if(AwayVenue.Claim(car)!=null)return "AwayCar";
         return car.Locked?"BusyCar":"Ready";
     }
-    internal EntrySeat Nominate(int pilot,int vehicle,string course=null,string venue=null){
+    internal EntrySeat Nominate(int pilot,int vehicle,string course=null,string venue=null,SimulationVersion rules=FormulaStandard.Current,int contractYear=0){
         var p=Candidates().FirstOrDefault(v=>v.thingIDNumber==pilot);
         var c=Assets().FirstOrDefault(v=>v.thingIDNumber==vehicle);
+        if(Contract(pilot,contractYear==0?Year:contractYear) is {} hired){
+            if(CarReady(c)!="Ready")return null;
+            return new EntrySeat(hired.Key,DriverName(hired),pilot,vehicle,c.VehicleId,hired.Pilot.Talent,FrozenCar.From(c.EntryFor(rules)));
+        }
         if(Readiness(p,c)!="Ready")return null;
         var permanent=ColonyDrivers.Permanent(p,course,venue);
-        return new EntrySeat(ColonyDrivers.Key(p),p.LabelShortCap,pilot,vehicle,c.VehicleId,permanent,FrozenCar.From(c.EntrySpec)){Permanent=permanent};
+        return new EntrySeat(ColonyDrivers.Key(p),p.LabelShortCap,pilot,vehicle,c.VehicleId,permanent,FrozenCar.From(c.EntryFor(rules))){Permanent=permanent};
     }
     internal EntrySeat NominateForRound(int pilot,int car,CalendarRound round){
         string course=round.Home?HostGate(round)?.CourseKey??round.Venue:round.Venue;
-        return Nominate(pilot,car,course,round.Venue);
+        return Nominate(pilot,car,course,round.Venue,round.Rules??SimulationVersion.DriverCareers);
     }
     internal bool ApplyNext(bool update=false){
         if(!Entries.Holds)return false; // A1: the annual entry needs a bought seat
         var t=TeamRegistry.Current;
-        var seats=Enumerable.Range(0,2).Select(i=>Nominate(t.Pilots[i],t.Vehicles[i])).ToArray();
+        var seats=Enumerable.Range(0,2).Select(i=>Nominate(t.Pilots[i],t.Vehicles[i],contractYear:Year+1)).ToArray();
         return Entries.Apply(Year,new(ColonyTeam.Id,t.Name,t.Code,seats),Book.Teams.Contains(ColonyTeam.Id),update);
+    }
+    internal CircuitTraits? RoundTraits(CalendarRound round){
+        if(round.Home)return HostGate(round)?.Track is {} home?CircuitTraits.Measure(home):null;
+        return CircuitTemplates.Find(round.Track) is {} template && Traits.TryGetValue(template.Id,out var traits)?traits:null;
     }
     internal bool Answer(CalendarRound round,int[] pilots,int[] cars,bool decline){
         if(Championships.GetValueOrDefault(Year)?.Decisions.ContainsKey(round.Id)==true)return false;
@@ -46,13 +58,34 @@ public sealed partial class FraOffice {
         var seats=new EntrySeat[2];
         if(!decline){
             for(int i=0;i<2;i++){
-                if(pilots[i]<0 && cars[i]<0)continue;
+                if(pilots[i]==-1 && cars[i]<0)continue;
                 seats[i]=NominateForRound(pilots[i],cars[i],round);
                 if(seats[i]==null)return false;
             }
             if(seats.All(s=>s==null))return false;
         }
-        return invite.Respond(seats);
+        // Only a successful reply changes the garage. A seat preview, declined
+        // invitation or failed edit must never overwrite a manual setup.
+        var pending=new List<(GarageCar car,SetupSheet? sheet)>();
+        if(!decline && round.Rules is >=SimulationVersion.GrandPrix){
+            var assets=Assets();
+            for(int i=0;i<seats.Length;i++){
+                if(seats[i] is not {} seat || assets.FirstOrDefault(v=>v.thingIDNumber==seat.Car) is not {AutoTune:true} car)continue;
+                if(!car.CanTune || Crew==0 || RoundTraits(round) is not {} traits){
+                    pending.Add((car,null));continue;
+                }
+                var sheet=car.Recommended(traits,Crew);
+                var spec=car.EngineerSpec(car.Chassis.ForVersion(round.Rules.Value),car.PowerLevel,car.Front,car.Rear,car.Aero,sheet);
+                seats[i]=seat with {Spec=FrozenCar.From(spec)};
+                pending.Add((car,sheet));
+            }
+        }
+        if(!invite.Respond(seats))return false;
+        foreach(var (car,sheet) in pending){
+            if(sheet.HasValue)car.Sheet=sheet.Value;
+            else Messages.Message("RR9_TuneSkipped".Translate(car.VehicleName),car,MessageTypeDefOf.CautionInput,false);
+        }
+        return true;
     }
     // The transport layer supplies stable IDs after the physical journey has finished.
     // Never re-freeze setup or driver ability when confirming arrival.
@@ -84,7 +117,7 @@ public sealed partial class FraOffice {
         foreach(var round in Calendar(Year)){
             if(Championships.GetValueOrDefault(Year)?.Decisions.ContainsKey(round.Id)==true || !Entries.Invite(Year,Day,round))continue;
             var kind=Championships.GetValueOrDefault(Year)?.Admission==null?"PrepOnly":"Invitation";
-            Find.LetterStack.ReceiveLetter(FraWindow.T("Invitation"),round.Name+" GP · "+FraWindow.DayLabel(round.Day)+"\n"+FraWindow.T(kind)+"\n"+FraWindow.T("DeskPath"),LetterDefOf.NeutralEvent);
+            Find.LetterStack.ReceiveLetter(FraWindow.T("Invitation"),FraWindow.RoundName(round)+" GP · "+FraWindow.DayLabel(round.Day)+"\n"+FraWindow.T(kind)+"\n"+FraWindow.T("DeskPath"),LetterDefOf.NeutralEvent);
         }
     }
 }
@@ -100,6 +133,7 @@ internal sealed class ChampionshipDesk : PitWallWindow {
         if(key.CanTranslate())TooltipHandler.TipRegion(r,T(state));
     }
     readonly string requestedRound;
+    TyreStrategyWindow.Reference forecast;
     Vector2 scroll;
     float measured=300;
     internal ChampionshipDesk(string round=null){
@@ -127,13 +161,16 @@ internal sealed class ChampionshipDesk : PitWallWindow {
         try{
         RaceUI.SectionBar(Row(28),(year+1)+" · "+T("RegularLineup"));
         var people=FraOffice.Candidates();var assets=FraOffice.Assets();
-        bool regular=true;
+        bool regular=true,canNow=true;
+        if(assets.Any(v=>team.Vehicles.Contains(v.thingIDNumber) && v.PowerLevel<3))
+            RaceUI.TinyFit(Row(24),"RR9_LowPower".Translate(),RaceUI.Warn);
         for(int i=0;i<2;i++){
             var p=people.FirstOrDefault(v=>v.thingIDNumber==team.Pilots[i]);
             var car=assets.FirstOrDefault(v=>v.thingIDNumber==team.Vehicles[i]);var row=Row();
-            string state=office.Readiness(p,car);regular&=state=="Ready";
+            string state=office.Readiness(p,car,team.Pilots[i],year+1);regular&=state=="Ready";
+            canNow&=office.Readiness(p,car,team.Pilots[i])=="Ready";
             RaceUI.Label(new(10,row.y,25,30),(i+1).ToString(),RaceUI.Muted);
-            RaceUI.FitLabel(new(40,row.y,width*.30f,30),p?.LabelShortCap.ToString()??"—",RaceUI.Ink,GameFont.Small,true);
+            RaceUI.FitLabel(new(40,row.y,width*.30f,30),p?.LabelShortCap.ToString()??FraOffice.DriverName(office.Contract(team.Pilots[i],year+1)??office.Contract(team.Pilots[i],year))??"—",RaceUI.Ink,GameFont.Small,true);
             RaceUI.FitLabel(new(width*.39f,row.y,width*.38f,30),car?.VehicleName??"—",RaceUI.Ink);
             StateTag(new(width*.79f,row.y+5,width*.2f,20),state);
         }
@@ -148,7 +185,7 @@ internal sealed class ChampionshipDesk : PitWallWindow {
             Messages.Message(T("EntryRequirements"),MessageTypeDefOf.RejectInput,false);
         RaceUI.FitLabel(Row(26),T(pending?"SeasonFreeze":"EntryRequirements"),RaceUI.Muted,GameFont.Tiny);
         // A1, Q17 B: a seat bought for this season can join it from the next round that has not started.
-        if(office.CanEnterNow() && RaceUI.Button(Row(),"RR_SeatEnterNow".Translate(year),regular?RaceUI.Style.Primary:RaceUI.Style.Disabled,T("EntryRequirements")) && (!regular || !office.EnterNow()))
+        if(office.CanEnterNow() && RaceUI.Button(Row(),"RR_SeatEnterNow".Translate(year),canNow?RaceUI.Style.Primary:RaceUI.Style.Disabled,T("EntryRequirements")) && (!canNow || !office.EnterNow()))
             Messages.Message(T("EntryRequirements"),MessageTypeDefOf.RejectInput,false);
         RaceUI.SectionBar(Row(27),T("Invitation"),round==null?null:"RR_FraReceived".Translate(round.Day-2).ToString());
         if(round==null){Widgets.Label(Row(46),office.Calendar(year).Length==0?office.PlanningLabel:T("InviteTiming"));return;}
@@ -157,9 +194,20 @@ internal sealed class ChampionshipDesk : PitWallWindow {
             for(int i=0;i<2;i++){pilots[i]=initial[i]?.Pawn??-1;cars[i]=initial[i]?.Car??-1;}
             shown=round.Id;
         }
-        var title=Row(30);RaceUI.FitLabel(new(8,title.y,width-130,30),round.Name+" GP",RaceUI.Ink,GameFont.Medium,true);
+        var title=Row(30);RaceUI.FitLabel(new(8,title.y,width-130,30),FraWindow.RoundName(round)+" GP",RaceUI.Ink,GameFont.Medium,true);
         RaceUI.Tag(new(width-115,title.y+5,106,20),T(inv.Reply.ToString()),FraWindow.StateColor(inv.Reply.ToString()));
-        RaceUI.Tiny(Row(20),year+" · "+FraWindow.DayLabel(round.Day)+" · "+FraWindow.Track(round)+" · "+round.Laps+" "+T("Laps"),RaceUI.Muted);
+        bool preview=round.Rules>=SimulationVersion.Endurance;
+        var details=Row(preview?28:20);
+        if(preview){
+            details.xMax-=120;
+            if(TyreStrategyWindow.Link(new(details.xMax+4,details.y,116,28))){
+                var home=round.Home?office.HostGate(round)?.CertifiedGeometry:null;
+                if(forecast==null || forecast.Round!=round || forecast.Geometry!=home)
+                    forecast=new(round,home);
+                Find.WindowStack.Add(new TyreStrategyWindow(forecast));
+            }
+        }
+        RaceUI.TinyFit(details,year+" · "+FraWindow.DayLabel(round.Day)+" · "+FraWindow.Track(round)+" · "+round.Laps+" "+T("Laps"),RaceUI.Muted);
         var head=Row(20);RaceUI.Tiny(new(10,head.y,25,20),"#",RaceUI.Muted);
         RaceUI.Tiny(new(33,head.y,width*.3f,20),RaceUI.T("Driver"),RaceUI.Muted);RaceUI.Tiny(new(width*.36f,head.y,width*.4f,20),RaceUI.T("Car"),RaceUI.Muted);
         RaceUI.Tiny(new(width*.76f,head.y,width*.22f,20),RaceUI.T("State"),RaceUI.Muted);
@@ -174,18 +222,23 @@ internal sealed class ChampionshipDesk : PitWallWindow {
                 Find.WindowStack.Add(new FloatMenu(options.Append(new FloatMenuOption(T("Vacant"),clear)).ToList()));
             }
             RaceUI.Tiny(new(8,r.y,24,30),(i+1).ToString(),RaceUI.Muted);
-            if(RaceUI.Button(new(30,r.y,width*.36f-35,30),(p?.LabelShortCap.ToString()??T("NoDriver"))+" ▾",editable?RaceUI.Style.Default:RaceUI.Style.Disabled))
-                Pick(people.Where(v=>v.thingIDNumber!=pilots[1-slot]).Select(v=>new FloatMenuOption(v.LabelShortCap,()=>pilots[slot]=v.thingIDNumber)),()=>pilots[slot]=-1);
+            if(RaceUI.Button(new(30,r.y,width*.36f-35,30),(p?.LabelShortCap.ToString()??FraOffice.DriverName(office.Contract(pilots[i],year))??T("NoDriver"))+" ▾",editable?RaceUI.Style.Default:RaceUI.Style.Disabled))
+                Pick(people.Where(v=>v.thingIDNumber!=pilots[1-slot]).Select(v=>new FloatMenuOption(v.LabelShortCap,()=>pilots[slot]=v.thingIDNumber))
+                    .Concat(office.Market.For(year).Where(d=>d.Driver.Token!=pilots[1-slot]).Select(d=>new FloatMenuOption(FraOffice.DriverName(d.Driver),()=>pilots[slot]=d.Driver.Token))),()=>pilots[slot]=-1);
             if(RaceUI.Button(new(width*.36f,r.y,width*.40f-5,30),(c?.VehicleName??T("NoCar"))+" ▾",editable?RaceUI.Style.Default:RaceUI.Style.Disabled))
                 Pick(assets.Where(v=>v.thingIDNumber!=cars[1-slot]).Select(v=>new FloatMenuOption(v.VehicleName,()=>cars[slot]=v.thingIDNumber)),()=>cars[slot]=-1);
-            string state=pilots[i]<0 && cars[i]<0?"Vacant":office.Readiness(p,c);
+            string state=pilots[i]==-1 && cars[i]<0?"Vacant":office.Readiness(p,c,pilots[i]);
             ready|=state=="Ready";valid&=state is "Ready" or "Vacant";
             StateTag(new(width*.76f,r.y+5,width*.23f,20),state);
         }
-        valid&=ready && (pilots[0]<0 || pilots[0]!=pilots[1]) && (cars[0]<0 || cars[0]!=cars[1]);
+        valid&=ready && (pilots[0]==-1 || pilots[0]!=pilots[1]) && (cars[0]<0 || cars[0]!=cars[1]);
+        if(assets.Any(v=>cars.Contains(v.thingIDNumber) && v.PowerLevel<3))RaceUI.TinyFit(Row(24),"RR9_LowPower".Translate(),RaceUI.Warn);
         bool unchanged=inv.Reply==RoundReply.Confirmed && Enumerable.Range(0,2).All(i=>pilots[i]==(inv.Seats[i]?.Pawn??-1) && cars[i]==(inv.Seats[i]?.Car??-1));
         var reply=Row();
-        if(RaceUI.Button(new(6,reply.y,half,30),T("ConfirmEntry"),valid && !unchanged?RaceUI.Style.Primary:RaceUI.Style.Disabled,valid?null:T("InvalidPair")) && !office.Answer(round,pilots,cars,false))
+        bool refresh=unchanged && round.Rules is >=SimulationVersion.GrandPrix;
+        if(RaceUI.Button(new(6,reply.y,half,30),refresh?"RR9_RefreshEntry".Translate():T("ConfirmEntry"),
+            valid && (!unchanged || refresh)?RaceUI.Style.Primary:RaceUI.Style.Disabled,
+            !valid?T("InvalidPair"):refresh?"RR9_RefreshHelp".Translate().ToString():null) && !office.Answer(round,pilots,cars,false))
             Messages.Message(T("InvalidPair"),MessageTypeDefOf.RejectInput,false);
         if(RaceUI.Button(new(half+12,reply.y,half,30),T("DeclineEntry"),editable?RaceUI.Style.Default:RaceUI.Style.Disabled,null,RaceUI.Bad) && office.Answer(round,pilots,cars,true))shown=null;
         }finally{RaceUI.EndScroll(ref scroll);measured=y+4;}

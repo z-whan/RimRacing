@@ -86,10 +86,22 @@ public sealed partial class FraOffice
         int year=OpenYear(out var season);
         if(season==null || season.Packages==null)return;
         int seed=Find.World.info.Seed;bool changed=false;
+        // A paid transfer replaces the seat, not the driver's world
+        // identity. Keep monitoring the original while a deputy races.
+        if(year==Year)foreach(var c in Market.For(year).ToArray()){
+            if(!Evolution.Drivers.TryGetValue(c.Driver.Id,out var pro) || PawnOf(pro) is not {} pawn)continue;
+            if(daily)pro.UnfitDays=!pawn.Dead && ColonyDrivers.Fit(pawn) && !Held(pawn)?0:pro.UnfitDays+1;
+            if(!pawn.Dead && !JoinedColony(pawn) && pro.UnfitDays<UnfitLimit || LockedContract(c))continue;
+            bool involuntary=pawn.Dead || !JoinedColony(pawn) && !Held(pawn) && !ColonyDrivers.Fit(pawn);
+            int due=Market.Credit(c,year,true,RoundsLeft,Calendar(year).Length,involuntary);
+            if(!Dismiss(c,true,due,involuntary))continue;
+            Messages.Message("RR9_ContractVoid".Translate(DriverName(c.Driver),due),MessageTypeDefOf.NeutralEvent,false);
+        }
         foreach(var team in season.Teams.ToArray()){
-            if(team.Id==season.Admission?.Replaced)continue;
+            if(team.Id==season.Admission?.Replaced && !team.Drivers.Any(d=>Evolution.Drivers.GetValueOrDefault(d.Talent.Id)?.Pawn!=null))continue;
             foreach(var d in team.Drivers){
-                if(!Evolution.Drivers.TryGetValue(d.Talent.Id,out var pro))continue;
+                if(d.Talent.Id>=DriverMarket.ReserveStart || !Evolution.Drivers.TryGetValue(d.Talent.Id,out var pro))continue;
+                if(team.Id==season.Admission?.Replaced && pro.Pawn==null)continue;
                 var pawn=PawnOf(pro)??Generate(pro,team,year);
                 string reason=null;
                 if(pawn.Dead){pro.Died??=year;reason="Died";}
@@ -104,7 +116,7 @@ public sealed partial class FraOffice
                 changed=true;
                 var fresh=Evolution.Drivers[next.Talent.Id];
                 if(reason==WorldEvolution.Joined)JoinColony(pawn,d.Talent.Id,pro);
-                Generate(fresh,season.Teams.First(t=>t.Id==team.Id),year);
+                if(team.Id!=season.Admission?.Replaced)Generate(fresh,season.Teams.First(t=>t.Id==team.Id),year);
                 Log.Message($"[RimRacing] {pro.Name} ({team.Code}) left the season: {reason}; {fresh.Name} takes the seat.");
                 Messages.Message(("RR_Pro"+reason).Translate(pro.Name,team.Name,fresh.Name),MessageTypeDefOf.NeutralEvent,false);
             }

@@ -18,19 +18,44 @@ internal sealed class GameplayGuide : PitWallWindow {
     float measuredWidth=-1,bodyHeight;
     readonly List<Rect> lines=new();
 
+    internal const string Edition="0.3.0";
+    internal string Title=>chapters[0].Title+"  v"+Edition;
+    // Update reminders belong to this installation, not to a colony or its save schema.
+    internal static void Schedule(bool newGame){
+        var game=Current.Game;
+        LongEventHandler.ExecuteWhenFinished(()=>{
+            var settings=RimRacingMod.Audio;
+            if(Current.Game!=game || settings==null)return;
+            if(settings.GuideVersionSeen!=Edition || (newGame && settings.ShowGuide))Open();
+        });
+    }
+    public override void PostOpen(){
+        base.PostOpen();
+        var settings=RimRacingMod.Audio;
+        if(settings==null || settings.GuideVersionSeen==Edition)return;
+        settings.GuideVersionSeen=Edition;
+        settings.Write();
+    }
     internal static void Open(){
-        if(Find.WindowStack.WindowOfType<GameplayGuide>()==null)Find.WindowStack.Add(new GameplayGuide());
+        if(Find.WindowStack.WindowOfType<GameplayGuide>()!=null)return;
+        var guide=new GameplayGuide();
+        if(guide.chapters.Count>0)Find.WindowStack.Add(guide);
+        else Log.Warning("[RimRacing] Gameplay guide unavailable. Check the Guides folder.");
     }
     GameplayGuide(){
         forcePause=true;absorbInputAroundWindow=true;doCloseX=false;
         var language=LanguageDatabase.activeLanguage.folderName.StartsWith("ChineseSimplified",StringComparison.OrdinalIgnoreCase)?"zh-CN":"en";
         var path=Path.Combine(RimRacingMod.GuideFolder,"GameplayGuide."+language+".md");
+        if(!File.Exists(path))path=Path.Combine(RimRacingMod.GuideFolder,"GameplayGuide.en.md");
+        if(!File.Exists(path))return;
         foreach(var raw in File.ReadLines(path)){
             string line=raw.Trim();
             if(line.Length==0)continue;
-            if(line.StartsWith("# ") || line.StartsWith("## ")){
+            if(line.StartsWith("# ") || line.StartsWith("## ") || line.StartsWith("### ")){
                 chapters.Add(new Chapter(line.TrimStart('#',' ')));continue;
             }
+            if(chapters.Count==0)continue;
+            line=line.Replace("`","");
             int indent=0;
             if(line.StartsWith("- ")){
                 indent=raw.Length-raw.TrimStart().Length>0?34:14;
@@ -44,7 +69,7 @@ internal sealed class GameplayGuide : PitWallWindow {
     public override Vector2 InitialSize=>new(Math.Min(UI.screenWidth-16,960),Math.Min(UI.screenHeight-16,680));
     public override void DoWindowContents(Rect r){
         RaceUI.Fill(r,RaceUI.Panel);
-        RaceUI.WindowHeader(new(0,0,r.width,40),chapters[0].Title);
+        RaceUI.WindowHeader(new(0,0,r.width,40),Title);
         float side=Math.Min(282,r.width*.33f),height=r.height-96;
         var nav=new Rect(0,42,side,height);
         RaceUI.Fill(nav,RaceUI.Sidebar);

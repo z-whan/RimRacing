@@ -90,8 +90,8 @@ public static class CircuitPrompt {
         b.AppendLine();
         if(q.GradeOne){
             L("## Grade 1 (championship) requirements","## Grade 1（锦标赛级）条件");
-            L("- Lap length 280-480 m; 20 grid slots; a pit lane with at least one service box; pit entry and exit on road at least 5 wide; at least 95% of the lap 5 or more wide.",
-              "- 单圈 280–480 米；20 个发车位；至少一个服务位的维修区；维修区出入口处路宽不小于 5；95% 以上的赛道宽度不小于 5。");
+            L("- Lap length 280-550 m; 20 grid slots; a pit lane with at least one service box; pit entry and exit on road at least 5 wide; at least 95% of the lap 5 or more wide.",
+              "- 单圈 280–550 米；20 个发车位；至少一个服务位的维修区；维修区出入口处路宽不小于 5；95% 以上的赛道宽度不小于 5。");
             L("- A straight at least 100 m long and 7 wide through the start line, with at least 20 m after the line and the whole 20-car grid (about 78 m) before it.",
               "- 经过起点线的直道至少 100 米长、7 格宽；线后至少 20 米，线前要容纳整个 20 车发车区（约 78 米）。");
             L("- Smaller circuits are still buildable for local events.","- 达不到这些条件的赛道仍可建成，用于地方赛事。");

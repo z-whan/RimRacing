@@ -110,8 +110,22 @@ public sealed class RacingGarage : Building
         Scribe_References.Look(ref assigned,"rrParkedVehicle");
     }
     public override string GetInspectString()=>string.Join("\n",new[]{base.GetInspectString()?.Trim(),Car==null?"RR_BayEmpty".Translate().ToString():Car.VehicleName+(Car.Spawned && Car.Map==Map && Car.Position==Anchor?"":" · "+"RR_BayAway".Translate())}.Where(s=>!string.IsNullOrEmpty(s)));
+    bool CanDebug=>Prefs.DevMode && DebugSettings.godMode && Spawned && Faction==Faction.OfPlayer;
+    Command_Action DevelopmentCommand(string key,System.Action<FraOffice> action){
+        // Keep Command_Action's vanilla red cross, like the game's refuel gizmos.
+        return new Command_Action{
+            defaultLabel="DEV: "+("RR9_"+key).Translate(),alsoClickIfOtherInGroupClicked=false,
+            defaultDesc=("RR9_"+key+"Help").Translate(),
+            action=()=>{if(CanDebug && FraOffice.Current is {} office)action(office);}
+        };
+    }
     public override IEnumerable<Gizmo> GetGizmos(){
         foreach(var g in base.GetGizmos())yield return g;
+        if(CanDebug){
+            yield return DevelopmentCommand("DebugNext",o=>o.Research.DebugAdvance(o.Crew,Find.TickManager.TicksGame,false));
+            yield return DevelopmentCommand("DebugReady",o=>o.Research.Ready=0);
+            yield return DevelopmentCommand("DebugAll",o=>o.Research.DebugAdvance(o.Crew,Find.TickManager.TicksGame,true));
+        }
         if(!Available)yield break;
         var icon=Graphic.MatSingle.mainTexture as Texture2D;
         if(Car==null){

@@ -83,7 +83,7 @@ Import and the planner use the same validation as the game's construction. "Copy
 
 ### Grade 1 (FRA Grand Prix)
 
-Lap 280–480 m; 20 grid slots; a certified pit lane with at least one service box; main road at least 5 wide at pit entry and exit; at least 95% of the lap 5 or more wide; a start straight at least 100 m long and 7 wide, with at least 20 m after the gantry and the whole grid behind it. Technical certification of a built circuit is not FRA registration.
+Lap 280–550 m; 20 grid slots; a certified pit lane with at least one service box; main road at least 5 wide at pit entry and exit; at least 95% of the lap 5 or more wide; a start straight at least 100 m long and 7 wide, with at least 20 m after the gantry and the whole grid behind it. Technical certification of a built circuit is not FRA registration.
 
 ## AI-assisted design
 

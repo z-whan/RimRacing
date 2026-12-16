@@ -4,8 +4,11 @@
   <RR_NoPracticePair>An available colony driver and owned car are required.</RR_NoPracticePair>
   <RR_BackgroundKm>Background · practice {0} / race {1} km equivalent</RR_BackgroundKm>
   <RR_LearnedKm>Learned · practice {0} / race {1} km equivalent</RR_LearnedKm>
-  <RR_FamiliarKm>Circuit {0} · {1} km</RR_FamiliarKm>
+  <RR_FamiliarKm>Familiarity {0} km</RR_FamiliarKm>
   <RR_TrainingGain>Training gains · Pace +{0}, Consistency +{1}, Racecraft +{2}, Tyre care +{3}. Aggression is a driving style.</RR_TrainingGain>
   <RR_PracticeTyres>Medium tyre · {0} life</RR_PracticeTyres>
   <RR_FreshPracticeTyres>Fresh medium tyres</RR_FreshPracticeTyres>
+  <RR_NoCourse>No circuit selected</RR_NoCourse>
+  <RR_UnnamedCourse>Unnamed circuit</RR_UnnamedCourse>
+  <RR_PastCourse>Past circuit</RR_PastCourse>
 </LanguageData>

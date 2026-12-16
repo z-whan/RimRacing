@@ -52,8 +52,34 @@ public sealed class TrackError(TrackFault fault, Cell cell) : Exception(fault.To
 public sealed class RoadSurface
 {
     internal readonly HashSet<Cell> Cells;
-    public RoadSurface(IEnumerable<Cell> cells) => Cells = new(cells);
-    public bool Contains(Cell cell) => Cells.Contains(cell);
+    // Immutable surface. Cache the contiguous run of occupied squares
+    // starting at each (x,z), along +z. A full column of the bounding box
+    // needs no SAT. Partial columns still check every off-road square.
+    private readonly int x0,z0,nx,nz;
+    private readonly byte[] runs;
+    public RoadSurface(IEnumerable<Cell> cells)
+    {
+        Cells = new(cells);
+        if(Cells.Count==0)return;
+        int x1=int.MinValue,z1=int.MinValue;
+        x0=z0=int.MaxValue;
+        foreach(var c in Cells){
+            x0=Math.Min(x0,c.X);x1=Math.Max(x1,c.X);
+            z0=Math.Min(z0,c.Z);z1=Math.Max(z1,c.Z);
+        }
+        // Keep sparse, very large or disconnected input on the hash set.
+        long w=(long)x1-x0+1,h=(long)z1-z0+1;
+        if(w>262144 || h>262144 || w*h>Math.Min(262144,64L*Cells.Count))return;
+        nx=(int)w;nz=(int)h;
+        runs=new byte[nx*nz];
+        foreach(var c in Cells)runs[(c.X-x0)*nz+(c.Z-z0)]=1;
+        for(int i=0;i<runs.Length;i+=nz)
+            for(int j=i+nz-2;j>=i;j--)
+                if(runs[j]!=0)runs[j]=(byte)Math.Min(255,1+runs[j+1]);
+    }
+    private int Run(int x,int z) =>
+        (uint)(x-x0)<(uint)nx && (uint)(z-z0)<(uint)nz ? runs[(x-x0)*nz+(z-z0)] : 0;
+    public bool Contains(Cell cell) => runs==null?Cells.Contains(cell):Run(cell.X,cell.Z)>0;
     // Separating axes for an oriented vehicle rectangle and each off-road unit square.
     public bool Fits(V p, V forward, double width, double length, double pad = 0)
     {
@@ -67,8 +93,11 @@ public sealed class RoadSurface
         double ex = a * Math.Abs(forward.X) + b * Math.Abs(side.X);
         double ez = a * Math.Abs(forward.Z) + b * Math.Abs(side.Z);
         double halfCell = (Math.Abs(forward.X) + Math.Abs(forward.Z)) / 2;
-        for (int x = (int)Math.Floor(p.X - ex); x < Math.Ceiling(p.X + ex); x++)
-            for (int z = (int)Math.Floor(p.Z - ez); z < Math.Ceiling(p.Z + ez); z++)
+        int first=(int)Math.Floor(p.Z-ez);
+        double last=Math.Ceiling(p.Z+ez);
+        for (int x = (int)Math.Floor(p.X - ex); x < Math.Ceiling(p.X + ex); x++){
+            if(runs!=null && Run(x,first)>=last-first)continue;
+            for (int z = first; z < last; z++)
             {
                 if (Contains(new(x, z)))
                     continue;
@@ -76,6 +105,7 @@ public sealed class RoadSurface
                 if (Math.Abs(delta.Dot(forward)) < a + halfCell && Math.Abs(delta.Dot(side)) < b + halfCell)
                     return false;
             }
+        }
 
         return true;
     }

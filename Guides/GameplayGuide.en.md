@@ -2,7 +2,15 @@
 
 Build circuits, train drivers and manage a formula racing team on the rim. Start in local racing and work your way up to the Formula Rim World Championship (FR).
 
-You are the team principal, not the driver. Colonists and AI drivers handle the driving, racing and overtaking; you manage driver development, car engineering, circuit construction and race strategy. Even if you have never watched a motor race, local events are a good place to learn.
+Drivers handle the racing and overtaking. You choose the line-up, set up each car and call the pit stops. New to racing? Start with the first chapter.
+
+**What’s new**
+
+- **Manage the team.** Use FR to appoint a race engineer, plan research, sign drivers and check the accounts. Open Car Studio from a car or garage to adjust its setup.
+- **Call the race.** Click a moving car to follow it. Watch track wetness after rain and check grip and pit windows when tyres exceed their nominal life.
+- **Host a race.** Use the start gantry to swap local drivers and promote a meet. Once awarded a Grand Prix, open the host panel from the FRA calendar.
+
+You can continue an existing colony. Keep a separate save before updating, especially during a race or trip. Check the in-game calendar for lap counts and times on older schedules.
 
 ## 1. Getting your first race car
 
@@ -37,7 +45,9 @@ Keep your first circuit simple and wide, avoiding excessively tight corners. The
 
 ## 3. Entering a race
 
-At home, open the race organiser from the start gantry and select the event type, drivers, cars and race distance. At an away local event, enter after arriving at the venue.
+At home, open the race organiser from the start gantry to run a Club or Open meet. Choose your drivers, cars and lap count. Click a driver’s name or the arrow beside it to change drivers. Choosing the driver in the other seat swaps the two drivers while keeping each car and starting tyre in its original slot. Hover over a yellow guest driver to see why a seat is vacant. Hired drivers represent your team only in FR Grands Prix. Enter away local meets after arriving at the venue.
+
+For a home Grand Prix, open the host panel from the FRA calendar to check hosting requirements and designate a spectator area. Championship entries determine the field and the calendar sets the lap count. The host cannot adjust either.
 
 A complete race weekend usually consists of three stages:
 
@@ -47,20 +57,38 @@ A complete race weekend usually consists of three stages:
 
 Use the race progress bar to advance home events manually. Away events advance on their schedules, with an option to confirm the qualifying results and continue. Keep your drivers fed, rested and fit enough to get into their cars on time.
 
-Open the standings window during a race to see positions, time gaps and tyre condition. Click a driver to open their dashboard, which displays speed, throttle and braking and lets you follow the car with the camera. Common race statuses: **Red Flag** means the race is suspended or stopped for safety; **DNS** means Did Not Start; **DNF** means Did Not Finish.
+Open the standings window during a race to see positions, time gaps and tyre condition. Click a driver to open their dashboard, which displays speed, throttle and braking and lets you follow the car with the camera. You can also left-click a car on the track. Follow rivals and inspect tyre age and public strategy information from their dashboards. Only your own team accepts orders. Common race statuses: **Red Flag** means the race is suspended or stopped for safety; **DNS** means Did Not Start; **DNF** means Did Not Finish.
 
 ## 4. Tyres, strategy and car development
 
 - **Tyres:** Soft (S) offers high grip but wears quickly; Medium (M) balances grip and durability; Hard (H) lasts longer. A pit stop restores tyre grip at the cost of time. Not every race needs a stop.
+- **Tyre strategy board**  Preview the reference car at entry, then check your own stints and pit windows on the grid and during the race. You can leave starting tyres, pace and pit calls on automatic independently. C2, C3 and C4 represent hard, medium and soft. C1 and C5 mark the ends of the scale. You can keep racing after nominal life expires. Over +10% means 110% wear. Check grip, the next pit window and traffic as performance continues to fall. In rain at a live venue, check track wetness. Hard and worn tyres lose more grip. Forecasts use current conditions.
 - **Race strategy:** By default, the AI chooses starting tyres and decides when to pit. To take control, click **Pit** on your driver's dashboard, or use the detailed standings view and right-click one of your drivers or click their strategy button. Issue a **BOX** command and select the next tyre compound. You can cancel a pending call before the car enters the pit lane, or return to automatic strategy. Pit stops require a valid pit lane and service facilities. On the final lap, call BOX before the last reachable entry. Crossing the finish line in the pit lane ends your race. A tyre change counts if service finished before the crossing.
 - **Three chassis:** Each has its own strengths. A more expensive car is not necessarily faster everywhere.
   - **Sprint:** Entry-level chassis with a straight-line speed advantage.
   - **Launch:** Strong acceleration and braking, suited to circuits with frequent braking and corner exits.
   - **Apex:** Strong cornering grip and downforce, suited to circuits with linked corners.
 - **Servicing and development:** Cars wear with use and need race car service kits for servicing. Race engineering research unlocks new chassis and the racing workshop, where you can adjust setups, replace front and rear wings, upgrade the power unit and customise liveries.
+
+The yellow condition mark at 80% leaves 99% of power and drive force available. Each further point of wear costs twice as much performance until the red mark at 60%, where losses become more severe. Rival teams service their cars after any round that leaves them at or below 70%.
 - **Driver development:** Free practice and races build experience. A driver's health, talent and driving style also influence their performance.
 
-## 5. From local racing to the professional grid
+### Engineers and setup
+
+After researching Advanced racing components, open **Research** in the FR tab to reach **Team operations**. Appoint a healthy colonist with good Intellectual and Crafting skills. A vacant post performs below grade 1. Grade 3 is the professional baseline and grade 4 can finish every project.
+
+Enable Research for the race engineer. A new project can start every 4.5 days. Choose a priority, turn on automatic research and give the engineer access to a free racing workshop. Research consumes no materials. Installation needs parts. The cooldown starts when a project finishes. The engineer tries another project if your first choice is blocked. Check the grade needed for the next test, the engineer’s health and their work priorities if progress stalls.
+
+Select a car or an occupied garage and open **Car Studio**. Switch cars at the top. **Engineering & setup** opens even before liveries unlock. Assign fitting, upgrade and service jobs here. Open the car profile at the bottom for performance and settings. Tyres and the helmet in the preview affect only the display.
+
+Each wing, suspension, transmission and brake strip lights up one position. The centre is neutral. Click grey segments to adjust. Dashes mark unavailable positions. Balanced, Low drag and High downforce reset the whole setup sheet. The power unit lights up one segment per installed level. Purple marks FR levels 4–6.
+
+Choose a track and apply the engineer’s recommendation, or enable automatic setup for that car. Confirming a Grand Prix invitation uses that round’s circuit and installed hardware. Without an available engineer and an idle workshop, the car keeps its settings. You can update an entry before travel locks it.
+
+- Front and rear wings are interchangeable. Research extends the range of adjustments. Make power unit kits at a machining table. Research raises the limit from level 3 to 6.
+- After unlocking suspension, brakes and transmission, order upgrades for each car. Each level costs 2, 3 and 4 components respectively. Changing settings within those limits costs no extra components.
+
+## 5. From local racing to FR
 
 Local racing has two levels: beginner-friendly **Club meets** and more competitive **Open meets**. Some events charge an entry fee; a podium finish can earn prize money. Eligible home events also count towards your official local racing record. New local meets appear in the vanilla Quests tab, already under way, with the event type, expected field, race distance, entry fee, podium prizes and time left, and a jump to the venue on the world map. A meet starts six hours after your caravan arrives.
 
@@ -68,22 +96,38 @@ Complete an eligible Club meet (at least four cars) or Open meet (at least eight
 
 Before entering the Formula Rim championship, you need two things:
 
-- **FRA Super Licence:** By default, each driver needs three classified finishes and 3 km of race distance in local events, and must be fit to drive. Apply through the FRA's Super Licences tab or the driver profile. The requirements can be adjusted in the mod settings.
+- **FRA Super Licence:** By default, each colonist needs three classified finishes and 3 km of race distance in local events, and must be fit to drive. Apply through the FRA's Super Licences tab or the driver profile. The requirements can be adjusted in the mod settings.
 - **Championship entry:** Buy an existing team's entry for 5,000 silver through the Teams tab in the FRA window. The sale includes only the right to enter the championship, not the outgoing team's cars, drivers or points. Your entry normally takes effect next season; a setting also allows you to take over during the current season.
 
 ## 6. Running your Formula Rim team
 
+New calendars target 8,600 metres per Grand Prix, rounded up to a whole number of laps. Rain, red flags and extra pit stops can keep the race going late into the night.
+
 FR normally holds eight Grands Prix per year, with ten teams and twenty drivers on the grid. The top ten finishers earn points at each round. The season determines the **World Drivers' Champion (WDC)** and **World Constructors' Champion (WCC)**. The championship continues independently even if your colony never enters it.
 
-- **Team management and entry:** Set your team name, abbreviation, colours and regular line-up in team management. Once you hold an entry, submit your championship application and prepare two drivers with Super Licences and two owned cars parked in valid bays.
-- **Round invitations and travel:** Watch for invitations two days before a Grand Prix and confirm your line-up in time. For away Grands Prix, an FRA shuttle transports the drivers. The cars stay parked at your base and cannot be used for conflicting activities until the event ends.
-- **Shuttle schedule:** Pack food and make sure your drivers are fed and rested. The shuttle normally arrives at **15:00 on the day before the race**, boarding closes at **07:00 on race day**, and event preparation begins at **10:00**. Check the countdown in the calendar. Board manually or enable Auto-board on the shuttle. Drivers who miss the deadline will miss the race. An emergency supply crate is available at the venue, but teams should normally bring their own food. After the race, the shuttle takes the drivers home, and race mileage and mechanical wear are applied to their cars.
+- **Team management and entry:** Set your team name, abbreviation, colours and regular line-up in team management. Once you hold an entry, submit your championship application and prepare two owned cars parked in valid bays. Fill both seats with licensed colonists, signed drivers or one of each.
+- **Round invitations and travel:** Watch for invitations two days before a Grand Prix and confirm your line-up in time. For away Grands Prix, an FRA shuttle transports your colonists. The cars stay parked at your base and cannot be used for conflicting activities until the event ends.
+- **Shuttle schedule:** Pack food and make sure your drivers are fed and rested. The shuttle normally arrives at **14:00 on the day before the race**, boarding closes at **06:00 on race day**, and event preparation begins at **08:00**. Older calendars may retain their original schedule. Check the countdown in the calendar. Board manually or enable Auto-board on the shuttle. Drivers who miss the deadline will miss the race. An emergency supply crate is available at the venue, but teams should normally bring their own food. After the race, the shuttle takes the drivers home, and race mileage and mechanical wear are applied to their cars.
 - **Host a home Grand Prix:** Build a circuit that meets Grade 1 certification standards, register it with the FRA and apply to host a round. Once awarded a date on the calendar, start the event on race day.
+
+### Driver market and income
+
+Open **Driver market** from the FR tab. Select active drivers or free agents to filter the list. Everyone on the market holds a Super Licence. The FR home page shows up to six team drivers, giving priority to contracted drivers and regulars. Click the small info button beside the FRA title to read the archives. Sign up to two drivers for a given season, then select them in your team line-up or a round invitation. Signed drivers travel independently and already have their racing credentials.
+
+- Pay up front. For next season, pay the annual fee plus any transfer compensation. For an immediate start, pay twice the annual fee plus compensation.
+- Cancel a future deal for a full refund. Both end-of-season and immediate release cancel and refund a paid renewal. Immediate release during the season returns 30% of the annual fee, prorated by rounds left. The premium and compensation stay paid. Death or long-term inability to race returns the unused portion of base pay. Finish a locked trip before releasing a driver.
+- Check contracts and season income under **Team accounts**. A classified team earns a season award based on the constructors’ standings, plus bonuses for podiums.
+
+### Circuit reputation
+
+Grade 1 accepts lengths of 280–550 metres. A valid Grade 1 certificate with FRA registration grants 20 reputation. Each completed official home Grand Prix adds 20, up to a total of 100. Changing the circuit or withdrawing registration removes the certificate points. Hosting history persists and recertifying only restores the 20 points.
+
+Turn on **Publicity** to preview professional guests and the host bonus. Professionals can join from 40 reputation. A Club meet with at least four cars pays a minimum of 5 silver for publicity. An Open with at least eight cars pays at least 15. These minimums apply even at zero reputation. Claim each publicity award once per year. The first eligible home Open in which your team places on the podium pays a separate annual podium prize.
 
 ## 7. Main menus and settings
 
 - **FRA button on the bottom bar:** View the annual calendar and standings, apply for Super Licences, register teams and certify circuits.
 - **FR button on the bottom bar:** Manage your team, car assets, championship entry and race history. Features become available as your career progresses.
-- **Mod settings → RimRacing:** Adjust audio, driving and spectator preferences, strategy options, licence requirements and interface appearance. You can also reopen this guide at any time.
+- **Mod settings → RimRacing:** Adjust audio, driving and spectator preferences, strategy options, licence requirements and interface appearance. You can also reopen this guide at any time. Updated editions appear once even if you have disabled the guide for new games.
 - **Motorsport moods:** Colonists feel better when the colony has a certified track (more so for a Grade 1 track), after a home official meet finishes, when a colonist driver reaches the podium or wins, and after a world title. A repeated event refreshes the mood instead of stacking. Turn it off under Mod settings → RimRacing → General.
 - **Quick Start mode:** Enable it before starting a new game to go straight to professional racing. All racing features and race engineering research are unlocked, and you receive a free FR entry, Super Licences for your starting colonists, two Sprint cars and six race car service kits. The calendar is more compact, but you still need to install the cars and submit your line-up.

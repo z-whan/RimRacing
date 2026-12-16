@@ -2,4 +2,52 @@
   <RR_AutoStrategy>Automatic strategy</RR_AutoStrategy>
   <RR_ManualStrategy>Manual strategy</RR_ManualStrategy>
   <RR_ModeStops>Mode / stops</RR_ModeStops>
+  <RR_GuideTitle>Tyre selection &amp; strategy</RR_GuideTitle>
+  <RR_GuideLink>Tyres</RR_GuideLink>
+  <RR_GuideSelection>WEEKEND TYRES</RR_GuideSelection>
+  <RR_GuideRange>HARDER   →   SOFTER</RR_GuideRange>
+  <RR_GuideRangeTip>The dry range uses C2 (hard), C3 (medium) and C4 (soft) at every event. C1 and C5 show the ends of the scale only.</RR_GuideRangeTip>
+  <RR_GuideLayout>{0} laps  ·  {1} km</RR_GuideLayout>
+  <RR_GuideModel>Apex   /   Standard driver</RR_GuideModel>
+  <RR_GuideReference>PREVIEW</RR_GuideReference>
+  <RR_GuideSpectator>SPECTATOR</RR_GuideSpectator>
+  <RR_GuideLive>LIVE</RR_GuideLive>
+  <RR_GuidePreparing>Calculating the strategy guide…</RR_GuidePreparing>
+  <RR_GuideUnavailable>The forecast is unavailable for this course.</RR_GuideUnavailable>
+  <RR_GuidePitLoss>PIT LOSS</RR_GuidePitLoss>
+  <RR_GuideClosed>No pit access</RR_GuideClosed>
+  <RR_GuidePitTip>Typical time lost against a flying lap. The forecast accounts for the pit route, speed limit, service and the time saved by bypassing part of the circuit. Near pit entry it also checks traffic and available bays.</RR_GuidePitTip>
+  <RR_GuidePlan>RACE STRATEGY</RR_GuidePlan>
+  <RR_GuideAfter>AFTER BOX  ·  {0}</RR_GuideAfter>
+  <RR_GuideWindow>PIT = lap window</RR_GuideWindow>
+  <RR_GuideElapsed>Laps completed</RR_GuideElapsed>
+  <RR_GuideNow>NOW</RR_GuideNow>
+  <RR_GuideStart>START</RR_GuideStart>
+  <RR_GuideFastest>FASTEST</RR_GuideFastest>
+  <RR_GuideStops>{0} stops</RR_GuideStops>
+  <RR_GuideStop>1 stop</RR_GuideStop>
+  <RR_GuideNonstop>Non-stop</RR_GuideNonstop>
+  <RR_GuideLaps>{0} laps</RR_GuideLaps>
+  <RR_GuideLap>1 lap</RR_GuideLap>
+  <RR_GuideGate>Box on lap {0}  ·  Aim for L{1}</RR_GuideGate>
+  <RR_GuideDelta>Estimated difference to the quickest remaining plan. Alternate stints include the best predicted combination of compound and pace for each stop count and starting tyre.</RR_GuideDelta>
+  <RR_GuideRule>Forecast only. Each pit window varies one stop at a time.</RR_GuideRule>
+  <RR_GuideSingle>Only one plan is close on predicted time.</RR_GuideSingle>
+  <RR_GuideWindowTip>Each range changes just one stop. The laps inside it cost at most 2.5% of a lap over the target. Bars use actual stint distance, including part laps. The ruler counts completed laps. Pace is held over each stint. The team can revise its plan as conditions change.</RR_GuideWindowTip>
+  <RR_GuideSelect>Starting tyre</RR_GuideSelect>
+  <RR_GuideSelectTip>Set the starting tyre only. Qualifying uses fresh soft tyres. Auto lets the team pick again after qualifying.</RR_GuideSelectTip>
+  <RR_GuidePace>Driving pace</RR_GuidePace>
+  <RR_GuidePaceTip>Hold this pace over tyre changes until you select Auto. Pace control is independent of automatic pit calls.</RR_GuidePaceTip>
+  <RR_GuideAuto>Auto</RR_GuideAuto>
+  <RR_GuidePush>Push</RR_GuidePush>
+  <RR_GuideNormal>Normal</RR_GuideNormal>
+  <RR_GuideConserve>Conserve</RR_GuideConserve>
+  <RR_GuideAutoPit>Auto pit calls</RR_GuideAutoPit>
+  <RR_GuideManualPit>Manual pit calls</RR_GuideManualPit>
+  <RR_GuideUsage>Wear {0}%</RR_GuideUsage>
+  <RR_GuideTread>Beyond 100% wear, grip keeps falling towards its minimum.</RR_GuideTread>
+  <RR_GuideUnavailableDriver>No further racing stints for this driver.</RR_GuideUnavailableDriver>
+  <RR_GuideReadOnly>View only</RR_GuideReadOnly>
+  <RR_GuideNext>Next driver</RR_GuideNext>
+  <RR_GuidePrevious>Previous driver</RR_GuidePrevious>
 </LanguageData>

@@ -7,10 +7,17 @@ namespace RimRacing.Integration;
 public sealed partial class FraOffice {
     internal AwayVenue GetVenue(CalendarRound round,bool create){
         if(round.Home)return null;
-        var venue=Find.WorldObjects.AllWorldObjects.OfType<AwayVenue>().FirstOrDefault(v=>v.Venue==round.Venue && v.Track==round.Track);
+        var venue=Find.WorldObjects.AllWorldObjects.OfType<AwayVenue>().FirstOrDefault(v=>!v.Debug && !v.RetiredLayout && v.Venue==round.Venue && v.Track==round.Track);
         if(venue!=null || !create)return venue;
         var near=Find.AnyPlayerHomeMap;
-        if(near==null || !TileFinder.TryFindNewSiteTile(out var tile,near.Tile,4,28,false))return null;
+        if(near==null)return null;
+        // A search can miss nearby land on coastal or fragmented worlds.
+        // Retry at increasing range, retaining vanilla's tile validation.
+        PlanetTile tile=PlanetTile.Invalid;
+        bool found=false;
+        for(int i=0;i<6 && !found;i++)
+            found=TileFinder.TryFindNewSiteTile(out tile,near.Tile,4,i<3?28:42,false);
+        if(!found)return null;
         venue=(AwayVenue)WorldObjectMaker.MakeWorldObject(DefDatabase<WorldObjectDef>.GetNamed("RR_GrandPrixVenue"));
         venue.Tile=tile;venue.Venue=round.Venue;venue.Track=round.Track;venue.Title=round.Name+" GP";
         Find.WorldObjects.Add(venue);return venue;
@@ -20,7 +27,7 @@ public sealed partial class FraOffice {
         if(venue==null)return false;
         if(venue.PendingRestore || venue.Race!=null || venue.Flight is FlightPhase.HomeApproach or FlightPhase.Outbound or FlightPhase.Boarding)return true;
         if(!venue.HasMap || year!=Year || Day!=r.Day)return false;
-        if(FraTimetable.Hour<FraTimetable.PrepHour)return true; // R2: race preparation starts at 10:00 on race day
+        if(FraTimetable.Hour<FraTimetable.Schedule(r).PreparationHour)return true;
         if(ClaimVenue(year,r,spectators:true))venue.StartRound(year,r,season,invitation);
         return true;
     }
@@ -31,7 +38,7 @@ public sealed partial class FraOffice {
         return season.Confirm(round,venue.Race,()=>Verse.Current.Game.GetComponent<RaceArchive>().Store(venue.Race,
             venue.Venue+"/"+venue.Track,invitation.Absences(round.Id,season.Admission)),true);
     }
-    // R2: the FRA lands the team shuttle 16 h before the 07:00 boarding cutoff of race day. A lineup confirmed
+    // R2: the FRA lands the team shuttle 16 h before the boarding cutoff of race day. A lineup confirmed
     // later still gets it, up to the cutoff. The player never calls or times the shuttle.
     void ScheduleShuttles(){
         if(!Championships.TryGetValue(Year,out var season) || season.Admission==null || season.Final!=null)return;
@@ -46,8 +53,11 @@ public sealed partial class FraOffice {
             venue.Schedule(r,inv,cutoff);
         }
     }
-    internal string TripPlan(CalendarRound r)=>"RR_ShuttlePlan".Translate(FraTimetable.Clock(r.Day-1,(24+FraTimetable.CutoffHour-FraTimetable.LeadHours)%24),
-        FraTimetable.Clock(r.Day,FraTimetable.CutoffHour),FraTimetable.Clock(r.Day,FraTimetable.PrepHour));
+    internal string TripPlan(CalendarRound r){
+        var day=FraTimetable.Schedule(r);
+        return "RR_ShuttlePlan".Translate(FraTimetable.Clock(r.Day-1,(24+day.BoardingHour-FraTimetable.LeadHours)%24),
+            FraTimetable.Clock(r.Day,day.BoardingHour),FraTimetable.Clock(r.Day,day.PreparationHour));
+    }
     // Away GP viewing sites appear from the professional stage on; the season itself runs regardless.
     void PublishVenue(){
         if(!RacingCareer.Professional)return;

@@ -182,7 +182,7 @@ public static class CircuitReport {
         string need=code switch{
             "Pit"=>L("Certified pit lane with a service position","认证维修通道且至少有一个服务位"),
             "Slots"=>L("20 legal grid slots","20 个合法发车位"),
-            "Length"=>L("Lap length 280–480 m","单圈长度 280–480 m"),
+            "Length"=>L("Lap length 280–550 m","单圈长度 280–550 m"),
             "PitWidth"=>L("Road width at both pit connections ≥ 5 m","维修出入口两处主路宽度均 ≥ 5 m"),
             "Width95"=>L("At least 95% of the lap ≥ 5 m wide","至少 95% 的赛道路宽 ≥ 5 m"),
             "Straight"=>L("Start straight ≥ 100 m long and ≥ 7 m wide","起跑直道长度 ≥ 100 m，宽度 ≥ 7 m"),

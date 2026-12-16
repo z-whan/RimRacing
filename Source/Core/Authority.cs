@@ -57,16 +57,19 @@ public sealed class Authority {
     }
     public bool Unregister(string id,int year,int day,Func<int,string,bool> unfinished,Func<int,string,bool> settled)=>
         CanUnregister(id,year,day,unfinished,settled) && Circuits.Remove(id);
-    public void Register(RegisteredCircuit circuit,int year,int day,Func<int,string,bool> frozen=null)=>
-        TryRegister(circuit,year,day,frozen);
-    public bool TryRegister(RegisteredCircuit circuit,int year,int day,Func<int,string,bool> frozen=null){
+    static CalendarRound HomeRound(CalendarRound round,RegisteredCircuit circuit,double length)=>
+        round with {Home=true,Venue=circuit.Id,Name=circuit.Name,Track=circuit.Version,
+            Laps=length>0?FormulaStandard.Laps(length,round.Rules??SimulationVersion.DriverCareers):circuit.Laps};
+    public void Register(RegisteredCircuit circuit,int year,int day,Func<int,string,bool> frozen=null,double length=0)=>
+        TryRegister(circuit,year,day,frozen,length);
+    public bool TryRegister(RegisteredCircuit circuit,int year,int day,Func<int,string,bool> frozen=null,double length=0){
         if(!SlotAvailable(circuit.Map,circuit.Id) || Circuits.TryGetValue(circuit.Id,out var old) && old.Map!=circuit.Map)return false;
         Circuits[circuit.Id]=circuit;
         foreach(var (season,rounds) in Seasons){
             for(int i=0;i<rounds.Length;i++){
                 var r=rounds[i];
                 if(r.Home && r.Venue==circuit.Id && frozen?.Invoke(season,r.Id)!=true && (season>year || season==year && r.Day>day))
-                    rounds[i]=r with {Track=circuit.Version,Laps=circuit.Laps,Name=circuit.Name};
+                    rounds[i]=HomeRound(r,circuit,length);
             }
         }
         return true;
@@ -86,18 +89,18 @@ public sealed class Authority {
             Seasons[year]=rounds=venues.Select((name,i)=>new CalendarRound($"FRA-{year}-{i+1}",$"venue-{i+1}",name,i%2==0?"fr-test-circuit":"fr-stadium",4+i*7,i%2==0?templateLaps.circuit:templateLaps.stadium)).ToArray();
         return rounds;
     }
-    public CalendarRound[] OfficialSeason(int year,int[] laps){
+    public CalendarRound[] OfficialSeason(int year,int[] laps,SimulationVersion rules=FormulaStandard.Current){
         if(!Seasons.TryGetValue(year,out var rounds)){
             if(laps.Length!=venues.Length)throw new ArgumentException("Missing circuit plan");
-            Seasons[year]=rounds=venues.Select((name,i)=>new CalendarRound($"FRA-{year}-{i+1}",$"venue-{i+1}",name,CircuitTemplates.CurrentGrandPrix(CircuitTemplates.Calendar[i]),Compact?.Day(year,i)??4+i*7,laps[i],Rules:SimulationVersion.RaceDynamics)).ToArray();
+            Seasons[year]=rounds=venues.Select((name,i)=>new CalendarRound($"FRA-{year}-{i+1}",$"venue-{i+1}",CircuitTemplates.VenueNames[i],CircuitTemplates.CurrentGrandPrix(CircuitTemplates.Calendar[i]),Compact?.Day(year,i)??4+i*7,laps[i],Rules:rules)).ToArray();
         }
         return rounds;
     }
     // The finale's promoter may award its venue once before that season begins.
-    public bool Award(int currentYear,RegisteredCircuit circuit,(int circuit,int stadium) templateLaps){
+    public bool Award(int currentYear,RegisteredCircuit circuit,(int circuit,int stadium) templateLaps,double length=0){
         var rounds=Season(currentYear+1,templateLaps);
         if(rounds[^1].Home || !Circuits.TryGetValue(circuit.Id,out var current) || current!=circuit)return false;
-        rounds[^1]=rounds[^1] with {Home=true,Venue=circuit.Id,Name=circuit.Name,Track=circuit.Version,Laps=circuit.Laps};
+        rounds[^1]=HomeRound(rounds[^1],circuit,length);
         return true;
     }
     public Dictionary<string,string[]> Entries {get;set;}=new();

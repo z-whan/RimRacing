@@ -7,7 +7,7 @@ public sealed partial class PackRace {
     internal readonly record struct PitEstimate(int Tick,double Ahead,double Laps,double NoStop,double Stay,double Box,double Loss,double Queue,Compound Tyre,bool Accepted);
     internal readonly Dictionary<int,PitEstimate> PitEstimates=new();
     private readonly Dictionary<int,(double Lap,double Sensitive,double Loss)> forecasts=new();
-    private (double Lap,double Sensitive,double Loss) Forecast(int model){
+    internal (double Lap,double Sensitive,double Loss) Forecast(int model){
         if(forecasts.TryGetValue(model,out var stored))return stored;
         var reference=references[model];double length=Course.Track.Length;
         int n=(int)Math.Ceiling(length/2);double dtSum=0,sensitive=0;
@@ -27,14 +27,26 @@ public sealed partial class PackRace {
             }
             // Three seconds stationary, plus braking down to the limiter,
             // docking, accelerating back onto the track and a clear merge.
-            loss=ModernPits?Math.Max(0,pitRoutes[model].PassSeconds+TypicalService/60d+DockCost(model)-MainPassTime(model)):Math.Max(3,pit.Length/4+3+3.5-bypassed);
+            loss=ModernPits?Math.Max(0,pitRoutes[model].PassSeconds+(TypicalService+ServiceOffset(Models[model].Crew))/60d+DockCost(model)-MainPassTime(model)):Math.Max(3,pit.Length/4+3+3.5-bypassed);
         }
         return forecasts[model]=(dtSum,Math.Clamp(sensitive/dtSum,.28,.96),loss);
     }
     double DockCost(int model){
         double brake=Models[model].BrakeForce/Models[model].Mass;
         double accel=Models[model].EngineForce(4)/Models[model].Mass;
-        return .5*PitRoute.Limit*(1/brake+1/accel);
+        double stop=.5*PitRoute.Limit*(1/brake+1/accel);
+        if(Version<SimulationVersion.Endurance)return stop;
+        // PassSeconds follows the centre of the pit lane. Charge the
+        // reduced speed along the curved docking paths separately.
+        var route=pitRoutes[model];
+        stop+=1.2; // observed approach and release outside the timing planes
+        if(route.Fault==null && ModularPits && Course.Pit.Bays.Count>0){
+            double dock=0;
+            foreach(var bay in Course.Pit.Bays)
+                dock+=2*PitLane.Maneuver*(1/route.DockSpeed(bay)-1/PitRoute.Limit);
+            stop+=.25+dock/Course.Pit.Bays.Count;
+        }
+        return stop;
     }
     internal double StrategyLap(int model)=>Forecast(model).Lap;
     private double Stint(WeekendSeat seat,Compound tyre,double used,double laps){
@@ -61,6 +73,7 @@ public sealed partial class PackRace {
         return best;
     }
     internal Compound StartCompound(WeekendSeat seat){
+        if(Version>=SimulationVersion.Endurance)return Planner(seat).Compare(0,Laps,null,0).Best.Tyre;
         double best=FreshStint(seat,Laps,out var start);
         if(Course.Pit==null || ModernPits && pitRoutes[seat.Model].Fault!=null)return start;
         double first=Course.Pit.Entry/Course.Track.Length;
@@ -72,7 +85,19 @@ public sealed partial class PackRace {
         }
         return start;
     }
+    internal void ReviewStrategy(WeekendSeat[] seats,bool test){
+        if(Version<SimulationVersion.Endurance){
+            if(Ticks%60==0)foreach(var car in Cars)
+                if(test || seats[car.Id].Automatic)ConsiderStop(car,seats[car.Id]);
+            return;
+        }
+        // Spread the twenty one-second reviews over the physical second.
+        foreach(var car in Cars)
+            if((Ticks+17*car.Id)%60==0 && (test || seats[car.Id].Automatic || !car.HoldPace))
+                ConsiderEndurance(car,seats[car.Id],test || seats[car.Id].Automatic);
+    }
     internal void ConsiderStop(RaceEntry car,WeekendSeat seat){
+        if(Version>=SimulationVersion.Endurance){ConsiderEndurance(car,seat);return;}
         var pit=Course.Pit;
         if(pit==null || ModernPits && VisitRoute(car).Fault!=null || car.Tyre==null || car.Pit!=PitPhase.Track || car.Inactive || car.PitStops>0 && Ticks-car.PitExited<600)return;
         double length=Course.Track.Length;

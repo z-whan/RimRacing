@@ -30,7 +30,7 @@
   <RR_LocalNoEntry>No entry</RR_LocalNoEntry>
   <RR_LocalPrize>The colony won {0} silver in prize money.</RR_LocalPrize>
   <RR_LocalPrizeTitle>FRA prize money</RR_LocalPrizeTitle>
-  <RR_LocalHomePrize>The FRA has recognised your first home Open meet of the year. Your drivers reached the podium, and {0} silver in prize money has been delivered by drop pod. Not a bad start.</RR_LocalHomePrize>
+  <RR_LocalHomePrize>Your drivers reached the podium. The FRA has delivered this year's home Open podium prize of {0} silver.</RR_LocalHomePrize>
   <RR_OrganizerModeTeam>Team weekend</RR_OrganizerModeTeam>
   <RR_OrganizerModeClub>Club meet</RR_OrganizerModeClub>
   <RR_OrganizerModeOpen>Open meet</RR_OrganizerModeOpen>

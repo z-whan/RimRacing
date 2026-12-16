@@ -5,6 +5,17 @@ public readonly record struct DriverInputs(double Throttle,double Brake,double C
 public enum MotorState { Idle, Launch, Racing, Pit, Reverse, Red, Finished, Retired }
 public readonly record struct CarTelemetry(V Position,double Speed,DriverInputs Inputs,int Gear,double Rpm,double Redline,double Load,MotorState State);
 internal static class VirtualPowertrain {
+    internal static CarTelemetry Sample(CarTelemetry previous,PackRace race,RaceEntry c,RaceWeekend w,V origin){
+        var seat=w?.Data.Seats[c.Id];
+        var state=w?.Data.Phase==WeekendPhase.Grid?MotorState.Launch:
+            w?.Data.Control.Red==true?MotorState.Red:w?.Holding==true?MotorState.Launch:
+            seat?.Status is EntryStatus.Retired or EntryStatus.Aborted or EntryStatus.DNS or EntryStatus.Timeout?MotorState.Retired:
+            c.Inactive?MotorState.Finished:w?.Data.Phase==WeekendPhase.Preparation || race.Ticks<c.Launch?MotorState.Idle:
+            c.Reversing?MotorState.Reverse:c.Pit>=PitPhase.Inbound?MotorState.Pit:MotorState.Racing;
+        var input=state is MotorState.Racing or MotorState.Pit?race.LiveInputs[c.Id]:default;
+        double speed=state is MotorState.Racing or MotorState.Reverse or MotorState.Pit?c.Speed:0;
+        return Step(previous,c.Pose.P+origin,speed,race.Models[c.Model],input,state);
+    }
     internal static CarTelemetry Step(CarTelemetry previous,V position,double speed,CarSpec car,DriverInputs input,MotorState state){
         double redline=9500+Math.Clamp(car.DriveForce/car.Mass,3,12)*260;
         double ratio=Math.Clamp(Math.Abs(speed)/car.PredictedTopSpeed,0,1);

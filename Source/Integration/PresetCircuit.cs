@@ -12,7 +12,7 @@ public static class PresetCircuit
     private static void PlaceAtMouse()=>Place(Find.CurrentMap,UI.MouseCell());
 
     [DebugAction("RimRacing","放置预设赛道 / Place preset circuit",allowedGameStates=AllowedGameStates.PlayingOnMap)]
-    private static System.Collections.Generic.List<DebugActionNode> ChoosePreset()=>CircuitTemplates.Library.Concat(CircuitTemplates.Calendar)
+    private static System.Collections.Generic.List<DebugActionNode> ChoosePreset()=>CircuitTemplates.Library.Concat(CircuitTemplates.Official)
             .Select(t=>new DebugActionNode(CircuitLibrary.TemplateLabel(t),DebugActionType.Action,()=>{
                 var tool=new CircuitLibrary(true);tool.Choose(t);Find.DesignatorManager.Select(tool);
             })).ToList();

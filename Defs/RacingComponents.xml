@@ -42,8 +42,8 @@
     <costList><Steel>30</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
   </ThingDef>
   <ThingDef ParentName="RR_RacingComponentBase">
-    <defName>RR_PowerUnitKit</defName><label>power unit upgrade kit</label>
-    <description>A tightly integrated hybrid power unit upgrade, built to the finest standard rim industry can manage. Each kit fitted raises the car's power by one level (up to level 3), sending more horsepower straight to the rear wheels.</description>
+    <defName>RR_PowerUnitKit</defName><stackLimit>10</stackLimit><label>power unit upgrade kit</label>
+    <description>A tightly integrated hybrid power unit upgrade, built to the finest standard rim industry can manage. Each kit fitted raises the car's power by one level (up to level 6 with research), sending more horsepower straight to the rear wheels.</description>
     <graphicData><texPath>RimRacing/Parts/PowerUnitKit</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
     <statBases><Mass>12</Mass><WorkToMake>2400</WorkToMake></statBases>
     <costList><Steel>55</Steel><ComponentIndustrial>5</ComponentIndustrial></costList>

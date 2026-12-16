@@ -39,6 +39,7 @@ public sealed partial class FraOffice
     internal bool SellSeat(){
         if(!Entries.Holds)return false;
         bool racing=Championships.GetValueOrDefault(Year)?.Admission!=null;
+        foreach(var option in Market.For(Year+1).ToArray())Dismiss(option,true,option.Bill.Total);
         Entries.Sell(Year);
         var map=Find.Maps.Where(m=>m.IsPlayerHome).OrderByDescending(m=>m==Find.CurrentMap).FirstOrDefault();
         if(map!=null){

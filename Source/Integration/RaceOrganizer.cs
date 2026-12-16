@@ -25,13 +25,17 @@ public sealed class RaceOrganizer : PitWallWindow
     Vector2 rulesScroll;
     // Team: the classic paired team weekend. Club/Open: an individual field from the local driver pool.
     internal enum Mode {Team,Club,Open}
+    static readonly Mode[] StandardModes={Mode.Club,Mode.Open},DebugModes={Mode.Team,Mode.Club,Mode.Open};
+    static bool TeamAvailable=>Prefs.DevMode && DebugSettings.godMode;
     internal Mode mode;
+    bool promote;
+    int Prestige=>FraOffice.Current.Reputation(gate);
     private readonly LocalMeetSite site;
     bool Local=>mode!=Mode.Team;
     MeetingType Tier=>mode==Mode.Open?MeetingType.Open:mode==Mode.Club?MeetingType.Club:count==2?MeetingType.Club:MeetingType.Open;
     int LocalMax=>System.Math.Min(LocalRacing.Rules(Tier).MaxCars,gate.Traffic?.Slots.Count??2);
     internal void SetMode(Mode value){
-        if(site!=null)return;
+        if(site!=null || value==Mode.Team && !TeamAvailable)return;
         mode=value;
         if(Local)count=System.Math.Clamp(count,2,LocalMax);
         else count=System.Math.Max(2,System.Math.Min(count,gate.Traffic?.Slots.Count??2)&~1);
@@ -47,17 +51,18 @@ public sealed class RaceOrganizer : PitWallWindow
         for(int i=0;i<2;i++){
             automatic[i]=RacePlaySettings.Current?.AutomaticLocalStrategy??true;
             nominated[i]=(team.DefaultsSet?cars.FirstOrDefault(c=>c.thingIDNumber==team.Vehicles[i]):null)??cars.Except(nominated).FirstOrDefault();
-            drivers[i]=people.FirstOrDefault(p=>p.thingIDNumber==team.Pilots[i])??people.Except(drivers).FirstOrDefault();
+            drivers[i]=people.Except(drivers).FirstOrDefault(p=>p.thingIDNumber==team.Pilots[i])??people.Except(drivers).FirstOrDefault();
         }
         forcePause=true;draggable=true;
     }
     public RaceOrganizer(StartGate gate,int count,int laps){
         this.gate=gate;manager=gate.Map.GetComponent<RaceManager>();this.count=count;this.laps=laps;
-        var defaults=manager.Entries();var team=TeamRegistry.Current;
+        SetMode(Mode.Club);
+        var defaults=manager.Entries().Where(RaceManager.OnBay).ToArray();var team=TeamRegistry.Current;
         for(int i=0;i<2;i++){
             automatic[i]=RacePlaySettings.Current?.AutomaticLocalStrategy??true;
             nominated[i]=team.DefaultsSet?defaults.FirstOrDefault(c=>c.thingIDNumber==team.Vehicles[i]):defaults.ElementAtOrDefault(i);
-            drivers[i]=gate.Map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p=>p.thingIDNumber==team.Pilots[i] && manager.Eligible(p));
+            drivers[i]=gate.Map.mapPawns.FreeColonistsSpawned.Except(drivers).FirstOrDefault(p=>p.thingIDNumber==team.Pilots[i] && manager.Eligible(p) && ColonyDrivers.Fit(p));
         }
         forcePause=true;draggable=true;
     }
@@ -85,7 +90,7 @@ public sealed class RaceOrganizer : PitWallWindow
     bool FeeReady=>Fee==0 || VenueSilver.Count(gate.Map)>=Fee;
     bool PeopleReady=>drivers.Where(p=>p!=null).All(p=>manager.Eligible(p) && ColonyDrivers.Fit(p));
     bool AreaReady=>viewers.Count==0 || ViewingArea.Usable(gate.Map,Area);
-    bool Ready=>SlotsReady && TrackFree && CarsReady && PeopleReady && AreaReady && FeeReady && (site==null || site.CanEnter);
+    bool Ready=>(Local || TeamAvailable) && SlotsReady && TrackFree && CarsReady && PeopleReady && AreaReady && FeeReady && (site==null || site.CanEnter);
     internal bool Submit(){
         if(!Ready){
             Messages.Message("RR_CheckRoster".Translate(),MessageTypeDefOf.RejectInput,false);return false;
@@ -93,7 +98,7 @@ public sealed class RaceOrganizer : PitWallWindow
         if(viewers.Count>0)ViewingArea.Warn(gate,Area);
         var slots=site!=null?Pairs:new[]{0,1};
         if(site!=null)manager.PrepareLocal(gate,site.Plan,count,laps,slots.Select(i=>nominated[i]).ToArray(),true,site.EventId);
-        else if(Local)manager.PrepareLocal(gate,new LocalMeetPlan(Tier,count,Tier==MeetingType.Open?1:0,null,Rand.Int),count,laps,nominated,false);
+        else if(Local)manager.PrepareLocal(gate,LocalMeetPlan.Home(Tier,count,Rand.Int,promote?Prestige:0,promote),count,laps,nominated,false);
         else manager.PrepareWeekend(gate,count,laps,Rand.Int,nominated);
         if(!manager.OwnsPack(gate) || manager.Weekend==null)return false;
         if(Fee>0){
@@ -114,6 +119,24 @@ public sealed class RaceOrganizer : PitWallWindow
         }
         Select(p,driver);
     }
+    void PickDriver(int slot){
+        int other=1-slot;
+        var menu=new List<FloatMenuOption>();
+        foreach(var p in gate.Map.mapPawns.FreeColonistsSpawned.Where(manager.Eligible).Where(ColonyDrivers.Fit).OrderBy(p=>p.LabelShort)){
+            if(p==drivers[slot])continue;
+            string label=p.LabelShortCap;
+            if(p==drivers[other])label+=" · "+"RR9_SwapDriver".Translate(other+1);
+            menu.Add(new FloatMenuOption(label,()=>{
+                if(!manager.Eligible(p) || !ColonyDrivers.Fit(p))return;
+                if(p==drivers[other])drivers[other]=drivers[slot];
+                viewers.Remove(p);
+                drivers[slot]=p;
+            }));
+        }
+        string empty=site==null?RaceUI.T("LoanDriver"):"RR_LocalNoDriver".Translate().ToString();
+        menu.Add(new FloatMenuOption(empty,drivers[slot]==null?null:()=>drivers[slot]=null));
+        Find.WindowStack.Add(new FloatMenu(menu));
+    }
     void PickCar(int slot){
         var source=site!=null?HomeCars:Local?manager.Entries().Where(RaceManager.OnBay):manager.Entries();
         var menu=source.Where(c=>c!=nominated[1-slot]).Select(c=>new FloatMenuOption(c.VehicleName,()=>nominated[slot]=c)).ToList();
@@ -122,7 +145,7 @@ public sealed class RaceOrganizer : PitWallWindow
     void Rules(Rect outer){
         int capacity=gate.Traffic.Slots.Count,choices=capacity/2;
         float o=site!=null?72:32;
-        float height=434+o;
+        float height=434+o+(Local && site==null?(mode==Mode.Open?78:58):0);
         float w=RaceUI.BeginScroll(outer,ref rulesScroll,height);
         try{
             RaceUI.SectionBar(new(0,0,w,28),RaceUI.T("Rules"));
@@ -131,13 +154,14 @@ public sealed class RaceOrganizer : PitWallWindow
                 RaceUI.Tiny(new(8,30,w-16,36),"RR_LocalFacts".Translate(count,r.Distance,r.EntryFee,string.Join(" / ",r.Prizes)),RaceUI.Ink);
                 RaceUI.Tiny(new(8,67,w-16,36),"RR_LocalFixed".Translate(laps,Fee>0?"RR_LocalFeeDue".Translate(Fee,VenueSilver.Count(gate.Map)):"RR_LocalFeeNone".Translate()),RaceUI.Muted);
             }else{
-                // V1.1: size the three format buttons to their labels and share what is left evenly.
-                var labels=new string[3];var need=new float[3];
-                var modeFont=Text.Font;try{Text.Font=GameFont.Small;for(int n=0;n<3;n++){labels[n]=("RR_OrganizerMode"+(Mode)n).Translate();need[n]=Text.CalcSize(labels[n]).x+16;}}finally{Text.Font=modeFont;}
-                float spare=(w-12-need.Sum())/3,bx=6;
-                for(int n=0;n<3;n++){
+                var formats=TeamAvailable?DebugModes:StandardModes;
+                var labels=formats.Select(format=>("RR_OrganizerMode"+format).Translate().ToString()).ToArray();
+                var modeFont=Text.Font;float[] need;
+                try{Text.Font=GameFont.Small;need=labels.Select(s=>Text.CalcSize(s).x+16).ToArray();}finally{Text.Font=modeFont;}
+                float spare=(w-12-need.Sum())/formats.Length,bx=6;
+                for(int n=0;n<formats.Length;n++){
                     float bw=spare>=0?need[n]+spare:(w-12)*need[n]/need.Sum();
-                    if(RaceUI.Button(new(bx,31,bw-3,26),labels[n],mode==(Mode)n))SetMode((Mode)n);bx+=bw;
+                    if(RaceUI.Button(new(bx,31,bw-3,26),labels[n],mode==formats[n]))SetMode(formats[n]);bx+=bw;
                 }
             }
             RaceUI.Tiny(new(8,31+o,w-16,20),"RR_Field".Translate(),RaceUI.Muted);
@@ -162,6 +186,20 @@ public sealed class RaceOrganizer : PitWallWindow
                 if(RaceUI.Button(new(x+98,54+o,30,26),"▶",count<choices*2?RaceUI.Style.Default:RaceUI.Style.Disabled))count+=2;
             }
             float y=83+o;
+            if(Local && site==null){
+                if(RaceUI.Button(new(6,y,w-12,26),"RR9_Promote".Translate(Prestige,(promote?"RR9_Yes":"RR9_No").Translate()),promote))promote=!promote;
+                var schedule=LocalCircuit.Current?.Schedule;
+                var plan=LocalMeetPlan.Home(Tier,count,0,promote?Prestige:0,promote);
+                int award=schedule?.HomeBonus(FraOffice.Year,Tier,plan.Promotion,count,plan.Advertised)??0;
+                RaceUI.TinyFit(new(8,y+27,w-16,24),"RR9_Publicity".Translate(plan.Pros,award),RaceUI.Muted);
+                y+=58;
+                if(mode==Mode.Open){
+                    bool paid=schedule?.OpenPrizeYear>=FraOffice.Year;
+                    string prize=paid?"RR9_PodiumPaid".Translate():"RR9_PodiumYear".Translate(LocalRacing.Open.PrizeField);
+                    RaceUI.TinyFit(new(8,y-7,w-16,22),prize,paid?RaceUI.Yellow:RaceUI.Muted);
+                    y+=20;
+                }
+            }
             RaceUI.Tiny(new(8,y,w-16,20),"RR_WeekendDistance".Translate(),RaceUI.Muted);y+=22;
             int[] distances={3,8,10,12,24};step=(w-12)/distances.Length;
             if(site!=null)RaceUI.Label(new(8,y,w-16,26),laps.ToString(),RaceUI.Ink,TextAnchor.MiddleCenter);
@@ -169,7 +207,13 @@ public sealed class RaceOrganizer : PitWallWindow
             y+=34;RaceUI.SectionBar(new(0,y,w,28),RaceUI.T("OurEntries"));y+=32;
             for(int i=0;i<2;i++){
                 RaceUI.Label(new(8,y,24,28),(i+1).ToString(),RaceUI.Accent,TextAnchor.MiddleLeft,GameFont.Medium);
-                RaceUI.Label(new(34,y,w-175,28),(drivers[i]?.LabelShortCap.ToString()??(site!=null?"RR_LocalNoDriver".Translate().ToString():RaceUI.T("LoanDriver"))).Truncate(w-175),drivers[i]==null?RaceUI.Muted:RaceUI.Ink);
+                var driverBox=new Rect(34,y,w-214,26);
+                bool loan=drivers[i]==null && site==null;
+                string driver=drivers[i]?.LabelShortCap.ToString()??(loan?RaceUI.T("LoanDriver"):"RR_LocalNoDriver".Translate().ToString());
+                Widgets.DrawHighlightIfMouseover(driverBox);
+                RaceUI.Label(driverBox,driver.Truncate(driverBox.width),loan?RaceUI.Yellow:drivers[i]==null?RaceUI.Muted:RaceUI.Ink);
+                TooltipHandler.TipRegion(driverBox,loan?"RR9_TemporaryHelp".Translate().ToString():driver+" · "+"RR9_ChooseDriver".Translate());
+                if(Widgets.ButtonInvisible(driverBox) || RaceUI.Button(new(driverBox.xMax+3,y,31,26),"▾",RaceUI.Style.Default,"RR9_ChooseDriver".Translate()))PickDriver(i);
                 var car=nominated[i];string title=car?.VehicleName??(site!=null?"RR_LocalNoEntry".Translate().ToString():RaceUI.T("LoanCar"));
                 if(car!=null && RaceWindows.Link(new(w-138,y,99,26),title))RaceWindows.OpenCar(car);
                 if(RaceUI.Button(car==null?new(w-138,y,130,26):new(w-39,y,31,26),car==null?title+" ▾":"▾"))PickCar(i);
@@ -236,6 +280,7 @@ public sealed class RaceOrganizer : PitWallWindow
     }
     public override void DoWindowContents(Rect r){
         if(!gate.Spawned || gate.Traffic==null){Close(false);return;}
+        if(!Local && !TeamAvailable)SetMode(Mode.Club);
         RaceUI.Fill(r,RaceUI.Panel);RaceUI.WindowHeader(new(0,0,r.width,40),"RR_Weekend".Translate());
         RaceUI.Tag(new(r.width-248,9,213,22),HistoryWindow.TypeName(Tier)+(Local?" · "+"RR_LocalField".Translate():""),RaceUI.Accent);
         float left=Mathf.Min(330,r.width*.42f),body=r.height-92;

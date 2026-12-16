@@ -58,7 +58,7 @@ internal sealed class RaceControlBar:PitWallWindow {
             return area;
         }
     }
-    public override Vector2 InitialSize=>Vertical?new(200,manager.WeekendGate==null?203:265):new(Mathf.Min(730,UI.screenWidth-16),Height);
+    public override Vector2 InitialSize=>Vertical?new(200,(manager.WeekendGate==null?203:265)+(weekend.StrategyAvailable?30:0)):new(Mathf.Min(730,UI.screenWidth-16),Height);
     protected override void SetInitialSizeAndPosition(){
         var size=InitialSize;windowRect=new(Vertical?UI.screenWidth-8-size.x:(UI.screenWidth-size.x)/2,UI.screenHeight-43-size.y,size.x,size.y);
     }
@@ -95,7 +95,9 @@ internal sealed class RaceControlBar:PitWallWindow {
             var tower=Find.WindowStack.WindowOfType<StandingsWindow>();
             if(tower!=null)tower.ToggleMode();else manager.ShowTiming();
         }
-        if(!Vertical)RaceUI.Tiny(new(115,0,r.width-240,22),WeekendReport.Meeting(weekend),RaceUI.Muted);
+        if(weekend.StrategyAvailable && TyreStrategyWindow.Link(Vertical?
+           new Rect(6,r.height-30,r.width-12,25):new Rect(r.width-218,1,94,20)))TyreStrategyWindow.Open(manager);
+        if(!Vertical)RaceUI.TinyFit(new(115,0,r.width-(weekend.StrategyAvailable?337:240),22),WeekendReport.Meeting(weekend),RaceUI.Muted);
         if(RaceUI.Button(new(r.width-32,1,30,20),Vertical?"↔":"↕",RaceUI.Style.Default,"RR_BarLayout".Translate())){
             RimRacingMod.Audio.VerticalRaceBar=!Vertical;
             LoadedModManager.GetMod<RimRacingMod>().WriteSettings();

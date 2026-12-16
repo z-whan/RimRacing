@@ -10,7 +10,7 @@
   <RR_AbilityConsistencyTitle>稳定性（Consistency）</RR_AbilityConsistencyTitle>
   <RR_AbilityConsistencyDesc>衡量车手持续发挥自身水平的能力。数值越高，驾驶操作和圈速的波动越小，发车反应也更加迅速、稳定。</RR_AbilityConsistencyDesc>
   <RR_AbilityRacecraftTitle>判断力（Racecraft）</RR_AbilityRacecraftTitle>
-  <RR_AbilityRacecraftDesc>衡量车手在多车竞争中的战术判断能力，影响对手识别、进攻时机、攻防路线选择以及交通风险评估。主要通过正赛经验提升。</RR_AbilityRacecraftDesc>
+  <RR_AbilityRacecraftDesc>判断力影响刹车时机、对接近速度的估计，以及攻防时的路线选择。主要通过正赛经验提升。</RR_AbilityRacecraftDesc>
   <RR_AbilityAggressionTitle>进攻性（Aggression）</RR_AbilityAggressionTitle>
   <RR_AbilityAggressionDesc>反映车手的驾驶风格，而非单纯的驾驶能力。激进的车手更愿意尝试超车、晚刹车和争夺位置，但也可能因收益不足的进攻而损失时间、增加轮胎磨损。该属性不会随常规训练成长。</RR_AbilityAggressionDesc>
   <RR_AbilityTyreManagementTitle>轮胎管理（Tyre Management）</RR_AbilityTyreManagementTitle>
@@ -20,6 +20,6 @@
   <!-- Current-version advice: a self-contained block that can be removed once driver mechanics settle. -->
   <RR_AbilityAdviceHeader>当前版本建议</RR_AbilityAdviceHeader>
   <RR_AbilityAdviceIntro>赛车模拟与车手决策机制仍在持续完善。现阶段，选择和培养车手时，可大致参考以下能力优先级：</RR_AbilityAdviceIntro>
-  <RR_AbilityAdvicePriority>速度 ＞ 稳定性 ＞ 轮胎管理 ＞ 判断力</RR_AbilityAdvicePriority>
-  <RR_AbilityAdviceDesc>速度和稳定性对排位赛及正赛成绩的影响最为直接。轮胎管理在长距离比赛中尤为重要。判断力目前对比赛成绩的改善相对有限，高数值并不一定带来更多成功的超车。\n\n进攻性则有利有弊，并非越高越好。\n\n以上优先级仅作为当前版本的培养参考，实际表现仍取决于赛车性能、赛道布局、比赛距离和临场策略。后续版本可能调整各项能力的实际作用。</RR_AbilityAdviceDesc>
+  <RR_AbilityAdvicePriority>速度 · 稳定性 · 轮胎管理 · 判断力</RR_AbilityAdvicePriority>
+  <RR_AbilityAdviceDesc>速度影响每一圈的表现。稳定性减少犹豫和圈速波动。轮胎管理能延长单段里程，有时可以省下一次进站。判断力有助于掌握重刹时机和处理车流。\n\n进攻型车手会尝试更多攻防动作。车阵密集时，一次失败的进攻可能同时损失时间和轮胎寿命。</RR_AbilityAdviceDesc>
 </LanguageData>

@@ -1,18 +1,42 @@
 <Defs>
   <!-- SI units: kg, m/s, N, W, N/(m/s)^2, rad/s. drag and maximumSpeed retain legacy calibration. -->
   <RimRacing.Integration.RacingCarDef>
-    <defName>RR_A</defName><label>A · Sprint</label>
+    <defName>RR_A</defName><label>Sprint</label>
     <mass>820</mass><maximumSpeed>32</maximumSpeed><driveForce>5900</driveForce><wheelPower>90000</wheelPower><racingDrag>2.6</racingDrag><brakeForce>9000</brakeForce>
     <lateralGrip>0.96</lateralGrip><drag>1.0</drag><downforce>0.55</downforce><maxYawRate>2.0</maxYawRate>
+    <endurance>
+      <driveForce>7500</driveForce><wheelPower>148000</wheelPower><racingDrag>2.7</racingDrag><brakeForce>14200</brakeForce>
+      <lateralGrip>1.50</lateralGrip><downforce>1.25</downforce><maxYawRate>2.7</maxYawRate>
+    </endurance>
+    <grandPrix>
+      <driveForce>8890</driveForce><wheelPower>181000</wheelPower><racingDrag>2.65</racingDrag><brakeForce>13500</brakeForce>
+      <lateralGrip>1.65</lateralGrip><downforce>1.38</downforce><maxYawRate>2.85</maxYawRate>
+    </grandPrix>
   </RimRacing.Integration.RacingCarDef>
   <RimRacing.Integration.RacingCarDef>
-    <bodyPath>RimRacing/Apex</bodyPath><defName>RR_B</defName><label>B · Apex</label>
+    <bodyPath>RimRacing/Apex</bodyPath><defName>RR_B</defName><label>Apex</label>
     <mass>810</mass><maximumSpeed>24</maximumSpeed><driveForce>5250</driveForce><wheelPower>63000</wheelPower><racingDrag>3.8</racingDrag><brakeForce>9200</brakeForce>
     <lateralGrip>1.52</lateralGrip><drag>1.8</drag><downforce>2.4</downforce><maxYawRate>2.8</maxYawRate>
+    <endurance>
+      <driveForce>7350</driveForce><wheelPower>98000</wheelPower><racingDrag>3.8</racingDrag><brakeForce>12500</brakeForce>
+      <lateralGrip>1.56</lateralGrip><downforce>3.55</downforce><maxYawRate>2.9</maxYawRate>
+    </endurance>
+    <grandPrix>
+      <driveForce>8380</driveForce><wheelPower>111500</wheelPower><racingDrag>3.78</racingDrag><brakeForce>14400</brakeForce>
+      <lateralGrip>1.724</lateralGrip><downforce>3.82</downforce><maxYawRate>3.1</maxYawRate>
+    </grandPrix>
   </RimRacing.Integration.RacingCarDef>
   <RimRacing.Integration.RacingCarDef>
-    <bodyPath>RimRacing/Launch</bodyPath><defName>RR_C</defName><label>C · Launch</label>
+    <bodyPath>RimRacing/Launch</bodyPath><defName>RR_C</defName><label>Launch</label>
     <mass>780</mass><maximumSpeed>27</maximumSpeed><driveForce>8500</driveForce><wheelPower>76000</wheelPower><racingDrag>3.25</racingDrag><brakeForce>12200</brakeForce>
     <lateralGrip>1.17</lateralGrip><drag>1.55</drag><downforce>0.8</downforce><maxYawRate>2.3</maxYawRate>
+    <endurance>
+      <driveForce>10200</driveForce><wheelPower>114000</wheelPower><racingDrag>3.45</racingDrag><brakeForce>13000</brakeForce>
+      <lateralGrip>1.49</lateralGrip><downforce>1.9</downforce><maxYawRate>2.8</maxYawRate>
+    </endurance>
+    <grandPrix>
+      <driveForce>11500</driveForce><wheelPower>139000</wheelPower><racingDrag>3.41</racingDrag><brakeForce>13000</brakeForce>
+      <lateralGrip>1.64</lateralGrip><downforce>2.14</downforce><maxYawRate>3.0</maxYawRate>
+    </grandPrix>
   </RimRacing.Integration.RacingCarDef>
 </Defs>

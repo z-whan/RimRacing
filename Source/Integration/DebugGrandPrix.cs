@@ -43,7 +43,7 @@ internal static class DebugGrandPrix
     // The colony's regular lineup as entry seats, checked like an official nomination.
     static EntrySeat[] Lineup(FraOffice office,CalendarRound round){
         var t=TeamRegistry.Current;
-        return Enumerable.Range(0,2).Select(i=>t.Pilots[i]<0 || t.Vehicles[i]<0?null:office.NominateForRound(t.Pilots[i],t.Vehicles[i],round)).ToArray();
+        return Enumerable.Range(0,2).Select(i=>t.Pilots[i]==-1 || t.Vehicles[i]<0?null:office.NominateForRound(t.Pilots[i],t.Vehicles[i],round)).ToArray();
     }
     static ChampionshipSeason Copy(ChampionshipSeason s)=>new(){Teams=s.Teams,Packages=s.Packages,Admission=s.Admission,FirstDay=s.FirstDay};
     static int Seed(CalendarRound r)=>unchecked(Find.World.info.Seed*397 ^ FraOffice.Year*61+r.Day ^ r.Id.GetHashCode());
@@ -67,14 +67,15 @@ internal static class DebugGrandPrix
         if(!manager.MayStart(gate)){Reject("Busy");return false;}
         var area=gate.SpectatorArea;
         if(!ViewingArea.Usable(map,area) || ViewingArea.AssignmentProblem(gate,area)!=null){Reject("HomeArea");return false;}
-        var round=new CalendarRound(Prefix+Find.TickManager.TicksGame,gate.FraId,"RR_DebugGP".Translate(),gate.FraVersion,FraOffice.Day,FormulaStandard.Laps(gate.Track.Length),true);
+        var rules=office.Calendar(FraOffice.Year).FirstOrDefault()?.Rules??(season.Teams[0].Specification.Endurance?FormulaStandard.Current:SimulationVersion.DriverCareers);
+        var round=new CalendarRound(Prefix+Find.TickManager.TicksGame,gate.FraId,"RR_DebugGP".Translate(),gate.FraVersion,FraOffice.Day,FormulaStandard.Laps(gate.Track.Length,rules),true,rules);
         var invite=new RoundInvitation{EventId=round.Id};
         var members=new List<RaceMember>();
         if(season.Admission!=null){
-            invite.Respond(Lineup(office,round).Select(s=>s!=null && office.Readiness(Pawn(s),Car(manager,s))=="Ready"?s:null).ToArray());
+            invite.Respond(Lineup(office,round).Select(s=>s!=null && office.Readiness(Pawn(s),Car(manager,s),s.Pawn)=="Ready"?s:null).ToArray());
             foreach(var s in invite.Seats??Array.Empty<EntrySeat>()){
                 if(s==null || !invite.Arrive(round.Id,season.Admission,s.Driver))continue;
-                members.Add(new(){Id=s.Profile.Id,Pawn=Pawn(s),Name=s.Name});
+                if(s.Pawn>=0)members.Add(new(){Id=s.Profile.Id,Pawn=Pawn(s),Name=s.Name});
             }
         }
         invite.Closed=true;

@@ -16,6 +16,11 @@ internal static class DriverTalent
         double Rating(double minimum,double range)=>Math.Round((minimum+range*Draw())*1024)/1024;
         return new(id,Rating(.40,.56),Rating(.38,.58),Rating(.38,.58),Rating(.08,.84));
     }
+    internal static DriverProfile Professional(int id,int worldSeed){
+        var r=new Random(unchecked(id*997+worldSeed*7919));
+        double Major()=>r.Next(85,100)/100d;
+        return new(id,Major(),Major(),Major(),r.Next(22,94)/100d){TrainedTyreManagement=r.Next(76,98)/100d};
+    }
     internal static DriverProfile Colonist(int id,int worldSeed){
         var original=Generate(id,worldSeed);
         double Centre(double v,double low,double width)=>Math.Round((.47+.26*(v-low)/width)*1024)/1024;

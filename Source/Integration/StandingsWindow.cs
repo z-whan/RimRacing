@@ -13,6 +13,8 @@ public sealed class StandingsWindow : PitWallWindow
     internal override float HeaderStripeHeight=>34;
     private readonly RaceManager manager;
     private PackRace race;
+    bool DeferredVisit(RaceEntry c)=>race.Version>=SimulationVersion.GrandPrix
+        ? c.Visit?.Deferred==true : c.MissedPitEntries>0;
     private readonly RaceWeekend weekend;
     private readonly PitStrategy strategy;
     private RaceEntry[] order;
@@ -100,6 +102,10 @@ public sealed class StandingsWindow : PitWallWindow
         if(Full){
             right-=84;if(RaceUI.Button(new(right,5,80,24),DriverDashboard.T("Open"),dash!=null)){
                 if(dash!=null)dash.Close();else OpenDashboard();
+            }
+            if(weekend.StrategyAvailable){
+                right-=80;
+                if(TyreStrategyWindow.Link(new(right,5,76,24)))TyreStrategyWindow.Open(manager);
             }
         }
         if(weekend!=null){
@@ -194,12 +200,13 @@ public sealed class StandingsWindow : PitWallWindow
                         case "Tyre":case "Ring":
                             if(c.Tyre!=null && (key=="Tyre" || rotatingKey!="Tyre")){
                                 const float d=16;RaceUI.TyreRing(new(cell.x,cell.center.y-d/2,d,d),c.Tyre.Compound);
-                                cell.xMin+=19;val=c.Tyre.Remaining.ToString("P0");if(c.Tyre.Remaining<.35)ink=RaceUI.Warn;
+                                TooltipHandler.TipRegion(cell,TyreStrategyWindow.Condition(c.Tyre,race));
+                                cell.xMin+=19;val=TyreStrategyWindow.Life(c.Tyre);if(c.Tyre.Remaining<.35)ink=RaceUI.Warn;
                             }
                             if(key=="Ring")continue;break;
                         case "State":
                             ink=RaceUI.Muted;tiny=true;
-                            if(!q && c.Pit!=PitPhase.Track){tag=true;val=(c.Pit==PitPhase.Requested && c.MissedPitEntries>0?"RR_PitNextLap":"RR_Pit"+c.Pit).Translate();ink=c.Pit==PitPhase.Requested?RaceUI.Warn:RaceUI.Accent;}
+                            if(!q && c.Pit!=PitPhase.Track){tag=true;val=(c.Pit==PitPhase.Requested && DeferredVisit(c)?"RR_PitNextLap":"RR_Pit"+c.Pit).Translate();ink=c.Pit==PitPhase.Requested?RaceUI.Warn:RaceUI.Accent;}
                             else if(!q && c.BlueFor!=0){val="BLUE";tag=true;ink=new Color(.32f,.64f,1f);}
                             else if(seat.Status!=EntryStatus.Running)val=Status(seat.Status);
                             else if(q){tag=c.Laps>0 && !seat.Dirty;val=RaceUI.T(c.Laps==0?(race.Ticks<c.Launch?"Waiting":"Out"):seat.Dirty?"Invalid":"Flying");if(tag)ink=RaceUI.Accent;}
@@ -210,7 +217,7 @@ public sealed class StandingsWindow : PitWallWindow
                     else if(tiny)RaceUI.Tiny(cell,val,ink);else RaceUI.Label(cell,val,ink);
                 }
                 string pitDetail="";
-                if(c.Pit==PitPhase.Requested)pitDetail="\n"+(c.MissedPitEntries>0?"RR_PitMissed":"RR_PitCall").Translate()+" · "+("RR_"+c.TargetTyre).Translate();
+                if(c.Pit==PitPhase.Requested)pitDetail="\n"+(DeferredVisit(c)?"RR_PitMissed":"RR_PitCall").Translate()+" · "+("RR_"+c.TargetTyre).Translate();
                 if(Prefs.DevMode && race.PitEstimates.TryGetValue(c.Id,out var estimate))
                     pitDetail+="\n"+"RR_PlannerStrategy".Translate(("RR_"+estimate.Tyre).Translate(),estimate.Ahead.ToString("F0"),
                         estimate.Laps.ToString("F1"),estimate.NoStop.ToString("F1"),estimate.Stay.ToString("F1"),

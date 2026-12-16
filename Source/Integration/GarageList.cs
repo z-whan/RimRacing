@@ -54,8 +54,8 @@ internal sealed class GarageList : PitWallWindow
                 var home=RacingGarage.Home(c);
                 bool away=!c.Spawned, parked=!away && home!=null && home.Map==c.Map && home.Anchor==c.Position;
                 string location=away?"RR_FleetShuttle".Translate().ToString():c.Map.Parent.LabelCap.ToString();
-                string bay=parked?home.LabelCap+" #"+home.thingIDNumber:away?
-                    home==null?"":"RR_FleetReservedBay".Translate(home.LabelCap,home.thingIDNumber).ToString():
+                string bay=parked?home.LabelCap.ToString():away?
+                    home==null?"":"RR_FleetReservedBay".Translate(home.LabelCap).ToString():
                     "RR_FleetNoBay".Translate().ToString();
                 RaceUI.RowBackground(row,i,false,Mouse.IsOver(row));
                 RaceUI.FitLabel(Cell(0,y,RowHeight),c.VehicleName,RaceUI.Accent);

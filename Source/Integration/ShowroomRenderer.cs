@@ -112,17 +112,19 @@ internal sealed class ShowroomRenderer : IDisposable
         return new Color32((byte)(value>>16),(byte)(value>>8),(byte)value,255);
     }
 
-    internal void SizeTarget(float physicalWidth)
+    internal void SizeTarget(float physicalWidth,float aspect=Aspect)
     {
         int width=Math.Clamp(Mathf.CeilToInt(physicalWidth),640,2048);
-        if(Target!=null && Target.IsCreated() && Math.Abs(Target.width-width)<=8) return;
+        int height=Math.Max(1,Mathf.RoundToInt(width/aspect));
+        if(Target!=null && Target.IsCreated() && Target.width==width && Target.height==height)return;
 
-        var next=new RenderTexture(width,Mathf.RoundToInt(width/Aspect),24)
+        var next=new RenderTexture(width,height,24)
             {name="RimRacing showroom",filterMode=FilterMode.Bilinear};
         try
         {
             if(!next.Create()) throw new InvalidOperationException("Unable to create the showroom target");
             camera.targetTexture=next;
+            camera.aspect=width/(float)height;
         }
         catch
         {
@@ -473,7 +475,7 @@ internal sealed class ShowroomRenderer : IDisposable
         // a depth-only capture can preserve the GUI framebuffer instead of the backdrop.
         float height=2*camera.orthographicSize;
         Draw(backdropMaterial,quad,Matrix4x4.TRS(camera.transform.position+camera.transform.forward*10,
-            camera.transform.rotation*Quaternion.Euler(-90,0,0),new Vector3(height*Aspect*1.01f,1,height*1.01f)));
+            camera.transform.rotation*Quaternion.Euler(-90,0,0),new Vector3(height*camera.aspect*1.01f,1,height*1.01f)));
         float fade=Mathf.Clamp01((Elevation-2)/10);
         if(fade>0)
         {
@@ -533,7 +535,8 @@ internal sealed class ShowroomRenderer : IDisposable
         var focus=new Vector3(0,.31f,0);
         camera.transform.position=focus+direction*5;
         camera.transform.rotation=Quaternion.LookRotation(-direction,Vector3.up);
-        camera.orthographicSize=1.16f/Zoom;
+        // Preserve the physical proportions and a full-width car at narrow aspect ratios.
+        camera.orthographicSize=1.16f*Math.Max(1f,Aspect/camera.aspect)/Zoom;
         Camera.onPostRender+=DrawParts;
         try { camera.Render(); }
         finally { Camera.onPostRender-=DrawParts; }

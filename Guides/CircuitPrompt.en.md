@@ -23,7 +23,7 @@ Reply with ONE JSON object in the format below and nothing else (no comments). I
 - A 1 x 3 cell car needs the road; keep width 5 or more for racing, 7 on the start straight.
 
 ## Grade 1 (championship) requirements
-- Lap length 280-480 m; 20 grid slots; a pit lane with at least one service box; pit entry and exit on road at least 5 wide; at least 95% of the lap 5 or more wide.
+- Lap length 280-550 m; 20 grid slots; a pit lane with at least one service box; pit entry and exit on road at least 5 wide; at least 95% of the lap 5 or more wide.
 - A straight at least 100 m long and 7 wide through the start line, with at least 20 m after the line and the whole 20-car grid (about 78 m) before it.
 - Smaller circuits are still buildable for local events.
 

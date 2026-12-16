@@ -17,7 +17,7 @@
     <humanlikeFaction>true</humanlikeFaction>
     <techLevel>Spacer</techLevel>
     <settlementGenerationWeight>0</settlementGenerationWeight>
-    <factionIconPath>World/WorldObjects/Expanding/Sites/DownedRefugee</factionIconPath>
+    <factionIconPath>RimRacing/Brand/FRA</factionIconPath>
     <colorSpectrum><li>(0.10, 0.76, 0.73)</li></colorSpectrum>
     <backstoryFilters><li><categories><li>Offworld</li></categories></li></backstoryFilters>
     <basicMemberKind>SpaceRefugee</basicMemberKind>

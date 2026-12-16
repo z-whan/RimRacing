@@ -64,6 +64,7 @@ internal static class FactionSeats
         if(teams.All(t=>t.Owner!=null))return teams;
         var seats=FactionTeams.Assign(Describe(),Seed);
         var result=FactionTeams.Brand(teams,FactionTeams.RankBy(teams,final?.Teams?.Select(s=>s.Id)),seats,Fictional(Models));
+        SeasonUpgrade.LockAcquisition(result);
         Log.Message("[RimRacing] Legacy teams rebranded: "+string.Join(", ",result.Select(t=>t.Id+"="+t.Code+"("+(t.OwnerDef??t.Owner)+")")));
         return result;
     }

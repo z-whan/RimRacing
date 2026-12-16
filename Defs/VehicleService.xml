@@ -22,4 +22,18 @@
     <gerund>servicing</gerund>
     <requiredCapacities><li>Manipulation</li></requiredCapacities>
   </WorkGiverDef>
+  <JobDef><defName>RR_FitSuspension</defName><driverClass>RimRacing.Integration.ServiceCarJob</driverClass><reportString>adjusting the suspension on TargetA.</reportString></JobDef>
+  <JobDef><defName>RR_FitBrakes</defName><driverClass>RimRacing.Integration.ServiceCarJob</driverClass><reportString>upgrading the brakes on TargetA.</reportString></JobDef>
+  <JobDef><defName>RR_FitTransmission</defName><driverClass>RimRacing.Integration.ServiceCarJob</driverClass><reportString>rebuilding the transmission on TargetA.</reportString></JobDef>
+  <JobDef><defName>RR_RaceDevelopment</defName><driverClass>RimRacing.Integration.RaceDevelopmentJob</driverClass><reportString>testing race car designs at TargetA.</reportString></JobDef>
+  <WorkGiverDef>
+    <defName>RR_DoRaceDevelopment</defName>
+    <label>develop racing technology</label>
+    <giverClass>RimRacing.Integration.WorkGiver_RaceDevelopment</giverClass>
+    <workType>Research</workType>
+    <priorityInType>110</priorityInType>
+    <verb>develop racing technology</verb>
+    <gerund>developing racing technology at</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+  </WorkGiverDef>
 </Defs>

@@ -2,7 +2,7 @@
   <RR_PresetExisting>This map already contains racing asphalt or a start gate. Use a fresh test map.</RR_PresetExisting>
   <RR_PresetBlocked>Clear buildings and rock from the circuit footprint first.</RR_PresetBlocked>
   <RR_IdealDriver>Reference driver (baseline)</RR_IdealDriver>
-  <RR_Weekend>Organize Formula Rim race</RR_Weekend>
+  <RR_Weekend>Organize race</RR_Weekend>
   <RR_WeekendDistance>Race laps</RR_WeekendDistance>
   <RR_AbortWeekend>Abort weekend</RR_AbortWeekend>
   <RR_CloseWeekend>Close results</RR_CloseWeekend>

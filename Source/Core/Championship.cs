@@ -23,12 +23,20 @@ public sealed class ChampionshipSeason {
     public bool Confirm(CalendarRound round,RaceWeekend weekend,Action store,bool onsite=false){
         if(Final!=null || (round.Home && !onsite) || OnSite.GetValueOrDefault(round.Id)!=onsite || Decisions.ContainsKey(round.Id) || weekend.Data.EventId!=round.Id ||
             weekend.Data.Meeting!=MeetingType.FraGrandPrix || weekend.Data.Phase is not (WeekendPhase.Complete or WeekendPhase.Aborted))return false;
-        store();Decisions.Add(round.Id,weekend.Data.Phase.ToString());return true;
+        store();Decisions.Add(round.Id,weekend.Data.Phase.ToString());
+        if(round.Rules>=SimulationVersion.GrandPrix && weekend.Data.Phase==WeekendPhase.Complete){
+            for(int i=0;i<Teams.Length;i++)if(Teams[i].Id!=Admission?.Replaced && Teams[i].Department is {} d){
+                int distance=(int)Math.Round(weekend.Run.Course.Track.Length*round.Laps);
+                Teams[i]=Teams[i] with {Department=d.FinishRound(distance)};
+            }
+        }
+        return true;
     }
     public RaceWeekend Start(CalendarRound round,TrafficCourse course,int seed){
         if(round.Home || course.Pit==null || course.Slots.Count<20)throw new ArgumentException("Invalid background venue");
         var field=Teams.Where(t=>t.Id!=Admission?.Replaced).ToArray();
-        var w=new RaceWeekend(course,field.Select(t=>t.Specification.Thaw(round.Rules??SimulationVersion.DriverCareers)).ToArray(),field.Length*2,round.Laps,seed,round.Id);
+        var traits=CircuitTraits.Measure(course.Track);
+        var w=new RaceWeekend(course,field.Select(t=>CompetitionTeams.RaceCar(t,round.Rules??SimulationVersion.DriverCareers,traits)).ToArray(),field.Length*2,round.Laps,seed,round.Id);
         w.Data.Meeting=MeetingType.FraGrandPrix;
         foreach(var c in w.Run.Cars){
             var seat=w.Data.Seats[c.Id];var t=field[seat.Model];int slot=seat.Driver.Id%2;
@@ -40,11 +48,12 @@ public sealed class ChampionshipSeason {
     }
     public RaceWeekend StartVenue(CalendarRound round,TrafficCourse course,int seed,RoundInvitation invite){
         if(!round.Home && (invite==null || invite.Arrived.Length==0))return Start(round,course,seed);
+        var traits=CircuitTraits.Measure(course.Track);
         var field=new List<(WeekendSeat seat,CarSpec spec)>();
         foreach(var t in Teams.Where(t=>t.Id!=Admission?.Replaced)){
             for(int i=0;i<2;i++)field.Add((new WeekendSeat{TeamId=t.Id,TeamCode=t.Code,TeamName=t.Name,TeamColor=t.Color,
                 TeamModel=Array.IndexOf(Teams,t)+1,Driver=t.Drivers[i].Talent,DriverLabel=t.Drivers[i].Name,VehicleId=t.Cars[i].Id,
-                CompetitorKey="rr-driver-"+t.Drivers[i].Talent.Id,Automatic=true},t.Specification.Thaw(round.Rules??SimulationVersion.DriverCareers)));
+                CompetitorKey="rr-driver-"+t.Drivers[i].Talent.Id,Automatic=true},CompetitionTeams.RaceCar(t,round.Rules??SimulationVersion.DriverCareers,traits)));
         }
         if(Admission!=null && invite?.Seats!=null){
             var t=Admission.Application;

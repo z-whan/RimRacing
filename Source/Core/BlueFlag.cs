@@ -12,6 +12,12 @@ public sealed partial class PackRace {
         if(gain<.5*length)return false;
         double local=-Delta(gain);
         bool incumbent=slow.BlueFor==fast.Id+1;
+        if(!incumbent && Version>=SimulationVersion.Endurance && local>Course.Track.BodyLength+1){
+            // Acquire on a stable approach. A car still on the straight
+            // can appear fast as the one ahead reaches the apex.
+            if(local>Math.Max(6,1.35*fast.Speed) || fast.Pose.F.Dot(slow.Pose.F)<.88 ||
+                fast.Speed<slow.Speed)return false;
+        }
         if(local<-(incumbent?Course.Track.BodyLength+1:0) || local>Math.Max(7,1.65*fast.Speed) ||
             fast.Speed+(incumbent?2:.30)<slow.Speed)return false;
         var offset=slow.Pose.P-fast.Pose.P;
@@ -26,6 +32,8 @@ public sealed partial class PackRace {
                 if(!LappingApproach(c,o))continue;
                 double local=Delta(c.S-o.S);
                 double gap=Math.Abs(local)+(local<0?Course.Track.BodyLength+2:0);
+                if(Version>=SimulationVersion.Endurance && local>=0 && c.BlueFor==o.Id+1)
+                    gap-=.5*Course.Track.BodyLength;
                 if(gap<nearest){nearest=gap;next=o.Id+1;}
             }
         }

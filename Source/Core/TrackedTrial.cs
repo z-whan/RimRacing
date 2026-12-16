@@ -38,7 +38,7 @@ public sealed class TrackedTrial : ITrial
         var (planned,feed)=Profile(Distance,true);
         if(Driver==null)return planned;
         double curvature=Plan.Track.Sample(Distance).Curvature;
-        return Plan.Car.Version>=SimulationVersion.DriverStyles?Driver.Style(planned,Math.Min(0,feed),curvature,0,Speed).Limit:
+        return Plan.Car.Version>=SimulationVersion.DriverStyles?Driver.Style(planned,Math.Min(0,feed),curvature,0,Speed,grandPrix:Plan.Car.Version>=SimulationVersion.GrandPrix).Limit:
             Driver.Demand(planned,Plan.PredictedTopSpeed,curvature);
     }}
     public DriverState Driver {get;}
@@ -49,6 +49,7 @@ public sealed class TrackedTrial : ITrial
     public TrackedTrial(SpeedPlan plan, double initialOffset=0,DriverState driver=null,TyreSet tyre=null)
     {
         Plan=plan;Driver=driver;Tyre=tyre;
+        if(tyre!=null)tyre.Endurance=plan.Car.Version>=SimulationVersion.Endurance;
         var s=plan.Track.Sample(0);
         Position=s.Position+s.Forward.Left*initialOffset;
         Heading=Math.Atan2(s.Forward.Z,s.Forward.X);
@@ -104,9 +105,9 @@ public sealed class TrackedTrial : ITrial
         double throttleLimit=1;
         if(Driver!=null){
             if(Plan.Car.Version>=SimulationVersion.DriverStyles){
-                Driver.StepStyle(Plan.Car.Version>=SimulationVersion.DriverBalance);
+                Driver.StepStyle(Plan.Car.Version>=SimulationVersion.DriverBalance,endurance:Plan.Car.Version>=SimulationVersion.Endurance);
                 (target.Speed,target.Acceleration,command,throttleLimit)=Driver.Style(target.Speed,
-                    Math.Min(0,target.Acceleration),k,command,Speed);
+                    Math.Min(0,target.Acceleration),k,command,Speed,grandPrix:Plan.Car.Version>=SimulationVersion.GrandPrix);
             }else{
                 Driver.Step();
                 target.Speed=Driver.Demand(target.Speed,Plan.PredictedTopSpeed,k);
@@ -152,7 +153,8 @@ public sealed class TrackedTrial : ITrial
         if(Math.Abs(nextS-crossing)<Math.Min(3,Plan.Track.Length/8) && before<0 && after>=0)
             Splits.Add((Steps-before/(after-before))*dt);
         Tyre?.Roll(travel,force.Longitudinal+Plan.Car.DragDeceleration(Speed),force.Lateral,
-            Plan.Car.Grip(Speed,Plan.Surface*(Tyre?.Grip??1)),Plan.Car.Version>=SimulationVersion.DriverBalance?Driver:null);
+            Plan.Car.Grip(Speed,Plan.Surface*(Tyre?.Grip??1)),Plan.Car.Version>=SimulationVersion.DriverBalance?Driver:null,
+            grandPrix:Plan.Car.Version>=SimulationVersion.GrandPrix,scrubPercent:Plan.Car.ScrubPercent);
         if(Diagnostics?.Motion is { } motion)
         {
             V nextForward=new(Math.Cos(Heading+turn),Math.Sin(Heading+turn));

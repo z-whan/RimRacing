@@ -15,8 +15,9 @@ public enum FlightPhase { Idle,Outbound,Parked,Returning,Boarding,Unloading,Home
 
 // R2: the FR timetable for an away round on race day D (hours at longitude 0, like the FRA calendar).
 internal static class FraTimetable {
-    internal const int PrepHour=10,CutoffHour=7,LeadHours=16,HourTicks=2500;
-    internal const int OutboundTicks=2*HourTicks,ReminderTicks=2*HourTicks,RecallTicks=HourTicks,ReturnTicks=600;
+    internal const int LeadHours=16,HourTicks=RaceDay.HourTicks;
+    internal const int ReminderTicks=2*HourTicks,RecallTicks=HourTicks,ReturnTicks=600;
+    internal static RaceDay Schedule(CalendarRound r)=>RaceDay.For(r?.Rules);
     // E1: the FRA emergency supply crate holds twice what two drivers eat in a race day (8 packs x 0.9 = 7.2 nutrition).
     internal const int SupplyMeals=8;
     internal static int Hour=>GenDate.HourOfDay(Find.TickManager.TicksAbs,0);
@@ -26,7 +27,7 @@ internal static class FraTimetable {
         long start=abs-abs%GenDate.TicksPerDay+(long)(day-FraOffice.Day)*GenDate.TicksPerDay+hour*HourTicks;
         return (int)(Find.TickManager.TicksGame+(start-abs));
     }
-    internal static int Cutoff(CalendarRound r)=>At(r.Day,CutoffHour);
+    internal static int Cutoff(CalendarRound r)=>At(r.Day,Schedule(r).BoardingHour);
     internal static int Arrival(CalendarRound r)=>Cutoff(r)-LeadHours*HourTicks;
     internal static string Clock(int day,int hour)=>FraWindow.DayLabel(day)+$" {hour:00}:00";
     // The clock time of a TicksGame value in the current year.
@@ -39,6 +40,7 @@ internal static class FraTimetable {
 public sealed class AwayVenue : MapParent {
     internal string Venue,Track,Title,Event;
     internal int Year;
+    internal bool RetiredLayout;
     internal FlightPhase Flight;
     int due,landingRetry;
     bool prepared;
@@ -57,7 +59,7 @@ public sealed class AwayVenue : MapParent {
     internal bool Scheduled=>scheduled;
     internal int Cutoff=>cutoff;
     internal int Due=>due;
-    internal bool EarlyDeparture=>Flight==FlightPhase.Outbound && due-FraTimetable.OutboundTicks<cutoff;
+    internal bool EarlyDeparture=>Flight==FlightPhase.Outbound && due-FraTimetable.Schedule(Round).OutboundTicks<cutoff;
     internal IReadOnlyList<int> Passengers=>passengers;
     internal bool PendingRestore=>savedRace!=null || expectsRace;
     WeekendSeat[] boundSeats;
@@ -130,11 +132,16 @@ public sealed class AwayVenue : MapParent {
         Messages.Message("RR_AwayCarLost".Translate(car.VehicleName),MessageTypeDefOf.NegativeEvent,false);
     }
     TrafficCourse course;
-    public override string Label=>Title??base.Label;
+    public override string Label=>!Debug && CircuitTemplates.Find(Track) is {MapSize:175} t
+        ?CircuitLibrary.TemplateLabel(t)+" GP":Title??base.Label;
     public override UnityEngine.Color ExpandingIconColor=>UnityEngine.Color.white;
     internal CalendarRound Round=>debugRound??FraOffice.Current.Book.Seasons.GetValueOrDefault(Year)?.FirstOrDefault(r=>r.Id==Event);
+    internal void Replan(CalendarRound round){
+        if(HasMap || Ship!=null || PendingRestore || Race!=null || Flight!=FlightPhase.Idle)return;
+        Track=round.Track;Title=round.Name+" GP";course=null;decorRoad=null;decorFailed=false;prepared=false;
+    }
     internal void Open(){
-        if(!HasMap){prepared=false;GetOrGenerateMapUtility.GetOrGenerateMap(Tile,new IntVec3(155,1,155),def);}
+        if(!HasMap){int size=CircuitTemplates.Find(Track)?.MapSize??155;prepared=false;GetOrGenerateMapUtility.GetOrGenerateMap(Tile,new IntVec3(size,1,size),def);}
         if(prepared)return;
         course=ChampionshipTracks.Build(Track,out var road,out var pit,out var marks);decorRoad=road;
         IntVec3 At(Cell c)=>Map.Center+new IntVec3(c.X,0,c.Z);
@@ -175,7 +182,7 @@ public sealed class AwayVenue : MapParent {
     }
 
     // ---- R2 FRA transport ----------------------------------------------------------------------------------
-    // The FRA lands a shuttle at the colony 16 h before the 07:00 boarding cutoff of race day. Nobody is moved
+    // The FRA lands a shuttle at the colony 16 h before the round's boarding cutoff. Nobody is moved
     // into it at confirmation: listed drivers walk aboard (BoardShuttleJob).
     internal bool Schedule(CalendarRound round,RoundInvitation invitation,int boardingCutoff){
         if(round.Home || Flight!=FlightPhase.Idle || Race!=null || PendingRestore || invitation.Closed || invitation.Reply!=RoundReply.Confirmed)return false;
@@ -197,11 +204,14 @@ public sealed class AwayVenue : MapParent {
     }
     public override IEnumerable<IncidentTargetTagDef> IncidentTargetTags(){yield return DefDatabase<IncidentTargetTagDef>.GetNamed("RR_RaceVenue");}
     internal bool Flew(string eventId)=>flown==eventId;
-    // A developer trip prepares one hour after landing, as an official one does (09:00 arrival, 10:00 preparation).
-    string PrepClock(CalendarRound round)=>Debug?FraTimetable.ClockAt(cutoff+FraTimetable.OutboundTicks+FraTimetable.HourTicks):FraTimetable.Clock(round.Day,FraTimetable.PrepHour);
+    string PrepClock(CalendarRound round){
+        var schedule=FraTimetable.Schedule(round);
+        return Debug?FraTimetable.ClockAt(cutoff+schedule.OutboundTicks+FraTimetable.HourTicks):
+            FraTimetable.Clock(round.Day,schedule.PreparationHour);
+    }
     IEnumerable<EntrySeat> Listed=>Invitation?.Seats?.Where(s=>s!=null)??Enumerable.Empty<EntrySeat>();
-    internal bool Aboard(int pawn)=>Ship?.FindAsset<Pawn>(pawn)!=null;
-    Pawn ListedPawn(EntrySeat s)=>Aboard(s.Pawn)?Ship.FindAsset<Pawn>(s.Pawn):Find.Maps.SelectMany(m=>m.mapPawns.AllPawnsSpawned).FirstOrDefault(p=>p.thingIDNumber==s.Pawn);
+    internal bool Aboard(int pawn)=>pawn< -1?FraOffice.Current.Contract(pawn,Year)!=null:Ship?.FindAsset<Pawn>(pawn)!=null;
+    Pawn ListedPawn(EntrySeat s)=>s.Pawn<0?null:Aboard(s.Pawn)?Ship.FindAsset<Pawn>(s.Pawn):Find.Maps.SelectMany(m=>m.mapPawns.AllPawnsSpawned).FirstOrDefault(p=>p.thingIDNumber==s.Pawn);
     internal bool MayBoard(Pawn p){
         if(Ship==null || !Ship.Spawned || p.Map!=Ship.Map || p.Faction!=Faction.OfPlayer)return false;
         if(Flight==FlightPhase.Boarding)return scheduled && Listed.Any(s=>s.Pawn==p.thingIDNumber);
@@ -248,10 +258,10 @@ public sealed class AwayVenue : MapParent {
         }
         foreach(var s in Listed.Where(s=>!Aboard(s.Pawn)))
             Messages.Message("RR_ShuttleMissed".Translate(s.Name,Label),MessageTypeDefOf.NegativeEvent,false);
-        passengers=Listed.Where(s=>Aboard(s.Pawn)).Select(s=>s.Pawn).ToList();
-        Ship.TakeOff();Flight=FlightPhase.Outbound;due=Find.TickManager.TicksGame+FraTimetable.OutboundTicks;return true;
+        passengers=Listed.Where(s=>s.Pawn>=0 && Aboard(s.Pawn)).Select(s=>s.Pawn).ToList();
+        Ship.TakeOff();Flight=FlightPhase.Outbound;due=Find.TickManager.TicksGame+FraTimetable.Schedule(Round).OutboundTicks;return true;
     }
-    string Roster()=>string.Join("\n",Listed.Select(s=>"· "+s.Name+" — "+(Aboard(s.Pawn)?"RR_ShuttleAboard":"RR_ShuttleNotAboard").Translate()));
+    string Roster()=>string.Join("\n",Listed.Select(s=>"· "+s.Name+" — "+(Aboard(s.Pawn)?s.Pawn< -1?"RR9_Independent":"RR_ShuttleAboard":"RR_ShuttleNotAboard").Translate()));
     internal string ShuttleInspect(){
         var round=Round;if(round==null)return null;int tick=Find.TickManager.TicksGame;
         var lines=new List<string>{"RR_ShuttleTo".Translate(Label,PrepClock(round)).ToString()};
@@ -288,6 +298,9 @@ public sealed class AwayVenue : MapParent {
         foreach(var s in inv.Seats.Where(s=>s!=null)){
             var p=Map.mapPawns.AllPawnsSpawned.FirstOrDefault(x=>x.thingIDNumber==s.Pawn);
             var car=Car(s.Car);
+            if(s.Pawn< -1 && office.Contract(s.Pawn,Year)?.Key==s.Driver && car?.TeamId==ColonyTeam.Id && RaceManager.OnBay(car)){
+                Arrive(s);continue;
+            }
             if(p!=null && ColonyDrivers.Fit(p) && p.Faction==Faction.OfPlayer && office.Book.Licences.ContainsKey(s.Driver) &&
                 car?.TeamId==ColonyTeam.Id && RaceManager.OnBay(car) && Arrive(s))
                 manager.AddVenueDriver(p,s.Profile.Id,s.Name);
@@ -380,7 +393,7 @@ public sealed class AwayVenue : MapParent {
             var season=Season;
             if(!HasMap || Round==null || season==null || season.Decisions.ContainsKey(Event))
                 throw new System.IO.InvalidDataException("Missing venue or closed calendar round");
-            var restored=RaceWeekend.Load(course??=ChampionshipTracks.Build(Track),snapshot);
+            var restored=RaceWeekend.Read(course??=ChampionshipTracks.Build(Track),snapshot,null,true);
             if(restored.Data.EventId!=Event || restored.Data.Meeting!=MeetingType.FraGrandPrix ||
                 restored.Data.Seats.Any(s=>s.TeamId==ColonyTeam.Id) && (Flight!=FlightPhase.Parked || Ship==null))
                 throw new System.IO.InvalidDataException("Away round identity mismatch");
@@ -456,7 +469,7 @@ public sealed class AwayVenue : MapParent {
             if(inv.Arrived.Length==0)Return();
         }
         if(Flight==FlightPhase.Parked && recallUntil>=0 && HasMap && Race==null){TickRecall(tick);return;}
-        // A developer trip starts its round an hour after the drivers land (official rounds wait for 10:00 on race day).
+        // A developer trip starts an hour after arrival. Official rounds use their published schedule.
         if(Debug && Race==null && Flight==FlightPhase.Parked && tick>=debugPrepAt && season!=null && !season.Decisions.ContainsKey(Event) &&
             !season.OnSite.ContainsKey(Event) && Invitation.Arrived.Length>0){
             Invitation.Closed=true;season.OnSite[Event]=true;StartRound(Year,Round,season,Invitation);
@@ -472,6 +485,14 @@ public sealed class AwayVenue : MapParent {
     // A pre-R2 trip keeps its drivers aboard the shuttle; an R2 trip seats them through the shared lifecycle.
     Pawn Resolve(WeekendSeat seat)=>scheduled?Map.GetComponent<RaceManager>().Members.FirstOrDefault(m=>m.Id==seat.Driver.Id)?.Pawn:
         Ship?.GetDirectlyHeldThings().OfType<Pawn>().FirstOrDefault(p=>ColonyDrivers.Key(p)==seat.CompetitorKey);
+    internal void SampleVehiclePositions(RaceWeekend w){
+        for(int i=0;i<enteredCars.Length;i++)if(enteredCars[i]!=null)
+            previous[i]=w.Run.Cars[carIndex[i]].Pose.P;
+    }
+    internal void CreditVehicleMotion(RaceWeekend w){
+        for(int i=0;i<enteredCars.Length;i++)if(enteredCars[i]!=null && !enteredCars[i].Destroyed)
+            enteredCars[i].Drive((w.Run.Cars[carIndex[i]].Pose.P-previous[i]).Norm,w.Run.Models[w.Run.Cars[carIndex[i]].Model].Crew);
+    }
     void TickRace(FraOffice office,int tick){
         var w=Race;var manager=Map.GetComponent<RaceManager>();
         if(w.Active){
@@ -480,15 +501,13 @@ public sealed class AwayVenue : MapParent {
                 int j=carIndex[i];
                 if(enteredCars[i].Destroyed)w.Withdraw(j);
                 if(!scheduled){var p=Ship.FindAsset<Pawn>(pilotId[i]);if(p==null || p.Dead || p.Downed)w.Retire(j);}
-                previous[i]=w.Run.Cars[j].Pose.P;
             }
             manager.VenueTraffic(w,tick);
-            manager.StepWeekend(w);
+            w.SetRain(Map.weatherManager.RainRate);
+            w.AdvanceTick(manager);
             if(!w.Active && Map==Find.CurrentMap && w.Data.Phase is (WeekendPhase.QualifyingResults or WeekendPhase.Complete))
                 Find.TickManager.Pause();
             if(!w.Active)manager.VenueSessionEnded();
-            manager.SampleTelemetry();
-            for(int i=0;i<2;i++)if(enteredCars[i]!=null && !enteredCars[i].Destroyed)enteredCars[i].Metres+=(w.Run.Cars[carIndex[i]].Pose.P-previous[i]).Norm;
         }else if(w.Data.Phase is WeekendPhase.Complete or WeekendPhase.Aborted){
             if(Debug){
                 Season.Decisions.TryAdd(Event,w.Data.Phase.ToString());
@@ -514,6 +533,7 @@ public sealed class AwayVenue : MapParent {
         Scribe_Values.Look(ref Event,"rrEvent");Scribe_Values.Look(ref Year,"rrYear");Scribe_Values.Look(ref prepared,"rrPrepared");
         Scribe_Values.Look(ref Flight,"rrFlight");Scribe_Values.Look(ref due,"rrDue");
         if(Flight is FlightPhase.Parked or FlightPhase.Boarding or FlightPhase.Unloading)Scribe_References.Look(ref Ship,"rrParkedShip");else Scribe_Deep.Look(ref Ship,"rrFlyingShip");
+        Scribe_Values.Look(ref RetiredLayout,"rrRetiredLayout");
         Scribe_Values.Look(ref scheduled,"rrScheduledTrip");Scribe_Values.Look(ref reminded,"rrBoardingReminded");
         Scribe_Values.Look(ref cutoff,"rrBoardingCutoff",-1);Scribe_Values.Look(ref recallUntil,"rrRecallUntil",-1);
         Scribe_Values.Look(ref flown,"rrFlownEvent");
@@ -541,6 +561,9 @@ public sealed class AwayVenue : MapParent {
     public override bool ShouldRemoveMapNow(out bool alsoRemoveWorldObject){
         alsoRemoveWorldObject=Debug;
         if(!HasMap || Race!=null || Flight!=FlightPhase.Idle || PendingRestore)return false;
+        // Leave the world object and its coordinates intact. Vanilla may
+        // unload an empty map once no one references or occupies it.
+        if(RetiredLayout)return !FraOffice.PreserveSite(this);
         bool failedHere=restoreError!=null && failedEvent==Event;
         if(!failedHere && (Round==null || Season?.Decisions.ContainsKey(Event)!=true))return false;
         // Player things keep the map; unclaimed FRA emergency packs (by thing ID) do not.

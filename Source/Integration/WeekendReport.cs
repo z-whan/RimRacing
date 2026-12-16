@@ -120,9 +120,14 @@ internal sealed class GridWindow:WeekendReport {
         }}finally{RaceUI.EndScroll(ref gridScroll);}
         float y=r.height-48;RaceUI.Fill(new(0,y,r.width,48),RaceUI.TitleBar);
         RaceUI.Tiny(new(8,y,65,48),T("OurCars"),RaceUI.Accent);float x=78;
+        bool guide=weekend.StrategyAvailable;
+        if(guide && TyreStrategyWindow.Link(new(r.width-267,y+9,118,30)))TyreStrategyWindow.Open(manager);
+        float space=Math.Min(224,(r.width-x-(guide?270:146))/Math.Max(1,order.Count(Home)));
         foreach(var c in order.Where(Home)){
-            var s=Seat(c);RaceUI.TyreRing(new(x,y+16,16,16),s.StartingTyre);
-            RaceUI.Label(new(x+22,y,195,48),$"P{Array.IndexOf(order,c)+1}  {Name(c)} · {T(s.Automatic?"Auto":"Manual")}",RaceUI.Ink);x+=224;
+            var s=Seat(c);
+            if(!guide || s.Prescribed)RaceUI.TyreRing(new(x,y+16,16,16),s.StartingTyre);
+            else RaceUI.Tiny(new(x,y,18,48),"A",RaceUI.Accent,TextAnchor.MiddleCenter);
+            RaceUI.FitLabel(new(x+22,y,space-25,48),$"P{Array.IndexOf(order,c)+1}  {Name(c)} · {T(s.Automatic?"Auto":"Manual")}",RaceUI.Ink);x+=space;
         }
         bool away=manager.map.Parent is AwayVenue;
         if(RaceUI.Button(new(r.width-143,y+9,135,30),away?"Confirm".Translate():T("RaceControl"),RaceUI.Style.Primary)){

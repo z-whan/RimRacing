@@ -4,8 +4,6 @@
   <RR_StudioFront>前翼</RR_StudioFront>
   <RR_StudioRear>尾翼</RR_StudioRear>
   <RR_StudioTyre>轮胎配方</RR_StudioTyre>
-  <RR_StudioHelmetOn>车手 · 显示头盔</RR_StudioHelmetOn>
-  <RR_StudioEmpty>空座舱</RR_StudioEmpty>
   <RR_StudioInherit>已继承车队涂装</RR_StudioInherit>
   <RR_StudioResetTeam>恢复车队涂装</RR_StudioResetTeam>
   <RR_StudioView>恢复视角</RR_StudioView>
@@ -18,7 +16,7 @@
   <RR_StudioAccent>强调色</RR_StudioAccent>
   <RR_StudioTrim>饰边色</RR_StudioTrim>
   <RR_StudioHelmet>头盔</RR_StudioHelmet>
-  <RR_StudioCarTitle>赛车涂装设计</RR_StudioCarTitle>
+  <RR_StudioCarTitle>赛车工作室</RR_StudioCarTitle>
   <RR_StudioTeamTitle>车队涂装设计</RR_StudioTeamTitle>
   <RR_StudioPattern_monochrome>单色</RR_StudioPattern_monochrome>
   <RR_StudioPattern_racing_stripe>竞速条纹</RR_StudioPattern_racing_stripe>
@@ -32,20 +30,17 @@
   <RR_StudioIndividual>单车涂装</RR_StudioIndividual>
   <RR_StudioConfiguration>车辆配置</RR_StudioConfiguration>
   <RR_StudioRacePreview>比赛预览</RR_StudioRacePreview>
-  <RR_StudioRacePreviewHelp>仅用于预览，不保存修改。</RR_StudioRacePreviewHelp>
   <RR_StudioPreviewOnly>仅预览</RR_StudioPreviewOnly>
   <RR_StudioAeroInstalled>空力升级已装</RR_StudioAeroInstalled>
   <RR_StudioAeroStandard>空力升级未装</RR_StudioAeroStandard>
   <RR_StudioAeroPerCar>按各车实际安装</RR_StudioAeroPerCar>
-  <RR_StudioSetup>翼面调校 · {0}</RR_StudioSetup>
   <RR_StudioWingPreview>预览其他翼面</RR_StudioWingPreview>
   <RR_StudioWingPreviewHelp>退出预览后，恢复赛车当前已安装的翼面外观。</RR_StudioWingPreviewHelp>
   <RR_StudioWingPreviewTag>预览 · 翼面 {0} · {1}</RR_StudioWingPreviewTag>
   <RR_StudioTeamLink>前往车队管理 ›</RR_StudioTeamLink>
-  <RR_StudioCarLink>前往赛车面板安排空力升级 ›</RR_StudioCarLink>
-  <RR_StudioSeated>车手在座</RR_StudioSeated>
-  <RR_StudioHelmetLink>头盔色来自车手档案 ›</RR_StudioHelmetLink>
-  <RR_StudioHelmetDefault>未分配车手 · 使用默认头盔色</RR_StudioHelmetDefault>
+  <RR_StudioCarLink>查看车辆面板 ›</RR_StudioCarLink>
+  <RR_StudioHelmetLink>车手档案 ›</RR_StudioHelmetLink>
+  <RR_StudioHelmetDefault>未分配车手</RR_StudioHelmetDefault>
   <RR_StudioReadOnly>只读模式：需要可用的赛车工程车库才能编辑涂装。仍可使用比赛预览。</RR_StudioReadOnly>
   <RR_StudioUnsaved>有未保存的更改</RR_StudioUnsaved>
   <RR_StudioSavedWithPaint>随涂装保存</RR_StudioSavedWithPaint>
@@ -87,4 +82,5 @@
   <RR_StudioPresetModified>已修改 · 与预设 {0} 不同</RR_StudioPresetModified>
   <RR_StudioPresetSaved>已覆盖预设 {0}</RR_StudioPresetSaved>
   <RR_StudioReadOnlyShort>只读模式不能编辑配色</RR_StudioReadOnlyShort>
+  <RR_StudioShowHelmet>显示头盔</RR_StudioShowHelmet>
 </LanguageData>

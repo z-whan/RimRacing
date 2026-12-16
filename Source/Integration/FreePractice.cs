@@ -68,7 +68,7 @@ public sealed partial class RaceManager {
         DrivingJoy(practiceDriver);
         var before=trial.Position;trial.Step();
         var distance=(trial.Position-before).Norm;
-        practiceCar.Metres+=distance;practiceCar.PracticeWear=trial.Tyre.Used;
+        practiceCar.Drive(distance,trial.Plan.Car.Crew);practiceCar.PracticeWear=trial.Tyre.Used;
         if(trial.Plan.Track.Fits(trial.Position,trial.Forward))practiceDistance+=distance;
         if(trial.Finished || trial.Blocked)EndPractice();
     }
@@ -93,7 +93,7 @@ public sealed partial class RaceManager {
             throw new System.IO.InvalidDataException("Invalid practice entry");
         if(!double.IsFinite(savedX) || !double.IsFinite(savedZ) || !double.IsFinite(savedHeading) ||
             !double.IsFinite(savedSpeed) || savedSpeed<0 || !double.IsFinite(savedProgress) || savedSteps<0 ||
-            !double.IsFinite(practiceDistance) || practiceDistance<0 || trialWear is <0 or >1000000000 ||
+            !double.IsFinite(practiceDistance) || practiceDistance<0 || trialWear<0 || trialWear>TyreSet.WearLimit(trialVersion) ||
             savedSplits?.Any(t=>!double.IsFinite(t) || t<0)==true)
             throw new System.IO.InvalidDataException("Invalid practice motion");
     }
@@ -128,7 +128,7 @@ internal sealed class PracticeSetup : PitWallWindow {
         }
         Pick(43,"RR_Driver".Translate(),drivers[driver].LabelShortCap,()=>driver=(driver+1)%drivers.Length);
         Pick(79,RaceUI.T("Car"),cars[car].VehicleName,()=>{car=(car+1)%cars.Length;fresh=false;});
-        Pick(115,RaceUI.T("Tyre"),fresh?"RR_FreshPracticeTyres".Translate():"RR_PracticeTyres".Translate((1-cars[car].PracticeWear/1e9).ToString("P0")),()=>fresh=!fresh && cars[car].PracticeWear>0);
+        Pick(115,RaceUI.T("Tyre"),fresh?"RR_FreshPracticeTyres".Translate():"RR_PracticeTyres".Translate(Math.Max(0,1-cars[car].PracticeWear/1e9).ToString("P0")),()=>fresh=!fresh && cars[car].PracticeWear>0);
         if(RaceUI.Button(new(r.width-145,164,133,32),"Confirm".Translate(),RaceUI.Style.Primary)){
             if(gate.Spawned && manager.StartPractice(gate,drivers[driver],cars[car],fresh))Close();
             else Messages.Message("RR_NoPracticePair".Translate(),MessageTypeDefOf.RejectInput,false);

@@ -41,7 +41,7 @@ public sealed partial class PackRace {
             var seat=meeting.Grid[c.Id];
             c.Model=seat.Model;c.Driver=DriverState.Start(seat.Profile(),Seed);
             c.Launch=TestRules.UniformStart?12:c.Driver.ReactionTicks(c.Launch);
-            c.Tyre=new(){Compound=TestRules.Tyre};c.Stints=new(){TestRules.Tyre};
+            c.Tyre=TyreSet.Fresh(Version,TestRules.Tyre);c.Stints=new(){TestRules.Tyre};
             c.GateTimes=new double[3*Laps+1];
             if(testSeats!=null)testSeats[c.Id]=new(){Model=c.Model,Driver=c.Driver.Profile,LapSeconds=StrategyLap(c.Model)};
         }

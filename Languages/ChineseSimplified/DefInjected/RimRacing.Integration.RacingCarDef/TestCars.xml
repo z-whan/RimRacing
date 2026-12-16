@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <RR_A.label>A · Sprint</RR_A.label>
-  <RR_B.label>B · Apex</RR_B.label>
-  <RR_C.label>C · Launch</RR_C.label>
+  <RR_A.label>Sprint</RR_A.label>
+  <RR_B.label>Apex</RR_B.label>
+  <RR_C.label>Launch</RR_C.label>
 </LanguageData>

@@ -30,7 +30,7 @@ RimRacing 是为 RimWorld 1.7 制作的方程式赛车模拟与车队经营模�
 
 - 支持版本：RimWorld 1.7；需要对应版本的 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)。
 - 不强制依赖官方 DLC；各 DLC 与第三方模组的组合仍需进一步试玩验证。
-- 手动安装请下载发行页的 **RimRacing-v0.2.0.zip**。GitHub 自动生成的源码包需要先[编译](BUILD.md)。
+- 手动安装请下载发行页的 **RimRacing-v0.3.0.zip**。GitHub 自动生成的源码包需要先[编译](BUILD.md)。
 
 1. 下载并解压发行包，将其中的 `RimRacing` 文件夹放入游戏安装目录的 `Mods` 文件夹。
 2. 确认目录结构为 `RimWorld/Mods/RimRacing/About/About.xml`，避免重复嵌套文件夹。
@@ -45,9 +45,9 @@ RimRacing 是为 RimWorld 1.7 制作的方程式赛车模拟与车队经营模�
 
 新游戏默认显示完整玩法介绍，也可以随时从模组设置重新打开。安装包内附中英文指南及安装说明。
 
-### v0.2.0 与反馈
+### v0.3.0 与反馈
 
-v0.2.0 加入赛道规划器、设施布置辅助和 JSON 赛道导入导出，更新路面材质与车队涂装工作室。查看[玩法介绍](Guides/GameplayGuide.zh-CN.md)或[源码编译说明](BUILD.md)。
+[v0.3.0](https://github.com/z-whan/RimRacing/releases/tag/v0.3.0) 重制了八站大奖赛，加入赛车工程师、车手市场和主场办赛收入。更新前请[备份存档](INSTALL.md)。查看[玩法介绍](Guides/GameplayGuide.zh-CN.md)或[源码编译说明](BUILD.md)。
 
 欢迎通过 [Issues](https://github.com/z-whan/RimRacing/issues) 报告问题或提出建议。报告 Bug 时，请尽量注明 RimWorld 版本、RimRacing 版本、启用的 DLC、相关模组及复现步骤；如有必要可附截图或日志（请先移除个人信息）。
 
@@ -196,7 +196,7 @@ You are the team manager, not the driver. Colonists and AI drivers race autonomo
 
 - Requires RimWorld 1.7 and a compatible version of [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077).
 - No official DLC is required. Compatibility across all DLC and third-party mod combinations has not yet been fully tested.
-- For manual installation, download **RimRacing-v0.2.0.zip** from the release assets. The [source snapshot](Source) requires a [local build](BUILD.md).
+- For manual installation, download **RimRacing-v0.3.0.zip** from the release assets. The [source snapshot](Source) requires a [local build](BUILD.md).
 
 1. Extract the `RimRacing` folder into your game's `Mods` directory.
 2. Confirm that `RimWorld/Mods/RimRacing/About/About.xml` exists.
@@ -211,9 +211,9 @@ For a faster introduction to professional racing, enable Quick Start under Optio
 
 The full gameplay guide opens by default in a new game and can be reopened from mod options. Chinese and English guides are included in the installation package.
 
-### v0.2.0 and feedback
+### v0.3.0 and feedback
 
-v0.2.0 adds circuit planning, facility placement tools and JSON circuit import and export. It also updates track materials and Car Studio. See the [gameplay guide](Guides/GameplayGuide.en.md) and [build instructions](BUILD.md).
+[v0.3.0](https://github.com/z-whan/RimRacing/releases/tag/v0.3.0) rebuilds all eight Grand Prix circuits and adds race engineers, a driver market and revenue from hosting races. [Back up your saves](INSTALL.md) before updating. See the [gameplay guide](Guides/GameplayGuide.en.md) and [build instructions](BUILD.md).
 
 Please use [GitHub Issues](https://github.com/z-whan/RimRacing/issues) for bug reports and suggestions. For bugs, include your game and mod versions, active DLC, relevant mods and reproduction steps where possible. Screenshots and logs are welcome; remove personal information first.
 

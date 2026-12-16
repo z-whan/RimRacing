@@ -330,9 +330,9 @@ internal sealed class CircuitLibraryWindow : PitWallWindow {
                 }
                 break;
             case Page.Official:
-                foreach(var t in CircuitTemplates.Calendar){
+                foreach(var t in CircuitTemplates.Official){
                     var tt=t;
-                    yield return r=>Row(r,SetOf(tt),CircuitLibrary.TemplateLabel(tt),P("OfficialNote"),new (string,Action,bool)[]{
+                    yield return r=>Row(r,SetOf(tt),CircuitLibrary.TemplateLabel(tt),("RR_Style_"+tt.Id.Replace('-','_')).Translate()+" · "+tt.PreviewMetres+" m",new (string,Action,bool)[]{
                         (P("LoadPlanner"),()=>{CircuitExchange.OpenInPlanner(map,tt.PlannerDesign(),P("CopyName",CircuitLibrary.TemplateLabel(tt)));Close();},true),
                         (P("ExportClipboard"),()=>CircuitExchange.Copy(CircuitExchange.TemplateJson(tt,out _)),true),
                     });

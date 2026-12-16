@@ -2,4 +2,7 @@
   <RR_DoCarService.label>维修赛车</RR_DoCarService.label>
   <RR_DoCarService.verb>维修</RR_DoCarService.verb>
   <RR_DoCarService.gerund>维修</RR_DoCarService.gerund>
+  <RR_DoRaceDevelopment.label>研发赛车技术</RR_DoRaceDevelopment.label>
+  <RR_DoRaceDevelopment.verb>研发赛车技术</RR_DoRaceDevelopment.verb>
+  <RR_DoRaceDevelopment.gerund>研发赛车技术</RR_DoRaceDevelopment.gerund>
 </LanguageData>

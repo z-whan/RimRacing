@@ -10,7 +10,7 @@
   <RR_AbilityConsistencyTitle>Consistency</RR_AbilityConsistencyTitle>
   <RR_AbilityConsistencyDesc>How reliably the driver performs at their own level. Higher values mean less variation in inputs and lap times, and quicker, steadier reactions at the start.</RR_AbilityConsistencyDesc>
   <RR_AbilityRacecraftTitle>Racecraft</RR_AbilityRacecraftTitle>
-  <RR_AbilityRacecraftDesc>Tactical judgement in wheel-to-wheel racing: reading rivals, timing an attack, choosing attacking and defending lines and judging traffic risk. It grows mainly through race experience.</RR_AbilityRacecraftDesc>
+  <RR_AbilityRacecraftDesc>Racecraft helps a driver choose the braking point, judge closing speed and find room to attack or defend. Race experience is its main source.</RR_AbilityRacecraftDesc>
   <RR_AbilityAggressionTitle>Aggression</RR_AbilityAggressionTitle>
   <RR_AbilityAggressionDesc>A driving style rather than a pure skill. Aggressive drivers are keener to try overtakes, brake late and fight for position, but attacks that do not pay off can cost time and add tyre wear. It does not grow with ordinary training.</RR_AbilityAggressionDesc>
   <RR_AbilityTyreManagementTitle>Tyre care</RR_AbilityTyreManagementTitle>
@@ -20,6 +20,6 @@
   <!-- Current-version advice: a self-contained block that can be removed once driver mechanics settle. -->
   <RR_AbilityAdviceHeader>Advice for this version</RR_AbilityAdviceHeader>
   <RR_AbilityAdviceIntro>The race simulation and driver decision-making are still being refined. For now, use this rough priority when choosing and training drivers:</RR_AbilityAdviceIntro>
-  <RR_AbilityAdvicePriority>Pace &gt; Consistency &gt; Tyre care &gt; Racecraft</RR_AbilityAdvicePriority>
-  <RR_AbilityAdviceDesc>Pace and consistency have the most direct effect on qualifying and race results. Tyre care matters most in long races. Racecraft currently does relatively little for results, and a high value does not necessarily bring more successful overtakes.\n\nAggression cuts both ways; higher is not always better.\n\nThis priority is only a training guide for the current version. Actual results still depend on the car, the circuit layout, race distance and race strategy, and later versions may change what each ability does.</RR_AbilityAdviceDesc>
+  <RR_AbilityAdvicePriority>Pace · Consistency · Tyre care · Racecraft</RR_AbilityAdvicePriority>
+  <RR_AbilityAdviceDesc>Pace helps on every lap. Consistency reduces hesitation and variation between laps. Tyre care can extend a stint or save a stop. Racecraft helps under braking and in traffic.\n\nAggressive drivers try more moves. A failed attack costs time and tread, particularly in a crowded field.</RR_AbilityAdviceDesc>
 </LanguageData>
