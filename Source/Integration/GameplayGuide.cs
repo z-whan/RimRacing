@@ -18,7 +18,7 @@ internal sealed class GameplayGuide : PitWallWindow {
     float measuredWidth=-1,bodyHeight;
     readonly List<Rect> lines=new();
 
-    internal const string Edition="0.3.0";
+    internal const string Edition="0.3.1";
     internal string Title=>chapters[0].Title+"  v"+Edition;
     // Update reminders belong to this installation, not to a colony or its save schema.
     internal static void Schedule(bool newGame){

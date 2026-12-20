@@ -55,11 +55,18 @@ public sealed partial class GarageCar {
         Scribe_Values.Look(ref spring,"rrSpring");Scribe_Values.Look(ref brakes,"rrBrakes");Scribe_Values.Look(ref gearbox,"rrGearbox");
         long bits=BitConverter.DoubleToInt64Bits(wearDelta);
         Scribe_Values.Look(ref bits,"rrEngineWear");
+        // rrTrim4 always keeps the old sign. Missing rrHalfBrake is a
+        // full step, including on cars with a nonzero pre-upgrade setup.
+        bool halfBrake=Sheet.HalfBrake;
+        Scribe_Values.Look(ref halfBrake,"rrHalfBrake");
         for(int i=0;i<6;i++){
             if(i==2)continue;
-            int value=Sheet.Get(i);
+            int value=i==4?Sheet.Brakes:Sheet.Get(i);
             Scribe_Values.Look(ref value,"rrTrim"+i);
-            if(Scribe.mode==LoadSaveMode.LoadingVars)Sheet=Sheet.Set(i,Math.Clamp(value,-2,2));
+            if(Scribe.mode==LoadSaveMode.LoadingVars){
+                if(i==4)value=Math.Sign(value)*(halfBrake?1:2);
+                Sheet=Sheet.Set(i,Math.Clamp(value,-2,2));
+            }
         }
         if(Scribe.mode==LoadSaveMode.LoadingVars)wearDelta=BitConverter.Int64BitsToDouble(bits);
     }

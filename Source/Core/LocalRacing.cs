@@ -97,9 +97,8 @@ public static class LocalRacing
         foreach(var d in locals.Take(count-field.Count)){
             // Privateers run lightly developed stock chassis.
             var basis=chassis[rng.Next(chassis.Length)];
-            var standard=CarDevelopment.Standard(basis.Id);
             int level=rng.Next(Math.Min(3,plan.Promotion/35),4);
-            var spec=CarDevelopment.Compose(basis,level,standard.Front,standard.Rear,false,(WingSetup)rng.Next(3),.9+.1*rng.NextDouble());
+            var spec=CarDevelopment.Privateer(basis,level,(WingSetup)rng.Next(3),.9+.1*rng.NextDouble());
             field.Add(new(new WeekendSeat{TeamId="rr-local-club-"+d.Id,TeamCode=d.Code,TeamName=d.Club,TeamColor=d.Color,Driver=d.Talent,DriverLabel=d.Name,
                 VehicleId="rr-local-car-"+d.Id,CompetitorKey=d.Key,Automatic=true},spec));
         }

@@ -16,6 +16,10 @@ public sealed class PitVisit {
     public bool WaitingInBay;
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)]
     public bool Deferred;
+#if S8_LAB
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)]
+    public StintPace? LabOnFresh;
+#endif
 }
 public sealed record PitStopTime(int Service,int Queue,int Transit,double? EstimatedLoss,double? LossToPreviousPass=null);
 public sealed partial class PackRace {
@@ -30,7 +34,16 @@ public sealed partial class PackRace {
         if(FixedServiceTicks is int fixedTicks)return Math.Clamp(fixedTicks,144,204);
         // Counter-based stream. The persisted sequence number is the count of
         // completed visits, and an in-flight draw is itself saved in Visit.
-        uint x=unchecked((uint)(ServiceSeed??Seed) ^ ((uint)c.Id+1)*0x9e3779b9u ^ ((uint)c.PitStops+1)*0x85ebca6bu);
+#if RRLAB_SEASONS
+        if(SeasonService=="median")return DrawTime(.5,ServiceOffset(Models[c.Model].Crew));
+#endif
+        uint x=unchecked((uint)(ServiceSeed??Seed) ^
+#if RRLAB_SEASONS
+            (SeasonService=="paired" ? (uint)c.Driver.Profile.Id+1 : (uint)c.Id+1)
+#else
+            ((uint)c.Id+1)
+#endif
+            *0x9e3779b9u ^ ((uint)c.PitStops+1)*0x85ebca6bu);
         x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;x^=x>>16;
         double u=(x+.5)/4294967296d;
         return DrawTime(u,ServiceOffset(Models[c.Model].Crew));
@@ -107,6 +120,9 @@ public sealed partial class PackRace {
                         score+=Math.Clamp(48-Math.Abs(start-prior.Window)/4,0,48);
                 }
             }
+#if S8_LAB
+            if(BayTest!=null && bay!=null)score=BayTest.Score(c,bay,eta,start,score);
+#endif
             if(score>=best)return;best=score;chosen=bay;arrival=eta;window=start;
         }
         if(ModularPits){for(int i=Course.Pit.Bays.Count-1;i>=0;i--)Consider(Course.Pit.Bays[i]);}else Consider(null);
@@ -172,6 +188,9 @@ public sealed partial class PackRace {
             // After an aborted entry, tuck behind an overlapping car that
             // is already ahead. Do not slow in front of a car at our rear wheel.
             double ease=Revised && ModularPits && Course.Pit.Bays.Count==1 && car.Visit.Deferred && gap>=0 && approach>.55?2.5:1.5;
+#if S8_LAB
+            if(TrialMutualLift(car,other,gap,Math.Max(3.8,Math.Max(aim,car.Speed-ease)),entry))continue;
+#endif
             entry=Math.Min(entry,Math.Max(3.8,Math.Max(aim,car.Speed-ease)));
         }
         return entry;
@@ -192,6 +211,62 @@ public sealed partial class PackRace {
         var next=road.At(main.S+gap+distance+d,main.Join).Pose;
         double after=(route.At(route.Start+d).P-next.P).Dot(next.F.Left);
         return side*after<=0 || Math.Abs(after)<Course.Track.BodyWidth+.35;
+    }
+
+    // Keep room for a signalled entry only while the visitor is a full car
+    // ahead. Compare both planned rails at commitment, not the present lane
+    // separation in the preceding bend. EntryDelay remains authoritative.
+    double PitApproachLimit(RaceEntry main,RaceEntry visitor,double gap,RoadFrame frame,double current){
+        double length=Course.Track.BodyLength;
+        if(gap<length || main.Join==null || visitor.Join==null)return current;
+        var route=VisitRoute(visitor);
+        double distance=visitor.PitOrigin+route.Start-visitor.S;
+        double closing=main.Speed-visitor.Speed;
+        if(distance<0 || current<=main.Speed-2.25)return current;
+        // Outside the normal sight distance only consider a car about to
+        // lose the entry clearance within the next half second.
+        bool near=distance<=Math.Max(8,visitor.Speed*1.25);
+        double clear=length+1.5;
+        bool measure=WeekendPolicy>=4 && (near ||
+            distance<=Math.Max(8,visitor.Speed*1.65) && gap-.5*closing<=clear);
+        bool AtRisk(double travel,double space){
+            if(closing*travel>visitor.Speed*(space+length+1))return false;
+            double eta=travel/Math.Max(4,visitor.Speed);
+            return space-Math.Max(0,closing)*eta<=length+2;
+        }
+        bool original=near && AtRisk(distance,gap);
+        if(!original && !measure)return current;
+
+        var front=roads[visitor.Model].At(visitor.S+distance,visitor.Join).Pose;
+        var rail=roads[main.Model].At(main.S+gap+distance,main.Join).Pose;
+        double across=(rail.P-front.P).Dot(front.F.Left);
+        if(Math.Abs(across)<.45)return current;
+        var gate=route.At(route.Start+9).P;
+        var line=roads[visitor.Model].At(visitor.S+distance+9,visitor.Join).Pose;
+        double side=(gate-Course.Track.Geometry(route.Start+9).P).Dot(front.F.Left);
+        double turn=(gate-line.P).Dot(line.F.Left);
+        if(Math.Max(across*side,across*turn)<=.15)return current;
+
+        double brake=AvailableBrake(main,main.Speed,frame.Curvature,main.Air);
+        double Bound(double space)=>Math.Max(main.Speed-2.25,FollowingLimit(space,main.Speed,
+            visitor.Speed,visitor.ObservedAcceleration,brake,length,1.5));
+        // Only the additional courtesy lift is capped. Never raise a lower
+        // limit from another car, the track, or a collision constraint.
+        if(original)current=Math.Min(current,Bound(gap));
+        if(!measure || current<=main.Speed-2.25)return current;
+
+        // Equal station increments can cover very different distances on
+        // the two rails. Integrate to the entry and to the last clear point
+        // behind it. Keep signed distance when that point was just passed.
+        double Arc(RaceEntry car,double span){
+            var road=roads[car.Model];
+            double scale=0;
+            for(int i=0;i<3;i++)scale+=road.At(car.S+span*(i+.5)/3,car.Join).Scale;
+            return span*scale/3;
+        }
+        double travel=Arc(visitor,distance);
+        double space=Arc(main,distance+gap-clear)-travel+clear;
+        return AtRisk(travel,space)?Math.Min(current,Bound(space)):current;
     }
 
     string EntryDelay(RaceEntry c){
@@ -227,6 +302,9 @@ public sealed partial class PackRace {
             }
             if(s<route.Start)return;
             string delay=c.Reversing || c.Realigning || s>route.Start+2?"miss: late approach":EntryDelay(c);
+#if S8_LAB
+            if(delay=="miss: queue capacity" && BayTest?.Vacant==true && TryVacantBay(c))delay=null;
+#endif
             if(delay!=null){DeferVisit(c,delay);return;}
             var at=route.At(s);v.StartS=s;v.ArrivalOffset=(c.Pose.P-at.P).Dot(at.F.Left);
             v.ArrivalSlope=Math.Clamp(c.Pose.F.Dot(at.F.Left)/Math.Max(.25,c.Pose.F.Dot(at.F)),-.7,.7);
@@ -244,6 +322,9 @@ public sealed partial class PackRace {
         if(c.Pit==PitPhase.Service){
             if(Ticks-v.ServiceStart<v.Service){c.ServiceTicks=Ticks-v.ServiceStart;return;}
             LastServiceTick=Ticks;c.ServiceTicks=v.Service;c.Tyre=TyreSet.Fresh(Version,c.TargetTyre);c.Stints?.Add(c.TargetTyre);
+#if S8_LAB
+            if(v.LabOnFresh is StintPace pace && !c.HoldPace)c.PaceMode=pace;
+#endif
             if(Version>=SimulationVersion.GrandPrix)c.Tyre.FittedLap=c.Laps;
             c.Pit=PitPhase.Outbound;v.Task=PitTask.Leaving;PitEvent(c,"service complete");return;
         }
@@ -584,6 +665,9 @@ public sealed partial class PackRace {
                 !AtBerth(o,departing,o.S-o.PitOrigin) && d>0 && d<12){
                 double gap=Math.Max(0,d-Course.Track.BodyLength-.45);
                 double mergeLimit=Math.Sqrt(Math.Max(0,o.Speed*o.Speed+2*brake*gap));
+#if S8_LAB
+                if(BayTest!=null && Math.Min(mergeLimit,o.Speed+gap)<cap)BayTest.DepartureLimit(c,o);
+#endif
                 cap=Math.Min(cap,Math.Min(mergeLimit,o.Speed+gap));
                 if(gap<.2)blocker=o.Id;
             }

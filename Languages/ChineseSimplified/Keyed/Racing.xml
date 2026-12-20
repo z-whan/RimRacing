@@ -39,7 +39,7 @@
   <RR_UILoanCar>临时车辆</RR_UILoanCar>
   <RR_UIAreaLabel>观赛区 · 使用地图活动区</RR_UIAreaLabel>
   <RR_RosterCounts>车手 {0}/2 · 观众 {1}/9</RR_RosterCounts>
-  <RR_RosterHidden>有 {0} 名殖民者暂时无法驾驶。点击姓名可查看车手档案。</RR_RosterHidden>
+  <RR_RosterHidden>已隐藏 {0} 名无法到场的殖民者。点击姓名可查看车手档案。</RR_RosterHidden>
   <RR_GridSlots>发车格 {0}/{1}</RR_GridSlots>
   <RR_UITrackFree>赛道空闲</RR_UITrackFree>
   <RR_UICarsReady>车辆可用</RR_UICarsReady>

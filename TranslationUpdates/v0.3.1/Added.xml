@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Career.xml -->
+  <RR_DriverAgeNotice>Racing talent and driving unlock at biological age {0}.</RR_DriverAgeNotice>
+  <RR_DriverBirthday>{0} turned {1} today and is old enough to drive a race car.\n\n{2}\n\nYou can arrange a free practice session at a start gate.</RR_DriverBirthday>
+  <RR_DriverBirthdayTitle>Racing talent of {0}</RR_DriverBirthdayTitle>
+  <RR_DriverGrowth>Growth {0}×</RR_DriverGrowth>
+  <RR_DriverMinAge>Driving age {0}+</RR_DriverMinAge>
+  <!-- Motorsport.xml -->
+  <RR9_TrackTraits>Longest straight about {0} m. The circuit is roughly {1}% straight, {2}% gentle bends and {3}% tight turns.\n\nCompare top speed and drag on long straights, downforce and exit acceleration in corners. Chassis, power and condition also matter.</RR9_TrackTraits>
+  <!-- Settings.xml -->
+  <RR_SettingsGrowth>Driver growth rate</RR_SettingsGrowth>
+  <RR_SettingsGrowthHelp>Scales personal learning for new experience at the start of each practice, qualifying session or race. Actual distance and licence progress stay unchanged.</RR_SettingsGrowthHelp>
+  <!-- Strategy.xml -->
+  <RR_GuideBayRisk>Pitting at the next entry may involve waiting for a bay.</RR_GuideBayRisk>
+  <RR_GuideBothRisks>Pitting at the next entry may mean a wait for a bay and a busy rejoin.</RR_GuideBothRisks>
+  <RR_GuideExitRisk>Pitting at the next entry may put you back into traffic.</RR_GuideExitRisk>
+  <RR_GuideMediumFirst>Row {0} begins with about {1} laps on mediums.</RR_GuideMediumFirst>
+  <RR_GuideMediumLater>Row {0} switches to mediums in the L{1} window. Stopping on target gives about {2} laps on this set.</RR_GuideMediumLater>
+  <RR_GuideMediumNone>None of the plans shown use mediums.</RR_GuideMediumNone>
+</LanguageData>

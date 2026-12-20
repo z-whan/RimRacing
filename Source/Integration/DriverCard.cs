@@ -41,6 +41,7 @@ internal sealed class DriverCard:ProfileWindow<Pawn> {
     }
     public override Vector2 InitialSize=>new(Math.Min(780,UI.screenWidth-12),Math.Min(600,UI.screenHeight-16));
     internal static void Badges(Pawn p,Rect r,bool withSeat){
+        if(!ColonyDrivers.OfAge(p)){RaceUI.TinyFit(r,ColonyDrivers.AgeNotice,RaceUI.Muted);return;}
         float x=r.x;
         void Badge(string label,Color ink){
             var old=Text.Font;float w;
@@ -57,6 +58,7 @@ internal sealed class DriverCard:ProfileWindow<Pawn> {
         }
     }
     internal static void Skills(Pawn p,Rect r,bool compact,out string body){
+        if(!ColonyDrivers.OfAge(p)){body=null;RaceUI.FitLabel(r,ColonyDrivers.AgeNotice,RaceUI.Muted);return;}
         var data=Current.Game.GetComponent<ColonyDrivers>();
         var innate=data.Talent(p);var trained=ColonyDrivers.Permanent(p,null);var effective=ColonyDrivers.Current(p,out body);
         void Row(int i,string key,double a,double b,double c){
@@ -81,8 +83,17 @@ internal sealed class DriverCard:ProfileWindow<Pawn> {
     }
     public override void DoWindowContents(Rect r){
         if(Subject.Destroyed || Subject.Dead){Close(false);return;}
-        record.Refresh(Subject);
         RaceUI.Fill(r,RaceUI.Panel);RaceUI.WindowHeader(new(0,0,r.width,40),RaceUI.T("DriverCard"));
+        if(!ColonyDrivers.OfAge(Subject)){
+            RaceUI.FitWindowHeight(this,172+Margin*2);
+            var portrait=new Rect(12,61,82,82);
+            GUI.DrawTexture(portrait,PortraitsCache.Get(Subject,portrait.size,Rot4.South));
+            RaceUI.FitLabel(new(112,55,r.width-142,35),Subject.LabelShortCap,RaceUI.Ink,GameFont.Medium);
+            RaceUI.Label(new(112,93,r.width-142,68),ColonyDrivers.AgeNotice,RaceUI.Muted,TextAnchor.UpperLeft,GameFont.Small,true);
+            if(Widgets.CloseButtonFor(r))Close();
+            return;
+        }
+        record.Refresh(Subject);
         float tabX=Mathf.Max(260,r.width/2-70);
         if(RaceUI.Tab(new(tabX,0,90,40),"RR_PageOverview".Translate(),Selected==Page.Overview))Selected=Page.Overview;
         if(RaceUI.Tab(new(tabX+90,0,95,40),"RR_PageCareer".Translate(),Selected==Page.Career))Selected=Page.Career;
@@ -160,7 +171,8 @@ internal sealed class DriverCard:ProfileWindow<Pawn> {
             BodyCell(2,PawnCapacityDefOf.Sight.LabelCap,caps.GetLevel(PawnCapacityDefOf.Sight));
             BodyCell(3,NeedDefOf.Rest.LabelCap,Subject.needs.rest?.CurLevelPercentage??1);
             TooltipHandler.TipRegion(new Rect(10,201,left-20,60),body);
-            RaceUI.SectionBar(new(0,270,left,26),"RR_ProfileExperience".Translate());
+            RaceUI.SectionBar(new(0,270,left,26),"RR_ProfileExperience".Translate(),
+                "RR_DriverGrowth".Translate((RacePlaySettings.Current.GrowthTenths/10f).ToString("0.0")));
             var data=Current.Game.GetComponent<ColonyDrivers>();var xp=data.Experience(data.Talent(Subject).Id);
             void Experience(int y,string key,long metres){
                 RaceUI.Tiny(new(10,y,left-20,21),("RR_Profile"+key).Translate(),RaceUI.Muted);

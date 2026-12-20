@@ -24,6 +24,7 @@
   <RR9_UnitLimit>动力单元上限 · {0} / 6</RR9_UnitLimit>
   <RR9_PickCar>选择已停放的赛车</RR9_PickCar>
   <RR9_Recommend>应用推荐调校</RR9_Recommend>
+  <RR9_TrackTraits>最长连续直道约 {0} 米。沿赛道估算，直道占 {1}%，缓弯占 {2}%，急弯占 {3}%。\n\n长直道可比较极速和风阻，连续弯道可比较下压力和出弯加速。实际表现还取决于底盘、动力和车况。</RR9_TrackTraits>
   <RR9_TuneHelp>点击档位立即调校。分站报名已确认时，需重新提交才会变更该站配置。</RR9_TuneHelp>
   <RR9_Telemetry>功率 {0} kW   驱动力 {1} kN   制动力 {2} kN   抓地 {3}   轮胎滑磨 {4}</RR9_Telemetry>
   <RR9_NextGrade>下一项试验需要 {0} 级工程师</RR9_NextGrade>
@@ -48,8 +49,8 @@
   <RR9_FrontHelp>加大迎角改善入弯转向，也会增加阻力。前后翼设定相差过大会增加轮胎滑磨。</RR9_FrontHelp>
   <RR9_RearHelp>提高后翼负荷会同时增加下压力和阻力。长直道可以适当减小负荷。</RR9_RearHelp>
   <RR9_SuspensionHelp>硬悬架有利于高速变向。软悬架有利于牵引和保胎。</RR9_SuspensionHelp>
-  <RR9_BrakesHelp>晚刹设定提高峰值制动力，代价是横向抓地和轮胎寿命。</RR9_BrakesHelp>
-  <RR9_TransmissionHelp>短齿比改善起步牵引。长齿比在高速时提供更多功率，减少车轮空转。</RR9_TransmissionHelp>
+  <RR9_BrakesHelp>晚刹提高制动力，牺牲横向抓地和轮胎寿命。早刹有利于保胎。装车后两侧各有两档。</RR9_BrakesHelp>
+  <RR9_TransmissionHelp>短齿比有利于起步和低速出弯。长齿比提高高速段功率和极速，适合长直道。</RR9_TransmissionHelp>
   <RR9_FitKit>安装套件</RR9_FitKit>
   <RR9_Wings>更换翼片</RR9_Wings>
   <RR9_Convert>改装 · {0} 零部件</RR9_Convert>

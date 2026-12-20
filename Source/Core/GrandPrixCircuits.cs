@@ -8,7 +8,7 @@ namespace RimRacing.Core;
 public static partial class CircuitTemplates {
     public static readonly string[] VenueNames=["Catalan Valley","Monza Nord","Silver Heath","Ardennes Heights",
         "St Lawrence Island","Sakhir Ridge","Caspian Coast","Twin Lakes Park"];
-    public static readonly CircuitTemplate[] Calendar=[
+    internal static readonly CircuitTemplate[] CalendarV4=[
         // es-1991 · T1, long right, back straight, stadium and final sweep
         new("catalan-valley",true, 511,20,7,6,20,16,-37,34,
             [new(-73,38),new(57,38),new(67,20),new(78,10),new(63,-16),new(21,-16),
@@ -48,6 +48,17 @@ public static partial class CircuitTemplates {
              new(-24,23),new(16,-9),new(1,-24),new(-31,-15),new(-20,1),new(-43,12),
              new(-56,35),new(-73,18),new(-66,-6)]){MapSize=175}
     ];
+    // New layouts keep the certified centre line, radii, timing, pits and lap count.
+    // The listed controls are 9 cells wide, the rest 7. P0-P1 is the grid straight.
+    public static readonly CircuitTemplate[] Calendar=CalendarV4.Select(t=>t.Id switch {
+        "catalan-valley"=>t.PassingZones(14,15,0,1,2,3,4,5,6),
+        "monza-nord"=>t.PassingZones(0,1,2,3,4,5,9,10,11),
+        "silver-heath"=>t.PassingZones(14,15,0,1,2,4,5),
+        "ardennes-heights"=>t.PassingZones(16,17,0,1,2,3,4,5,6,7),
+        "caspian-coast"=>t.PassingZones(10,0,1),
+        "twin-lakes"=>t.PassingZones(0,1,2,3,4,5,6,7,8,9),
+        _=>t
+    }).ToArray();
     // at-1969 · second straight carries the grid, uphill hairpin and double left
     public static readonly CircuitTemplate Reserve=new("styrian-ring",true, 515,20,7,6,20,28,-32,35,
         [new(-58,55),new(69,55),new(30,-30),new(13,-42),new(3,-28),new(21,8),

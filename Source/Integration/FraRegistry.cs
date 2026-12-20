@@ -88,7 +88,7 @@ internal sealed partial class FraWindow {
                 if(office.Book.Teams.Contains(ColonyTeam.Id))Line(n++,new[]{ColonyTeam.Code,ColonyTeam.Name,string.Join(" / ",TeamRegistry.Current.Pilots.Select(id=>people.FirstOrDefault(p=>p.thingIDNumber==id)?.LabelShort??FraOffice.DriverName(office.Contract(id,FraOffice.Year))??"—")),T("Registered")},parts,()=>Find.WindowStack.Add(new HistoryWindow(team:ColonyTeam.Id)),TeamRegistry.Current.Color,true);
                 foreach(var t in (current?.Teams??rivals).OrderBy(t=>t.Id==current?.Admission?.Replaced)){
                     bool replaced=t.Id==current?.Admission?.Replaced;
-                    Line(n++,new[]{t.Code,t.Name,string.Join(" / ",t.Drivers.Select(d=>d.Name)),replaced?"RR_FraReplaced".Translate(app.Code).ToString():T("Registered")},parts,()=>Find.WindowStack.Add(new HistoryWindow(team:t.Id)),t.Color,false,replaced);
+                    Line(n++,new[]{t.Code,t.Name,string.Join(" / ",t.Drivers.Select(d=>DriverText.Show(d))),replaced?"RR_FraReplaced".Translate(app.Code).ToString():T("Registered")},parts,()=>Find.WindowStack.Add(new HistoryWindow(team:t.Id)),t.Color,false,replaced);
                 }
             }else{
                 Section(T("Champions"));float[] parts={.14f,.32f,.32f,.22f};
@@ -96,7 +96,7 @@ internal sealed partial class FraWindow {
                 int n=0;
                 foreach(var pair in closed){
                     var f=pair.Value.Final;var row=Row(30);RaceUI.RowBackground(row,n++,false,false);
-                    string Winners(ChampionshipSeason.Standing[] ranks)=>string.Join(" / ",AnnualResult.Champions(ranks).Select(s=>s.Name));
+                    string Winners(ChampionshipSeason.Standing[] ranks)=>string.Join(" / ",AnnualResult.Champions(ranks).Select(s=>DriverText.Show(s.Id,s.Name)));
                     Columns(row,new[]{"",Winners(f.Drivers),Winners(f.Teams),""},parts,RaceUI.Ink);
                     TextCell(new(6,row.y,w*.14f-9,30),pair.Key.ToString(),RaceUI.Ink,true);
                     if(f.Partial)TextCell(new(w*.78f+6,row.y,w*.22f-9,30),T("Partial"),RaceUI.Warn);
@@ -114,14 +114,14 @@ internal sealed partial class FraWindow {
                     var k=featured?.Packages?.ElementAtOrDefault(i);
                     string spec=DefDatabase<RacingCarDef>.GetNamed(t.Specification.Id).LabelCap+(k?.Power==true?" +P":"")+(k?.Aero==true?" +A":"")+(k==null?"":" · "+RaceUI.T(((WingSetup)k.Wing).ToString()));
                     string id=local?a.Application.Team:t.Id;
-                    Line(i,new[]{local?a.Application.Name+" / "+t.Code:t.Name,local?string.Join(" / ",a.Application.Regulars.Select(s=>s.Name)):string.Join(" / ",t.Drivers.Select(s=>s.Name)),local?T("OwnCars"):spec,Titles(id,true).ToString()},parts,()=>Find.WindowStack.Add(new HistoryWindow(team:id)),local?TeamRegistry.Current.Color:t.Color,local);
+                    Line(i,new[]{local?a.Application.Name+" / "+t.Code:t.Name,local?string.Join(" / ",a.Application.Regulars.Select(s=>DriverText.Show(s.Driver,s.Name))):string.Join(" / ",t.Drivers.Select(s=>DriverText.Show(s))),local?T("OwnCars"):spec,Titles(id,true).ToString()},parts,()=>Find.WindowStack.Add(new HistoryWindow(team:id)),local?TeamRegistry.Current.Color:t.Color,local);
                 }
                 RaceUI.Tiny(Row(25),T("Kits"),RaceUI.Muted);Section(T("Professionals"));
                 parts=new[]{.31f,.10f,.23f,.14f,.14f,.08f};Header(new[]{RaceUI.T("Driver"),T("Age"),RaceUI.T("State"),T("QualifyingKm"),"RR_ProfileRaceKm".Translate().ToString(),T("TitleCount")},parts);
                 foreach(var p in office.Evolution.Drivers.Values.OrderBy(d=>d.Retired.HasValue || d.Departed.HasValue).ThenBy(d=>d.Name)){
                     string id="rr-driver-"+p.Innate.Id;
                     bool legend=p.Innate.Id==DriverMarket.Legend;
-                    string name=legend?"RR9_Legend".Translate().ToString():p.Name;
+                    string name=legend?"RR9_Legend".Translate().ToString():DriverText.Show(p);
                     int age=legend?DriverMarket.CalendarAge(FraOffice.Year,FraOffice.Day):(p.Died??FraOffice.Year)-p.Born;
                     Line(n++,new[]{name,age.ToString(),office.Market.Protected(p.Innate.Id,FraOffice.Year)?ColonyTeam.Name:p.Died.HasValue?"RR_FraDeceased".Translate(p.Died.Value).ToString():p.Departed.HasValue?"RR_FraJoinedColony".Translate(p.Departed.Value).ToString():p.Retired.HasValue?"RR_FraRetiredYear".Translate(p.Retired.Value).ToString():T("Active"),(p.Experience.PracticeMetres/1000d).ToString("F1"),(p.Experience.RaceMetres/1000d).ToString("F1"),Titles(id,false).ToString()},parts,()=>RaceWindows.Career(id),disabled:p.Retired.HasValue || p.Departed.HasValue);
                 }

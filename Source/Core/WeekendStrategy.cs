@@ -2,6 +2,11 @@ using System;
 
 namespace RimRacing.Core;
 
+internal enum EntryForecast { Distant, Traffic, Passed }
+
+[Flags]
+internal enum PitRisk { None=0, Bay=1, Rejoin=2 }
+
 public sealed partial class RaceWeekend {
     internal bool StrategyAvailable=>Data.UseTyres && Data.Simulation>=SimulationVersion.Endurance &&
         Data.Phase is not (WeekendPhase.Aborted or WeekendPhase.Complete);
@@ -19,7 +24,9 @@ public sealed partial class RaceWeekend {
         // update the actual race car and its history atomically.
         if(Data.RaceSession){
             var c=Run.Cars[id];
-            var opening=Run.Planner(seat,c).Compare(0,Data.RaceLaps,tyre,0).Best;
+            var opening=Run.WeekendPolicy>=6 && !tyre.HasValue && Run.Course.Pit!=null
+                ?Run.Openings(Data.Seats,id+1)[id]
+                :Run.Planner(seat,c).Compare(0,Data.RaceLaps,tyre,0).Best;
             seat.StartingTyre=opening.Tyre;
             c.Tyre=TyreSet.Fresh(Data.Simulation,opening.Tyre);
             c.Stints=new(){opening.Tyre};
@@ -40,6 +47,18 @@ public sealed partial class RaceWeekend {
         return true;
     }
 
+    // Start pricing traffic when the strategist can first act. Keep the
+    // manual command's later cut-off (RequestVisit), not the AI's 0.3 s.
+    internal EntryForecast ForecastWindow(RaceEntry car,out double ahead){
+        ahead=0;
+        if(BeforeStart || car.Inactive || car.Pit!=PitPhase.Track || !Run.ModernPits ||
+           Run.VisitRoute(car).Fault!=null)return EntryForecast.Distant;
+        double remaining=Run.DistanceToCommitment(car,out ahead);
+        if(ahead<=1e-8)return EntryForecast.Distant;
+        if(remaining<Math.Max(1,car.Speed*.25))return EntryForecast.Passed;
+        return remaining<=Run.EntryReviewRange(car)?EntryForecast.Traffic:EntryForecast.Distant;
+    }
+
     // Forecast from observations at the current tick. No simulation steps,
     // service draws, instructions or changes to the seat's learned values.
     internal StrategyGuide Preview(int id){
@@ -53,7 +72,8 @@ public sealed partial class RaceWeekend {
             }
             var plan=new StintPlanner(Data.RaceLaps);
             plan.Prepare(Run.Policy(sample,owners:Data.BayOwners));
-            return plan.Guide(0,Data.RaceLaps,seat.Prescribed?seat.StartingTyre:null);
+            return plan.Guide(0,Data.RaceLaps,seat.Prescribed?seat.StartingTyre:null,
+                opening:Data.RaceSession && Run.WeekendPolicy>=6 && !seat.Prescribed?seat.StartingTyre:null);
         }
         if(car.Tyre==null)return null;
         var planner=Run.Planner(seat,car);
@@ -68,18 +88,11 @@ public sealed partial class RaceWeekend {
         }
         double from=Math.Max(0,car.S/input.Length);
         if(from>=finish)return null;
-        bool passed=false;
-        double delay=0;
-        if(input.HasPit && car.Pit==PitPhase.Track){
-            double ahead=pit.Entry-car.S;
-            ahead-=input.Length*Math.Floor(ahead/input.Length);
-            double toStart=ahead-(pit.Entry-Run.VisitRoute(car).Start);
-            // The same approach window as the strategist. At the entry
-            // plane Available already excludes the current stop.
-            passed=toStart<Math.Max(1,car.Speed*.25) && ahead>1e-8;
-            if(!passed && toStart<=Math.Max(28,car.Speed*2) && ahead>1e-8)
-                delay=Run.EntryDelaySeconds(car,ahead,input);
-        }
-        return planner.Guide(from,finish,car.Tyre.Compound,car.Tyre.Used/1e9,delay,passed);
+        var window=ForecastWindow(car,out double ahead);
+        var risk=PitRisk.None;
+        double delay=window==EntryForecast.Traffic && planner.Available(from,finish)>0
+            ?Run.EntryDelaySeconds(car,ahead,input,out risk):0;
+        return planner.Guide(from,finish,car.Tyre.Compound,car.Tyre.Used/1e9,delay,
+            input.HasPit && window==EntryForecast.Passed,risk:risk);
     }
 }

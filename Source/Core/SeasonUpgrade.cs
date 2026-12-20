@@ -4,6 +4,18 @@ using System.Linq;
 namespace RimRacing.Core;
 
 public static class SeasonUpgrade {
+    internal static void AlignWings(RivalTeam[] teams,CarSpec[] chassis){
+        if(teams==null)return;
+        for(int i=0;i<teams.Length;i++){
+            var team=teams[i];
+            if(team?.Specification is not {GrandPrix:true} frozen)continue;
+            var basis=chassis.FirstOrDefault(c=>c.Id==frozen.Id);
+            if(basis==null)continue;
+            var spec=CarDevelopment.AlignWings(frozen,basis);
+            if(spec!=frozen)teams[i]=team with {Specification=spec};
+        }
+    }
+
     // Old Grand Prix rosters may have developed beyond the acquisition tier.
     // Only rebase the future AI entry. Saved weekends own separate frozen cars.
     internal static void LockAcquisition(RivalTeam[] teams){

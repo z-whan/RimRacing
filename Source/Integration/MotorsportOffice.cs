@@ -11,7 +11,7 @@ namespace RimRacing.Integration;
 public sealed partial class FraOffice {
     internal DriverMarket Market=>Sport.Market;
     internal ChampionshipSeason CurrentSeason=>Championships.GetValueOrDefault(Year);
-    internal static string DriverName(MarketDriver d)=>d?.Id==DriverMarket.Legend?"RR9_Legend".Translate().ToString():d?.Pilot.Name;
+    internal static string DriverName(MarketDriver d)=>d?.Id==DriverMarket.Legend?"RR9_Legend".Translate().ToString():d==null?null:DriverText.Show(d.Pilot);
     internal MarketDriver Contract(int token,int year)=>Market.Resolve(token,year);
     internal int RoundsLeft=>Calendar(Year).Count(r=>CurrentSeason!=null && r.Day>=Day &&
         !CurrentSeason.Decisions.ContainsKey(r.Id) && !CurrentSeason.OnSite.ContainsKey(r.Id) && Round?.Id!=r.Id);

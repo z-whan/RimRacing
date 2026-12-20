@@ -57,6 +57,8 @@ public sealed class TyreSet
                     _=>1.02-.013*wear-.052*w2-.135*w8
                 };
 #if S8_LAB
+                var profile=LabSettings.Current.Profile(compound);
+                if(profile!=null)grip=profile.Grip(wear,w2,w8);
                 if(grade==1)grip-=.023;
                 if(grade==5)grip+=.035;
 #endif
@@ -64,6 +66,9 @@ public sealed class TyreSet
                     // Match value and slope at nominal end of life. The
                     // slope reaches zero at the physical minimum (2x life).
                     double slope=compound switch {Compound.Soft=>1.602,Compound.Hard=>.952,_=>1.197};
+#if S8_LAB
+                    if(profile!=null)slope=profile.EndSlope;
+#endif
                     double fall=grip-.70;
                     double tail=Math.Max(0,1-excess);
                     grip-=fall*slope*excess/(fall*tail*tail+slope*excess);
@@ -90,7 +95,7 @@ public sealed class TyreSet
     internal static double Life(Compound compound,bool endurance=false,bool grandPrix=false)=>
 #if S8_LAB
         grandPrix && LabSettings.Current.Allocation!=0 ? LabSettings.Current.Tread(compound) :
-        LabSettings.Current.Life *
+        LabSettings.Current.Life * (endurance?LabSettings.Current.Profile(compound)?.LifeFactor??1:1) *
 #endif
         (grandPrix ? compound switch {Compound.Soft=>2250,Compound.Hard=>4250,_=>3140} :
             endurance ? compound switch {Compound.Soft=>2110,Compound.Hard=>4470,_=>3140} :

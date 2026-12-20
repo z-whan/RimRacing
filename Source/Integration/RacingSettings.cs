@@ -81,6 +81,14 @@ public sealed class RaceAudioSettings : ModSettings {
 public sealed class RacePlaySettings : GameComponent {
     internal bool AutomaticLocalStrategy=true, AutoBoard;
     internal bool PracticeExperience=true;
+    // Zero means an old save or a new game that has not made a choice yet. Resolve lazily:
+    // GameComponents may be read before the career's saved Quick flag.
+    int growthTenths;
+    internal int GrowthDefault=>RacingCareer.Current?.Quick==true?DriverExperience.QuickGrowth:DriverExperience.NormalGrowth;
+    internal int GrowthTenths {
+        get=>growthTenths==0?GrowthDefault:growthTenths;
+        set=>growthTenths=Math.Clamp(value,DriverExperience.MinGrowth,DriverExperience.MaxGrowth);
+    }
     // A1, Q17: a bought seat races from next season (default) or from the next unfrozen round of this season.
     internal bool ImmediateSeat;
     internal float SpectatorWeight=1f,DrivingJoyFactor=.5f;
@@ -105,6 +113,8 @@ public sealed class RacePlaySettings : GameComponent {
         Scribe_Values.Look(ref AutomaticLocalStrategy,"rrDefaultLocalAutomaticStrategy",true,forceSave:true);
         Scribe_Values.Look(ref AutoBoard,"rrAutoBoard");
         Scribe_Values.Look(ref PracticeExperience,"rrPracticeExperienceEnabled",true);
+        Scribe_Values.Look(ref growthTenths,"rrDriverGrowthTenths");
+        if(Scribe.mode==LoadSaveMode.LoadingVars && growthTenths!=0)GrowthTenths=growthTenths;
         Scribe_Values.Look(ref ImmediateSeat,"rrImmediateSeat",false);
         Scribe_Values.Look(ref LicenceFinishes,"rrLicenceFinishes",Authority.DefaultFinishes);
         Scribe_Values.Look(ref LicenceMetres,"rrLicenceMetres",(int)Authority.DefaultMetres);
@@ -154,7 +164,7 @@ public sealed class RimRacingMod : Mod {
             }
         }
         var outer=new Rect(0,72,r.width,Math.Max(1,r.height-117));
-        float height=page switch{0=>457,1=>100,2=>507,3=>399,_=>211};
+        float height=page switch{0=>457,1=>100,2=>507,3=>399,_=>285};
         if(page<GlobalPages || play!=null){
             float width=RaceUI.BeginScroll(outer,ref scroll,height);
             try{DrawCategory(width,play);}
@@ -169,7 +179,7 @@ public sealed class RimRacingMod : Mod {
                 case 2:Audio.ResetAudio();break;
                 case 3:play.AutomaticLocalStrategy=true;play.SpectatorWeight=1;play.ImmediateSeat=false;
                     play.LicenceFinishes=Authority.DefaultFinishes;play.LicenceMetres=(int)Authority.DefaultMetres;break;
-                case 4:play.PracticeExperience=true;play.StandbyTicks=1250;play.DrivingJoyFactor=.5f;break;
+                case 4:play.PracticeExperience=true;play.GrowthTenths=play.GrowthDefault;play.StandbyTicks=1250;play.DrivingJoyFactor=.5f;break;
             }
         }
     }
@@ -242,6 +252,10 @@ public sealed class RimRacingMod : Mod {
                 }
                 break;
             case 4:play.PracticeExperience=Toggle(T("Practice"),"PracticeHelp",play.PracticeExperience);
+                int growth=play.GrowthTenths;
+                int selected=Mathf.RoundToInt(Slider(T("Growth"),"GrowthHelp",growth,
+                    DriverExperience.MinGrowth,DriverExperience.MaxGrowth,1,(growth/10f).ToString("0.0")+"×"));
+                if(selected!=growth)play.GrowthTenths=selected;
                 play.StandbyTicks=(int)Slider(T("Standby"),"StandbyHelp",play.StandbyTicks,0,5000,250,(play.StandbyTicks/2500f).ToString("0.0")+" h");
                 play.DrivingJoyFactor=Slider(T("DriveJoy"),"DriveJoyHelp",play.DrivingJoyFactor,0,1,.05f,play.DrivingJoyFactor.ToStringPercent());
                 break;

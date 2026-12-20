@@ -57,7 +57,7 @@ internal sealed class HostDesk:PitWallWindow {
         }
         var teams=season?.Teams??Array.Empty<RivalTeam>();var app=season?.Admission?.Application;
         var seats=office.Entries.Invitations.GetValueOrDefault(r.Id)?.Seats;
-        string local=seats?.Any(s=>s!=null)==true?string.Join(" / ",seats.Where(s=>s!=null).Select(s=>s.Name)):T("External");
+        string local=seats?.Any(s=>s!=null)==true?string.Join(" / ",seats.Where(s=>s!=null).Select(s=>DriverText.Show(s.Driver,s.Name))):T("External");
         // V1.1: the body is measured each frame; the window grows or shrinks to it within the screen.
         var body=new Rect(0,84,w,footer-84);
         RaceUI.FitWindowHeight(this,84+measured+53);
@@ -80,7 +80,7 @@ internal sealed class HostDesk:PitWallWindow {
                 var chip=new Rect(7+index%5*width,top+(index/5)*27,width-3,24);
                 if(RaceUI.Button(chip,home?app.Code:team.Code,id==selectedTeam || home))selectedTeam=id;
                 RaceUI.Fill(new(chip.x+2,chip.y+4,3,16),home?ColonyTeam.Paint(0):TeamRegistry.Tint(team.Color));
-                if(selectedTeam==id)names=home?local:string.Join(" / ",team.Drivers.Select(d=>d.Name));index++;
+                if(selectedTeam==id)names=home?local:string.Join(" / ",team.Drivers.Select(d=>DriverText.Show(d)));index++;
             }
             y+=Mathf.CeilToInt(index/5f)*27;
             RaceUI.FitLabel(Row(23),names,RaceUI.Ink);RaceUI.FitLabel(Row(24),T("Local")+" · "+local,RaceUI.Muted);

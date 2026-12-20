@@ -1,0 +1,249 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- CarStudio.xml -->
+  <RR_StudioShowHelmet>Show helmet</RR_StudioShowHelmet>
+  <!-- CircuitLibrary.xml -->
+  <RR_Style_ardennes_heights>Long lap and heavy braking</RR_Style_ardennes_heights>
+  <RR_Style_caspian_coast>Seafront and city blocks</RR_Style_caspian_coast>
+  <RR_Style_catalan_valley>Long final sweep</RR_Style_catalan_valley>
+  <RR_Style_monza_nord>Slipstream and chicanes</RR_Style_monza_nord>
+  <RR_Style_sakhir_ridge>Traction out of slow turns</RR_Style_sakhir_ridge>
+  <RR_Style_silver_heath>Fast linked turns</RR_Style_silver_heath>
+  <RR_Style_st_lawrence>Hairpin and fast straights</RR_Style_st_lawrence>
+  <RR_Style_styrian_ring>Hairpin and double left</RR_Style_styrian_ring>
+  <RR_Style_twin_lakes>Technical infield</RR_Style_twin_lakes>
+  <RR_Template_ardennes_heights>Ardennes Heights</RR_Template_ardennes_heights>
+  <RR_Template_caspian_coast>Caspian Coast</RR_Template_caspian_coast>
+  <RR_Template_catalan_valley>Catalan Valley</RR_Template_catalan_valley>
+  <RR_Template_monza_nord>Monza Nord</RR_Template_monza_nord>
+  <RR_Template_sakhir_ridge>Sakhir Ridge</RR_Template_sakhir_ridge>
+  <RR_Template_silver_heath>Silver Heath</RR_Template_silver_heath>
+  <RR_Template_st_lawrence>St Lawrence Island</RR_Template_st_lawrence>
+  <RR_Template_styrian_ring>Styrian Ring</RR_Template_styrian_ring>
+  <RR_Template_twin_lakes>Twin Lakes Park</RR_Template_twin_lakes>
+  <!-- DriverCareers.xml -->
+  <RR_NoCourse>No circuit selected</RR_NoCourse>
+  <RR_PastCourse>Past circuit</RR_PastCourse>
+  <RR_UnnamedCourse>Unnamed circuit</RR_UnnamedCourse>
+  <!-- Motorsport.xml -->
+  <RR9_Accounts>Team accounts</RR9_Accounts>
+  <RR9_Active>Active drivers</RR9_Active>
+  <RR9_Age>Laps on set · {0}</RR9_Age>
+  <RR9_AllLicensed>All drivers on the market hold a Super Licence.</RR9_AllLicensed>
+  <RR9_Applied>Applied</RR9_Applied>
+  <RR9_Archives>FRA archives</RR9_Archives>
+  <RR9_Assign>Assign engineer</RR9_Assign>
+  <RR9_AtLimit>At current limit</RR9_AtLimit>
+  <RR9_Auto>Auto research · {0}</RR9_Auto>
+  <RR9_AutoBadge>Auto setup</RR9_AutoBadge>
+  <RR9_AutoHelp>For this car only. When confirming a Grand Prix entry, retune for the actual track. Requires an available engineer and an idle workshop. No parts will be fitted.</RR9_AutoHelp>
+  <RR9_AutoTune>Auto-apply before each Grand Prix  ·  {0}</RR9_AutoTune>
+  <RR9_AutoWarning>Auto setup is on. Confirming a Grand Prix entry replaces manual settings for that circuit.</RR9_AutoWarning>
+  <RR9_Available>Available</RR9_Available>
+  <RR9_Award>P{0} · Base {1} + podiums {2} = {3} silver</RR9_Award>
+  <RR9_Balance>Strategy · Power unit · Team funds</RR9_Balance>
+  <RR9_Beacon>One more season</RR9_Beacon>
+  <RR9_Bill>{0} · FR {1}\n\nAnnual fee   {2} silver\nImmediate start   +{3}\nTeam compensation   +{4}\n\nPay {5} silver now?</RR9_Bill>
+  <RR9_BrakeForce>Braking</RR9_BrakeForce>
+  <RR9_Brakes>Brakes</RR9_Brakes>
+  <RR9_BrakesHelp>Late braking increases peak force at the cost of lateral grip and tyre life.</RR9_BrakesHelp>
+  <RR9_BrakesHigh>Late braking</RR9_BrakesHigh>
+  <RR9_BrakesLow>Gentle</RR9_BrakesLow>
+  <RR9_BuySeat>Buy an FR entry before hiring professional drivers.</RR9_BuySeat>
+  <RR9_CancelDeal>Cancel · +{0}</RR9_CancelDeal>
+  <RR9_CautionWear>Below 80%, power and drive force decline twice as fast. Most teams service their cars at 70%.</RR9_CautionWear>
+  <RR9_Changed>Transaction declined. Check silver on one home map, available seats and the current race roster.</RR9_Changed>
+  <RR9_ChooseDriver>Change driver</RR9_ChooseDriver>
+  <RR9_Clear>Vacate post</RR9_Clear>
+  <RR9_Confirmed>Signed</RR9_Confirmed>
+  <RR9_ContractVoid>{0} can no longer race. The FRA closed the contract and returned {1} silver.</RR9_ContractVoid>
+  <RR9_Convert>Upgrade · {0} components</RR9_Convert>
+  <RR9_ConvertHelp>Requires {0} industrial components and {1} ticks of work. Available on map · {2}.</RR9_ConvertHelp>
+  <RR9_Cooling>Next test in {0} days</RR9_Cooling>
+  <RR9_CriticalWear>Below 60%, power and drive force drop sharply. Service the car soon.</RR9_CriticalWear>
+  <RR9_Custom>Custom</RR9_Custom>
+  <RR9_Damp>Track wetness {0}%</RR9_Damp>
+  <RR9_Death>Died</RR9_Death>
+  <RR9_DebugAll>Finish all R&amp;D</RR9_DebugAll>
+  <RR9_DebugAllHelp>Complete all racing research. No parts are installed.</RR9_DebugAllHelp>
+  <RR9_DebugNext>Finish current R&amp;D</RR9_DebugNext>
+  <RR9_DebugNextHelp>Finish the next eligible project. If no engineer can progress, use the selected focus.</RR9_DebugNextHelp>
+  <RR9_DebugReady>Reset cooldown</RR9_DebugReady>
+  <RR9_DebugReadyHelp>Clear the team’s research cooldown.</RR9_DebugReadyHelp>
+  <RR9_Developed>Race engineering completed · {0}, level {1}.</RR9_Developed>
+  <RR9_Development>Development {0} / 12</RR9_Development>
+  <RR9_Discard>Discard unsaved livery changes? Setup changes and assigned jobs will be kept.</RR9_Discard>
+  <RR9_Drivers>Driver and team</RR9_Drivers>
+  <RR9_EmptyMarket>There are no drivers in this category.</RR9_EmptyMarket>
+  <RR9_Ending>Leaving at year end</RR9_Ending>
+  <RR9_Engineer>Race engineer</RR9_Engineer>
+  <RR9_Engineering>Engineering &amp; setup</RR9_Engineering>
+  <RR9_Extra>Over {0}</RR9_Extra>
+  <RR9_FR>FR spec</RR9_FR>
+  <RR9_Federation>Frontier Racing Authority</RR9_Federation>
+  <RR9_Finished>Research complete</RR9_Finished>
+  <RR9_FitKit>Install kit</RR9_FitKit>
+  <RR9_Focus>Priority · {0}</RR9_Focus>
+  <RR9_Found>Fernando Alonso Díaz · 29 July 1981. Calendar age {0}, biological age {1}. The carrier found one more contract under the seal. Annual fee · {2} silver. “I still have time.”</RR9_Found>
+  <RR9_Founding>It all started with a handful of bored colonists. They loved racing, but it was always the same faces on the grid. They could usually tell you who would go off at which corner.\n\nLooking for fresh competition, they dug through the archives of the old world and found an outfit called the FIA. They borrowed the idea and founded the FRA.\n\nWith a calendar and a few borrowed cars, the FRA took racing on a tour of nearby settlements. The crowds grew, and so did the grids. By the time the founders realised what was happening, racing on the planet depended on them.</RR9_Founding>
+  <RR9_FrSpec>Levels 1–3 are standard. Levels 4–6 are FR specification. Each step requires a kit.</RR9_FrSpec>
+  <RR9_Free>Free agent</RR9_Free>
+  <RR9_FreeAgents>Free agents</RR9_FreeAgents>
+  <RR9_Front>Front wing</RR9_Front>
+  <RR9_FrontHelp>Steeper incidence improves turn-in and adds drag. Large differences between the wings increase tyre scrub.</RR9_FrontHelp>
+  <RR9_FrontHigh>More incidence</RR9_FrontHigh>
+  <RR9_FrontLow>Less incidence</RR9_FrontLow>
+  <RR9_FutureOnly>No remaining start this year. You can still sign for next season.</RR9_FutureOnly>
+  <RR9_Grade>Grade {0}</RR9_Grade>
+  <RR9_Grip>Lateral grip</RR9_Grip>
+  <RR9_GripNow>Grip {0}</RR9_GripNow>
+  <RR9_HomeAward>The FRA has delivered {0} silver for this home event. Publicity awards for each tier and the Open podium prize have separate annual limits.</RR9_HomeAward>
+  <RR9_HubMarket>Signed {0}/2 · Team accounts</RR9_HubMarket>
+  <RR9_HubTech>Engineer · R&amp;D {0}/12</RR9_HubTech>
+  <RR9_Independent>Travelling independently</RR9_Independent>
+  <RR9_Influence>{0}   Power {1}   Wear {2}   Service {3} ticks</RR9_Influence>
+  <RR9_KeepsNext>Also cancels FR {0}. Advance refund {1} silver, current term {2}.</RR9_KeepsNext>
+  <RR9_Ledger>Annual fee / premium / compensation / refund</RR9_Ledger>
+  <RR9_LedgerLine>{0}   {1}    {2} / {3} / {4} / +{5}</RR9_LedgerLine>
+  <RR9_Left>Left the team</RR9_Left>
+  <RR9_Legend>Fernando Alonso Díaz</RR9_Legend>
+  <RR9_Life>Nominal life left {0}</RR9_Life>
+  <RR9_Locked>Research or installation required</RR9_Locked>
+  <RR9_LowPower>FR teams normally run level 3 or higher power units. Lower levels may enter.</RR9_LowPower>
+  <RR9_Market>Driver market</RR9_Market>
+  <RR9_Neutral>Balanced</RR9_Neutral>
+  <RR9_Next>Next {0}</RR9_Next>
+  <RR9_NextGrade>Next test requires grade {0}</RR9_NextGrade>
+  <RR9_No>Off</RR9_No>
+  <RR9_NotOpen>Locked</RR9_NotOpen>
+  <RR9_Now>Now {0}</RR9_Now>
+  <RR9_Operations>Team operations</RR9_Operations>
+  <RR9_Output>Rated output {0}</RR9_Output>
+  <RR9_Over>Nominal life exhausted · {0}% over. Expect less grip and longer braking distances.</RR9_Over>
+  <RR9_Paint>Livery</RR9_Paint>
+  <RR9_PaintLocked>Research the racing workshop to unlock livery design.</RR9_PaintLocked>
+  <RR9_Payment>FR {0} · Season payout</RR9_Payment>
+  <RR9_Performance>Power {0} kW   /   Scrub {1}   /   Drag {2}   /   Downforce {3}</RR9_Performance>
+  <RR9_PickCar>Choose a parked car</RR9_PickCar>
+  <RR9_Places>This year {0}/2   Next year {1}/2</RR9_Places>
+  <RR9_PodiumPaid>Home Open podium prize claimed this year</RR9_PodiumPaid>
+  <RR9_PodiumYear>Home podium prize once a year · {0}+ cars</RR9_PodiumYear>
+  <RR9_Points>{0} pts</RR9_Points>
+  <RR9_Policy0>Long stints</RR9_Policy0>
+  <RR9_Policy1>Balanced</RR9_Policy1>
+  <RR9_Policy2>Early attack</RR9_Policy2>
+  <RR9_Power>Power unit</RR9_Power>
+  <RR9_Prerequisite>Research advanced components</RR9_Prerequisite>
+  <RR9_Preserved>FRA kept {0} open for existing visitors or cargo. This round moves to {1}.</RR9_Preserved>
+  <RR9_PresetHelp>Apply a preset within the unlocked wing ranges and reset the other settings to neutral. Click individual segments to fine-tune.</RR9_PresetHelp>
+  <RR9_PrizeScale>Constructors’ championship</RR9_PrizeScale>
+  <RR9_Prizes>The FRA pays classified teams once at season close. First place earns 2,800 silver, second 2,275 and third 1,850. Each car on a podium adds 120, 75 or 45 silver. Drivers keep their trophies.</RR9_Prizes>
+  <RR9_Promote>Publicity {1} · Reputation {0}</RR9_Promote>
+  <RR9_Publicity>FR guests {0} · Publicity {1} silver, once a year</RR9_Publicity>
+  <RR9_QuestGoal>After receiving the signal, earn a classified finish for your team in a Club meet, an Open meet or a Grand Prix. The driver will then accept paid offers in the market.</RR9_QuestGoal>
+  <RR9_RatingOrder>Pace · Consistency · Judgement · Aggression · Tyres</RR9_RatingOrder>
+  <RR9_Ready>Next test · {0}</RR9_Ready>
+  <RR9_Reapply>This change withdraws your FR {0} application. Choose a replacement and submit the lineup again. You keep the entry.</RR9_Reapply>
+  <RR9_Rear>Rear wing</RR9_Rear>
+  <RR9_RearHelp>More rear load adds downforce and drag. Reduce it for long straights.</RR9_RearHelp>
+  <RR9_RearHigh>More load</RR9_RearHigh>
+  <RR9_RearLow>Less drag</RR9_RearLow>
+  <RR9_Recommend>Apply setup</RR9_Recommend>
+  <RR9_RefreshEntry>Update entry</RR9_RefreshEntry>
+  <RR9_RefreshHelp>Refresh this entry with the current cars and drivers. Automatic setup uses this round’s circuit.</RR9_RefreshHelp>
+  <RR9_Refund>End the contract for {0} · FR {1}? Refund due now · {2} silver.</RR9_Refund>
+  <RR9_RefundHelp>An unused advance contract is refunded in full. Immediate release returns 30% of the annual fee prorated by rounds left. Premium and compensation are excluded. A locked trip must finish first.</RR9_RefundHelp>
+  <RR9_Release>End after season</RR9_Release>
+  <RR9_ReleaseNow>Release · +{0}</RR9_ReleaseNow>
+  <RR9_RenewalHelp>Ending the contract also refunds the paid extension in full.</RR9_RenewalHelp>
+  <RR9_Renewed>Renewed</RR9_Renewed>
+  <RR9_Renown>Reputation {0}/100</RR9_Renown>
+  <RR9_Research>Research</RR9_Research>
+  <RR9_ResearchCap>Current limit · {0}. Continue engineering research.</RR9_ResearchCap>
+  <RR9_ResearchHelp>Enable Research for the race engineer. A new project can start every 4.5 days.</RR9_ResearchHelp>
+  <RR9_ResetConfirm>Replace this car’s individual colours with the team livery? Save the livery to confirm the change.</RR9_ResetConfirm>
+  <RR9_ResetHint>Use the team livery and follow future changes.</RR9_ResetHint>
+  <RR9_RosterLocked>A round is underway. Immediate transfers reopen once its result is recorded.</RR9_RosterLocked>
+  <RR9_Rules>Today the FRA sets technical standards for cars and circuits, certifies and inspects tracks, and funds and runs events. When it comes to scouting talent, they still like to go out and get their boots muddy.</RR9_Rules>
+  <RR9_Senior>More expertise required</RR9_Senior>
+  <RR9_Setup>Circuit setup</RR9_Setup>
+  <RR9_ShortLife>Left {0}</RR9_ShortLife>
+  <RR9_Signal>A deep-space transponder aboard a cryosleep carrier keeps requesting a qualifying slot. The licence is dated 29 July 1981. The holder would be {0} years old. A handwritten note on the manifest says he slept through the transfers and woke up for race weekends. The FRA wants a classified result from a local team before it will authenticate the signal.</RR9_Signal>
+  <RR9_Signed>Contracts</RR9_Signed>
+  <RR9_SignedTip>Signed {0}. Choose the driver in Team Office or in a round invitation.</RR9_SignedTip>
+  <RR9_Since>Since {0} · {1} changes</RR9_Since>
+  <RR9_Staff>Rival engineers</RR9_Staff>
+  <RR9_Stops>{0} stops</RR9_Stops>
+  <RR9_StudioHint>Select a car, tune it and assign fitting jobs in Car Studio.</RR9_StudioHint>
+  <RR9_Surface>Track wetness reduces grip, especially on hard or worn tyres. Forecasts use the current track surface and cannot predict future rain.</RR9_Surface>
+  <RR9_Suspension>Suspension</RR9_Suspension>
+  <RR9_SuspensionHelp>A firm setup helps through fast direction changes. Softer springs improve traction and save tyres.</RR9_SuspensionHelp>
+  <RR9_SuspensionHigh>Firm</RR9_SuspensionHigh>
+  <RR9_SuspensionLow>Soft</RR9_SuspensionLow>
+  <RR9_SwapDriver>Swap with seat {0}</RR9_SwapDriver>
+  <RR9_Telemetry>Power {0} kW   Drive {1} kN   Brakes {2} kN   Grip {3}   Tyre scrub {4}</RR9_Telemetry>
+  <RR9_TemporaryHelp>Unfilled colony seats use temporary drivers. Hired drivers represent your team only in FR Grands Prix.</RR9_TemporaryHelp>
+  <RR9_Terms>One season, paid up front. Sign now for twice the annual fee. Transfers include compensation. Pick signed drivers in your lineup.</RR9_Terms>
+  <RR9_TrackOrigins>Not one of the great circuits of the old world survived. Often all the archives had to offer was a rough sketch and a few lines of description.\n\nWith those scraps in hand, the FRA surveyors travelled the Rim, measuring out straights and driving each bend until it felt right. One by one, the old circuits took shape again. Today they host the Formula Rim Grands Prix.\n\nWhen the lights go out, the finest drivers once again fight for the lead into those same old corners.</RR9_TrackOrigins>
+  <RR9_Transmission>Transmission</RR9_Transmission>
+  <RR9_TransmissionHelp>Short ratios improve launch force. Long ratios deliver more power at speed and reduce wheelspin.</RR9_TransmissionHelp>
+  <RR9_TransmissionHigh>Long</RR9_TransmissionHigh>
+  <RR9_TransmissionLow>Short</RR9_TransmissionLow>
+  <RR9_TuneHelp>Click a segment to tune immediately. Resubmit a confirmed entry to change its setup.</RR9_TuneHelp>
+  <RR9_TuneSkipped>{0} kept its setup. Automatic tuning needs an available engineer, a free workshop and a valid track.</RR9_TuneSkipped>
+  <RR9_UnitLimit>Power unit limit · {0} / 6</RR9_UnitLimit>
+  <RR9_Upgrade>Fit · {0} parts</RR9_Upgrade>
+  <RR9_Vacant>Vacant</RR9_Vacant>
+  <RR9_Wings>Change wing</RR9_Wings>
+  <RR9_WorldTracks>The surveyors’ archive</RR9_WorldTracks>
+  <RR9_Yes>On</RR9_Yes>
+  <!-- Strategy.xml -->
+  <RR_GuideAfter>AFTER BOX  ·  {0}</RR_GuideAfter>
+  <RR_GuideAuto>Auto</RR_GuideAuto>
+  <RR_GuideAutoPit>Auto pit calls</RR_GuideAutoPit>
+  <RR_GuideClosed>No pit access</RR_GuideClosed>
+  <RR_GuideConserve>Conserve</RR_GuideConserve>
+  <RR_GuideDelta>Estimated difference to the quickest remaining plan. Alternate stints include the best predicted combination of compound and pace for each stop count and starting tyre.</RR_GuideDelta>
+  <RR_GuideElapsed>Laps completed</RR_GuideElapsed>
+  <RR_GuideFastest>FASTEST</RR_GuideFastest>
+  <RR_GuideGate>Box on lap {0}  ·  Aim for L{1}</RR_GuideGate>
+  <RR_GuideLap>1 lap</RR_GuideLap>
+  <RR_GuideLaps>{0} laps</RR_GuideLaps>
+  <RR_GuideLayout>{0} laps  ·  {1} km</RR_GuideLayout>
+  <RR_GuideLink>Tyres</RR_GuideLink>
+  <RR_GuideLive>LIVE</RR_GuideLive>
+  <RR_GuideManualPit>Manual pit calls</RR_GuideManualPit>
+  <RR_GuideModel>Apex   /   Standard driver</RR_GuideModel>
+  <RR_GuideNext>Next driver</RR_GuideNext>
+  <RR_GuideNonstop>Non-stop</RR_GuideNonstop>
+  <RR_GuideNormal>Normal</RR_GuideNormal>
+  <RR_GuideNow>NOW</RR_GuideNow>
+  <RR_GuidePace>Driving pace</RR_GuidePace>
+  <RR_GuidePaceTip>Hold this pace over tyre changes until you select Auto. Pace control is independent of automatic pit calls.</RR_GuidePaceTip>
+  <RR_GuidePitLoss>PIT LOSS</RR_GuidePitLoss>
+  <RR_GuidePitTip>Typical time lost against a flying lap. The forecast accounts for the pit route, speed limit, service and the time saved by bypassing part of the circuit. Near pit entry it also checks traffic and available bays.</RR_GuidePitTip>
+  <RR_GuidePlan>RACE STRATEGY</RR_GuidePlan>
+  <RR_GuidePreparing>Calculating the strategy guide…</RR_GuidePreparing>
+  <RR_GuidePrevious>Previous driver</RR_GuidePrevious>
+  <RR_GuidePush>Push</RR_GuidePush>
+  <RR_GuideRange>HARDER   →   SOFTER</RR_GuideRange>
+  <RR_GuideRangeTip>The dry range uses C2 (hard), C3 (medium) and C4 (soft) at every event. C1 and C5 show the ends of the scale only.</RR_GuideRangeTip>
+  <RR_GuideReadOnly>View only</RR_GuideReadOnly>
+  <RR_GuideReference>PREVIEW</RR_GuideReference>
+  <RR_GuideRule>Forecast only. Each pit window varies one stop at a time.</RR_GuideRule>
+  <RR_GuideSelect>Starting tyre</RR_GuideSelect>
+  <RR_GuideSelectTip>Set the starting tyre only. Qualifying uses fresh soft tyres. Auto lets the team pick again after qualifying.</RR_GuideSelectTip>
+  <RR_GuideSelection>WEEKEND TYRES</RR_GuideSelection>
+  <RR_GuideSingle>Only one plan is close on predicted time.</RR_GuideSingle>
+  <RR_GuideSpectator>SPECTATOR</RR_GuideSpectator>
+  <RR_GuideStart>START</RR_GuideStart>
+  <RR_GuideStop>1 stop</RR_GuideStop>
+  <RR_GuideStops>{0} stops</RR_GuideStops>
+  <RR_GuideTitle>Tyre selection &amp; strategy</RR_GuideTitle>
+  <RR_GuideTread>Beyond 100% wear, grip keeps falling towards its minimum.</RR_GuideTread>
+  <RR_GuideUnavailable>The forecast is unavailable for this course.</RR_GuideUnavailable>
+  <RR_GuideUnavailableDriver>No further racing stints for this driver.</RR_GuideUnavailableDriver>
+  <RR_GuideUsage>Wear {0}%</RR_GuideUsage>
+  <RR_GuideWindow>PIT = lap window</RR_GuideWindow>
+  <RR_GuideWindowTip>Each range changes just one stop. The laps inside it cost at most 2.5% of a lap over the target. Bars use actual stint distance, including part laps. The ruler counts completed laps. Pace is held over each stint. The team can revise its plan as conditions change.</RR_GuideWindowTip>
+</LanguageData>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- CarStudio.xml -->
+  <RR_StudioCarLink>Open car profile for aero upgrades ›</RR_StudioCarLink>
+  <RR_StudioCarTitle>Car Livery Design</RR_StudioCarTitle>
+  <RR_StudioHelmetDefault>No assigned driver · Default helmet color</RR_StudioHelmetDefault>
+  <RR_StudioHelmetLink>Helmet color from driver profile ›</RR_StudioHelmetLink>
+  <!-- CircuitLibrary.xml -->
+  <RR_GradeRequirements>FRA Grade 1 certification requires:\n· A certified pit lane with at least one usable service position\n· 20 legal grid slots\n· Lap length 280–480 m\n· Main road at least 5 m wide at both the pit entry and pit exit connections\n· At least 95% of the lap at least 5 m wide\n· Start straight at least 100 m long and at least 7 m wide\n· At least 20 m of straight ahead of the start gantry\n· Enough straight behind the gantry for the whole grid</RR_GradeRequirements>
+  <!-- Development.xml -->
+  <RR_UIHintHighLoad>Downforce +40%, drag +30%</RR_UIHintHighLoad>
+  <RR_UIHintLowDrag>Drag −22%, downforce −30%</RR_UIHintLowDrag>
+  <RR_UIPerformance>Chassis and upgrades</RR_UIPerformance>
+  <!-- DriverAbilities.xml -->
+  <RR_AbilityAdviceDesc>Pace and consistency have the most direct effect on qualifying and race results. Tyre care matters most in long races. Racecraft currently does relatively little for results, and a high value does not necessarily bring more successful overtakes.\n\nAggression cuts both ways; higher is not always better.\n\nThis priority is only a training guide for the current version. Actual results still depend on the car, the circuit layout, race distance and race strategy, and later versions may change what each ability does.</RR_AbilityAdviceDesc>
+  <RR_AbilityAdvicePriority>Pace &gt; Consistency &gt; Tyre care &gt; Racecraft</RR_AbilityAdvicePriority>
+  <RR_AbilityRacecraftDesc>Tactical judgement in wheel-to-wheel racing: reading rivals, timing an attack, choosing attacking and defending lines and judging traffic risk. It grows mainly through race experience.</RR_AbilityRacecraftDesc>
+  <!-- DriverCareers.xml -->
+  <RR_FamiliarKm>Circuit {0} · {1} km</RR_FamiliarKm>
+  <!-- FormulaRim.xml -->
+  <RR_FleetReservedBay>Reserved bay · {0} #{1}</RR_FleetReservedBay>
+  <!-- GameplayGuide.xml -->
+  <RR_SettingsShowGuideHelp>Applies to future new games, including Quick Start.</RR_SettingsShowGuideHelp>
+  <!-- LocalMeets.xml -->
+  <RR_LocalHomePrize>The FRA has recognised your first home Open meet of the year. Your drivers reached the podium, and {0} silver in prize money has been delivered by drop pod. Not a bad start.</RR_LocalHomePrize>
+  <!-- RaceUI.xml -->
+  <RR_UINoLicence>No Super Licence</RR_UINoLicence>
+  <!-- Racing.xml -->
+  <RR_Weekend>Organize Formula Rim race</RR_Weekend>
+</LanguageData>

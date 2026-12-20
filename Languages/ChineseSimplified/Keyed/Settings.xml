@@ -29,6 +29,8 @@
   <RR_SettingsWidthHelp>调节引擎声浪在左右声道间的分布范围。设为 0 时，声像居中。</RR_SettingsWidthHelp>
   <RR_SettingsStrategy>默认启用自动轮胎策略</RR_SettingsStrategy>
   <RR_SettingsStrategyHelp>新建俱乐部赛或公开赛报名时，默认启用自动轮胎策略。可在报名界面逐席调整。</RR_SettingsStrategyHelp>
+  <RR_SettingsGrowth>车手成长倍率</RR_SettingsGrowth>
+  <RR_SettingsGrowthHelp>与个人学习能力相乘。每次练习、排位或正赛开始时生效。仅影响新增经验，实际里程和驾照进度不变。</RR_SettingsGrowthHelp>
   <RR_SettingsPractice>自由练习计入生涯经验</RR_SettingsPractice>
   <RR_SettingsPracticeHelp>决定自由练习是否计入车手生涯经验，在每次练习开始时生效。关闭后，练习仍会照常产生赛车损耗与轮胎磨损。</RR_SettingsPracticeHelp>
   <RR_SettingsSpectate>自主观赛倾向</RR_SettingsSpectate>
@@ -40,7 +42,7 @@
   <RR_SettingsLicenceKm>超级驾照：正赛里程</RR_SettingsLicenceKm>
   <RR_SettingsLicenceKmHelp>申请超级驾照所需的累计正赛里程。调整仅影响之后的申请，已签发的驾照不受影响。</RR_SettingsLicenceKmHelp>
   <RR_SettingsQuickStart>快速体验模式</RR_SettingsQuickStart>
-  <RR_SettingsQuickStartHelp>从下一局新游戏开始生效：开局开放全部赛车内容与相关研究，附带 FR 席位、超级驾照与两辆初始赛车，并启用紧凑赛历。不影响已有存档。</RR_SettingsQuickStartHelp>
+  <RR_SettingsQuickStartHelp>从下一局新游戏开始生效：开局开放全部赛车内容与相关研究，附带 FR 席位、超级驾照与两辆初始赛车，并启用紧凑赛历。不影响已有存档。车手成长默认 5 倍。</RR_SettingsQuickStartHelp>
   <RR_SettingsStandby>排位赛后待命时长</RR_SettingsStandby>
   <RR_SettingsStandbyHelp>排位赛结束后，车手等待正赛的时长（游戏小时）。健康或需求状况不佳时，车手可能提前离开。</RR_SettingsStandbyHelp>
   <RR_SettingsDriveJoy>驾驶娱乐收益</RR_SettingsDriveJoy>

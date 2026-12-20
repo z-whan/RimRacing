@@ -116,7 +116,15 @@ internal sealed class RacecraftRoad
     // Smooth the entire periodic offset. Reserve the overshoot of the filter
     // on neighbouring samples too, so tight sections remain inside the corridor.
     V[] SmoothRail(BodyPose[] line,double[] room,V[] points,int side){
+#if S8_LAB
+        int mode=spec.Version==SimulationVersion.GrandPrix?LabSettings.Current.RailModel:0;
+        int radius=mode switch { 1 or 4 or 6=>12, 2=>8, _=>20 };
+        double trimRate=mode is 3 or 4 or 6?.0015:.00055;
+        if(mode is 5 or 6)for(int i=0;i<count;i++)room[i]=Math.Min(room[i],course.Track.BodyWidth+.53);
+#else
         const int radius=20;
+        const double trimRate=.00055;
+#endif
         double[] target=new double[count];
         for(int i=0;i<count;i++){
             double sum=0;
@@ -128,7 +136,7 @@ internal sealed class RacecraftRoad
             double trim=0;
             for(int j=-radius;j<=radius;j++){
                 int k=(i+j+count)%count;
-                trim=Math.Max(trim,target[k]-room[k]-.00055*j*j);
+                trim=Math.Max(trim,target[k]-room[k]-trimRate*j*j);
             }
             double offset=Math.Max(0,target[i]-trim);
             points[i]=line[i].P+line[i].F.Left*(side*offset);

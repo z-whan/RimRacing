@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Career.xml -->
+  <RR_QuickStart>Quick start mode is enabled: all racing content and race engineering research are unlocked, your starting colonists hold FRA Super Licences, and the FRA has transferred the Formula Rim entry of {0} to you free of charge. You can enter the current season.\n\nTwo packed Sprint race cars and six service kits have been dropped near your base. Place two free parking spots from the RimRacing tab in the Architect menu and install the cars. Then open championship entry from the FR hub, assign two drivers and two cars, and select the option to enter the current season immediately.\n\nThis save uses a compact FR calendar: the first round is scheduled for {1}, with subsequent rounds following in quick succession.\n\nDrivers must reach biological age 16. Driver growth defaults to 5× and can be adjusted on the Drivers tab in mod settings.</RR_QuickStart>
+  <!-- Motorsport.xml -->
+  <RR9_BrakesHelp>Later braking increases braking force at the cost of lateral grip and tyre life. Earlier braking saves tyres. The kit adds two steps each way.</RR9_BrakesHelp>
+  <RR9_TransmissionHelp>Short ratios help at launch and on slow exits. Long ratios improve high-speed power and top speed on long straights.</RR9_TransmissionHelp>
+  <!-- Settings.xml -->
+  <RR_SettingsQuickStartHelp>Applies from the next new game: all racing content and related research open at the start, with an FR seat, Super Licences and two starter cars, on a compact FR calendar. Existing saves are unaffected. Driver growth defaults to 5×.</RR_SettingsQuickStartHelp>
+  <!-- Strategy.xml -->
+  <RR_GuideDelta>Estimated difference to the quickest remaining plan. Plans compare tyres and pace for each stop count and starting tyre. Auto marks the starting tyre chosen by the team. Later stops may change.</RR_GuideDelta>
+  <RR_GuidePitLoss>BASE PIT LOSS</RR_GuidePitLoss>
+  <RR_GuidePitTip>This figure compares the pit route, speed limit and typical service with staying on track. Near the entry, plan times also account for bookings, teammate calls and traffic near the projected rejoin point. Warnings apply only to the upcoming entry. Actual delays may vary.</RR_GuidePitTip>
+  <RR_GuideSelectTip>Choose only the starting tyre. Qualifying uses fresh softs. On Auto the team weighs wear, stops and traffic after qualifying. Its choice may differ from the fastest estimate.</RR_GuideSelectTip>
+</LanguageData>

@@ -45,7 +45,7 @@ internal sealed partial class TyreStrategyWindow:PitWallWindow {
     double length;
     bool failed;
     int nextSample;
-    (WeekendPhase phase,bool pre,int id,int laps,PitPhase visit,Compound target,int misses,bool inactive,StintPace? held,int surface,bool over) stamp;
+    (WeekendPhase phase,bool pre,int id,int laps,PitPhase visit,Compound target,int misses,bool inactive,StintPace? held,int surface,bool over,EntryForecast window) stamp;
     static readonly Compound[] Dry={Compound.Hard,Compound.Medium,Compound.Soft};
     static readonly StintPace[] Modes={StintPace.Conserve,StintPace.Normal,StintPace.Push};
 
@@ -83,13 +83,21 @@ internal sealed partial class TyreStrategyWindow:PitWallWindow {
         var routes=guide?.Routes;
         if(routes==null || routes.Length<=3){rows=routes;return;}
         var other=routes.FirstOrDefault(x=>x.Stints.Length!=routes[0].Stints.Length);
-        rows=new[]{routes[0],routes[1],other==null || other==routes[1]?routes[2]:other};
+        var second=routes[1];
+        var third=other==null || other==second?routes[2]:other;
+        if(guide.TeamStart is {} planned && planned!=routes[0] && planned!=second && planned!=third){
+            if(third==other && planned.Stints.Length==routes[0].Stints.Length)second=other;
+            third=planned;
+            if(third.Seconds<second.Seconds)(second,third)=(third,second);
+        }
+        rows=new[]{routes[0],second,third};
     }
     void Sample(int slot,RaceEntry c){
+        var window=weekend.ForecastWindow(c,out _);
         var now=(weekend.Data.Phase,weekend.BeforeStart,slot,c.Laps,c.Pit,c.TargetTyre,c.MissedPitEntries,
-            c.Inactive,c.HoldPace?(StintPace?)c.PaceMode:null,weekend.Run.SurfaceBand,c.Tyre?.Used>=1000000000);
+            c.Inactive,c.HoldPace?(StintPace?)c.PaceMode:null,weekend.Run.SurfaceBand,c.Tyre?.Used>=1000000000,window);
         if(now==stamp && weekend.Run.Ticks<nextSample)return;
-        stamp=now;nextSample=weekend.Run.Ticks+120;
+        stamp=now;nextSample=weekend.Run.Ticks+(window==EntryForecast.Traffic?60:120);
         Show(weekend.Preview(slot));
     }
 

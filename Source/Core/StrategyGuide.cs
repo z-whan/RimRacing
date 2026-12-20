@@ -3,9 +3,14 @@ using System.Collections.Generic;
 
 namespace RimRacing.Core;
 
-internal readonly record struct TyreStint(Compound Tyre,StintPace Mode,double Start,double End,int Stop,int Open,int Close);
+internal readonly record struct TyreStint(Compound Tyre,StintPace Mode,double Start,double End,int Stop,int Open,int Close,
+    StintPace? AfterLine=null);
 internal sealed record StintRoute(double Seconds,TyreStint[] Stints);
-internal sealed record StrategyGuide(double From,int Finish,double Loss,StintRoute[] Routes);
+internal sealed record StrategyGuide(double From,int Finish,double Loss,StintRoute[] Routes){
+    // At the grid the team's opening tyre may differ from the clean-air optimum.
+    internal StintRoute TeamStart {get;init;}
+    internal PitRisk Risk {get;init;}
+}
 
 internal sealed partial class StintPlanner {
     internal int Capacity=>tail.Length-1;
@@ -14,9 +19,11 @@ internal sealed partial class StintPlanner {
     // Here compare the best strategies for each starting tyre and stop count.
     // Every count has to fit in the remaining physical entries.
     internal StrategyGuide Guide(double from,int finish,Compound? current=null,double used=0,
-        double delay=0,bool passedCommitment=false,bool includeSlow=false){
+        double delay=0,bool passedCommitment=false,bool includeSlow=false,Compound? opening=null,PitRisk risk=PitRisk.None){
         if(finish>Capacity || finish<=from || from<0 || used<0 || used>TyreSet.EnduranceLimit/1e9)
             throw new ArgumentOutOfRangeException();
+        if(Review(from,finish,current,used,out var pace,out var after))
+            return new(from,finish,Input.Loss,[new(pace.Seconds,[new(pace.Tyre,pace.Mode,from,finish,0,0,0,after)])]);
         int count=Math.Max(0,Available(from,finish)-(passedCommitment?1:0));
         // Suffix [n,k] runs from a box with n lap numbers left, with
         // exactly k more visits after this one.
@@ -61,8 +68,13 @@ internal sealed partial class StintPlanner {
         double fastest=choices[0].First.Seconds;
         // The presentation filter never feeds back into the strategist.
         double within=Math.Max(.75,.015*fastest);
+        StintRoute team=null;
         foreach(var (first,stops) in choices){
-            if(!includeSlow && first.Seconds>fastest+within)break;
+            bool planned=team==null && opening==first.Tyre;
+            if(!includeSlow && first.Seconds>fastest+within){
+                if(opening==null || team!=null)break;
+                if(!planned)continue;
+            }
             var stints=new TyreStint[stops+1];
             double start=from;
             var leg=first;
@@ -86,8 +98,10 @@ internal sealed partial class StintPlanner {
                 while(a.End+hi+1<b.End-1e-8 && Pair(a.End+hi+1)<=ceiling)hi++;
                 stints[i]=a with {Open=a.Stop+lo,Close=a.Stop+hi};
             }
-            routes.Add(new(first.Seconds,stints));
+            var route=new StintRoute(first.Seconds,stints);
+            routes.Add(route);
+            if(planned)team=route;
         }
-        return new(from,finish,Input.Loss,routes.ToArray());
+        return new(from,finish,Input.Loss,routes.ToArray()){TeamStart=team,Risk=risk};
     }
 }

@@ -10,16 +10,25 @@ public sealed record CircuitTemplate(string Id,bool Formula,int PreviewMetres,in
     // V3.2: the official Grand Prix layout with the standard safety gravel (SafetyGravel). "@2" rounds keep the
     // single legacy trap, so frozen calendars, background results and saves replay unchanged.
     public int MapSize {get;init;}=155;
-    public string SafetyId=>Id+(MapSize==175?"@4":"@3");
+    // Width is the grid straight width. Mixed layouts interpolate their controls
+    // through the same DesignRibbon as an editable planner sketch.
+    int[] PointWidths {get;init;}
+    public string SafetyId=>Id+(PointWidths!=null?"@5":MapSize==175?"@4":"@3");
+    internal CircuitTemplate PassingZones(params int[] wide){
+        var widths=Enumerable.Repeat(7,Corners.Length).ToArray();
+        foreach(int index in wide)widths[index]=9;
+        if(widths[0]!=widths[1])throw new InvalidOperationException("Grid must have constant width: "+Id);
+        return this with {Width=widths[0],PointWidths=widths};
+    }
     // Preview figures baked from the same certified controls; CircuitLibraryRuns checks them.
     public string PitStyle=>(PitEnd-PitStart) switch {0=>"None",<46=>"Compact",<60=>"Standard",_=>"Long"};
     public IEnumerable<Cell> ViewingStrip(){
         for(int x=GateX-7;x<=GateX+2;x++)
             for(int depth=3;depth<=4;depth++)yield return new Cell(x,Finish.Z+Width/2+depth);
     }
-    public TrackDesign Design(Func<Cell,Cell> transform=null)=>new(Id,1,true,Corners.Select(c=>{
+    public TrackDesign Design(Func<Cell,Cell> transform=null)=>new(Id,1,true,Corners.Select((c,i)=>{
         var p=(transform?.Invoke(c)??c).Center;
-        return new DesignPoint(p.X,p.Z,Width,Radius,CornerShape.Circular);
+        return new DesignPoint(p.X,p.Z,PointWidths?[i]??Width,Radius,CornerShape.Circular);
     }).ToArray());
     // The same layout expressed in planner terms: fixed circular corners, timing on
     // the first (east-bound) edge and a right-hand modular pit between the template arrows.
@@ -117,7 +126,10 @@ public static partial class CircuitTemplates{
         new("orchard-park",true, 464, 20, 7, 5, 20, 29, -25, 34,
             [new(-64, -35), new(63, -35), new(58, -20), new(62, -5), new(43, 7), new(-16, 39), new(-23, 23), new(12, -9), new(0, -17), new(-26, -12), new(-13, 2), new(-38, 12), new(-52, 33), new(-65, 16), new(-60, -8)])
     };
-    public static CircuitTemplate Find(string id)=>Official.Concat(LegacyCalendar).Concat(Library).FirstOrDefault(t=>t.Id==id || t.VersionedId==id || t.SafetyId==id);
+    // Unversioned and @2 references also predate the mixed widths. Never
+    // reinterpret a saved identifier as the latest geometry of the same name.
+    public static CircuitTemplate Find(string id)=>CalendarV4.Concat(Official).Concat(LegacyCalendar).Concat(Library)
+        .FirstOrDefault(t=>t.Id==id || t.VersionedId==id || t.SafetyId==id);
     // The layout version new official seasons are planned on.
     public static string CurrentGrandPrix(CircuitTemplate t)=>t.SafetyId;
 }

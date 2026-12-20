@@ -3,343 +3,221 @@
 **在边缘世界，从第一辆赛车到世界冠军。**<br>
 **From your first race car to a world championship.**
 
-[简体中文](#简体中文) · [English](#english) · [中文 Q&A](#qa) · [English Q&A](#qa-english) · [下载 / Downloads](https://github.com/z-whan/RimRacing/releases) · [反馈 / Feedback](https://github.com/z-whan/RimRacing/issues)
+[简体中文](#简体中文) · [English](#english) · [下载 / Downloads](https://github.com/z-whan/RimRacing/releases)
+
+[翻译更新 / Translation updates](TranslationUpdates/)
 
 ![RimRacing race start](Workshop/race_start.gif)
 
----
-
 ## 简体中文
 
-RimRacing 是为 RimWorld 1.7 制作的方程式赛车模拟与车队经营模组。你可以在殖民地建设赛道、研发赛车、培养车手，从地方俱乐部赛事一路走向 Formula Rim（FR）世界锦标赛。
+### RimRacing — 在边缘世界开启赛车生涯
 
-你不需要亲自驾驶赛车。殖民者和 AI 车手负责驾驶、攻防与超车；你负责建设、研发、培养和比赛策略。即使从未看过赛车比赛，也可以逐步上手。
+我喜欢F1也喜欢RimWorld，所以我制作了这个模组，希望让更多人感受到 F1 的魅力。Forza Kimi！
 
-### 核心玩法
+RimRacing 将方程式赛车运动带入 RimWorld。从制造第一辆赛车、培养第一名车手，到经营职业车队、建设一级赛车场，最终角逐 Formula Rim 世界锦标赛。
 
-- **自由建设赛道**：手动铺设、连续赛道草图、预设赛道蓝图库、赛道认证与性能分析，以及维修通道和观众地下通道。
-- **真实竞速模拟**：赛车动力学、赛车线、车手能力、交通攻防与轮胎磨损共同决定比赛表现。支持排位赛、正赛、进站换胎和最多 20 辆赛车同场竞速。
-- **赛车研发与涂装**：三种不同性能定位的底盘，前后翼换装、动力升级、调校，以及带三维预览的赛车涂装工作室。
-- **车手生涯**：发掘殖民者的驾驶天赋，通过练习和赛事积累经验；身体状态与驾驶风格影响表现。
-- **世界锦标赛**：边缘竞速管理局（FRA）组织地方赛事及 FR 锦标赛。获取超级驾照、收购参赛席位、管理两车阵容、出征客场大奖赛，或在自建赛道承办分站。世界锦标赛独立于玩家运行。
-- **观赛与指挥**：动态发动机声浪、发车信号、换胎音效、实时排名塔、车手仪表盘、镜头跟随与己方进站策略。
+### 🏁 v0.3.1｜平衡性更新
+优化了车手成长，调整了各属性的平衡性，优化了赛车工程师与调校的效果，优化了赛车ai表现，调整了部分赛道。
 
-### 下载与安装
+### 🏁 第一次重要更新 — v0.3.0｜比赛与经营
 
-**[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854605817) · [前往 GitHub Releases 下载](https://github.com/z-whan/RimRacing/releases)**
+- 重制全部八站大奖赛赛道，正赛赛距大幅延长。
+- 优化了赛车AI表现，天气会影响比赛。
+- 新增赛车工程师、更详细的调校项目。工程师会根据能力提供推荐调校。
+- 开放车手市场，你现在可以雇佣自由车手，或者直接从竞争对手处挖人。
+- 新增赛道声望、赛事宣传和办赛收益。
 
-- 支持版本：RimWorld 1.7；需要对应版本的 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)。
-- 不强制依赖官方 DLC；各 DLC 与第三方模组的组合仍需进一步试玩验证。
-- 手动安装请下载发行页的 **RimRacing-v0.3.0.zip**。GitHub 自动生成的源码包需要先[编译](BUILD.md)。
+**已有存档可以继续游玩，无需重新开局。**
 
-1. 下载并解压发行包，将其中的 `RimRacing` 文件夹放入游戏安装目录的 `Mods` 文件夹。
-2. 确认目录结构为 `RimWorld/Mods/RimRacing/About/About.xml`，避免重复嵌套文件夹。
-3. 启用 Harmony 和 RimRacing，将 Harmony 排在 RimRacing 前面，然后重启游戏。
-4. 从 v0.1.0 升级前请备份存档，移出旧版并重新启用 RimRacing。新版包 ID 为 deltag.rimracing。工坊版与手动安装版请选择其一。
+### 特色功能
 
-### 如何开始
+- **赛车模拟** — 基于连续物理模型的最多 20 车同场竞技，完整的排位赛与正赛流程、自动攻防、尾流效应、实时遥测及动态引擎声浪。
+- **临场策略** — 根据轮胎磨损、赛道湿度及实时车距调整驾驶节奏，决定何时进站、换哪套胎，或者让AI接管一切。
+- **自由建设赛道** — 内置高度自由且便利的赛道规划器，以及信息全面的赛道分析工具。你可以导入、导出蓝图，与其他玩家分享赛道，也可以复制游戏生成的提示词，请外部 AI 帮忙设计。
+- **赛车研发与 Car Studio** — 更换赛车部件并按赛道特性调教赛车，并且在帅得没边的交互式 3D 赛车展示里自定义涂装设计。
+- **车手培养** — 独立赛车天赋、五维车手属性、身体状况、驾驶经验及赛道熟悉度共同影响赛道发挥。
+- **车队经营** — 任命殖民者担任赛车工程师，决定研发方向。你可以培养自家车手，也可以花钱从对手那里挖人。你也会根据成绩收获比赛奖金。
+- **Formula Rim 世界锦标赛** — 从地方赛事走向职业赛车，与来自各个派系的车队竞争，在独立运转的锦标赛中争夺车手及车队世界冠军，书写历史。
+- **融入环世界** — 殖民者会参与赛车、享受赛车。你还可以经营自己的赛车场，承办大奖赛。
 
-正常游玩时，为通讯台通电并接受 FRA 的赞助邀请，即可获得第一辆赛车和三个维修包。建造免费停车位、安装赛车，再派车手参加地方赛事；不必一开始就建造自己的赛道。
 
-想直接体验职业锦标赛？在创建新游戏前，进入「模组选项 → RimRacing → 常规」，启用快速体验模式。它会提供初始赛车、驾照、参赛席位并解锁相关研究。
+### 如何开始？
 
-新游戏默认显示完整玩法介绍，也可以随时从模组设置重新打开。安装包内附中英文指南及安装说明。
+**第一步：获得你的第一辆赛车。**
 
-### v0.3.0 与反馈
+建造通讯台并接通电源，接下来就等着 FRA（边缘竞速管理局）的“第一次接触”吧。接受赞助即可获得启动资金。你也可以直接研究「基础赛车工程」，自己探索。
 
-[v0.3.0](https://github.com/z-whan/RimRacing/releases/tag/v0.3.0) 重制了八站大奖赛，加入赛车工程师、车手市场和主场办赛收入。更新前请[备份存档](INSTALL.md)。查看[玩法介绍](Guides/GameplayGuide.zh-CN.md)或[源码编译说明](BUILD.md)。
+**第二步：参加地方赛事。**
 
-欢迎通过 [Issues](https://github.com/z-whan/RimRacing/issues) 报告问题或提出建议。报告 Bug 时，请尽量注明 RimWorld 版本、RimRacing 版本、启用的 DLC、相关模组及复现步骤；如有必要可附截图或日志（请先移除个人信息）。
+安装赛车，选择车手。你可以建设自己的赛道，抑或是派遣远行队参加世界地图上的地方赛事邀请。
 
-同样欢迎分享你觉得好玩的部分、不容易理解的操作，以及希望未来加入的内容。
+**第三步：进入职业赛车。**
+
+积累比赛经验，取得 FRA 超级驾照，收购参赛席位，~~化身凯迪拉克~~。
+
+**第四步：成为世界冠军。**
+
+好了，你已经学会开车了，去拿下 Formula Rim 车手和车队世界冠军吧。
+
+游戏内提供完整的玩法介绍。如果希望跳过前期发展、直接体验职业赛车，可以在创建新存档前，通过模组设置开启「快速体验模式」。
 
 ### Q&A
 
-<details>
-<summary><strong>Q：对原版游戏进程影响大吗？</strong></summary>
+**Q：会影响游戏性能吗？**
 
-A：设计上尽量减少影响。赛车运动是一条独立的可选发展路线，你可以经营一支职业车队，也可以继续种田、挖矿、打海盗。即使你完全不参与赛车，世界锦标赛也会在后台独立运行。
+A：理论上很小，但也希望你能帮忙验证。
+在开发测试环境（Intel Core i9-13900H）中，经过三场 20 车完整大奖赛模拟测试，赛事模拟平均每个游戏 Tick 耗时约 0.092 毫秒，99% 的采样低于 0.46 毫秒。按正常游戏速度 60 TPS 换算，赛车模拟平均占用约 0.55% 的单线程时间预算。
+需注意……这不代表……也不能说明……
 
-</details>
+**Q：我完全不了解 F1，可以玩这个模组吗？**
 
-<details>
-<summary><strong>Q：我不看 F1，也不懂赛车，能玩明白吗？</strong></summary>
+A：当然。本模组提供了丰富的自动设置，使您无需纠结于赛车细节也可以顺利游玩。
 
-A：可以。模组内置了中英文玩法介绍，赛车默认由 AI 驾驶，换胎策略也可以交给 AI。你甚至可以只负责造车，然后看着自己培养的殖民者在赛道上大杀四方。
+**Q：更新后需要重新开档吗？**
 
-</details>
+A：不需要，但建议更新前备份存档。如果需迁移存档至新操作系统，请先在原系统上用新版模组读档，确认无误后另存，再把新存档复制过去。
 
-<details>
-<summary><strong>Q：需要自己操控赛车吗？</strong></summary>
+**Q：可以中途加入游戏吗？可以中途删除模组吗？**
 
-A：不需要。你的身份更接近车队领队，而非车手。赛车的驾驶、攻防、超车均由程序控制，你负责车辆研发、车手培养、赛道建设和比赛策略。
+A：模组具备已有存档的初始化与兼容机制，可以尝试在进行中的存档内加入，建议提前备份存档。
+由于模组涉及新增建筑、物品、人物背景、世界地图地点及赛事数据，不建议在进行中的存档内直接移除。
 
-</details>
+### 依赖与兼容性
 
-<details>
-<summary><strong>Q：比赛结果是随机生成的吗？</strong></summary>
+- 支持 RimWorld 1.7。
+- 需要 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)，请将其置于 RimRacing 之前加载。
+- 无强制官方 DLC 依赖。
+- 内置简体中文与英文。感谢 @Mennz 制作了独立的[泰语翻译模组](https://steamcommunity.com/sharedfiles/filedetails/?id=3858097557)！
+- 已在本机约 100 个模组的环境下试玩，未发现由本模组引起的报错。如遇兼容性问题，欢迎报告。
 
-A：不是。模组拥有独立的车辆动力学和竞速模拟系统。赛车动力、空气阻力、下压力、轮胎磨损、赛道布局、车手能力和交通状况都会实际影响比赛表现，而不是先抽一个名次，再让赛车按照结果表演。
 
-</details>
+### 开发说明（重要）
 
-<details>
-<summary><strong>Q：必须建一条很大的赛道才能体验吗？</strong></summary>
+本项目代码由 AI 主导开发，部分美术资源使用 AI 生成。本人负责策划与支付订阅费用。
 
-A：不需要。你可以直接派殖民者前往世界地图上的地方赛事参赛。想自建赛道时，可以从蓝图库选择预设，或使用赛道规划器自行设计。
+RimRacing 目前仍处于持续开发阶段，由于开发期间缺少第三方测试和反馈，部分设计可能存在缺陷，影响你的游玩体验。欢迎不吝提出建议，我会针对性地优化。
 
-</details>
+如果你遇到异常，或者有关于赛事、赛道及车队经营的建议，抑或是有兴趣为模组贡献原创或已获得授权的美术资源，欢迎在评论区反馈。
 
-<details>
-<summary><strong>Q：我能不能直接体验职业比赛，不想慢慢解锁科技？</strong></summary>
+欢迎加入 [RimRacing Discord 社区](https://discord.gg/MM8JRxbZJ)，交流与反馈！
 
-A：可以。在创建新游戏前，从模组设置开启「快速体验模式」。你将直接获得两辆赛车、职业参赛席位和持照车手，并解锁全部赛车相关科技，使用紧凑赛历。
+### 源码与反馈
 
-</details>
+本模组的源码已在 [GitHub](https://github.com/z-whan/RimRacing) 公开。
 
-<details>
-<summary><strong>Q：赛车能赚钱吗？</strong></summary>
+- 手动安装包：[GitHub Releases](https://github.com/z-whan/RimRacing/releases)
+- 问题反馈与建议：[GitHub Issues](https://github.com/z-whan/RimRacing/issues)
 
-A：参加符合条件的赛事并取得好成绩可以获得奖金。不过现阶段赛车更偏向需要持续投入的娱乐及经营活动，而不是一种高效率的赚钱手段。未来会进一步完善车队经济与赞助机制。
 
-</details>
+源码可供个人学习和使用，请勿搬运或重新上传。详见仓库中的 [LICENSE](https://github.com/z-whan/RimRacing/blob/main/LICENSE)。
 
-<details>
-<summary><strong>Q：殖民者的身体状况会影响驾驶吗？仿生眼有用吗？</strong></summary>
-
-A：会。意识、视力、操作能力等身体条件均会影响驾驶表现，身体状况过差甚至无法参赛。身体强化可以带来一定优势，但不意味着装上几个仿生器官就能成为世界冠军。
-
-</details>
-
-<details>
-<summary><strong>Q：比赛期间殖民者还能正常工作吗？</strong></summary>
-
-A：可以。只有参与比赛的车手需要离开原有工作岗位，观众则可以根据娱乐需求自主前往观赛。比赛期间赛道会实施交通管制，也可以建设地下通道供殖民者跨越赛道。
-
-</details>
-
-<details>
-<summary><strong>Q：会不会很吃性能？</strong></summary>
-
-A：模组采用独立、轻量化的竞速模拟核心，而不是让二十辆赛车使用原版殖民者的寻路和行为系统。目前已经完成多次20车实机比赛测试，但大型模组整合包、超大殖民地及长期存档的性能表现仍需进一步验证。
-
-</details>
-
-<details>
-<summary><strong>Q：需要购买 DLC 吗？</strong></summary>
-
-A：不需要。Harmony 是目前唯一的必要前置模组。安装官方 DLC 后，部分原版势力也可能拥有自己的职业车队，但现阶段尚未完成所有 DLC 组合的完整兼容性测试。
-
-</details>
-
-<details>
-<summary><strong>Q：支持 RimWorld 1.6 吗？</strong></summary>
-
-A：目前仅支持 RimWorld 1.7，暂无向旧版本移植的计划。
-
-</details>
-
-<details>
-<summary><strong>Q：可以中途加入旧存档吗？</strong></summary>
-
-A：建议使用新存档体验。暂不保证所有旧存档、第三方模组组合及未来大版本之间的兼容性。
-
-</details>
-
-<details>
-<summary><strong>Q：在哪里订阅工坊版？</strong></summary>
-
-A：前往 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854605817) 订阅，并确保已启用 Harmony。
-
-</details>
-
-<details>
-<summary><strong>Q：这个模组收费吗？</strong></summary>
-
-A：免费。暂时也没有收费计划。
-
-</details>
-
-<details>
-<summary><strong>Q：主播主播什么是undercut什么是overcut</strong></summary>
-
-A：Undercut 就是比对手更早进站换胎，利用新胎带来的速度优势，在对手完成进站后反超他。
-
-Overcut 则是比对手更晚进站，利用留在赛道上的速度优势或对手出站后的交通损失，在自己完成进站后取得领先。
-
-当然，如果策略没算好，两种战术最后都可能变成 Ferrari Master Plan。
-
-</details>
-
-感谢 GPT6.2Astra、GPT6.2sol、Gemini 4 Neon 对本项目的贡献。
-
----
+**See you on the grid.**
 
 ## English
 
-RimRacing is a formula racing simulation and motorsport management mod for RimWorld 1.7. Build circuits, develop racing cars, train drivers and take your colony from local club racing to the Formula Rim (FR) World Championship.
+### RimRacing — Start Your Racing Career on the Rim
 
-You are the team manager, not the driver. Colonists and AI drivers race autonomously while you make engineering, construction, driver development and strategy decisions. No prior motorsport knowledge is required.
+I love F1 and I love RimWorld, so I made this mod to share what makes F1 so special. Forza Kimi!
+
+RimRacing brings formula racing to RimWorld. Go from building your first race car and training your first driver to running a professional racing team, building a Grade 1 circuit and ultimately competing in the Formula Rim World Championship.
+
+### 🏁 v0.3.1 | Balance Update
+Improved driver growth, rebalanced driver attributes, refined race engineer recommendations and car setup effects, improved racing AI and adjusted several circuits.
+
+### 🏁 First Major Update — v0.3.0 | Racing & Management
+
+- Rebuilt all eight Grand Prix circuits and made races significantly longer.
+- Improved the racing AI. Weather now affects races.
+- Added race engineers and more detailed setup options. The quality of recommended setups depends on your engineer's ability.
+- Opened the driver market. You can now sign free agents or poach drivers directly from rival teams.
+- Added circuit reputation, event promotion and hosting revenue.
+
+**Compatible with existing saves. No need to start a new game.**
 
 ### Features
 
-- **Circuit construction:** freehand paving, continuous track sketches, preset circuit blueprints, certification, analysis, pit lanes and spectator underpasses.
-- **Racing simulation:** vehicle dynamics, racing lines, driver attributes, traffic, overtaking and tyre wear determine on-track performance. Qualifying, races and pit stops support fields of up to 20 cars.
-- **Car development:** three distinct chassis, interchangeable front and rear wings, power unit upgrades, setup choices and a livery studio with a 3D preview.
-- **Driver careers:** discover talent, develop experience through practice and racing, and manage drivers' physical condition and driving styles.
-- **World championship:** work with the Frontier Racing Authority (FRA), earn Super Licences, purchase a championship entry, manage a two-car team, attend away Grands Prix and host rounds at your own circuit. The championship runs independently of the player.
-- **Race-day experience:** dynamic engine audio, starting lights, wheel-gun sounds, live standings, driver telemetry, camera follow and pit strategy control for your own cars.
+- **Racing Simulation** — Up to 20 cars racing together with continuous physics simulation, full qualifying and race sessions, autonomous overtaking and defending, slipstreaming, live telemetry and dynamic engine sounds.
+- **Race Strategy** — Adjust your pace based on tyre wear, track wetness and live gaps, decide when to pit and which tyres to fit, or just let the AI handle everything.
+- **Build Your Own Circuits** — Design tracks with a flexible, easy-to-use planner and detailed circuit analysis tools. Import and export blueprints to share your circuits with other players, or copy an in-game prompt and ask an external AI to help you design one.
+- **Car Development & Car Studio** — Swap components, fine-tune your car for each circuit and design your own livery in a ridiculously cool interactive 3D car viewer.
+- **Driver Development** — Individual racing talents, five driver attributes, physical condition, driving experience and circuit familiarity all contribute to performance on track.
+- **Team Management** — Appoint colonists as race engineers and decide where to focus your R&D. Develop your own drivers or spend some silver poaching them from rival teams. Earn prize money based on your results.
+- **Formula Rim World Championship** — Work your way up from local races to professional motorsport. The championship runs independently of your colony. Take on teams from other factions, fight for the Drivers' and Constructors' titles and make history.
+- **Integrated into RimWorld** — Your colonists can race or cheer from the stands. You can even run your own circuit and host a Grand Prix.
 
-### Download and installation
 
-**[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854605817) · [Download from GitHub Releases](https://github.com/z-whan/RimRacing/releases)**
+### How to Get Started
 
-- Requires RimWorld 1.7 and a compatible version of [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077).
-- No official DLC is required. Compatibility across all DLC and third-party mod combinations has not yet been fully tested.
-- For manual installation, download **RimRacing-v0.3.0.zip** from the release assets. The [source snapshot](Source) requires a [local build](BUILD.md).
+**Step 1: Get your first race car.**
 
-1. Extract the `RimRacing` folder into your game's `Mods` directory.
-2. Confirm that `RimWorld/Mods/RimRacing/About/About.xml` exists.
-3. Enable Harmony and RimRacing, place Harmony before RimRacing in the mod list, then restart the game.
-4. When upgrading from v0.1.0, back up your saves, move the old copy out of Mods and re-enable RimRacing. The new package ID is deltag.rimracing. Install only one copy.
+Build and power a comms console, then sit back and wait for "First Contact" with the FRA (Frontier Racing Authority). Accept their sponsorship to get your starting funds. Alternatively, you can research Basic Race Engineering directly and do it all yourself.
 
-### Getting started
+**Step 2: Enter local races.**
 
-Power a comms console and accept the FRA sponsorship to receive your first race car and three service kits. Place a free parking spot, install the car and send a driver to a local meet. You don't need to build your own circuit immediately.
+Install your car and pick a driver. You can build your own circuit or send a caravan to local racing events that appear on the world map.
 
-For a faster introduction to professional racing, enable Quick Start under Options → Mod options → RimRacing → General **before creating a new game**. It unlocks the racing research and provides cars, licences and a championship entry.
+**Step 3: Enter professional racing.**
 
-The full gameplay guide opens by default in a new game and can be reopened from mod options. Chinese and English guides are included in the installation package.
+Gain racing experience, earn your FRA Super Licence, buy a spot on the grid and ~~become Cadillac~~.
 
-### v0.3.0 and feedback
+**Step 4: Become world champion.**
 
-[v0.3.0](https://github.com/z-whan/RimRacing/releases/tag/v0.3.0) rebuilds all eight Grand Prix circuits and adds race engineers, a driver market and revenue from hosting races. [Back up your saves](INSTALL.md) before updating. See the [gameplay guide](Guides/GameplayGuide.en.md) and [build instructions](BUILD.md).
+Alright, you've learned how to drive. Now go win the Formula Rim Drivers' and Constructors' Championships.
 
-Please use [GitHub Issues](https://github.com/z-whan/RimRacing/issues) for bug reports and suggestions. For bugs, include your game and mod versions, active DLC, relevant mods and reproduction steps where possible. Screenshots and logs are welcome; remove personal information first.
+A full gameplay guide is available in-game. If you'd rather skip the early stages and jump straight into professional racing, enable Quick Start mode in the mod settings before starting a new game.
 
-Feedback about what is fun, what is confusing and what you would like to see next is equally valuable.
+### Q&A
 
-### Q&A (English)
+**Q: Will this mod affect game performance?**
 
-<details>
-<summary><strong>Q: Will this mod significantly affect normal RimWorld progression?</strong></summary>
+A: In theory, very little. I'd love your help testing that, though.
+Across three full 20-car Grand Prix simulations on my development machine (Intel Core i9-13900H), the race simulation averaged about 0.092 ms per game tick, with 99% of samples below 0.46 ms. At normal game speed (60 TPS), that works out to about 0.55% of the time budget of a single thread.
+It is important to note that... this does not necessarily mean... nor does it imply...
 
-A: The mod is designed to minimise disruption. Motorsport is an optional, independent progression path. You can manage a professional racing team, or carry on farming, mining and fighting pirates. Even if you never participate in racing, the world championship runs independently in the background.
+**Q: I know absolutely nothing about F1. Can I still play this mod?**
 
-</details>
+A: Of course. The mod comes with plenty of automation options, so you can enjoy it without having to worry about all the technical details of racing.
 
-<details>
-<summary><strong>Q: I don't watch F1 and know nothing about racing. Can I still play?</strong></summary>
+**Q: Do I need to start a new game after updating?**
 
-A: Yes. The mod includes gameplay guides in Chinese and English. AI drivers race autonomously, and you can leave tyre strategy to the AI as well. You can simply build cars and watch the colonists you trained dominate the grid.
+A: No, but I recommend backing up your save before updating. If you're moving to a different operating system, first load your save with the updated mod on the original system. Check that everything works, save to a new slot, then copy the new save over.
 
-</details>
+**Q: Can I add this mod mid-save? Can I remove it mid-save?**
 
-<details>
-<summary><strong>Q: Do I have to drive the cars myself?</strong></summary>
+A: The mod has initialisation and compatibility mechanisms for existing saves, so you can try adding it mid-save. Backing up your save beforehand is recommended.
+Since the mod adds buildings, items, backstories, world map locations and racing data, removing it mid-save is not recommended.
 
-A: No. You are closer to a team principal than a driver. The simulation handles driving, defending and overtaking; you manage car development, driver training, circuit construction and race strategy.
+### Requirements & Compatibility
 
-</details>
+- RimWorld 1.7.
+- Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). Load Harmony before RimRacing.
+- No required DLCs.
+- English and Simplified Chinese included. Thanks to @Mennz for creating a standalone [Thai translation](https://steamcommunity.com/sharedfiles/filedetails/?id=3858097557)!
+- Tested on my own machine with around 100 mods enabled, with no errors caused by RimRacing that I've noticed. Please report any compatibility issues you encounter.
 
-<details>
-<summary><strong>Q: Are race results randomly generated?</strong></summary>
 
-A: No. RimRacing has its own vehicle dynamics and racing simulation. Power, aerodynamic drag, downforce, tyre wear, circuit layout, driver attributes and traffic all affect on-track performance. Results emerge from the simulation rather than being randomly assigned and then acted out by the cars.
+### About Development (Important)
 
-</details>
+AI did most of the coding for this project and generated some of the artwork. I handle the game design and pay the subscription bills.
 
-<details>
-<summary><strong>Q: Do I need to build a huge circuit before I can play?</strong></summary>
+RimRacing is still in active development. With limited outside testing and feedback so far, some design choices may get in the way of your enjoyment. Please let me know what could work better. I'll use your feedback to guide future improvements.
 
-A: No. You can send colonists to local racing events on the world map. To build your own circuit, start with a preset blueprint or design one in the circuit planner.
+If you run into bugs, have suggestions for races, circuits or team management, or would like to contribute original artwork or art you have permission to share, feel free to leave a comment.
 
-</details>
+Join the [RimRacing Discord community](https://discord.gg/MM8JRxbZJ) to chat and share feedback!
 
-<details>
-<summary><strong>Q: Can I jump straight into professional racing without researching everything first?</strong></summary>
+### Source Code & Feedback
 
-A: Yes. Enable Quick Start in the mod settings before creating a new game. You will receive two cars, a professional championship entry and licensed drivers, unlock all racing-related research, and play with a compressed racing calendar.
+The source code is publicly available on [GitHub](https://github.com/z-whan/RimRacing).
 
-</details>
+- Manual downloads: [GitHub Releases](https://github.com/z-whan/RimRacing/releases)
+- Bug reports and suggestions: [GitHub Issues](https://github.com/z-whan/RimRacing/issues)
 
-<details>
-<summary><strong>Q: Can I make money from racing?</strong></summary>
 
-A: Good results in eligible events can earn prize money. At this stage, however, racing is more of an entertainment and management activity that requires continued investment than an efficient source of income. Team finances and sponsorship are planned for future development.
+The source code is available for personal study and use. Please do not redistribute or re-upload this mod. See the [LICENSE](https://github.com/z-whan/RimRacing/blob/main/LICENSE) in the repository for details.
 
-</details>
-
-<details>
-<summary><strong>Q: Does a colonist's physical condition affect driving? Are bionic eyes useful?</strong></summary>
-
-A: Yes. Consciousness, sight and manipulation all affect driving performance. Poor physical condition can make a driver ineligible to race. Augmentations may offer advantages, but installing a few bionics won't automatically turn someone into a world champion.
-
-</details>
-
-<details>
-<summary><strong>Q: Can my colonists keep working during a race?</strong></summary>
-
-A: Yes. Only participating drivers need to leave their regular duties. Spectators can attend voluntarily according to their recreation needs. Circuits are closed to normal traffic during events, and underground passages can be built to let colonists cross.
-
-</details>
-
-<details>
-<summary><strong>Q: Is the mod demanding on performance?</strong></summary>
-
-A: The mod uses an independent, lightweight racing simulation rather than making twenty cars use vanilla colonist pathfinding and behaviour systems. Multiple in-game races with twenty cars have been tested, but performance in large modpacks, very large colonies and long-running saves still needs further testing.
-
-</details>
-
-<details>
-<summary><strong>Q: Do I need to buy any DLC?</strong></summary>
-
-A: No. Harmony is currently the only required mod dependency. With official DLC enabled, some additional vanilla factions may have their own professional racing teams. Full compatibility across every DLC combination has not yet been tested.
-
-</details>
-
-<details>
-<summary><strong>Q: Does it support RimWorld 1.6?</strong></summary>
-
-A: Currently, only RimWorld 1.7 is supported. There are no plans to backport the mod at this time.
-
-</details>
-
-<details>
-<summary><strong>Q: Can I add the mod to an existing save?</strong></summary>
-
-A: A fresh save is recommended. Compatibility with every existing save, third-party mod combination and future major release is not guaranteed.
-
-</details>
-
-<details>
-<summary><strong>Q: Where can I subscribe?</strong></summary>
-
-A: Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854605817) and enable Harmony.
-
-</details>
-
-<details>
-<summary><strong>Q: Is this mod paid?</strong></summary>
-
-A: No. It is free, and there are currently no plans to charge for it.
-
-</details>
-
-<details>
-<summary><strong>Q: Hey streamer, hey streamer, what's an undercut and what's an overcut?</strong></summary>
-
-A: An undercut means pitting before your opponent and using the extra pace of fresh tyres to get ahead once they have made their stop.
-
-An overcut means pitting later than your opponent, using your pace while staying out or taking advantage of traffic that delays them after their stop to emerge ahead when you finally pit.
-
-Of course, if the strategy goes wrong, either one can turn into a Ferrari Master Plan.
-
-</details>
-
-Thanks to GPT6.2 Astra, GPT6.2 sol, Claude opus5.5 and Gemini4 Neon for their contributions to this project.
-
----
+**See you on the grid.**
 
 ## 素材署名 / Credits
 

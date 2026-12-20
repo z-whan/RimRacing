@@ -18,6 +18,19 @@ public sealed class StandingsWindow : PitWallWindow
     private readonly RaceWeekend weekend;
     private readonly PitStrategy strategy;
     private RaceEntry[] order;
+    string[] codes,fullNames;
+    string ShortName(RaceEntry c){
+        codes??=DriverText.Codes(race.Cars.OrderBy(x=>x.Id).Select(x=>{
+            var seat=weekend?.Data.Seats[x.Id];
+            var pro=FraOffice.Current?.ProfessionalOf(seat?.CompetitorKey);
+            string label=seat?.DriverLabel??Name(x);
+            bool pinyin=pro?.ChineseName!=null && pro.Name==label;
+            if(!pinyin)label=Name(x);
+            if(label.StartsWith(RaceUI.T("LoanDriver")+" ",StringComparison.Ordinal))label="#"+(x.Id+1);
+            return (label,pinyin);
+        }));
+        return codes[c.Id];
+    }
     private TimedLap[] best;
     private int fastest=-1,refreshed=-12;
     private WeekendPhase? shownPhase;
@@ -60,7 +73,18 @@ public sealed class StandingsWindow : PitWallWindow
         var previous=Find.WindowStack.WindowOfType<DriverDashboard>();previous?.Close();
         var panel=new DriverDashboard(manager);Find.WindowStack.Add(panel);return panel;
     }
-    string Name(RaceEntry c)=>c.Driver==null?$"#{c.Id+1}":manager.DriverName(c.Driver.Profile.Id);
+    // A seated colonist is held by the cockpit and is absent from FreeColonistsSpawned.
+    Pawn Pilot(WeekendSeat seat)=>manager.Members.FirstOrDefault(m=>m.Driver && m.Id==seat.Driver.Id)?.Pawn
+        ??RaceWindows.Driver(seat.CompetitorKey);
+    string Name(RaceEntry c){
+        fullNames??=race.Cars.OrderBy(x=>x.Id).Select(x=>{
+            var seat=weekend?.Data.Seats[x.Id];
+            if(seat?.TeamId==ColonyTeam.Id && Pilot(seat)?.Name?.ToStringFull is string full)
+                return full;
+            return x.Driver==null?$"#{x.Id+1}":manager.DriverName(x.Driver.Profile.Id);
+        }).ToArray();
+        return fullNames[c.Id];
+    }
     static string Seconds(TimedLap lap)=>lap?.Seconds.ToString("F3")??"—";
     internal static string FlagText(RaceWeekend w){
         var c=w.Data.Control;
@@ -77,7 +101,7 @@ public sealed class StandingsWindow : PitWallWindow
     public override void DoWindowContents(Rect rect){
         if(manager.map!=Find.CurrentMap){manager.LeaveTower((object)weekend??race);Close();return;}
         if(weekend!=manager.Weekend || manager.Pack==null || weekend==null && race!=manager.Pack){Close();return;}
-        if(race!=manager.Pack){race=manager.Pack;order=null;scroll=Vector2.zero;}
+        if(race!=manager.Pack){race=manager.Pack;codes=fullNames=null;order=null;scroll=Vector2.zero;}
         var phase=weekend?.Data.Phase;
         bool q=weekend?.IsQualifying==true, final=phase==WeekendPhase.Complete;
         if(phase!=shownPhase || order==null){
@@ -181,11 +205,11 @@ public sealed class StandingsWindow : PitWallWindow
                             RaceUI.Fill(new(cell.x,cell.y+4,3,14),TeamColor(race,c,weekend));cell.xMin+=7;
                             val=seat?.TeamCode??race.Models[c.Model].Id;tiny=true;ink=home?RaceUI.Accent:RaceUI.TeamInk;break;
                         case "Driver":
-                            if(Full && seat?.TeamId==ColonyTeam.Id && RaceWindows.Driver(seat.CompetitorKey) is {} pawn){
+                            if(Full && seat?.TeamId==ColonyTeam.Id && Pilot(seat) is {} pawn){
                                 if(RaceWindows.Link(cell,Name(c)))RaceWindows.OpenDriver(pawn);
                                 continue;
                             }
-                            val=Name(c).Truncate(cell.width);break;
+                            val=(Full?Name(c):ShortName(c)).Truncate(cell.width);break;
                         case "Gap":case "Interval":
                             if(n==0){val=Full?"—":RaceUI.T(q?"Pole":"Leader");tiny=true;ink=RaceUI.Muted;}
                             else if(q){if(best[c.Id]!=null && best[leader.Id]!=null)val=$"+{best[c.Id].Seconds-best[leader.Id].Seconds:F3}";}

@@ -38,8 +38,13 @@ internal sealed partial class TyreStrategyWindow {
             Scale(left,width,strip.yMax,pending,X);
             for(int i=0;i<rows.Length;i++)Timeline(w,strip.yMax+Ruler+RowHeight*i,i,X);
             var caption=new Rect(16,height-Caption,w-32,Caption);
-            FitLabel(caption,rows.Length==1?G("Single"):G("Rule"),Muted,GameFont.Tiny);
-            TooltipHandler.TipRegion(caption,G("WindowTip"));
+            string note=guide.Risk switch {
+                PitRisk.Bay=>G("BayRisk"),PitRisk.Rejoin=>G("ExitRisk"),
+                PitRisk.Bay|PitRisk.Rejoin=>G("BothRisks"),
+                _=>rows.Length==1?G("Single"):G("Rule")
+            };
+            FitLabel(caption,note,guide.Risk==PitRisk.None?Muted:Warn,GameFont.Tiny);
+            TooltipHandler.TipRegion(caption,guide.Risk==PitRisk.None?G("WindowTip"):G("PitTip"));
         }finally{EndScroll(ref scroll);}
     }
 
@@ -66,7 +71,8 @@ internal sealed partial class TyreStrategyWindow {
             FitLabel(new(x-step/2,h-(Density==2?26:31),step,24),text,color,GameFont.Small,active,TextAnchor.MiddleCenter);
             if(active)Fill(new(x-20,h-3,40,3),color);
         }
-        TooltipHandler.TipRegion(new(0,0,rail,h),G("RangeTip"));
+        var range=new Rect(0,0,rail,h);
+        if(Mouse.IsOver(range))TooltipHandler.TipRegion(range,G("RangeTip")+"\n\n"+MediumHint());
         float at=rail+16;
         FitLabel(new(at,h*.05f,right-25,21),G("PitLoss"),TeamInk,GameFont.Tiny,true);
         if(double.IsFinite(guide.Loss)){
@@ -84,6 +90,25 @@ internal sealed partial class TyreStrategyWindow {
         }else FitLabel(new(at,24,right-24,h-28),G("Closed"),Warn,GameFont.Small,true);
         TooltipHandler.TipRegion(new(rail,0,right,h),G("PitTip"));
     }
+
+    // Only the first medium stint of each displayed route. A hidden
+    // alternative is not evidence that this tyre is unsuitable.
+    string MediumHint(){
+        string hint="";
+        for(int i=0;i<rows.Length;i++){
+            var legs=rows[i].Stints;
+            for(int j=0;j<legs.Length;j++){
+                if(legs[j].Tyre!=Compound.Medium)continue;
+                string distance=(legs[j].End-legs[j].Start).ToString("0.#");
+                if(hint.Length>0)hint+="\n";
+                hint+=j==0?"RR_GuideMediumFirst".Translate(i+1,distance).ToString():
+                    "RR_GuideMediumLater".Translate(i+1,Gate(legs[j-1]),distance).ToString();
+                break;
+            }
+        }
+        return hint.Length>0?hint:G("MediumNone");
+    }
+    static string Gate(TyreStint leg)=>leg.Open.ToString()+(leg.Open==leg.Close?"":"–"+leg.Close);
 
     void Scale(float left,float width,float y,bool pending,Func<double,float> x){
         Tiny(new(16,y,left-32,Ruler),pending?"BOX L"+(Math.Floor(guide.From)+1):G(guide.From>0?"Now":"Start"),Muted);
@@ -114,8 +139,9 @@ internal sealed partial class TyreStrategyWindow {
         var title=new Rect(15,y+RowHeight*.08f,left-26,24);
         string diff=fastest?G("Fastest"):"+"+(route.Seconds-rows[0].Seconds).ToString("F2")+"s";
         FitLabel(title,diff,fastest?Accent:Ink,GameFont.Small,true);
-        FitLabel(new(15,y+RowHeight*.48f,left-23,26),stops==0?G("Nonstop"):stops==1?G("Stop"):
-            "RR_GuideStops".Translate(stops).ToString(),TeamInk,GameFont.Small);
+        string count=stops==0?G("Nonstop"):stops==1?G("Stop"):"RR_GuideStops".Translate(stops).ToString();
+        if(route==guide.TeamStart)count+=" · "+G("Auto");
+        FitLabel(new(15,y+RowHeight*.48f,left-23,26),count,TeamInk,GameFont.Small);
         TooltipHandler.TipRegion(new(0,y,left,RowHeight-3),G("Delta"));
         float nextLabel=left;
         foreach(var leg in route.Stints){
@@ -127,13 +153,14 @@ internal sealed partial class TyreStrategyWindow {
             string laps=distance.ToString("0.#");
             string run=laps=="1"?G("Lap"):"RR_GuideLaps".Translate(laps).ToString();
             string pace=G(leg.Mode.ToString());
+            if(leg.AfterLine is StintPace later)pace+=" → "+G(later.ToString());
             string label=leg.Tyre.ToString()[0].ToString();
             if(bar.width>=65)label+="  "+(bar.width>=110?run:laps+"L");
             if(bar.width>=161)label+="   /   "+pace;
             if(bar.width>20)FitLabel(bar,label,Field,GameFont.Small,true,TextAnchor.MiddleCenter);
             string hint=TyreName(leg.Tyre)+"   ·   "+run+"   ·   "+pace;
             if(leg.Stop!=0){
-                string gate=leg.Open.ToString()+(leg.Open==leg.Close?"":"–"+leg.Close);
+                string gate=Gate(leg);
                 hint+="\n"+"RR_GuideGate".Translate(gate,leg.Stop);
                 // Position the bracket on the same entry plane as the
                 // optimiser, even when the pit straddles the timing line.

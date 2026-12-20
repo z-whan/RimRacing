@@ -10,11 +10,13 @@ namespace RimRacing.Integration;
 public sealed partial class FraOffice {
     internal static bool TravelAvailable=>true;
     internal EntryOffice Entries=>Book.ChampionshipEntries;
-    internal static Pawn[] Candidates()=>Find.Maps.SelectMany(m=>m.mapPawns.FreeColonistsSpawned).OrderBy(p=>p.thingIDNumber).ToArray();
+    internal static IEnumerable<Pawn> Colonists()=>Find.Maps.SelectMany(m=>m.mapPawns.FreeColonistsSpawned).OrderBy(p=>p.thingIDNumber);
+    internal static Pawn[] Candidates()=>Colonists().Where(ColonyDrivers.OfAge).ToArray();
     internal static GarageCar[] Assets()=>Find.Maps.SelectMany(m=>m.GetComponent<RaceManager>().Entries()).ToArray();
     internal string Readiness(Pawn p,GarageCar car,int token=-1,int year=0){
         if(Contract(token,year==0?Year:year)!=null)return CarReady(car);
         if(p==null)return "NoDriver";
+        if(!ColonyDrivers.OfAge(p))return "Unfit";
         if(!Book.Licences.ContainsKey(ColonyDrivers.Key(p)))return "NoLicence";
         if(!ColonyDrivers.Fit(p) || !p.Spawned || !p.Map.GetComponent<RaceManager>().Eligible(p) || p.Map.GetComponent<RaceManager>().OnDuty(p))return "Unfit";
         return CarReady(car);
@@ -30,7 +32,7 @@ public sealed partial class FraOffice {
         var c=Assets().FirstOrDefault(v=>v.thingIDNumber==vehicle);
         if(Contract(pilot,contractYear==0?Year:contractYear) is {} hired){
             if(CarReady(c)!="Ready")return null;
-            return new EntrySeat(hired.Key,DriverName(hired),pilot,vehicle,c.VehicleId,hired.Pilot.Talent,FrozenCar.From(c.EntryFor(rules)));
+            return new EntrySeat(hired.Key,hired.Id==DriverMarket.Legend?DriverName(hired):hired.Pilot.Name,pilot,vehicle,c.VehicleId,hired.Pilot.Talent,FrozenCar.From(c.EntryFor(rules)));
         }
         if(Readiness(p,c)!="Ready")return null;
         var permanent=ColonyDrivers.Permanent(p,course,venue);

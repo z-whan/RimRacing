@@ -21,12 +21,12 @@ public sealed partial class RaceManager {
     internal bool PracticeLock(GarageCar car)=>Practising && practiceCar==car;
     internal void PracticeMenu(StartGate gate){
         var cars=Entries().Where(c=>!c.Locked).ToArray();
-        var drivers=map.mapPawns.FreeColonistsSpawned.Where(p=>Eligible(p) && ColonyDrivers.Fit(p) && !OnDuty(p)).ToArray();
+        var drivers=map.mapPawns.FreeColonistsSpawned.Where(p=>Eligible(p) && ColonyDrivers.CanDrive(p) && !OnDuty(p)).ToArray();
         if(drivers.Length==0 || cars.Length==0){Messages.Message("RR_NoPracticePair".Translate(),gate,MessageTypeDefOf.RejectInput,false);return;}
         Find.WindowStack.Add(new PracticeSetup(this,gate,drivers,cars));
     }
     internal bool StartPractice(StartGate gate,Pawn pawn,GarageCar vehicle,bool fresh=false){
-        if(!MayStart(gate) || !Eligible(pawn) || !ColonyDrivers.Fit(pawn) || OnDuty(pawn) ||
+        if(!MayStart(gate) || !Eligible(pawn) || !ColonyDrivers.CanDrive(pawn) || OnDuty(pawn) ||
             vehicle?.Spawned!=true || vehicle.Map!=map || vehicle.TeamId!=ColonyTeam.Id || vehicle.Locked)return false;
         gate.Refresh();
         if(gate.Track==null || gate.Error!=null || gate.CertifiedGeometry==null)return false;
@@ -55,7 +55,7 @@ public sealed partial class RaceManager {
     }
     void PracticeTick(){
         if(Trial is not TrackedTrial trial || trialGate?.Spawned!=true || practiceCar?.Spawned!=true ||
-            practiceCar.TeamId!=ColonyTeam.Id || !Eligible(practiceDriver) || !ColonyDrivers.Fit(practiceDriver) ||
+            practiceCar.TeamId!=ColonyTeam.Id || !Eligible(practiceDriver) || !ColonyDrivers.CanDrive(practiceDriver) ||
             practiceDriver.CurJobDef?.defName!="RR_DriveSeat" || Find.TickManager.TicksGame%60==0 && GenHostility.AnyHostileActiveThreatToPlayer(map)){
             EndPractice();return;
         }
@@ -75,11 +75,12 @@ public sealed partial class RaceManager {
     internal void EndPractice(){
         if(!Practising)return;
         var id=practiceId;practiceId=-1;
-        bool matchesDriver=practiceDriver==null || 1000+practiceDriver.thingIDNumber==id;
         if(practiceCreditsExperience){
+            var book=Current.Game.GetComponent<ColonyDrivers>();
+            bool matchesDriver=practiceDriver==null || book.ProfileId(practiceDriver)==id;
             if(matchesDriver && practiceCourse!=null && double.IsFinite(practiceDistance) && practiceDistance>=0 && practiceDistance<long.MaxValue &&
-                double.IsFinite(practiceLearning) && practiceLearning is >=0 and <=2)
-                Current.Game.GetComponent<ColonyDrivers>().Experience(id).Credit(practiceCourse,(long)Math.Round(practiceDistance),0,practiceLearning);
+                double.IsFinite(practiceLearning) && practiceLearning is >=0 and <=DriverExperience.MaxLearning)
+                book.Experience(id).Credit(practiceCourse,(long)Math.Round(practiceDistance),0,practiceLearning);
             else Log.Warning("[RimRacing] Discarded invalid practice mileage for driver "+id);
         }
         Release(new RaceMember{Pawn=practiceDriver,Id=id});OpenCourse();
@@ -88,7 +89,8 @@ public sealed partial class RaceManager {
     }
     void ValidatePracticeRestore(){
         if(!tracking || trialGeometry==null || practiceSpec==null || practiceCourse==null || trialDriver==null ||
-            !Eligible(practiceDriver) || !ColonyDrivers.Fit(practiceDriver) || practiceId!=1000+practiceDriver.thingIDNumber ||
+            !Eligible(practiceDriver) || !ColonyDrivers.Fit(practiceDriver) ||
+            practiceId!=Current.Game.GetComponent<ColonyDrivers>().ProfileId(practiceDriver) ||
             practiceCar?.Spawned!=true || practiceCar.Map!=map || practiceCar.TeamId!=ColonyTeam.Id)
             throw new System.IO.InvalidDataException("Invalid practice entry");
         if(!double.IsFinite(savedX) || !double.IsFinite(savedZ) || !double.IsFinite(savedHeading) ||

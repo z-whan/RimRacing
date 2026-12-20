@@ -214,7 +214,7 @@ public sealed class AwayVenue : MapParent {
     Pawn ListedPawn(EntrySeat s)=>s.Pawn<0?null:Aboard(s.Pawn)?Ship.FindAsset<Pawn>(s.Pawn):Find.Maps.SelectMany(m=>m.mapPawns.AllPawnsSpawned).FirstOrDefault(p=>p.thingIDNumber==s.Pawn);
     internal bool MayBoard(Pawn p){
         if(Ship==null || !Ship.Spawned || p.Map!=Ship.Map || p.Faction!=Faction.OfPlayer)return false;
-        if(Flight==FlightPhase.Boarding)return scheduled && Listed.Any(s=>s.Pawn==p.thingIDNumber);
+        if(Flight==FlightPhase.Boarding)return scheduled && ColonyDrivers.OfAge(p) && Listed.Any(s=>s.Pawn==p.thingIDNumber);
         return Flight==FlightPhase.Parked && recallUntil>=0 && passengers.Contains(p.thingIDNumber);
     }
     bool CanWalk(Pawn p)=>p!=null && p.Spawned && !p.Dead && !p.Downed && !p.Drafted && !p.InMentalState && p.Faction==Faction.OfPlayer &&
@@ -301,7 +301,7 @@ public sealed class AwayVenue : MapParent {
             if(s.Pawn< -1 && office.Contract(s.Pawn,Year)?.Key==s.Driver && car?.TeamId==ColonyTeam.Id && RaceManager.OnBay(car)){
                 Arrive(s);continue;
             }
-            if(p!=null && ColonyDrivers.Fit(p) && p.Faction==Faction.OfPlayer && office.Book.Licences.ContainsKey(s.Driver) &&
+            if(ColonyDrivers.CanDrive(p) && p.Faction==Faction.OfPlayer && office.Book.Licences.ContainsKey(s.Driver) &&
                 car?.TeamId==ColonyTeam.Id && RaceManager.OnBay(car) && Arrive(s))
                 manager.AddVenueDriver(p,s.Profile.Id,s.Name);
         }
@@ -463,7 +463,7 @@ public sealed class AwayVenue : MapParent {
             if(scheduled)Disembark();
             else foreach(var s in inv.Seats.Where(s=>s!=null)){
                 var p=Ship.FindAsset<Pawn>(s.Pawn);
-                if(p!=null && !p.Dead && !p.Downed && p.Faction==Faction.OfPlayer && office.Book.Licences.ContainsKey(s.Driver) && Ship.FindAsset<GarageCar>(s.Car)?.TeamId==ColonyTeam.Id)
+                if(ColonyDrivers.OfAge(p) && !p.Dead && !p.Downed && p.Faction==Faction.OfPlayer && office.Book.Licences.ContainsKey(s.Driver) && Ship.FindAsset<GarageCar>(s.Car)?.TeamId==ColonyTeam.Id)
                     office.ConfirmArrival(Event,s.Driver,s.Vehicle);
             }
             if(inv.Arrived.Length==0)Return();

@@ -198,8 +198,11 @@ public sealed partial class PackRace
             foreach(var cell in course.Pit.PitSurface.Cells.OrderBy(p=>p.X).ThenBy(p=>p.Z))
                 hash=unchecked(hash*31+cell.X*65537L+cell.Z);
         }
-        if(Version>=SimulationVersion.GrandPrix)foreach(var model in models)
+        if(Version>=SimulationVersion.GrandPrix)foreach(var model in models){
             hash=unchecked(((hash*31+model.Crew)*31+model.StrategyBias)*67+model.ScrubPercent);
+            if(model.LoadedBraking)hash=unchecked(hash*31+1);
+            if(model.TrimIdentity!=0)hash=unchecked(hash*31+32+model.TrimIdentity);
+        }
         Signature=hash;
         Cars=new RaceEntry[count];moves=new Motion[count];halted=new bool[count];straightened=new bool[count];roadStopped=new bool[count];
         clearOrder=new int[count*count];crossedOnLeft=new bool[count*count];
@@ -742,6 +745,32 @@ public sealed partial class PackRace
         return SecureProposal(c,motion,reference,forward,limit,k,steering,source,rival,feedForward);
     }
 
+    // A full correction to the centre can alternate with a return to the
+    // outside rail every step. Saturating lateral grip in both directions
+    // leaves only drag to slow the car, even under full braking.
+    private Motion EdgeReturn(RaceEntry c,BodyPose middle,BodyPose next,double target,double feed){
+        var car=c.Handling;double speed=c.Speed;
+        bool correct=WeekendPolicy>=2 && !Qualifying && c.Join is {Side: not 0} && speed>=2;
+#if S8_LAB
+        correct &= LabSettings.Current.EdgeModel is 0 or 5;
+#endif
+        if(correct){
+            double budget=.75*Math.Min(car.Grip(speed,1,c.Air)/(speed*speed),car.MaxYawRate/speed);
+            double bend=Math.Atan2(middle.F.Cross(next.F),middle.F.Dot(next.F))/Math.Max(.001,(next.P-middle.P).Norm);
+            double offset=(middle.P-c.Pose.P).Dot(middle.F.Left);
+            var line=middle with {P=c.Pose.P+middle.F.Left*Math.Clamp(offset,-.02,.02)};
+            double steer=Math.Clamp(TrackingCurvature(c.Pose,line,speed,bend),-budget,budget);
+            Motion Move(double dt)=>DriveStep(c.S,speed,c.Pose,car,middle,next,target,dt,steer,
+                feedForward:Math.Min(feed,0),air:c.Air);
+            var far=Move(.20).Pose;
+            if(Course.Track.Fits(far.P,far.F,.04)){
+                var near=Move(.10).Pose;
+                if(Course.Track.Fits(near.P,near.F,.04))return Move(TimeTrial.StepSeconds);
+            }
+        }
+        return DriveStep(c.S,speed,c.Pose,car,middle,next,target,TimeTrial.StepSeconds,air:c.Air);
+    }
+
     private Motion SecureProposal(RaceEntry c,Motion motion,BodyPose reference,BodyPose forward,double limit,
         double k,double steering,SpeedLimitSource source,int rival,double feedForward,double throttleLimit=1){
         var spec=c.Handling;var observe=Diagnostics?.Drive;
@@ -756,7 +785,11 @@ public sealed partial class PackRace
             if(!Course.Track.Fits(preview.Pose.P,preview.Pose.F,.04)){
                 var middle=Course.Frame(c.S,0);var next=Course.Frame(c.S+.16,0);
                 drivenLimit=Math.Min(limit,Math.Max(1.5,c.Speed*.8));
-                motion=DriveStep(c.S,c.Speed,c.Pose,spec,middle,next,drivenLimit,TimeTrial.StepSeconds,air:c.Air);
+                motion=EdgeReturn(c,middle,next,drivenLimit,feedForward);
+#if S8_LAB
+                if(LabSettings.Current.EdgeModel is >0 and not 5 && !Qualifying && Version>=SimulationVersion.GrandPrix && c.Join is {Side: not 0})
+                    TestEdge(c,middle,next,limit,feedForward,ref drivenLimit,ref motion);
+#endif
                 source=SpeedLimitSource.RuleOrSafety;
                 if(observe!=null)drivenCurvature=Math.Atan2(middle.F.Cross(next.F),middle.F.Dot(next.F))/Math.Max(.001,(next.P-middle.P).Norm);
             }
@@ -940,7 +973,13 @@ public sealed partial class PackRace
         {
             c.Reference=references[c.Model];
             if(c.Inactive)continue;
-            if(Version>=SimulationVersion.DriverStyles)c.Driver?.StepStyle(Version>=SimulationVersion.DriverBalance,
+#if S8_LAB
+            if(WeekendPolicy==4 && c.Driver!=null && LabSettings.Current.FormModel!=0 &&
+               c.Driver.TrialStyle(LabSettings.Current.FormModel,Qualifying,TestRules?.SessionNoise??true,TestRules?.ShortNoise??true)){}
+            else
+#endif
+            if(WeekendPolicy>=5)c.Driver?.StepPerformance(Qualifying,TestRules?.SessionNoise??true,TestRules?.ShortNoise??true);
+            else if(Version>=SimulationVersion.DriverStyles)c.Driver?.StepStyle(Version>=SimulationVersion.DriverBalance,
                 TestRules?.SessionNoise??true,TestRules?.ShortNoise??true,Version>=SimulationVersion.Endurance);
             else c.Driver?.Step();
             if(c.OnGravel){if(c.Corner!=null)EndCorner(c);continue;}

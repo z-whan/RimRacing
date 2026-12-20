@@ -14,9 +14,15 @@
   <RR_GuideLive>LIVE</RR_GuideLive>
   <RR_GuidePreparing>Calculating the strategy guide…</RR_GuidePreparing>
   <RR_GuideUnavailable>The forecast is unavailable for this course.</RR_GuideUnavailable>
-  <RR_GuidePitLoss>PIT LOSS</RR_GuidePitLoss>
+  <RR_GuidePitLoss>BASE PIT LOSS</RR_GuidePitLoss>
   <RR_GuideClosed>No pit access</RR_GuideClosed>
-  <RR_GuidePitTip>Typical time lost against a flying lap. The forecast accounts for the pit route, speed limit, service and the time saved by bypassing part of the circuit. Near pit entry it also checks traffic and available bays.</RR_GuidePitTip>
+  <RR_GuidePitTip>This figure compares the pit route, speed limit and typical service with staying on track. Near the entry, plan times also account for bookings, teammate calls and traffic near the projected rejoin point. Warnings apply only to the upcoming entry. Actual delays may vary.</RR_GuidePitTip>
+  <RR_GuideBayRisk>Pitting at the next entry may involve waiting for a bay.</RR_GuideBayRisk>
+  <RR_GuideExitRisk>Pitting at the next entry may put you back into traffic.</RR_GuideExitRisk>
+  <RR_GuideBothRisks>Pitting at the next entry may mean a wait for a bay and a busy rejoin.</RR_GuideBothRisks>
+  <RR_GuideMediumFirst>Row {0} begins with about {1} laps on mediums.</RR_GuideMediumFirst>
+  <RR_GuideMediumLater>Row {0} switches to mediums in the L{1} window. Stopping on target gives about {2} laps on this set.</RR_GuideMediumLater>
+  <RR_GuideMediumNone>None of the plans shown use mediums.</RR_GuideMediumNone>
   <RR_GuidePlan>RACE STRATEGY</RR_GuidePlan>
   <RR_GuideAfter>AFTER BOX  ·  {0}</RR_GuideAfter>
   <RR_GuideWindow>PIT = lap window</RR_GuideWindow>
@@ -30,12 +36,12 @@
   <RR_GuideLaps>{0} laps</RR_GuideLaps>
   <RR_GuideLap>1 lap</RR_GuideLap>
   <RR_GuideGate>Box on lap {0}  ·  Aim for L{1}</RR_GuideGate>
-  <RR_GuideDelta>Estimated difference to the quickest remaining plan. Alternate stints include the best predicted combination of compound and pace for each stop count and starting tyre.</RR_GuideDelta>
+  <RR_GuideDelta>Estimated difference to the quickest remaining plan. Plans compare tyres and pace for each stop count and starting tyre. Auto marks the starting tyre chosen by the team. Later stops may change.</RR_GuideDelta>
   <RR_GuideRule>Forecast only. Each pit window varies one stop at a time.</RR_GuideRule>
   <RR_GuideSingle>Only one plan is close on predicted time.</RR_GuideSingle>
   <RR_GuideWindowTip>Each range changes just one stop. The laps inside it cost at most 2.5% of a lap over the target. Bars use actual stint distance, including part laps. The ruler counts completed laps. Pace is held over each stint. The team can revise its plan as conditions change.</RR_GuideWindowTip>
   <RR_GuideSelect>Starting tyre</RR_GuideSelect>
-  <RR_GuideSelectTip>Set the starting tyre only. Qualifying uses fresh soft tyres. Auto lets the team pick again after qualifying.</RR_GuideSelectTip>
+  <RR_GuideSelectTip>Choose only the starting tyre. Qualifying uses fresh softs. On Auto the team weighs wear, stops and traffic after qualifying. Its choice may differ from the fastest estimate.</RR_GuideSelectTip>
   <RR_GuidePace>Driving pace</RR_GuidePace>
   <RR_GuidePaceTip>Hold this pace over tyre changes until you select Auto. Pace control is independent of automatic pit calls.</RR_GuidePaceTip>
   <RR_GuideAuto>Auto</RR_GuideAuto>

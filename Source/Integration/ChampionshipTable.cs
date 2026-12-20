@@ -39,9 +39,9 @@ internal static partial class RaceUI {
                 home[i]=teams?id==local?.Team:local?.Regulars.Any(s=>s?.Driver==id)==true || mine.Any(r=>r.TeamId==ColonyTeam.Id);
                 colors[i]=TeamRegistry.Tint(mine.LastOrDefault()?.TeamColor??(home[i]?TeamRegistry.Current.Color:team?.Color??0x687177));
                 // V1.1: drivers show the full team name in the shared second column; codes stay in the tooltip-free tower.
-                info[i]=teams?string.Join(" / ",mine.Where(r=>r.Grid>0).Select(r=>r.DriverName).Where(n=>n!=null).Distinct()):
+                info[i]=teams?string.Join(" / ",mine.Where(r=>r.Grid>0).Select(r=>DriverText.Show(r)).Where(n=>n!=null).Distinct()):
                     mine.LastOrDefault()?.TeamName??(home[i]?local?.Name:team?.Name)??mine.LastOrDefault()?.TeamCode??"—";
-                if(teams && info[i].Length==0)info[i]=string.Join(" / ",home[i]?local.Regulars.Select(s=>s.Name):team?.Drivers.Select(d=>d.Name)??Enumerable.Empty<string>());
+                if(teams && info[i].Length==0)info[i]=string.Join(" / ",home[i]?local.Regulars.Select(s=>DriverText.Show(s.Driver,s.Name)):team?.Drivers.Select(d=>DriverText.Show(d))??Enumerable.Empty<string>());
                 for(int j=0;j<rounds.Length;j++){
                     string key=rounds[j].Id;var rows=mine.Where(r=>r.EventId==key).ToArray();var row=rows.FirstOrDefault();
                     var cell=("·",Disabled,false);
@@ -89,7 +89,7 @@ internal static partial class RaceUI {
                 }
                 Cell(PosW,header?FraWindow.T("Pos"):(i+1).ToString(),header?Muted:i==0?Yellow:Ink,false,TextAnchor.MiddleCenter);
                 if(!header)Fill(new(x,top+5,4,line-10),colors[i]);x+=StripeW;
-                Cell(nameW,header?T(teams?"Team":"Driver"):ranks[i].Name,header?Muted:home[i]?Accent:Ink,!header && home[i]);
+                Cell(nameW,header?T(teams?"Team":"Driver"):teams?ranks[i].Name:DriverText.Show(ranks[i].Id,ranks[i].Name),header?Muted:home[i]?Accent:Ink,!header && home[i]);
                 Cell(infoW,header?T(teams?"Driver":"Team"):info[i],Muted);
                 for(int j=0;j<columns;j++){
                     int k=offset+j;

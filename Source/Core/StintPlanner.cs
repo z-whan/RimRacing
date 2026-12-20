@@ -7,6 +7,7 @@ namespace RimRacing.Core;
 internal readonly record struct StintInputs(double Length,double Entry,double Loss,double Lap,double Sensitive,
     double Load,StintPace? FixedMode,bool GrandPrix=false,int Water=0,bool Revised=false,bool SingleBay=false) {
     internal bool HasPit=>double.IsFinite(Loss);
+    internal bool ReviewPace {get;init;}
     internal static double PaceEffect(StintPace mode)=>mode switch {
         StintPace.Push=>-.0105,StintPace.Conserve=>.013,_=>0
     };
@@ -84,11 +85,14 @@ internal sealed partial class StintPlanner {
         return Input.Lap*(laps+Input.Sensitive*(time-laps+laps*StintInputs.PaceEffect(mode)));
     }
     // Risk is a planning cost. Never apply it to the integrator or timing.
+    static double EndRisk(double end){
+        double risk=Math.Max(0,end-.965);
+        return Math.Min(8,12*risk+90*risk*risk);
+    }
     double Cost(Compound tyre,StintPace mode,double used,double laps){
         double time=Time(tyre,mode,used,laps);
         if(!Input.Revised || !Input.HasPit)return time;
         double end=used+laps*Input.Rate(tyre,mode);
-        double risk=Math.Max(0,end-.965);
         // At a shared box, waiting one more lap rarely makes the whole
         // queue disappear. Charge only newly incurred exposure beyond
         // nominal life, so an already worn set never hits a flat cost cap.
@@ -96,7 +100,31 @@ internal sealed partial class StintPlanner {
             double extra=Math.Max(0,end-1)-Math.Max(0,used-1);
             time+=42*extra;
         }
-        return time+Math.Min(8,12*risk+90*risk*risk);
+        return time+EndRisk(end);
+    }
+    // The compound is already on the car and there is no usable pit. Compare
+    // the next timing line and the remaining run separately. Only the first
+    // pace is issued. The next review uses observed wear, not this projection.
+    bool Review(double from,int finish,Compound? current,double used,out StintChoice choice,out StintPace? after){
+        choice=default;after=null;
+        if(!Input.ReviewPace || Input.HasPit || Input.FixedMode.HasValue || current is not Compound tyre ||
+           used>=1 || from<0 || from>=finish)return false;
+        double first=Math.Min(finish-from,Math.Floor(from)+1-from);
+        double rest=finish-from-first;
+        choice=new(double.PositiveInfinity,tyre,default);
+        for(int i=0;i<3;i++){
+            var mode=(StintPace)i;
+            double end=used+Input.Rate(tyre,mode)*first;
+            double initial=Time(tyre,mode,used,first);
+            for(int j=0;j<(rest>0?3:1);j++){
+                var later=(StintPace)j;
+                double time=initial+Time(tyre,later,end,rest)+EndRisk(end+rest*Input.Rate(tyre,later));
+                if(time>=choice.Seconds)continue;
+                choice=new(time,tyre,mode);
+                after=rest>0 && later!=mode?later:null;
+            }
+        }
+        return true;
     }
     StintChoice Fastest(double laps,double used,Compound? current){
         StintChoice best=new(double.PositiveInfinity,default,default);
@@ -119,6 +147,8 @@ internal sealed partial class StintPlanner {
         return segment with {Seconds=segment.Seconds+Input.Loss+delay+tail[next].Seconds,Next=next};
     }
     internal PitComparison Compare(double from,int finish,Compound? current,double used,double delay=0){
+        if(Review(from,finish,current,used,out var pace,out _))
+            return new(pace,pace,new(double.PositiveInfinity,default,default));
         var direct=Fastest(finish-from,used,current);
         var stay=direct;
         int count=Available(from,finish);

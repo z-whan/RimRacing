@@ -1,0 +1,1143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Analysis.xml -->
+  <RR_AnaBottleneck>Pinches</RR_AnaBottleneck>
+  <RR_AnaBraking>Braking</RR_AnaBraking>
+  <RR_AnaCentreRoom>Usable span between car centres {0:F1} m</RR_AnaCentreRoom>
+  <RR_AnaClear>Finish spread</RR_AnaClear>
+  <RR_AnaDrivenRadius>Driven min. radius</RR_AnaDrivenRadius>
+  <RR_AnaEdge>{0} leads {1} by {2:F2} s on this layout.</RR_AnaEdge>
+  <RR_AnaFinish>Finished</RR_AnaFinish>
+  <RR_AnaFlying>Flying lap (s)</RR_AnaFlying>
+  <RR_AnaGrid>Grid / advised field</RR_AnaGrid>
+  <RR_AnaHintBottleneck>Green fits two full cars side by side at that cross-section. Red lacks the required clearance.</RR_AnaHintBottleneck>
+  <RR_AnaHintBraking>Red marks sections where Sprint applied at least 40% brake on the flying lap.</RR_AnaHintBraking>
+  <RR_AnaHintPassing>Purple marks theoretical passing opportunities on the racing line. The optional test race counts completed passes.</RR_AnaHintPassing>
+  <RR_AnaHintSpeed>Yellow marks where Sprint reaches 65% of its top speed on the flying lap. Distance follows the racing line.</RR_AnaHintSpeed>
+  <RR_AnaHintWidth>Cyan bars span local usable pavement. Locate sections within 0.5 m of the minimum width.</RR_AnaHintWidth>
+  <RR_AnaLineLength>Racing line length</RR_AnaLineLength>
+  <RR_AnaLocate>Locate</RR_AnaLocate>
+  <RR_AnaMeasuredSpeed>Sprint flying-lap speed</RR_AnaMeasuredSpeed>
+  <RR_AnaMerge>Merge station / width</RR_AnaMerge>
+  <RR_AnaNext>Next</RR_AnaNext>
+  <RR_AnaNoPit>No certified pit lane</RR_AnaNoPit>
+  <RR_AnaNoQueue>No slow traffic sampled</RR_AnaNoQueue>
+  <RR_AnaNone>No matching section on this lap</RR_AnaNone>
+  <RR_AnaObservedPasses>Test race passes completed in this section: {0} (lapping excluded).</RR_AnaObservedPasses>
+  <RR_AnaParallel>Longest two-wide</RR_AnaParallel>
+  <RR_AnaPass>Passes</RR_AnaPass>
+  <RR_AnaPassing>Passing</RR_AnaPassing>
+  <RR_AnaPedals>{0:F1} m/s · Throttle {1:P0} · Peak brake {2:P0}</RR_AnaPedals>
+  <RR_AnaPit>Pit lane</RR_AnaPit>
+  <RR_AnaQueue>Most slow traffic</RR_AnaQueue>
+  <RR_AnaResult>Virtual result</RR_AnaResult>
+  <RR_AnaRun>Test virtual field (up to 6 cars · 2 laps)</RR_AnaRun>
+  <RR_AnaRunning>Testing</RR_AnaRunning>
+  <RR_AnaSpeed>Speed</RR_AnaSpeed>
+  <RR_AnaTopologyLength>Topology length</RR_AnaTopologyLength>
+  <RR_AnaTopologyRadius>Centreline min. radius</RR_AnaTopologyRadius>
+  <RR_AnaTrialIncomplete>Sprint did not finish the trial. Flying-lap measurements are unavailable.</RR_AnaTrialIncomplete>
+  <RR_AnaWidth>Width</RR_AnaWidth>
+  <RR_Analysis>Track analysis</RR_Analysis>
+  <!-- Authority.xml -->
+  <RR_AwayBackground>This round has already started in the background. See FRA for results. Open the circuit before the start to watch live.</RR_AwayBackground>
+  <RR_AwayFly>Board FRA team shuttle</RR_AwayFly>
+  <RR_AwayInvalid>The field could not be verified. The Grand Prix was abandoned and the shuttle is returning.</RR_AwayInvalid>
+  <RR_AwayStop>Abandon obstructed Grand Prix and return</RR_AwayStop>
+  <RR_AwayVisit>Visit Grand Prix circuit</RR_AwayVisit>
+  <RR_AwayWatch>View venue / timing tower</RR_AwayWatch>
+  <RR_FraAborted>Aborted</RR_FraAborted>
+  <RR_FraActive>Active</RR_FraActive>
+  <RR_FraAnalysis>Circuit analysis</RR_FraAnalysis>
+  <RR_FraApply>Apply</RR_FraApply>
+  <RR_FraApplyNext>Apply for next season</RR_FraApplyNext>
+  <RR_FraAuthority>Frontier Racing Authority</RR_FraAuthority>
+  <RR_FraBusyCar>Car in use</RR_FraBusyCar>
+  <RR_FraCalendar>Calendar</RR_FraCalendar>
+  <RR_FraChampions>World champions</RR_FraChampions>
+  <RR_FraChampionshipEntry>Championship entry</RR_FraChampionshipEntry>
+  <RR_FraCircuitLayout>Mixed circuit</RR_FraCircuitLayout>
+  <RR_FraCircuits>Circuits</RR_FraCircuits>
+  <RR_FraComplete>Classified</RR_FraComplete>
+  <RR_FraConfirmEntry>Confirm round lineup</RR_FraConfirmEntry>
+  <RR_FraConfirmed>Lineup confirmed</RR_FraConfirmed>
+  <RR_FraDay>Day</RR_FraDay>
+  <RR_FraDeclineEntry>Decline invitation</RR_FraDeclineEntry>
+  <RR_FraDenied>Register the team and select two distinct drivers with Super Licences.</RR_FraDenied>
+  <RR_FraDeskPath>Open FRA → Teams → Championship entry.</RR_FraDeskPath>
+  <RR_FraDriverChampion>Drivers’ champion</RR_FraDriverChampion>
+  <RR_FraDriverFitness>Fitness</RR_FraDriverFitness>
+  <RR_FraDrivers>Super Licences</RR_FraDrivers>
+  <RR_FraElapsed>Date passed</RR_FraElapsed>
+  <RR_FraEnter>Enter regular driver pair</RR_FraEnter>
+  <RR_FraEntered>Entered</RR_FraEntered>
+  <RR_FraEntryRequirements>Requires FRA team registration, two regular drivers with Super Licences and two available team cars.</RR_FraEntryRequirements>
+  <RR_FraFiledEntry>Filed for next season</RR_FraFiledEntry>
+  <RR_FraFinishes>classified</RR_FraFinishes>
+  <RR_FraFit>Fit to drive</RR_FraFit>
+  <RR_FraGateHint>Open FRA at a start gate to register the circuit.</RR_FraGateHint>
+  <RR_FraGrid>Grid capacity</RR_FraGrid>
+  <RR_FraHomeReserved>Reserved for local hosting</RR_FraHomeReserved>
+  <RR_FraHonours>History</RR_FraHonours>
+  <RR_FraHost>Apply to host next year's finale</RR_FraHost>
+  <RR_FraInvalidPair>Select an eligible driver and car for each occupied seat.</RR_FraInvalidPair>
+  <RR_FraInvitation>Grand Prix invitation</RR_FraInvitation>
+  <RR_FraInviteTiming>Invitations for the applied season arrive two days before each Grand Prix.</RR_FraInviteTiming>
+  <RR_FraInvited>Awaiting reply</RR_FraInvited>
+  <RR_FraKits>+P power kit   ·   +A aero kit</RR_FraKits>
+  <RR_FraLaps>laps</RR_FraLaps>
+  <RR_FraLicensed>Eligible for Formula Rim Grand Prix</RR_FraLicensed>
+  <RR_FraNoCar>Select a team car</RR_FraNoCar>
+  <RR_FraNoDriver>Select driver</RR_FraNoDriver>
+  <RR_FraNoLicence>Super Licence required</RR_FraNoLicence>
+  <RR_FraNotHeld>Not held</RR_FraNotHeld>
+  <RR_FraPartial>Partial season</RR_FraPartial>
+  <RR_FraPendingTravel>Pending · travel unavailable</RR_FraPendingTravel>
+  <RR_FraPrepOnly>Preparation only until travel opens. All ten external teams retain their places.</RR_FraPrepOnly>
+  <RR_FraProfessionals>Licensed professional drivers</RR_FraProfessionals>
+  <RR_FraQualifyingKm>Qualifying km</RR_FraQualifyingKm>
+  <RR_FraReady>Ready</RR_FraReady>
+  <RR_FraRegister>Register</RR_FraRegister>
+  <RR_FraRegistered>Registered</RR_FraRegistered>
+  <RR_FraRegularLineup>Manage regular lineup</RR_FraRegularLineup>
+  <RR_FraRequires>Requires a certified circuit, start gate, finish line, 20 grid slots and pit lane.</RR_FraRequires>
+  <RR_FraRetired>Retired</RR_FraRetired>
+  <RR_FraReview>Review required</RR_FraReview>
+  <RR_FraRoster>Season entries &amp; car development</RR_FraRoster>
+  <RR_FraScheduled>Scheduled</RR_FraScheduled>
+  <RR_FraSeasonFreeze>The roster is checked at rollover. Arrived drivers race and missing entries receive DNS.</RR_FraSeasonFreeze>
+  <RR_FraSkipped>Before championship activation</RR_FraSkipped>
+  <RR_FraStadiumLayout>Stadium circuit</RR_FraStadiumLayout>
+  <RR_FraTeamChampion>Teams’ champion</RR_FraTeamChampion>
+  <RR_FraTeams>Teams</RR_FraTeams>
+  <RR_FraTitleCount>Titles</RR_FraTitleCount>
+  <RR_FraUnderway>In progress</RR_FraUnderway>
+  <RR_FraUnfit>Unavailable</RR_FraUnfit>
+  <RR_FraUpdateEntry>Update filed lineup</RR_FraUpdateEntry>
+  <RR_FraVacant>Leave seat vacant</RR_FraVacant>
+  <RR_FraWCC>WCC</RR_FraWCC>
+  <RR_FraWDC>WDC</RR_FraWDC>
+  <RR_FraWorldTitle>FR World Championship</RR_FraWorldTitle>
+  <!-- Brush.xml -->
+  <RR_BrushHelp>Click a start, then an endpoint. Q narrows and E widens the next endpoint. Order blueprints, or pave immediately in god mode. Right-click to finish.</RR_BrushHelp>
+  <RR_BrushHint>{0} cells   Q / E   Click endpoint</RR_BrushHint>
+  <RR_BrushStart>{0} cells   Q / E   Click start</RR_BrushStart>
+  <RR_PitBrush>Pit asphalt path</RR_PitBrush>
+  <RR_Sketch>Continuous track sketch</RR_Sketch>
+  <RR_SketchAdd>Click next corner · first point closes · Enter builds</RR_SketchAdd>
+  <RR_SketchBlocked>Road tile is blocked or outside the map</RR_SketchBlocked>
+  <RR_SketchCertified>Continuous design · revision {0}</RR_SketchCertified>
+  <RR_SketchChoose>Select a saved point to edit, or choose Redraw.</RR_SketchChoose>
+  <RR_SketchCircular>Arc radius</RR_SketchCircular>
+  <RR_SketchDiscard>Discard</RR_SketchDiscard>
+  <RR_SketchDuplicate>Two points coincide</RR_SketchDuplicate>
+  <RR_SketchExtend>Click ahead along the tangent to extend</RR_SketchExtend>
+  <RR_SketchFallback>Design incomplete or invalid at ({0}, {1}) · checking actual pavement</RR_SketchFallback>
+  <RR_SketchFew>Place more control points</RR_SketchFew>
+  <RR_SketchFinish>Enter to order blueprints · click a point to edit</RR_SketchFinish>
+  <RR_SketchHelp>Click successive corners. Click the first point to close or press Enter to order an open section. Q/E changes width, [ / ] changes corner size, R cycles corner shapes, and Shift snaps direction. Ctrl-click a point to move it or change its settings. Backspace undoes, Esc discards the draft. Reopen the tool to resume. Click a saved endpoint to extend along its tangent. Green is built, cyan ordered, white buildable and red blocked.</RR_SketchHelp>
+  <RR_SketchMerge>Road bands touch or merge. Separate the branches.</RR_SketchMerge>
+  <RR_SketchMove>Click to place edited point · Q/E width · [ ] size · R shape</RR_SketchMove>
+  <RR_SketchNarrow>The inside edge folds over. Increase the corner size or narrow the road.</RR_SketchNarrow>
+  <RR_SketchOpen>Open sketch · pavement topology used</RR_SketchOpen>
+  <RR_SketchOrder>Build sketch ({0} points)</RR_SketchOrder>
+  <RR_SketchOverlap>Corners overlap. Reduce the corner size or move a point.</RR_SketchOverlap>
+  <RR_SketchPlaced>Track design saved · {0} new pavement orders</RR_SketchPlaced>
+  <RR_SketchQuadratic>Tangent trim</RR_SketchQuadratic>
+  <RR_SketchRedraw>Redraw track</RR_SketchRedraw>
+  <RR_SketchRegister>A closed sketch is available. Verify the circuit to use it.</RR_SketchRegister>
+  <RR_SketchSegments>Incomplete design segments {0} · first gap ({1}, {2}). Checking the paved circuit.</RR_SketchSegments>
+  <RR_SketchSettings>Width {0} (Q/E) · {1} {2} ([ ]) · R shape</RR_SketchSettings>
+  <RR_SketchSmooth>Smooth trim</RR_SketchSmooth>
+  <RR_SketchStart>Click to start · click an existing point to edit</RR_SketchStart>
+  <RR_SketchUTurn>Split this U-turn into two corners</RR_SketchUTurn>
+  <RR_SketchUndo>Undo</RR_SketchUndo>
+  <RR_SketchWidth>Width {0}</RR_SketchWidth>
+  <RR_TrackBrush>Racing asphalt path</RR_TrackBrush>
+  <!-- CarStudio.xml -->
+  <RR_StudioAccent>Accent</RR_StudioAccent>
+  <RR_StudioAeroInstalled>Aero upgrade installed</RR_StudioAeroInstalled>
+  <RR_StudioAeroPerCar>Aero varies by car</RR_StudioAeroPerCar>
+  <RR_StudioAeroStandard>Aero upgrade not installed</RR_StudioAeroStandard>
+  <RR_StudioAtlantic>Atlantic</RR_StudioAtlantic>
+  <RR_StudioBrightness>Brightness</RR_StudioBrightness>
+  <RR_StudioCarLink>Open car profile for aero upgrades ›</RR_StudioCarLink>
+  <RR_StudioCarTitle>Car Livery Design</RR_StudioCarTitle>
+  <RR_StudioChassis>Chassis preview</RR_StudioChassis>
+  <RR_StudioConfiguration>Vehicle configuration</RR_StudioConfiguration>
+  <RR_StudioContrastWarning>Similar primary and secondary brightness can obscure the pattern in the map view.</RR_StudioContrastWarning>
+  <RR_StudioCurrent>New</RR_StudioCurrent>
+  <RR_StudioDarkWarning>Dark primary paint can be hard to see on asphalt.</RR_StudioDarkWarning>
+  <RR_StudioDone>Done</RR_StudioDone>
+  <RR_StudioDriverColor>Helmet color</RR_StudioDriverColor>
+  <RR_StudioEmber>Ember</RR_StudioEmber>
+  <RR_StudioEmpty>Empty cockpit</RR_StudioEmpty>
+  <RR_StudioFront>Front wing</RR_StudioFront>
+  <RR_StudioGlacier>Glacier</RR_StudioGlacier>
+  <RR_StudioHelmet>Helmet</RR_StudioHelmet>
+  <RR_StudioHelmetDefault>No assigned driver · Default helmet color</RR_StudioHelmetDefault>
+  <RR_StudioHelmetLink>Helmet color from driver profile ›</RR_StudioHelmetLink>
+  <RR_StudioHelmetOn>Driver · Helmet visible</RR_StudioHelmetOn>
+  <RR_StudioHexHelp>Enter a six-digit HEX color.</RR_StudioHexHelp>
+  <RR_StudioHint>Drag to orbit · Scroll to zoom</RR_StudioHint>
+  <RR_StudioIndividual>Individual livery</RR_StudioIndividual>
+  <RR_StudioInherit>Using team livery</RR_StudioInherit>
+  <RR_StudioIntake>Intake</RR_StudioIntake>
+  <RR_StudioMissing>Local 3D assets unavailable</RR_StudioMissing>
+  <RR_StudioNoRecent>No recent colors</RR_StudioNoRecent>
+  <RR_StudioOrbit>Orbit</RR_StudioOrbit>
+  <RR_StudioOriginal>Original</RR_StudioOriginal>
+  <RR_StudioPalette>Colors</RR_StudioPalette>
+  <RR_StudioPattern>Pattern</RR_StudioPattern>
+  <RR_StudioPattern_arrow>Arrow</RR_StudioPattern_arrow>
+  <RR_StudioPattern_diagonal>Diagonal</RR_StudioPattern_diagonal>
+  <RR_StudioPattern_flow>Flow</RR_StudioPattern_flow>
+  <RR_StudioPattern_heritage>Heritage</RR_StudioPattern_heritage>
+  <RR_StudioPattern_monochrome>Monochrome</RR_StudioPattern_monochrome>
+  <RR_StudioPattern_racing_stripe>Racing Stripe</RR_StudioPattern_racing_stripe>
+  <RR_StudioPattern_split>Split</RR_StudioPattern_split>
+  <RR_StudioPattern_twin_stripe>Twin Stripe</RR_StudioPattern_twin_stripe>
+  <RR_StudioPresets>Palette presets</RR_StudioPresets>
+  <RR_StudioPreviewOnly>Preview only</RR_StudioPreviewOnly>
+  <RR_StudioPrimary>Primary</RR_StudioPrimary>
+  <RR_StudioRacePreview>Race preview</RR_StudioRacePreview>
+  <RR_StudioRacePreviewHelp>Preview only · Changes are temporary</RR_StudioRacePreviewHelp>
+  <RR_StudioReadOnly>Read-only · Editing requires an available engineering workshop. Race preview is still available.</RR_StudioReadOnly>
+  <RR_StudioRear>Rear wing</RR_StudioRear>
+  <RR_StudioRecent>Recently used</RR_StudioRecent>
+  <RR_StudioResetTeam>Use team livery</RR_StudioResetTeam>
+  <RR_StudioRestore>Restore</RR_StudioRestore>
+  <RR_StudioSave>Save livery</RR_StudioSave>
+  <RR_StudioSavedWithPaint>Saved with livery</RR_StudioSavedWithPaint>
+  <RR_StudioSeated>Driver seated</RR_StudioSeated>
+  <RR_StudioSecondary>Secondary</RR_StudioSecondary>
+  <RR_StudioSetup>Wing setup · {0}</RR_StudioSetup>
+  <RR_StudioStartOrbit>Slowly orbit the car. Drag to pause.</RR_StudioStartOrbit>
+  <RR_StudioStopOrbit>Stop orbiting at this angle.</RR_StudioStopOrbit>
+  <RR_StudioSwatches>Racing colors</RR_StudioSwatches>
+  <RR_StudioTeamDefault>Team default · Applies to inheriting cars</RR_StudioTeamDefault>
+  <RR_StudioTeamLink>Manage team ›</RR_StudioTeamLink>
+  <RR_StudioTeamPalette>Team default livery colors</RR_StudioTeamPalette>
+  <RR_StudioTeamTitle>Team Livery Design</RR_StudioTeamTitle>
+  <RR_StudioTrim>Trim</RR_StudioTrim>
+  <RR_StudioTyre>Tire compound</RR_StudioTyre>
+  <RR_StudioUnsaved>Unsaved changes</RR_StudioUnsaved>
+  <RR_StudioView>Reset view</RR_StudioView>
+  <RR_StudioVintage>Vintage</RR_StudioVintage>
+  <RR_StudioWingPreview>Preview alternate wings</RR_StudioWingPreview>
+  <RR_StudioWingPreviewHelp>Turn off to restore the car’s fitted wing appearance.</RR_StudioWingPreviewHelp>
+  <RR_StudioWingPreviewTag>Preview · Wings {0} · {1}</RR_StudioWingPreviewTag>
+  <!-- Career.xml -->
+  <RR_CareerAbilitiesMax>{0}: all driver abilities set to 100.</RR_CareerAbilitiesMax>
+  <RR_CareerFinal>Every racing stage is already open.</RR_CareerFinal>
+  <RR_CareerNeedsLocal>Opens with local racing: accept the FRA invitation or finish basic race engineering.</RR_CareerNeedsLocal>
+  <RR_CareerNeedsProfessional>Opens once the colony has been noticed by professional racing.</RR_CareerNeedsProfessional>
+  <RR_CareerNeedsTeam>Opens once the colony owns a Formula Rim team.</RR_CareerNeedsTeam>
+  <RR_CareerOpenedLocal>Local racing is open: driver profiles, start-gate events and the FRA pages are now available.</RR_CareerOpenedLocal>
+  <RR_CareerOpenedProfessional>Professional racing is open: the Formula Rim hub and away Grand Prix sites are now available.</RR_CareerOpenedProfessional>
+  <RR_CareerOpenedTeam>Formula Rim team open: championship entry, round invitations and the FRA shuttle are now available.</RR_CareerOpenedTeam>
+  <RR_FraAccept>Accept</RR_FraAccept>
+  <RR_FraContact>Contact the FRA</RR_FraContact>
+  <RR_FraDecline>Decline</RR_FraDecline>
+  <RR_FraDeclined>The FRA respects your decision. Its sponsorship offer remains open. If you change your mind, you can contact them through a comms console at any time.</RR_FraDeclined>
+  <RR_FraGift>The FRA has dropped a packed Sprint race car and three service kits.\n\nPlace a parking spot to install the car. A car retains its identity and mileage no matter how many times it is packed and reinstalled.</RR_FraGift>
+  <RR_FraGiftLocal>The FRA has dropped a packed Sprint race car and three service kits.\n\nPlace a parking spot to install the car. You can now view driver profiles, organise local races and use the FRA management pages. A car retains its identity and mileage no matter how many times it is packed and reinstalled.</RR_FraGiftLocal>
+  <RR_FraGiftTitle>FRA gift car</RR_FraGiftTitle>
+  <RR_FraGreetingFresh>This is the Frontier Racing Authority (FRA), calling on an open frequency. Our relay has picked up your comms signal. On a planet where even a generator can be struck by lightning at any moment, a steady radio signal is usually enough reason to say hello.\n\nTo get to the point: we organise motorsport across this planet, from dusty local club meets all the way to the Formula Rim championship. We are looking for new colonies willing to take to the track. If you fancy giving it a go, we will drop a packed Sprint race car and three service kits as an initial sponsorship. Don't worry if you have neither a circuit nor a mechanic; half the teams on this planet started out with a patch of flat ground and a few spanners.\n\nNote: Cars need a parking spot. Place one from the RimRacing tab in the Architect menu, then install the car there. No prior research is required to enter races. Once you have completed the relevant research, you can build your own cars. Service kits can be made at a machining table, and some friendly traders carry them.</RR_FraGreetingFresh>
+  <RR_FraGreetingResearched>This is the Frontier Racing Authority (FRA), calling on an open frequency. Our relay has picked up your comms signal. As it happens, we hear you have already worked out basic race engineering on your own. On a planet where even round wheels can seem like a rarity, that is quite an achievement.\n\nWe organise motorsport across this planet, from local club meets to the Formula Rim championship. Since you have already sorted out the drawings, why not put a car on the track? Accept our sponsorship and we will drop a packed Sprint race car and three service kits, saving you the cost of your first round of trial and error.\n\nNote: Install the car on a parking spot to use it. Service kits can be made at a machining table, and some friendly traders carry them.</RR_FraGreetingResearched>
+  <RR_FraInviteTitle>A call from the FRA</RR_FraInviteTitle>
+  <RR_FraNotNow>Not now</RR_FraNotNow>
+  <RR_QuickStart>Quick start mode is enabled: all racing content and race engineering research are unlocked, your starting colonists hold FRA Super Licences, and the FRA has transferred the Formula Rim entry of {0} to you free of charge. You can enter the current season.\n\nTwo packed Sprint race cars and six service kits have been dropped near your base. Place two free parking spots from the RimRacing tab in the Architect menu and install the cars. Then open championship entry from the FR hub, assign two drivers and two cars, and select the option to enter the current season immediately.\n\nThis save uses a compact FR calendar: the first round is scheduled for {1}, with subsequent rounds following in quick succession.</RR_QuickStart>
+  <RR_QuickStartTitle>Quick start</RR_QuickStartTitle>
+  <RR_SeatOffer>The FRA Sporting Office has passed on a piece of paddock news: {1} is looking to sell its Formula Rim entry for {0} silver. The team is a little short of funds at the moment. Running a professional formula racing team on a rimworld takes more than just quick lap times.\n\nTo be clear, you are buying the entry and nothing else. {1} leaves the championship with its own history, and neither its drivers nor its cars are included in the sale. You will start from scratch and must provide your own cars and drivers holding FRA Super Licences. It is no guaranteed shortcut to success, but it is the most direct ticket into the professional paddock.\n\nNote: Purchase the seat from the Teams tab of the FRA window.</RR_SeatOffer>
+  <RR_SeatOfferAny>The FRA Sporting Office has passed on a piece of paddock news: a Formula Rim team is looking to sell its championship entry for {0} silver. Keeping a professional team afloat on a rimworld is expensive. Sometimes a team's finances run out of fuel before its cars do.\n\nTo be clear, you are buying the entry and nothing else. The outgoing team leaves the championship with its own history, and neither its drivers nor its cars are included in the sale. Your colony will have to start from scratch, providing its own cars and drivers holding FRA Super Licences. It is not an easy road, but it is the most direct ticket into the professional paddock.\n\nNote: Purchase the seat from the Teams tab of the FRA window.</RR_SeatOfferAny>
+  <RR_SeatOfferTitle>FR seat for sale</RR_SeatOfferTitle>
+  <RR_SecondContactFinished>This is the FRA Sporting Office. Our observer watched the full {1} from trackside and filed the timing sheets. {0} crossed the line in P{2}. On a rimworld, getting a race car to the chequered flag in one piece without turning the timing gate into scrap is enough to earn you a folder on our professional desk.\n\nIf you want more than local weekends, the Formula Rim championship is not as far away as it looks. We have added your colony to the professional bulletin list. You can now follow the championship or visit an away Grand Prix to see how the professional teams race.</RR_SecondContactFinished>
+  <RR_SecondContactLicence>To race in Formula Rim, a driver must hold an FRA Super Licence: {0} classified finishes in Club or Open meets, {1} km of race distance, and sufficient physical fitness for competitive driving. Valid results from previous local races count towards the requirements.\n\nNote: You can now open the Formula Rim hub using the FR button on the bottom bar, or visit away Grand Prix sites on the world map. Once qualified, drivers can apply for an FRA Super Licence in the Super Licences tab of the FRA window or from their driver profile.</RR_SecondContactLicence>
+  <RR_SecondContactRetired>This is the FRA Sporting Office. Our observer watched the {1}. {0} did not make it to the chequered flag. Don't take it too hard. If anyone asks what caused the retirement, the standard paddock answer is "we are checking".\n\nA retirement is hardly a result to celebrate, but you did put a car on the grid and take the start. Quite a few Formula Rim teams began their careers with smoke trailing from the exhaust. We have added your colony to the professional bulletin list. While you work on making the car more durable, why not see how the championship operates?</RR_SecondContactRetired>
+  <RR_SecondContactTitle>The FRA calls again</RR_SecondContactTitle>
+  <RR_SettingsAllOpen>Open all racing content</RR_SettingsAllOpen>
+  <RR_SettingsAllOpenConfirm>Open every racing feature in this save now? This cannot be undone.</RR_SettingsAllOpenConfirm>
+  <RR_SettingsAllOpenDone>All racing content is open in this save. Story unlocks no longer hide anything.</RR_SettingsAllOpenDone>
+  <RR_SettingsAllOpenHelp>Off: racing features open through the story. On: every entry opens now. This cannot be undone in this save.</RR_SettingsAllOpenHelp>
+  <!-- CircuitDesk.xml -->
+  <RR_CircuitDesk>Circuit desk</RR_CircuitDesk>
+  <RR_DeskAnalysis>Analysis</RR_DeskAnalysis>
+  <RR_DeskApply>Apply</RR_DeskApply>
+  <RR_DeskCar>Car</RR_DeskCar>
+  <RR_DeskCert>Certify</RR_DeskCert>
+  <RR_DeskChkClearance>Body clearance</RR_DeskChkClearance>
+  <RR_DeskChkFra>FRA circuit certificate</RR_DeskChkFra>
+  <RR_DeskChkGate>Start gate &amp; finish</RR_DeskChkGate>
+  <RR_DeskChkGrid>Grid slots</RR_DeskChkGrid>
+  <RR_DeskChkLoop>Closed loop &amp; surface</RR_DeskChkLoop>
+  <RR_DeskChkPit>Pit lane</RR_DeskChkPit>
+  <RR_DeskDecor>Decor</RR_DeskDecor>
+  <RR_DeskDecorHint>Ticked items preview on the map; Apply saves them.</RR_DeskDecorHint>
+  <RR_DeskDecorNote>Decor is cosmetic and does not affect verification.</RR_DeskDecorNote>
+  <RR_DeskDriver>Driver</RR_DeskDriver>
+  <RR_DeskFlying>Flying lap (s)</RR_DeskFlying>
+  <RR_DeskFraMatch>Matches registration</RR_DeskFraMatch>
+  <RR_DeskFraMismatch>Differs from registration; re-register with FRA</RR_DeskFraMismatch>
+  <RR_DeskFraNew>Ready to register with FRA</RR_DeskFraNew>
+  <RR_DeskFraNone>Not issued</RR_DeskFraNone>
+  <RR_DeskFraNoneNote>Grade 1 also checks the start straight, width and length. Apply for registration in FRA.</RR_DeskFraNoneNote>
+  <RR_DeskGridNote>Formula Rim GPs need 20 grid slots</RR_DeskGridNote>
+  <RR_DeskLine>Line</RR_DeskLine>
+  <RR_DeskLocate>Locate</RR_DeskLocate>
+  <RR_DeskPack>VIRTUAL PACK</RR_DeskPack>
+  <RR_DeskPit>Pit lane</RR_DeskPit>
+  <RR_DeskPitReady>Pit lane ready · {0} m</RR_DeskPitReady>
+  <RR_DeskRecommended>advised</RR_DeskRecommended>
+  <RR_DeskRerun>Run again</RR_DeskRerun>
+  <RR_DeskStartTrial>Start time trial</RR_DeskStartTrial>
+  <RR_DeskStatusCertified>FRA certified</RR_DeskStatusCertified>
+  <RR_DeskStatusDirty>Re-verify</RR_DeskStatusDirty>
+  <RR_DeskStatusEligible>Eligible for FRA</RR_DeskStatusEligible>
+  <RR_DeskStatusFail>Verification failed</RR_DeskStatusFail>
+  <RR_DeskStatusNone>Not verified</RR_DeskStatusNone>
+  <RR_DeskStatusPit>Pit lane failing</RR_DeskStatusPit>
+  <RR_DeskStatusSlots>Under 20 grid slots</RR_DeskStatusSlots>
+  <RR_DeskToPit>Pit lane ›</RR_DeskToPit>
+  <RR_DeskTrial>TIME TRIAL</RR_DeskTrial>
+  <RR_DeskTrialBusy>Race in progress; time trial unavailable</RR_DeskTrialBusy>
+  <RR_DeskTryBox>Suggested box {0} · locate</RR_DeskTryBox>
+  <RR_DeskUnregistered>Unregistered</RR_DeskUnregistered>
+  <RR_DeskVerify>VERIFICATION</RR_DeskVerify>
+  <RR_DeskVerifyFirst>Verify the track first</RR_DeskVerifyFirst>
+  <!-- CircuitLibrary.xml -->
+  <RR_GradeRequirements>Grade 1 requires 280–480 m, a 100 m straight seven cells wide, 20 grid slots, 20 m ahead and a certified pit lane.</RR_GradeRequirements>
+  <RR_Library>Circuit blueprint library</RR_Library>
+  <RR_LibraryBlocked>Cannot build at ({0}, {1}). Check terrain, structures and fog.</RR_LibraryBlocked>
+  <RR_LibraryBuilt>Circuit built</RR_LibraryBuilt>
+  <RR_LibraryGrid>{0} grid slots · {1} recommended</RR_LibraryGrid>
+  <RR_LibraryHelp>Choose a preset and place construction blueprints for the circuit.</RR_LibraryHelp>
+  <RR_LibraryKeys>Middle click rotate · Q/E previous/next preset · M mirror · Click to place</RR_LibraryKeys>
+  <RR_LibraryPlaced>Circuit placed · {0} construction blueprints</RR_LibraryPlaced>
+  <RR_LibraryViewing>Viewing area</RR_LibraryViewing>
+  <RR_NativePlacementKeys>Middle click / {0} / {1} rotate · M mirror · Click to place</RR_NativePlacementKeys>
+  <RR_OfficialPlacementKeys>Middle click rotate · M mirror · Click to place</RR_OfficialPlacementKeys>
+  <RR_PitStyleCompact>Compact pit</RR_PitStyleCompact>
+  <RR_PitStyleLong>Long pit</RR_PitStyleLong>
+  <RR_PitStyleStandard>Standard pit</RR_PitStyleStandard>
+  <RR_ReplaceEmptyTemplate>A saved design matches a preset, but has no remaining pavement or construction orders. Replace it with the selected circuit?</RR_ReplaceEmptyTemplate>
+  <RR_Style_cinder_hills>Long loaded bends</RR_Style_cinder_hills>
+  <RR_Style_copper_valley>Balanced</RR_Style_copper_valley>
+  <RR_Style_frost_harbour>Traction</RR_Style_frost_harbour>
+  <RR_Style_high_mesa>Heavy braking</RR_Style_high_mesa>
+  <RR_Style_north_reach>High speed</RR_Style_north_reach>
+  <RR_Style_orchard_park>Technical finale</RR_Style_orchard_park>
+  <RR_Style_prism_bay>Linked esses</RR_Style_prism_bay>
+  <RR_Style_tern_coast>Twin straights</RR_Style_tern_coast>
+  <RR_Template_apex_gp>Apex Grand Prix Circuit</RR_Template_apex_gp>
+  <RR_Template_cinder_hills>Cinder Hills Circuit</RR_Template_cinder_hills>
+  <RR_Template_club_esses>Club Esses</RR_Template_club_esses>
+  <RR_Template_club_sprint>Club Sprint</RR_Template_club_sprint>
+  <RR_Template_club_technical>Club Technical</RR_Template_club_technical>
+  <RR_Template_copper_valley>Copper Valley Circuit</RR_Template_copper_valley>
+  <RR_Template_frost_harbour>Frost Harbour Circuit</RR_Template_frost_harbour>
+  <RR_Template_high_mesa>High Mesa Circuit</RR_Template_high_mesa>
+  <RR_Template_horizon>Horizon Circuit</RR_Template_horizon>
+  <RR_Template_north_reach>North Reach Circuit</RR_Template_north_reach>
+  <RR_Template_orchard_park>Orchard Park Circuit</RR_Template_orchard_park>
+  <RR_Template_prism_bay>Prism Bay Circuit</RR_Template_prism_bay>
+  <RR_Template_tern_coast>Tern Coast Circuit</RR_Template_tern_coast>
+  <RR_Template_training_oval>Training Oval</RR_Template_training_oval>
+  <RR_Use_apex_gp>Technical GP · Grade 1 · {0} m</RR_Use_apex_gp>
+  <RR_Use_club_esses>Direction changes · {0} m</RR_Use_club_esses>
+  <RR_Use_club_sprint>Acceleration · {0} m</RR_Use_club_sprint>
+  <RR_Use_club_technical>Braking drills · {0} m</RR_Use_club_technical>
+  <RR_Use_horizon>Speed GP · Grade 1 · {0} m</RR_Use_horizon>
+  <RR_Use_training_oval>First practice · {0} m</RR_Use_training_oval>
+  <!-- Dashboard.xml -->
+  <RR_DashBrake>Brake</RR_DashBrake>
+  <RR_DashFinished>Finished</RR_DashFinished>
+  <RR_DashFollow>Follow</RR_DashFollow>
+  <RR_DashGear>Gear</RR_DashGear>
+  <RR_DashIdle>Idle</RR_DashIdle>
+  <RR_DashInbound>Pit entry</RR_DashInbound>
+  <RR_DashLapDelta>Last completed lap minus the best valid lap in this session. A gap needs two valid times.</RR_DashLapDelta>
+  <RR_DashLaunch>Launch</RR_DashLaunch>
+  <RR_DashLocate>Locate</RR_DashLocate>
+  <RR_DashOpen>Dashboard</RR_DashOpen>
+  <RR_DashOutbound>Pit exit</RR_DashOutbound>
+  <RR_DashPit>Pit lane</RR_DashPit>
+  <RR_DashRacing>Racing</RR_DashRacing>
+  <RR_DashRed>Red flag</RR_DashRed>
+  <RR_DashRequested>BOX</RR_DashRequested>
+  <RR_DashRetired>Retired</RR_DashRetired>
+  <RR_DashReverse>Reverse</RR_DashReverse>
+  <RR_DashService>Service</RR_DashService>
+  <RR_DashSteer>Steer request</RR_DashSteer>
+  <RR_DashSwitch>Switch driver</RR_DashSwitch>
+  <RR_DashThrottle>Throttle</RR_DashThrottle>
+  <!-- Decor.xml -->
+  <RR_ApplyPaint>Apply / regenerate</RR_ApplyPaint>
+  <RR_ClearPaint>Remove all</RR_ClearPaint>
+  <RR_Decor>Circuit markings</RR_Decor>
+  <RR_Paint0>Track limits</RR_Paint0>
+  <RR_Paint1>Apex and exit kerbs</RR_Paint1>
+  <RR_Paint2>Starting grid</RR_Paint2>
+  <RR_Paint3>Pit guides and service box</RR_Paint3>
+  <!-- Development.xml -->
+  <RR_UIAeroUpgrade>Aero · less drag, more downforce</RR_UIAeroUpgrade>
+  <RR_UIBalanced>Setup · Balanced</RR_UIBalanced>
+  <RR_UIDrive>Drive force</RR_UIDrive>
+  <RR_UIHighLoad>Setup · High downforce</RR_UIHighLoad>
+  <RR_UIHintBalanced>Standard wing angle</RR_UIHintBalanced>
+  <RR_UIHintHighLoad>Downforce +40%, drag +30%</RR_UIHintHighLoad>
+  <RR_UIHintLowDrag>Drag −22%, downforce −30%</RR_UIHintLowDrag>
+  <RR_UILowDrag>Setup · Low drag</RR_UILowDrag>
+  <RR_UIPerformance>Chassis and upgrades</RR_UIPerformance>
+  <RR_UIPowerUpgrade>Power · +9% drive</RR_UIPowerUpgrade>
+  <RR_UISpeedCap>Estimated top speed</RR_UISpeedCap>
+  <RR_UIUpgradeCost>1 service kit per upgrade (10 steel, 1 component) · Work {0}</RR_UIUpgradeCost>
+  <!-- DriverCareers.xml -->
+  <RR_BackgroundKm>Background · practice {0} / race {1} km equivalent</RR_BackgroundKm>
+  <RR_EndPractice>End free practice</RR_EndPractice>
+  <RR_FamiliarKm>Circuit {0} · {1} km</RR_FamiliarKm>
+  <RR_FreePractice>Free practice</RR_FreePractice>
+  <RR_FreshPracticeTyres>Fresh medium tyres</RR_FreshPracticeTyres>
+  <RR_LearnedKm>Learned · practice {0} / race {1} km equivalent</RR_LearnedKm>
+  <RR_NoPracticePair>An available colony driver and owned car are required.</RR_NoPracticePair>
+  <RR_PracticeTyres>Medium tyre · {0} life</RR_PracticeTyres>
+  <RR_TrainingGain>Training gains · pace +{0}, consistency +{1}, racecraft +{2}, tyre care +{3}. Aggression is driving style.</RR_TrainingGain>
+  <!-- EngineAudio.xml -->
+  <RR_EngineVolume>Engine volume</RR_EngineVolume>
+  <RR_EnginesOn>Race engine sounds</RR_EnginesOn>
+  <!-- Flags.xml -->
+  <RR_FlagClearance>Red · removing blocked car</RR_FlagClearance>
+  <RR_FlagFinished>Chequered flag</RR_FlagFinished>
+  <RR_FlagGreen>Green flag</RR_FlagGreen>
+  <RR_FlagOccupied>Red · track occupied · clear the road</RR_FlagOccupied>
+  <RR_FlagRestart>Yellow · controlled restart</RR_FlagRestart>
+  <RR_FlagSafe>Red · checking the road before restart</RR_FlagSafe>
+  <RR_FlagYellow>Yellow · S{0} · obstructed car, slow down</RR_FlagYellow>
+  <!-- FormulaRim.xml -->
+  <RR_FR>Formula Rim</RR_FR>
+  <RR_FleetAway>This race car is aboard an FRA shuttle.</RR_FleetAway>
+  <RR_FleetEmpty>No owned race cars.</RR_FleetEmpty>
+  <RR_FleetLocate>Click to locate and open the car profile</RR_FleetLocate>
+  <RR_FleetLocation>Map / Garage</RR_FleetLocation>
+  <RR_FleetName>Car name</RR_FleetName>
+  <RR_FleetNoBay>No garage at this location</RR_FleetNoBay>
+  <RR_FleetReservedBay>Reserved bay · {0} #{1}</RR_FleetReservedBay>
+  <RR_FleetShuttle>FRA shuttle</RR_FleetShuttle>
+  <RR_HistAll>All</RR_HistAll>
+  <RR_HistDriver>Driver</RR_HistDriver>
+  <RR_HistEvents>{0} events</RR_HistEvents>
+  <RR_HistFooter>Your drivers open the driver card and your cars open the car panel; other names filter the history.</RR_HistFooter>
+  <RR_HistKindCar>Car</RR_HistKindCar>
+  <RR_HistKindDriver>Driver · {0}</RR_HistKindDriver>
+  <RR_HistKindTeam>Team</RR_HistKindTeam>
+  <RR_HistNoMatch>No events match.</RR_HistNoMatch>
+  <RR_HistNoOwn>No {0} entry</RR_HistNoOwn>
+  <RR_HistOneEvent>1 event</RR_HistOneEvent>
+  <RR_HistOwnBest>Best {1} P{0}</RR_HistOwnBest>
+  <RR_HistOwnOnly>{0} entries only</RR_HistOwnOnly>
+  <RR_HistPerson>View person</RR_HistPerson>
+  <RR_HistStopCount>{0} st.</RR_HistStopCount>
+  <RR_HistTyreShort>Tyres</RR_HistTyreShort>
+  <RR_HubAttention>NEEDS ATTENTION</RR_HubAttention>
+  <RR_HubAuthority>Frontier Racing Authority</RR_HubAuthority>
+  <RR_HubAuthoritySub>Calendar · standings · Super Licences · registry</RR_HubAuthoritySub>
+  <RR_HubCar>{0} condition {1}</RR_HubCar>
+  <RR_HubCircuitSub>Start gates: {0} · certified: {1}</RR_HubCircuitSub>
+  <RR_HubDeficit>{0} finishes / {1} km</RR_HubDeficit>
+  <RR_HubDrivers>DRIVERS</RR_HubDrivers>
+  <RR_HubFoot>Select FRA on the left or FR on the right. Both are also available at the start gate.</RR_HubFoot>
+  <RR_HubFootSingle>Start gates provide both Formula Rim and FRA.</RR_HubFootSingle>
+  <RR_HubGarage>Garage</RR_HubGarage>
+  <RR_HubGarageSub>{0} cars · {1} need service</RR_HubGarageSub>
+  <RR_HubHistorySub>Events: {0} · last day {1}</RR_HubHistorySub>
+  <RR_HubHost>Home round not ready · {0}</RR_HubHost>
+  <RR_HubInDays>in {0} days</RR_HubInDays>
+  <RR_HubInvite>Round invitation pending · {0}</RR_HubInvite>
+  <RR_HubLicence>{0} needs {1} for a Super Licence</RR_HubLicence>
+  <RR_HubNext>Next</RR_HubNext>
+  <RR_HubNothing>Nothing needs attention</RR_HubNothing>
+  <RR_HubOpen>OPEN</RR_HubOpen>
+  <RR_HubReserve>Reserve</RR_HubReserve>
+  <RR_HubSeasonOver>Season complete</RR_HubSeasonOver>
+  <RR_HubSub>Team · racing · FRA</RR_HubSub>
+  <RR_HubTeam>Team</RR_HubTeam>
+  <RR_HubTeamSub>Regular lineup · entry status</RR_HubTeamSub>
+  <RR_HubTipBoth>Select the FRA or FR logo. Right-click anywhere on the button for Formula Rim management.</RR_HubTipBoth>
+  <RR_HubTipSingle>Click to open {0}</RR_HubTipSingle>
+  <RR_HubUnregistered>Unregistered</RR_HubUnregistered>
+  <!-- FraUI.xml -->
+  <RR_FraAge>Age</RR_FraAge>
+  <RR_FraConfig>Car specification</RR_FraConfig>
+  <RR_FraDayAt>Day {0}</RR_FraDayAt>
+  <RR_FraDeceased>Died in {0}</RR_FraDeceased>
+  <RR_FraFullResults>Full results</RR_FraFullResults>
+  <RR_FraGap>Gap</RR_FraGap>
+  <RR_FraGroupChampionship>CHAMPIONSHIP</RR_FraGroupChampionship>
+  <RR_FraGroupRegistry>REGISTRY</RR_FraGroupRegistry>
+  <RR_FraHomeCircuit>Home circuit</RR_FraHomeCircuit>
+  <RR_FraHomeTag>Home</RR_FraHomeTag>
+  <RR_FraHomeTeam>Colony team</RR_FraHomeTeam>
+  <RR_FraHosting>Hosting the {0} finale</RR_FraHosting>
+  <RR_FraHostingFinale>Host the finale</RR_FraHostingFinale>
+  <RR_FraInDays>in {0} days</RR_FraInDays>
+  <RR_FraJoinedColony>Joined the colony in {0}</RR_FraJoinedColony>
+  <RR_FraNextRound>Next round</RR_FraNextRound>
+  <RR_FraNote>Notes</RR_FraNote>
+  <RR_FraOpenHost>Host desk</RR_FraOpenHost>
+  <RR_FraOurEntry>Our entry</RR_FraOurEntry>
+  <RR_FraOurResult>Our result</RR_FraOurResult>
+  <RR_FraOurSeason>Entered · WCC P{0}</RR_FraOurSeason>
+  <RR_FraOwnCars>Team-owned cars</RR_FraOwnCars>
+  <RR_FraPageHint>Opens on the latest rounds</RR_FraPageHint>
+  <RR_FraPageRange>Showing R{0}–R{1} of {2}</RR_FraPageRange>
+  <RR_FraPassed>{0} days ago</RR_FraPassed>
+  <RR_FraPinned>Your team · out of view</RR_FraPinned>
+  <RR_FraPitLane>Pit lane</RR_FraPitLane>
+  <RR_FraPodium>Podium</RR_FraPodium>
+  <RR_FraPos>Pos</RR_FraPos>
+  <RR_FraPts>Pts</RR_FraPts>
+  <RR_FraReceived>Received day {0}</RR_FraReceived>
+  <RR_FraReplaced>Seat taken by {0}</RR_FraReplaced>
+  <RR_FraRetiredYear>Retired in {0}</RR_FraRetiredYear>
+  <RR_FraRoundsDone>{0} of {1} rounds complete</RR_FraRoundsDone>
+  <RR_FraSeason>Season</RR_FraSeason>
+  <RR_FraSelectRound>Select a round for details</RR_FraSelectRound>
+  <RR_FraSlots>10 championship slots</RR_FraSlots>
+  <RR_FraTiming>Finish and timing</RR_FraTiming>
+  <RR_FraUnentered>Not entered</RR_FraUnentered>
+  <RR_FraVersion>Certified layout</RR_FraVersion>
+  <RR_FraWccLegend>Each cell is the team's points for that round</RR_FraWccLegend>
+  <RR_FraWdcLegend>Points 25-18-15-12-10-8-6-4-2-1 · R retired · — did not start · purple = fastest lap</RR_FraWdcLegend>
+  <RR_FraWinner>Winner</RR_FraWinner>
+  <RR_HostCertificate>Circuit certification</RR_HostCertificate>
+  <RR_HostClear>No active threats</RR_HostClear>
+  <RR_HostDaysLeft>{0} days to go</RR_HostDaysLeft>
+  <RR_HostGrid>Entry list</RR_HostGrid>
+  <RR_HostLocal>Local drivers</RR_HostLocal>
+  <RR_HostMapFree>Map available</RR_HostMapFree>
+  <RR_HostOnlyRaceDay>Only on race day</RR_HostOnlyRaceDay>
+  <RR_HostPickArea>Choose a spectator area</RR_HostPickArea>
+  <RR_HostRequirements>Hosting requirements</RR_HostRequirements>
+  <RR_HostTeamHint>Select a team to see its drivers</RR_HostTeamHint>
+  <RR_HostToday>Race day · start before midnight</RR_HostToday>
+  <RR_ProDied>{0} ({1}) has died. {2} takes the seat from the next round.</RR_ProDied>
+  <RR_ProJoined>{0} has joined the colony and left {1}. {2} takes the seat.</RR_ProJoined>
+  <RR_ProUnfit>{0} ({1}) has been unable to race for 15 days and leaves the season. {2} takes the seat from the next round.</RR_ProUnfit>
+  <!-- GameplayGuide.xml -->
+  <RR_DashPitButton>Pit</RR_DashPitButton>
+  <RR_GuideDismiss>Don't show again</RR_GuideDismiss>
+  <RR_PitCarUnavailable>Car unavailable for instructions</RR_PitCarUnavailable>
+  <RR_PitCommitted>Pit stop in progress</RR_PitCommitted>
+  <RR_PitNoOrder>No pending pit call</RR_PitNoOrder>
+  <RR_PitNotEntrant>Requires an eligible car entered by your team</RR_PitNotEntrant>
+  <RR_PitRaceOnly>Available during the race</RR_PitRaceOnly>
+  <RR_SettingsShowGuide>Show guide when starting a new game</RR_SettingsShowGuide>
+  <RR_SettingsShowGuideHelp>Applies to future new games, including Quick Start.</RR_SettingsShowGuideHelp>
+  <RR_SettingsViewGuide>View gameplay guide</RR_SettingsViewGuide>
+  <!-- GarageBays.xml -->
+  <RR_BayAssign>Assign parked car</RR_BayAssign>
+  <RR_BayAway>Reserved · vehicle away</RR_BayAway>
+  <RR_BayBuild>Manufacture car</RR_BayBuild>
+  <RR_BayEmpty>Empty parking bay</RR_BayEmpty>
+  <RR_BayPark>Return car to bay</RR_BayPark>
+  <RR_BayPartsRequired>Requires an assigned engineering workshop and advanced racing components research.</RR_BayPartsRequired>
+  <RR_BayReadOnly>Vehicle viewer · read only</RR_BayReadOnly>
+  <RR_BayRequired>Place at the centre of a free garage parking bay with clear space.</RR_BayRequired>
+  <RR_BayUnavailable>Check the parking space, vehicle availability, and upgrade supplies in the home area.</RR_BayUnavailable>
+  <RR_BayUpgrade>Upgrade workshop (100 steel + 4 components)</RR_BayUpgrade>
+  <RR_BayWorkshopRequired>Requires an available racing workshop and workshop engineering research.</RR_BayWorkshopRequired>
+  <!-- History.xml -->
+  <RR_Career>Career results</RR_Career>
+  <RR_CareerTotals>Events {0}   Wins {1}   Poles {2}   Podiums {3}   Fastest laps {4}   Retirements {5}</RR_CareerTotals>
+  <RR_CircuitRecord>Circuit record · {0}   {1} s</RR_CircuitRecord>
+  <RR_HistAborted>Aborted</RR_HistAborted>
+  <RR_HistDNS>DNS</RR_HistDNS>
+  <RR_HistDay>Colony day {0}</RR_HistDay>
+  <RR_HistFinished>Finished</RR_HistFinished>
+  <RR_HistLapped>Lapped</RR_HistLapped>
+  <RR_HistRetired>Retired</RR_HistRetired>
+  <RR_HistRunning>Running</RR_HistRunning>
+  <RR_HistTimeout>Timed out</RR_HistTimeout>
+  <RR_History>Race history</RR_History>
+  <RR_MeetingClub>Club Race</RR_MeetingClub>
+  <RR_MeetingFraGrandPrix>Formula Rim Grand Prix</RR_MeetingFraGrandPrix>
+  <RR_MeetingLegacy>Legacy event</RR_MeetingLegacy>
+  <RR_MeetingOpen>Open Grand Prix</RR_MeetingOpen>
+  <RR_MeetingTimeTrial>Time Trial</RR_MeetingTimeTrial>
+  <RR_NoHistory>No archived events for this selection.</RR_NoHistory>
+  <RR_ResultHeader>Finish / grid         Driver                         Team            Car                            Laps     Best lap     Status</RR_ResultHeader>
+  <!-- Hosting.xml -->
+  <RR_HostBroken>Red flag — event abandoned. Part of the racing surface, timing equipment or pit facilities was dismantled during the event, and the stewards have called off the round.</RR_HostBroken>
+  <RR_HostBusy>Another session is using this map</RR_HostBusy>
+  <RR_HostCheckArea>Select a valid viewing area and verify the round is available.</RR_HostCheckArea>
+  <RR_HostDeadline>Re-certify from the starting gate before race day. On race day, designate a viewing area and start before midnight.</RR_HostDeadline>
+  <RR_HostDecline>Relinquish this round</RR_HostDecline>
+  <RR_HostExpired>The hosting window for the day {0} home Grand Prix has closed before the event could start. The FRA has recorded the round as not held.</RR_HostExpired>
+  <RR_HostExternal>No local drivers confirmed</RR_HostExternal>
+  <RR_HostInterrupted>Red flag — home Grand Prix abandoned. FRA race control has stopped the event due to a hostile threat or the one-day hosting limit.</RR_HostInterrupted>
+  <RR_HostMissing>Registered starting gate unavailable</RR_HostMissing>
+  <RR_HostMissingRace>The day {0} Grand Prix can no longer be resumed at the venue. The FRA has declared the round void; no championship points will be awarded.</RR_HostMissingRace>
+  <RR_HostNotice>The FRA has scheduled your home Grand Prix for day {0}. The teams will arrive as scheduled. Open FRA → Calendar and select the round to review the entry list, circuit certification and spectator area.</RR_HostNotice>
+  <RR_HostReady>Circuit certified and available</RR_HostReady>
+  <RR_HostResults>Classification</RR_HostResults>
+  <RR_HostReview>Circuit changed. Register the revised layout before race day.</RR_HostReview>
+  <RR_HostStandings>Live standings</RR_HostStandings>
+  <RR_HostStart>Open the Grand Prix</RR_HostStart>
+  <RR_HostThreat>Active hostile threat on this map</RR_HostThreat>
+  <RR_HostViewing>Choose spectator area</RR_HostViewing>
+  <RR_HostWithdraw>Record this Grand Prix as not held?</RR_HostWithdraw>
+  <!-- Infrastructure.xml -->
+  <RR_CarLocked>This race car is currently in use.</RR_CarLocked>
+  <RR_Condition>Condition {1} · Odometer {0} km</RR_Condition>
+  <RR_Fault_FinishCount>Place exactly one finish stripe ahead on the starting straight.</RR_Fault_FinishCount>
+  <RR_Fault_StartStraight>The gantry and finish must span the same straight, at least three cells wide.</RR_Fault_StartStraight>
+  <RR_NoWear>No service due.</RR_NoWear>
+  <RR_OvalMapSize>RimRacing oval needs a 24 × 16 map.</RR_OvalMapSize>
+  <RR_Service>Service race car</RR_Service>
+  <RR_ServiceHelp>Queue a repair under Crafting. A machining table can make one service kit from 10 steel and one industrial component.</RR_ServiceHelp>
+  <!-- Lines.xml -->
+  <RR_Blocked>Body clearance exhausted</RR_Blocked>
+  <RR_LineCenter>Center line</RR_LineCenter>
+  <RR_LineLegend>Blue to yellow: low to high target speed. Red bars: braking onset. White: actual trail.</RR_LineLegend>
+  <RR_LineMinimumCurvature>Minimum curvature</RR_LineMinimumCurvature>
+  <RR_LineMinimumTime>Minimum time</RR_LineMinimumTime>
+  <RR_Target>Target</RR_Target>
+  <!-- LocalMeets.xml -->
+  <RR_LocalAppeared>A {0} has been announced nearby. Send a caravan within {1} days to enter.</RR_LocalAppeared>
+  <RR_LocalClub>Local club meet</RR_LocalClub>
+  <RR_LocalEnter>Enter the meet</RR_LocalEnter>
+  <RR_LocalExpires>Entries close in {0}.</RR_LocalExpires>
+  <RR_LocalFacts>{0} cars · about {1} m · entry fee {2} silver · podium prizes {3} silver</RR_LocalFacts>
+  <RR_LocalFee>Entry fee {0}</RR_LocalFee>
+  <RR_LocalFeeDue>entry fee {0} silver (carried: {1})</RR_LocalFeeDue>
+  <RR_LocalFeeNone>no entry fee due</RR_LocalFeeNone>
+  <RR_LocalField>local field</RR_LocalField>
+  <RR_LocalFixed>{0} laps · {1}</RR_LocalFixed>
+  <RR_LocalHomePrize>The FRA has recognised your first home Open meet of the year. Your drivers reached the podium, and {0} silver in prize money has been delivered by drop pod. Not a bad start.</RR_LocalHomePrize>
+  <RR_LocalNoDriver>No driver</RR_LocalNoDriver>
+  <RR_LocalNoEntry>No entry</RR_LocalNoEntry>
+  <RR_LocalOpen>Local open meet</RR_LocalOpen>
+  <RR_LocalOver>The meet is over.</RR_LocalOver>
+  <RR_LocalPrize>The colony won {0} silver in prize money.</RR_LocalPrize>
+  <RR_LocalPrizeTitle>FRA prize money</RR_LocalPrizeTitle>
+  <RR_LocalStarting>The {0} is starting.</RR_LocalStarting>
+  <RR_LocalStartsIn>The meet starts in {0}.</RR_LocalStartsIn>
+  <RR_LocalVisit>Visit {0}</RR_LocalVisit>
+  <RR_OrganizerModeClub>Club meet</RR_OrganizerModeClub>
+  <RR_OrganizerModeOpen>Open meet</RR_OrganizerModeOpen>
+  <RR_OrganizerModeTeam>Team weekend</RR_OrganizerModeTeam>
+  <!-- Logistics.xml -->
+  <RR_AutoBoard>Automatic boarding</RR_AutoBoard>
+  <RR_AutoBoardHelp>Call available drivers during the final four hours and depart once everyone is aboard. Applies to later FRA shuttles in this save.</RR_AutoBoardHelp>
+  <RR_AwayCarLost>{0} was lost at home: its away entry does not start or retires.</RR_AwayCarLost>
+  <RR_BarLayout>Switch between horizontal and vertical race controls</RR_BarLayout>
+  <RR_BayTerrain>The car parking area needs ground that supports {0}.</RR_BayTerrain>
+  <RR_BoardETA>Boarding closes in {0}</RR_BoardETA>
+  <RR_CockpitEvacuated>{0} can no longer drive and was evacuated from the cockpit to safe ground by the FRA.</RR_CockpitEvacuated>
+  <RR_DebugAwayBusy>An FRA trip is already under way.</RR_DebugAwayBusy>
+  <RR_DebugAwayDrivers>No regular driver is ready: each needs a Super Licence, fitness and a car on its bay.</RR_DebugAwayDrivers>
+  <RR_DebugAwayEntry>The colony is not entered in the FR championship this season.</RR_DebugAwayEntry>
+  <RR_DebugAwayLanding>The FRA shuttle found no place to land.</RR_DebugAwayLanding>
+  <RR_DebugAwayTile>No world tile is free for the test circuit.</RR_DebugAwayTile>
+  <RR_DebugBusy>The circuit is busy.</RR_DebugBusy>
+  <RR_DebugContactDone>The colony has already accepted the FRA's first contact.</RR_DebugContactDone>
+  <RR_DebugContactPending>An FRA invitation letter is already waiting.</RR_DebugContactPending>
+  <RR_DebugGP>FRA test Grand Prix</RR_DebugGP>
+  <RR_DebugGPOver>{0} is over. Developer round: no points, results or experience were recorded.</RR_DebugGPOver>
+  <RR_DebugHomeArea>Assign a usable spectator area to the circuit first.</RR_DebugHomeArea>
+  <RR_DebugHomeMap>Open a player home map first.</RR_DebugHomeMap>
+  <RR_DebugHomeTrack>No Grade 1 circuit with current FR timing on this map.</RR_DebugHomeTrack>
+  <RR_DebugNoSeason>No running FR season this year.</RR_DebugNoSeason>
+  <RR_DebugSecondContact>The FRA has been following your colony's local racing and would like to talk about the professional series. (Developer trigger.)</RR_DebugSecondContact>
+  <RR_DebugSecondDone>The colony has already reached the professional stage.</RR_DebugSecondDone>
+  <RR_DebugSecondNeedsLocal>Second contact needs local racing to be open first.</RR_DebugSecondNeedsLocal>
+  <RR_DebugThreat>A threat is active on this map.</RR_DebugThreat>
+  <RR_EarlyFlight>Departed early · arrival in {0}</RR_EarlyFlight>
+  <RR_FlightBoarding>Shuttle at colony · boarding</RR_FlightBoarding>
+  <RR_FlightETA>In flight · arrival in {0}</RR_FlightETA>
+  <RR_FlightHomeApproach>Shuttle approaching colony</RR_FlightHomeApproach>
+  <RR_FlightIdle>Boarding closed</RR_FlightIdle>
+  <RR_FlightOutbound>In flight to the circuit</RR_FlightOutbound>
+  <RR_FlightParked>Shuttle at circuit</RR_FlightParked>
+  <RR_FlightReturning>Return flight in progress</RR_FlightReturning>
+  <RR_FlightUnloading>Disembarking at colony</RR_FlightUnloading>
+  <RR_FraAwayCar>Racing away</RR_FraAwayCar>
+  <RR_FraNoBay>Park the car on its garage bay</RR_FraNoBay>
+  <RR_InviteWatchHelp>Invited colonists are more likely to watch the race during recreation. They choose whether to attend.</RR_InviteWatchHelp>
+  <RR_ReturnRoster>Gathering for return · {0} / {1} aboard</RR_ReturnRoster>
+  <RR_SettingsIdleOpacity>Inactive race control opacity</RR_SettingsIdleOpacity>
+  <RR_SettingsIdleOpacityHelp>Applies after the pointer and focus leave the race controls.</RR_SettingsIdleOpacityHelp>
+  <RR_ShipETA>Shuttle arrival in {0}</RR_ShipETA>
+  <RR_ShuttleAboard>aboard</RR_ShuttleAboard>
+  <RR_ShuttleArrived>The FRA team shuttle for {0} has landed at the colony.\n\nBoarding closes {1}; race preparation starts {2}. The listed drivers board it themselves (select the shuttle to send them now). Cars stay on their garage bays.\n\n{3}</RR_ShuttleArrived>
+  <RR_ShuttleArrivedTitle>FRA shuttle landed</RR_ShuttleArrivedTitle>
+  <RR_ShuttleBoard>Board now</RR_ShuttleBoard>
+  <RR_ShuttleBoardDesc>Send the listed drivers aboard the FRA shuttle.</RR_ShuttleBoardDesc>
+  <RR_ShuttleCutoff>Boarding closes {0} (in {1})</RR_ShuttleCutoff>
+  <RR_ShuttleEmpty>Nobody boarded the FRA shuttle for {0}: the colony is absent from this round.</RR_ShuttleEmpty>
+  <RR_ShuttleLaunch>Depart now</RR_ShuttleLaunch>
+  <RR_ShuttleLaunchDesc>Every listed driver is aboard: leave before the boarding cutoff.</RR_ShuttleLaunchDesc>
+  <RR_ShuttleMissed>{0} missed the FRA shuttle to {1} and does not start.</RR_ShuttleMissed>
+  <RR_ShuttleNotAboard>not aboard</RR_ShuttleNotAboard>
+  <RR_ShuttlePlan>FRA shuttle: lands {0} · boarding closes {1} · preparation {2}</RR_ShuttlePlan>
+  <RR_ShuttleRegroup>The FRA shuttle is gathering the team for the flight home.</RR_ShuttleRegroup>
+  <RR_ShuttleReminder>The FRA shuttle to {0} leaves in 2 hours. Check the roster. Anyone not aboard at the cutoff does not start.\n\n{1}</RR_ShuttleReminder>
+  <RR_ShuttleReminderTitle>FRA shuttle leaves soon</RR_ShuttleReminderTitle>
+  <RR_ShuttleReturn>Return flight: boarding (departs within {0})</RR_ShuttleReturn>
+  <RR_ShuttleTo>To {0} · preparation {1}</RR_ShuttleTo>
+  <RR_ShuttleWaiting>Not every listed driver is aboard.</RR_ShuttleWaiting>
+  <RR_UIAwayRace>Racing away</RR_UIAwayRace>
+  <!-- ModularPits.xml -->
+  <RR_BayAssignments>Service bay assignments</RR_BayAssignments>
+  <RR_BayNumber>Bay {0} {1}</RR_BayNumber>
+  <RR_BayOccupied>Occupied by car {0}</RR_BayOccupied>
+  <RR_BayReserved>Reserved by car {0}</RR_BayReserved>
+  <RR_BayUnserved>No eligible bay for {0}</RR_BayUnserved>
+  <RR_CertifiedBay>Bay {0} · certified · locate {1}</RR_CertifiedBay>
+  <RR_ModularFloor>The whole 2 × 5 module requires clear pit asphalt.</RR_ModularFloor>
+  <RR_PitFaultBay>Check the 2 × 5 footprint, adjacent fast lane and full car clearance.</RR_PitFaultBay>
+  <RR_PitFaultMixed>Remove the old shared box before certifying modular bays.</RR_PitFaultMixed>
+  <RR_PitPlanGate>Choose a cell on a certified track.</RR_PitPlanGate>
+  <RR_PitPlanHelp>Click entry and exit on one certified main straight, then click alongside it to preview and place the fast lane.</RR_PitPlanHelp>
+  <RR_PitPlanner>Plan pit lane</RR_PitPlanner>
+  <RR_PlanEntry>Choose main track entry</RR_PlanEntry>
+  <RR_PlanExit>Choose main track exit</RR_PlanExit>
+  <RR_PlanOffset>Place the offset fast lane</RR_PlanOffset>
+  <RR_SharedBay>Shared</RR_SharedBay>
+  <!-- MultipleCircuits.xml -->
+  <RR_ActivityBusy>Another racing activity is already in progress on this map.</RR_ActivityBusy>
+  <RR_CircuitName>Circuit name</RR_CircuitName>
+  <RR_Fault_CircuitConflict>Two circuits share a road or pit apron. Separate them and certify again.</RR_Fault_CircuitConflict>
+  <RR_Fault_DesignConflict>The same road intersects multiple designs. Separate the designs and certify again.</RR_Fault_DesignConflict>
+  <RR_Fault_SharedSafety>Two circuits claim the same runoff area. Separate the gravel beds.</RR_Fault_SharedSafety>
+  <RR_HostLocked>Hosting rights or an unfinished official event reserve this circuit.</RR_HostLocked>
+  <RR_LayoutConflict>Placement overlaps or connects to another circuit or design.</RR_LayoutConflict>
+  <RR_MapRegistered>This map already has a registered FRA circuit.</RR_MapRegistered>
+  <RR_NewCircuit>New circuit</RR_NewCircuit>
+  <RR_Unregister>Unregister</RR_Unregister>
+  <RR_ViewAmbiguous>This spectator area is near several circuits. Draw an area beside one circuit.</RR_ViewAmbiguous>
+  <RR_ViewClaimed>This area belongs to another circuit.</RR_ViewClaimed>
+  <!-- Pack.xml -->
+  <RR_EndRace>End race</RR_EndRace>
+  <RR_Field>Race field</RR_Field>
+  <RR_Recommended>Recommended / grid capacity</RR_Recommended>
+  <RR_Standings>Standings</RR_Standings>
+  <RR_StartRace>Start race</RR_StartRace>
+  <!-- Pits.xml -->
+  <RR_PitAbsent>No certified pit lane</RR_PitAbsent>
+  <RR_PitCall>Stop requested at the next reachable entry</RR_PitCall>
+  <RR_PitFaultBoxCount>Exactly one service box is required</RR_PitFaultBoxCount>
+  <RR_PitFaultBoxOff>Place the service box off the main track</RR_PitFaultBoxOff>
+  <RR_PitFaultDirection>Check marker position and travel direction</RR_PitFaultDirection>
+  <RR_PitFaultEntryCount>Exactly one entry is required</RR_PitFaultEntryCount>
+  <RR_PitFaultExitCount>Exactly one exit is required</RR_PitFaultExitCount>
+  <RR_PitFaultGate>Pit route misses a timing plane</RR_PitFaultGate>
+  <RR_PitFaultGuide>Guide must lie between entry and exit</RR_PitFaultGuide>
+  <RR_PitFaultGuidesClose>Separate the markers by at least 2 m</RR_PitFaultGuidesClose>
+  <RR_PitFaultNarrow>Widen the pavement beside this point or move the marker inward</RR_PitFaultNarrow>
+  <RR_PitFaultOrder>Exit must follow entry within half a lap</RR_PitFaultOrder>
+  <RR_PitFaultSharp>Reduce lateral offset or space the markers farther apart</RR_PitFaultSharp>
+  <RR_PitFaultShortcut>Pit route cuts the main course</RR_PitFaultShortcut>
+  <RR_PitFaultSpacing>Allow 8 m either side of the service box</RR_PitFaultSpacing>
+  <RR_PitHelpBox>Place one shared box inside the pit lane. Allow at least 8 m to entry and exit along the track.</RR_PitHelpBox>
+  <RR_PitHelpEntry>Place one arrow on the main straight where cars leave the racing line. Face the racing direction.</RR_PitHelpEntry>
+  <RR_PitHelpExit>Place one arrow on the main track after the box, pointing in the racing direction.</RR_PitHelpExit>
+  <RR_PitHelpGuide>Optional. Use guides to shape the route. Leave room for the rear of the car in turns.</RR_PitHelpGuide>
+  <RR_PitHelpPave>Connect both ends with continuous pit asphalt. Leave room on both sides of the box and through the turns. A certified branch appears in yellow on the gate overlay.</RR_PitHelpPave>
+  <RR_PitInbound>PIT IN</RR_PitInbound>
+  <RR_PitLocate>Locate problem</RR_PitLocate>
+  <RR_PitMissed>Entry speed too high; trying next lap</RR_PitMissed>
+  <RR_PitNextLap>BOX +1 lap</RR_PitNextLap>
+  <RR_PitNextWeekend>Pit available from the next event</RR_PitNextWeekend>
+  <RR_PitNoBox>No certified box within two cells. Widen the lane.</RR_PitNoBox>
+  <RR_PitOutbound>PIT OUT</RR_PitOutbound>
+  <RR_PitReady>Pit lane certified</RR_PitReady>
+  <RR_PitRequested>BOX</RR_PitRequested>
+  <RR_PitSearchBox>Find a nearby box position</RR_PitSearchBox>
+  <RR_PitService>SERVICE</RR_PitService>
+  <RR_PitSetup>Pit setup</RR_PitSetup>
+  <RR_PitSetupDesc>Check markers, find a failed turn and locate a usable service position.</RR_PitSetupDesc>
+  <RR_PitTryBox>Suggested box {0} · locate</RR_PitTryBox>
+  <RR_PitUnavailable>Pit unavailable</RR_PitUnavailable>
+  <!-- Profiles.xml -->
+  <RR_ApplyLicence>Apply for Super Licence</RR_ApplyLicence>
+  <RR_CarNotFound>Car not found</RR_CarNotFound>
+  <RR_CarOffMap>Car is on another map. Controls unavailable.</RR_CarOffMap>
+  <RR_CareerRowHint>Click a row to open that event’s full results</RR_CareerRowHint>
+  <RR_DriverAway>This colonist is currently off-map.</RR_DriverAway>
+  <RR_DriverLocate>Select and locate this colonist</RR_DriverLocate>
+  <RR_DriverShuttle>This colonist is aboard an FRA shuttle.</RR_DriverShuttle>
+  <RR_DriverSummary>Starts {0} · Wins {1} · Podiums {2}</RR_DriverSummary>
+  <RR_Installed>Installed</RR_Installed>
+  <RR_LicenceIssued>Issued day {1}, {0}</RR_LicenceIssued>
+  <RR_NotInstalled>Not installed</RR_NotInstalled>
+  <RR_NotRegular>Not a regular</RR_NotRegular>
+  <RR_OpenDriverCard>Open driver card</RR_OpenDriverCard>
+  <RR_PageCareer>Career</RR_PageCareer>
+  <RR_PageOverview>Overview</RR_PageOverview>
+  <RR_ProfileBest>Best lap</RR_ProfileBest>
+  <RR_ProfileCar>Car</RR_ProfileCar>
+  <RR_ProfileDate>Date</RR_ProfileDate>
+  <RR_ProfileEvent>Event</RR_ProfileEvent>
+  <RR_ProfileExperience>Experience</RR_ProfileExperience>
+  <RR_ProfileFastest>Fastest laps</RR_ProfileFastest>
+  <RR_ProfileFinishes>Club / Open finishes</RR_ProfileFinishes>
+  <RR_ProfileGrid>Grid</RR_ProfileGrid>
+  <RR_ProfileInstall>Install</RR_ProfileInstall>
+  <RR_ProfileLicence>FRA Super Licence</RR_ProfileLicence>
+  <RR_ProfilePodiums>Podiums</RR_ProfilePodiums>
+  <RR_ProfilePoles>Poles</RR_ProfilePoles>
+  <RR_ProfilePos>Finish</RR_ProfilePos>
+  <RR_ProfilePractice>Qualifying practice</RR_ProfilePractice>
+  <RR_ProfileRaceKm>Race distance</RR_ProfileRaceKm>
+  <RR_ProfileRetired>Retirements</RR_ProfileRetired>
+  <RR_ProfileServiceHelp>Crafting · 1 service kit</RR_ProfileServiceHelp>
+  <RR_ProfileSetup>Setup</RR_ProfileSetup>
+  <RR_ProfileSkills>Driving skills</RR_ProfileSkills>
+  <RR_ProfileStarts>Starts</RR_ProfileStarts>
+  <RR_ProfileState>Status</RR_ProfileState>
+  <RR_ProfileTeam>Team</RR_ProfileTeam>
+  <RR_ProfileValid>Valid</RR_ProfileValid>
+  <RR_ProfileWins>Wins</RR_ProfileWins>
+  <RR_ProfileWork>Work amount {0}</RR_ProfileWork>
+  <RR_RegularSeat>Regular · seat {0}</RR_RegularSeat>
+  <RR_RenameCar>Rename car</RR_RenameCar>
+  <RR_RosterSeat>Seat {0}</RR_RosterSeat>
+  <RR_ServiceAlreadyOrdered>A repair is already queued or in progress.</RR_ServiceAlreadyOrdered>
+  <RR_ServiceKits>Service kits</RR_ServiceKits>
+  <RR_SetupChoiceBalanced>Balanced</RR_SetupChoiceBalanced>
+  <RR_SetupChoiceHighLoad>High downforce</RR_SetupChoiceHighLoad>
+  <RR_SetupChoiceLowDrag>Low drag</RR_SetupChoiceLowDrag>
+  <RR_SinceService>Since service</RR_SinceService>
+  <RR_SkillLegend>Innate / trained → effective</RR_SkillLegend>
+  <RR_TabDriver>Driver</RR_TabDriver>
+  <RR_WorkshopAero>Aero upgrade</RR_WorkshopAero>
+  <RR_WorkshopAwaitCar>Waiting for car</RR_WorkshopAwaitCar>
+  <RR_WorkshopAwaitGarage>Waiting for workshop</RR_WorkshopAwaitGarage>
+  <RR_WorkshopAwaitKit>Waiting for materials</RR_WorkshopAwaitKit>
+  <RR_WorkshopAwaitWorker>Waiting for work</RR_WorkshopAwaitWorker>
+  <RR_WorkshopInProgress>Workshop in progress · {0}</RR_WorkshopInProgress>
+  <RR_WorkshopPower>Power upgrade</RR_WorkshopPower>
+  <RR_WorkshopQueue>Queue</RR_WorkshopQueue>
+  <RR_WorkshopWorking>In progress</RR_WorkshopWorking>
+  <!-- Progression.xml -->
+  <RR_BoxClearance>Pave and clear all three car cells with pit asphalt. Yellow marks indicate minimum longitudinal entry and exit spacing.</RR_BoxClearance>
+  <RR_Experience>Qualifying practice {0} km   Race experience {1} km</RR_Experience>
+  <RR_SkillColumns>Innate / trained → current</RR_SkillColumns>
+  <!-- RaceUI.xml -->
+  <RR_TemplatePending>Preparing race calendar…</RR_TemplatePending>
+  <RR_TemplateUnavailable>Calendar planning failed. Reload to retry.</RR_TemplateUnavailable>
+  <RR_UIAborted>Aborted</RR_UIAborted>
+  <RR_UIAero>Aero</RR_UIAero>
+  <RR_UIAmber>Amber</RR_UIAmber>
+  <RR_UIAttempt>RUN</RR_UIAttempt>
+  <RR_UIAudience>Spectators</RR_UIAudience>
+  <RR_UIAuto>Auto strategy</RR_UIAuto>
+  <RR_UIAutoRotate>AUTO</RR_UIAutoRotate>
+  <RR_UIAutoTyre>Automatic starting tyre</RR_UIAutoTyre>
+  <RR_UIAvailable>Available</RR_UIAvailable>
+  <RR_UIBest>BEST LAP</RR_UIBest>
+  <RR_UIBusyCarHint>Car already in use</RR_UIBusyCarHint>
+  <RR_UIBusyCarTag>Car in use</RR_UIBusyCarTag>
+  <RR_UICar>Car</RR_UICar>
+  <RR_UICarDetails>Car details</RR_UICarDetails>
+  <RR_UICars>Race entries</RR_UICars>
+  <RR_UIChange>GAIN</RR_UIChange>
+  <RR_UICollapse>Collapse</RR_UICollapse>
+  <RR_UIColonists>Colonists</RR_UIColonists>
+  <RR_UICondition>Condition</RR_UICondition>
+  <RR_UIDataMode>Full data</RR_UIDataMode>
+  <RR_UIDistance>Odometer</RR_UIDistance>
+  <RR_UIDriver>DRIVER</RR_UIDriver>
+  <RR_UIFastest>Fastest</RR_UIFastest>
+  <RR_UIFinished>Finished</RR_UIFinished>
+  <RR_UIFit>Fit</RR_UIFit>
+  <RR_UIFlagGreen>GREEN</RR_UIFlagGreen>
+  <RR_UIFlagRed>RED</RR_UIFlagRed>
+  <RR_UIFlagYellow>YELLOW</RR_UIFlagYellow>
+  <RR_UIFlying>Flying</RR_UIFlying>
+  <RR_UIFraEntry>FRA team entry</RR_UIFraEntry>
+  <RR_UIFreshSoft>Fresh softs · 2 flying laps</RR_UIFreshSoft>
+  <RR_UIGap>GAP</RR_UIGap>
+  <RR_UIIdentity>IDENTITY</RR_UIIdentity>
+  <RR_UIInService>In use</RR_UIInService>
+  <RR_UIInterval>INT</RR_UIInterval>
+  <RR_UIInvalid>Invalid</RR_UIInvalid>
+  <RR_UILap>Lap</RR_UILap>
+  <RR_UILapped>Lapped</RR_UILapped>
+  <RR_UILast>LAST LAP</RR_UILast>
+  <RR_UILeader>LEADER</RR_UILeader>
+  <RR_UILicence>Super Licence</RR_UILicence>
+  <RR_UILicenceProgress>Progress</RR_UILicenceProgress>
+  <RR_UILicensed>Licensed</RR_UILicensed>
+  <RR_UILivery>Livery</RR_UILivery>
+  <RR_UILoanDriver>Guest driver</RR_UILoanDriver>
+  <RR_UIManual>Manual strategy</RR_UIManual>
+  <RR_UIMechanical>Maintenance</RR_UIMechanical>
+  <RR_UINoCarHint>Pick a team car</RR_UINoCarHint>
+  <RR_UINoCarTag>No car</RR_UINoCarTag>
+  <RR_UINoChanges>No changes to save</RR_UINoChanges>
+  <RR_UINoDriverHint>Pick a colonist</RR_UINoDriverHint>
+  <RR_UINoDriverTag>Vacant</RR_UINoDriverTag>
+  <RR_UINoLicence>No Super Licence</RR_UINoLicence>
+  <RR_UINoLicenceHint>Required for FR Grands Prix</RR_UINoLicenceHint>
+  <RR_UINoLicenceTag>No Super Licence</RR_UINoLicenceTag>
+  <RR_UIOnSite>ON SITE</RR_UIOnSite>
+  <RR_UIOut>Out lap</RR_UIOut>
+  <RR_UIPeople>Colony roster</RR_UIPeople>
+  <RR_UIPinned>PINNED</RR_UIPinned>
+  <RR_UIPitStops>PIT STOPS</RR_UIPitStops>
+  <RR_UIPole>POLE</RR_UIPole>
+  <RR_UIPos>POS</RR_UIPos>
+  <RR_UIPower>Power</RR_UIPower>
+  <RR_UIRace>Race</RR_UIRace>
+  <RR_UIRaceCars>Cars</RR_UIRaceCars>
+  <RR_UIRaceKm>Race km</RR_UIRaceKm>
+  <RR_UIReadyCount>{0} / 2 ready</RR_UIReadyCount>
+  <RR_UIReadyHint>Eligible for Formula Rim GP</RR_UIReadyHint>
+  <RR_UIReadyTag>Ready</RR_UIReadyTag>
+  <RR_UIRecords>RECORDS</RR_UIRecords>
+  <RR_UIRepaintHint>Team livery applies to cars without a custom livery.</RR_UIRepaintHint>
+  <RR_UIReplace>Change</RR_UIReplace>
+  <RR_UIRequiredName>Enter a team name and short code</RR_UIRequiredName>
+  <RR_UIRetired>Retired</RR_UIRetired>
+  <RR_UIRevert>Revert</RR_UIRevert>
+  <RR_UIRules>Race format</RR_UIRules>
+  <RR_UISeat>Seat</RR_UISeat>
+  <RR_UIState>STATUS</RR_UIState>
+  <RR_UISteering>Steer</RR_UISteering>
+  <RR_UIStops>STOPS</RR_UIStops>
+  <RR_UITeal>Team teal</RR_UITeal>
+  <RR_UITeam>TEAM</RR_UITeam>
+  <RR_UITeamColour>Team colour</RR_UITeamColour>
+  <RR_UITimeout>Timeout</RR_UITimeout>
+  <RR_UITyre>TYRE</RR_UITyre>
+  <RR_UIUnfit>Unfit</RR_UIUnfit>
+  <RR_UIUnfitHint>Unfit or already on duty</RR_UIUnfitHint>
+  <RR_UIUnfitTag>Unfit</RR_UIUnfitTag>
+  <RR_UIUnsaved>Unsaved changes</RR_UIUnsaved>
+  <RR_UIUpgrades>Kits / setup</RR_UIUpgrades>
+  <RR_UIWaiting>Waiting</RR_UIWaiting>
+  <!-- Racing.xml -->
+  <RR_AbortPrompt>Abort this event? This cannot be undone.</RR_AbortPrompt>
+  <RR_AbortWeekend>Abort weekend</RR_AbortWeekend>
+  <RR_AreaInvalid>Choose an allowed area with at least one safe standing cell.</RR_AreaInvalid>
+  <RR_Capacity>★ recommended · capacity {0}</RR_Capacity>
+  <RR_CheckRoster>Review the roster and select a viewing area for spectators.</RR_CheckRoster>
+  <RR_ClearFailed>Track still occupied. Clear the circuit and retry, or cancel the event.</RR_ClearFailed>
+  <RR_Clearing>Clearing the circuit</RR_Clearing>
+  <RR_CloseWeekend>Close results</RR_CloseWeekend>
+  <RR_ConfirmRoster>Confirm entries</RR_ConfirmRoster>
+  <RR_Driver>Driver</RR_Driver>
+  <RR_DriverFull>Both driver seats are occupied.</RR_DriverFull>
+  <RR_GatherFailed>Drivers could not assemble. Check access to the start gate and try again.</RR_GatherFailed>
+  <RR_Gathering>Drivers heading to the start gate</RR_Gathering>
+  <RR_Grid>Grid spots</RR_Grid>
+  <RR_GridSlots>Grid {0}/{1}</RR_GridSlots>
+  <RR_Hard>Hard</RR_Hard>
+  <RR_IdealDriver>Reference driver (baseline)</RR_IdealDriver>
+  <RR_LegacyView>Spectator stands</RR_LegacyView>
+  <RR_Length>Lap length</RR_Length>
+  <RR_Loan>Entry cars: temporary field</RR_Loan>
+  <RR_Medium>Medium</RR_Medium>
+  <RR_MeetingInfo>{0} · {1} cars · {2} laps</RR_MeetingInfo>
+  <RR_Next_Grid>Start Grand Prix</RR_Next_Grid>
+  <RR_Next_Preparation>Start qualifying</RR_Next_Preparation>
+  <RR_Next_QualifyingResults>Set starting grid</RR_Next_QualifyingResults>
+  <RR_Overlay>Track geometry</RR_Overlay>
+  <RR_PresetBlocked>Clear buildings and rock from the circuit footprint first.</RR_PresetBlocked>
+  <RR_PresetEdge>The circuit extends beyond this map. Move its center inward.</RR_PresetEdge>
+  <RR_PresetExisting>This map already contains racing asphalt or a start gate. Use a fresh test map.</RR_PresetExisting>
+  <RR_Register>Validate circuit</RR_Register>
+  <RR_Repaint>Switch livery</RR_Repaint>
+  <RR_RosterCounts>Drivers {0}/2 · Spectators {1}/9</RR_RosterCounts>
+  <RR_RosterHidden>{0} unfit colonists hidden. Click a name for the driver card.</RR_RosterHidden>
+  <RR_Soft>Soft</RR_Soft>
+  <RR_StartPos>Grid P{0}</RR_StartPos>
+  <RR_TrackIntrusion>{0} entered the circuit. Event aborted; track reopened.</RR_TrackIntrusion>
+  <RR_TyreStart>Race tyre</RR_TyreStart>
+  <RR_UIAbortShort>Abort</RR_UIAbortShort>
+  <RR_UIAreaLabel>Spectators use a map allowed area</RR_UIAreaLabel>
+  <RR_UIAreaMissing>No usable area</RR_UIAreaMissing>
+  <RR_UIAreaSet>Area set</RR_UIAreaSet>
+  <RR_UICarsReady>Cars ready</RR_UICarsReady>
+  <RR_UIDriversFit>Crew fit</RR_UIDriversFit>
+  <RR_UIGridHint>Use race control to confirm the grid</RR_UIGridHint>
+  <RR_UILive>Live</RR_UILive>
+  <RR_UILoanCar>Loan car</RR_UILoanCar>
+  <RR_UINoViewers>No spectators</RR_UINoViewers>
+  <RR_UIOurCars>OUR CARS</RR_UIOurCars>
+  <RR_UIOurEntries>Team entries · driver / car / starting tyre</RR_UIOurEntries>
+  <RR_UIRaceControl>RACE CONTROL</RR_UIRaceControl>
+  <RR_UIStartingGrid>STARTING GRID</RR_UIStartingGrid>
+  <RR_UIStepGrid>Grid</RR_UIStepGrid>
+  <RR_UIStepPrep>Prep</RR_UIStepPrep>
+  <RR_UIStepQual>Qualifying</RR_UIStepQual>
+  <RR_UIStepQualResult>Q results</RR_UIStepQualResult>
+  <RR_UIStepRace>Race</RR_UIStepRace>
+  <RR_UIStepResult>Results</RR_UIStepResult>
+  <RR_UITrackFree>Track free</RR_UITrackFree>
+  <RR_UITurnOne>↑ To turn 1</RR_UITurnOne>
+  <RR_UITyresStops>TYRES · STOPS</RR_UITyresStops>
+  <RR_ViewArea>Spectator area</RR_ViewArea>
+  <RR_ViewAreaCount>{0} · {1} cells</RR_ViewAreaCount>
+  <RR_ViewClear>None</RR_ViewClear>
+  <RR_ViewFar>{0} is more than {1} cells from the circuit. Spectators can still use it.</RR_ViewFar>
+  <RR_ViewFarShort>Over {0} cells from track · selection allowed</RR_ViewFarShort>
+  <RR_ViewManage>Manage areas…</RR_ViewManage>
+  <RR_ViewNone>No area selected</RR_ViewNone>
+  <RR_Viewer>Invite to watch</RR_Viewer>
+  <RR_ViewerFull>Up to nine spectators can receive an invitation. Other colonists can also choose to watch.</RR_ViewerFull>
+  <RR_W_Aborted>Aborted</RR_W_Aborted>
+  <RR_W_Complete>Final classification</RR_W_Complete>
+  <RR_W_Grid>Starting grid</RR_W_Grid>
+  <RR_W_Preparation>Preparation</RR_W_Preparation>
+  <RR_W_Qualifying>Qualifying</RR_W_Qualifying>
+  <RR_W_QualifyingResults>Qualifying results</RR_W_QualifyingResults>
+  <RR_W_Race>Race</RR_W_Race>
+  <RR_Weekend>Organize Formula Rim race</RR_Weekend>
+  <RR_WeekendDistance>Race laps</RR_WeekendDistance>
+  <RR_Width>Local width</RR_Width>
+  <!-- RacingComponents.xml -->
+  <RR_InstallOnCar>Install {0} on {1}</RR_InstallOnCar>
+  <RR_LegacyWing>Legacy aero package · fitting a wing replaces its bonus</RR_LegacyWing>
+  <RR_PartUnreachable>unreachable or reserved</RR_PartUnreachable>
+  <RR_PartWaiting>Waiting for component</RR_PartWaiting>
+  <RR_PowerDelta>After fitting  {0} kW · {1} kN</RR_PowerDelta>
+  <RR_UnitLevel>Power unit Lv.{0}</RR_UnitLevel>
+  <RR_UnitMax>Fully developed</RR_UnitMax>
+  <RR_WingDelta>Drag {0} · Downforce {1}</RR_WingDelta>
+  <RR_WorkerUnavailable>worker unavailable</RR_WorkerUnavailable>
+  <!-- Runoff.xml -->
+  <RR_AnaAllZones>All zones</RR_AnaAllZones>
+  <RR_AnaBuildSafety>Build preview</RR_AnaBuildSafety>
+  <RR_AnaCells>cells</RR_AnaCells>
+  <RR_AnaDepth>Depth</RR_AnaDepth>
+  <RR_AnaHintSafety>Select a zone or preview all zones, then build the highlighted gravel.</RR_AnaHintSafety>
+  <RR_AnaNoSpace>No buildable cells</RR_AnaNoSpace>
+  <RR_AnaRiskBraking>Heavy braking</RR_AnaRiskBraking>
+  <RR_AnaRiskFastBend>Fast bend</RR_AnaRiskFastBend>
+  <RR_AnaRiskObstacle>Near an obstacle</RR_AnaRiskObstacle>
+  <RR_AnaRiskTightBend>Tight bend</RR_AnaRiskTightBend>
+  <RR_AnaSafety>Safety</RR_AnaSafety>
+  <RR_AnaSingleZone>Selected zone</RR_AnaSingleZone>
+  <RR_GravelBrush>Gravel path</RR_GravelBrush>
+  <!-- Seat.xml -->
+  <RR_SeatAlreadyOwned>Your team already holds a seat.</RR_SeatAlreadyOwned>
+  <RR_SeatBoughtNext>The FRA has formally approved the transfer. The Formula Rim entry formerly held by {0} now belongs to your team. The FRA will keep {0} running for the remainder of the current season, and your team takes its place on the grid in {1}.\n\nWelcome to the paddock. From now on, tight budgets and questionable strategies are yours to deal with.\n\nNote: Submit your regular driver line-up in the championship entry window before the new season begins.</RR_SeatBoughtNext>
+  <RR_SeatBoughtNow>The FRA has formally approved the transfer. The Formula Rim entry formerly held by {0} now belongs to your team. Any points {0} earned earlier this season remain theirs. Your team starts from zero. Nobody in the paddock will roll out the red carpet for newcomers, but at least you have a place on the grid.\n\nNote: Submit your regular driver line-up in the championship entry window to race from the next round that has not yet started.</RR_SeatBoughtNow>
+  <RR_SeatBoughtTitle>Formula Rim seat bought</RR_SeatBoughtTitle>
+  <RR_SeatBuy>Buy seat {0} · {1} silver</RR_SeatBuy>
+  <RR_SeatBuyConfirm>Purchase the Formula Rim entry held by {0} for {1} silver?\n\nOnly the entry changes hands. {0} leaves the championship with its own history; neither its drivers nor its cars are included in the sale. Your team keeps its existing pit registrations and starts its championship record from scratch.\n\nHandover arrangements: {2}. Entering a round still requires two drivers holding FRA Super Licences and two cars parked in garage bays.\n\nShould you decide to leave the championship, the FRA will reluctantly buy your entry back for half the price.</RR_SeatBuyConfirm>
+  <RR_SeatEnterNow>Enter the {0} season now</RR_SeatEnterNow>
+  <RR_SeatFromNext>Your team will race from next season; the remaining rounds of this season will be managed by the FRA</RR_SeatFromNext>
+  <RR_SeatFromNow>Your team will race from the next round of this season that has not yet started</RR_SeatFromNow>
+  <RR_SeatNoSilver>Needs {0} silver on a home map (unforbidden, or carried by colonists).</RR_SeatNoSilver>
+  <RR_SeatNoTarget>No seat is on sale.</RR_SeatNoTarget>
+  <RR_SeatSell>Sell back · {0}</RR_SeatSell>
+  <RR_SeatSellConfirm>Sell your Formula Rim entry back to the FRA for {0} silver?\n\nIf your team is already entered this season, it may finish the remaining rounds. From next season, it will leave the championship with its history intact, and the FRA will assign an independent team to the vacant entry. Any applications already filed for later seasons will be withdrawn.</RR_SeatSellConfirm>
+  <RR_SeatSold>The FRA has completed the buyback. Your team has officially left the Formula Rim entry list. A drop pod is on its way to your base with {0} silver.\n\nTeams come and go in the paddock, but your record will always have its place in the books.</RR_SeatSold>
+  <RR_SeatSoldSeason>The FRA has completed the buyback, and {0} silver is on its way to your base by drop pod. Your team will finish the remaining rounds of this season before saying goodbye to the Formula Rim paddock. A rather dignified exit, wouldn't you say?</RR_SeatSoldSeason>
+  <RR_SeatSoldTitle>Seat sold to the FRA</RR_SeatSoldTitle>
+  <!-- Settings.xml -->
+  <RR_SettingsAudio>Audio</RR_SettingsAudio>
+  <RR_SettingsCyclePresets>Cycle circuit presets with Q/E</RR_SettingsCyclePresets>
+  <RR_SettingsCyclePresetsHelp>Cycle through six player circuits, keeping rotation and mirror. Turn off to use the game’s rotation keys.</RR_SettingsCyclePresetsHelp>
+  <RR_SettingsDistance>Audible distance</RR_SettingsDistance>
+  <RR_SettingsDistanceHelp>Sets the distance at which the engine mix fades to silence. Zooming out increases the effective distance.</RR_SettingsDistanceHelp>
+  <RR_SettingsDriveJoy>Driving recreation</RR_SettingsDriveJoy>
+  <RR_SettingsDriveJoyHelp>Fraction of ordinary recreation gain while driving, including practice. Takes effect immediately.</RR_SettingsDriveJoyHelp>
+  <RR_SettingsDriver>Drivers</RR_SettingsDriver>
+  <RR_SettingsEffects>Race effects volume</RR_SettingsEffects>
+  <RR_SettingsEffectsHelp>Wheel gun volume during tyre service. Set to zero to mute.</RR_SettingsEffectsHelp>
+  <RR_SettingsEngineHelp>Adjusts the engine mix within the master volume.</RR_SettingsEngineHelp>
+  <RR_SettingsEnginesHelp>Plays engine audio on the map you are watching, including practice and timed laps.</RR_SettingsEnginesHelp>
+  <RR_SettingsFR>Show FR bottom-bar button</RR_SettingsFR>
+  <RR_SettingsFRA>Show FRA bottom-bar button</RR_SettingsFRA>
+  <RR_SettingsFRAHelp>Opens the Frontier Racing Authority. Changes take effect immediately.</RR_SettingsFRAHelp>
+  <RR_SettingsFRHelp>Opens the Formula Rim panel. Changes take effect immediately.</RR_SettingsFRHelp>
+  <RR_SettingsGeneral>General</RR_SettingsGeneral>
+  <RR_SettingsGlobal>Global preferences</RR_SettingsGlobal>
+  <RR_SettingsImmediateSeat>Bought seat races this season</RR_SettingsImmediateSeat>
+  <RR_SettingsImmediateSeatHelp>A seat bought from now on joins the current season from its next round that has not started. Off: the old team finishes the season and your team races from the next one.</RR_SettingsImmediateSeatHelp>
+  <RR_SettingsLicenceFinishes>Super Licence: classified finishes</RR_SettingsLicenceFinishes>
+  <RR_SettingsLicenceFinishesHelp>Classified Club or Open finishes needed. Applies only to later applications; issued Super Licences stay valid.</RR_SettingsLicenceFinishesHelp>
+  <RR_SettingsLicenceKm>Super Licence: race distance</RR_SettingsLicenceKm>
+  <RR_SettingsLicenceKmHelp>Total race distance needed. Applies only to later applications; issued Super Licences stay valid.</RR_SettingsLicenceKmHelp>
+  <RR_SettingsMaster>RimRacing master volume</RR_SettingsMaster>
+  <RR_SettingsMasterHelp>Sets the overall level of RimRacing engines and starting signals.</RR_SettingsMasterHelp>
+  <RR_SettingsMetres>{0} m</RR_SettingsMetres>
+  <RR_SettingsNear>Maximum individual engines</RR_SettingsNear>
+  <RR_SettingsNearHelp>Limits the number of nearby engines with individual sound. Zero mixes every car into the shared field.</RR_SettingsNearHelp>
+  <RR_SettingsNoSave>Load a colony to edit its gameplay settings.</RR_SettingsNoSave>
+  <RR_SettingsPractice>Credit free practice to driver careers</RR_SettingsPractice>
+  <RR_SettingsPracticeHelp>Applies when a free practice starts. When disabled, that run still wears the car and tyres.</RR_SettingsPracticeHelp>
+  <RR_SettingsQuickStart>Quick start mode</RR_SettingsQuickStart>
+  <RR_SettingsQuickStartHelp>Applies from the next new game: all racing content and research open at the start, an FR seat, and a compact FR calendar. Existing saves are unaffected.</RR_SettingsQuickStartHelp>
+  <RR_SettingsRace>Racing</RR_SettingsRace>
+  <RR_SettingsReset>Reset this page</RR_SettingsReset>
+  <RR_SettingsSave>Current save</RR_SettingsSave>
+  <RR_SettingsSpectate>Interest in watching races</RR_SettingsSpectate>
+  <RR_SettingsSpectateHelp>Changes the chance of choosing race viewing during recreation. Zero also ends current voluntary viewing.</RR_SettingsSpectateHelp>
+  <RR_SettingsStandby>Driver standby after qualifying</RR_SettingsStandby>
+  <RR_SettingsStandbyHelp>Applied at qualifying finish, in game hours. Drivers may leave earlier for health or needs.</RR_SettingsStandbyHelp>
+  <RR_SettingsStrategy>Default to automatic tyre strategy</RR_SettingsStrategy>
+  <RR_SettingsStrategyHelp>Preselects automatic strategy when you open a new club or open-race entry. The entry screen can override it for each seat.</RR_SettingsStrategyHelp>
+  <RR_SettingsWidth>Stereo width</RR_SettingsWidth>
+  <RR_SettingsWidthHelp>Sets how far engines pan left and right. At zero, the engine mix is centred.</RR_SettingsWidthHelp>
+  <!-- Strategy.xml -->
+  <RR_AutoStrategy>Automatic strategy</RR_AutoStrategy>
+  <RR_ManualStrategy>Manual strategy</RR_ManualStrategy>
+  <RR_ModeStops>Mode / stops</RR_ModeStops>
+  <!-- Talent.xml -->
+  <RR_UIAggression>Aggression</RR_UIAggression>
+  <RR_UIAtEntry>Effective</RR_UIAtEntry>
+  <RR_UIBody>Current condition</RR_UIBody>
+  <RR_UIConsistency>Consistency</RR_UIConsistency>
+  <RR_UIDriverCard>Driver profile</RR_UIDriverCard>
+  <RR_UIInnate>Innate</RR_UIInnate>
+  <RR_UIPace>Pace</RR_UIPace>
+  <RR_UIRacecraft>Racecraft</RR_UIRacecraft>
+  <RR_UITyreManagement>Tyre care</RR_UITyreManagement>
+  <!-- Teams.xml -->
+  <RR_FactionTeamLost>{0} has lost its faction and now races as the FRA-held independent team {1}.</RR_FactionTeamLost>
+  <RR_UIAway>Unavailable here</RR_UIAway>
+  <RR_UIRegulars>Regular entries · driver / car</RR_UIRegulars>
+  <RR_UISaveTeam>Save team</RR_UISaveTeam>
+  <RR_UITeamCode>Short code</RR_UITeamCode>
+  <RR_UITeamInventory>Local colonists and team cars</RR_UITeamInventory>
+  <RR_UITeamName>Team name</RR_UITeamName>
+  <RR_UITeamOffice>Team management</RR_UITeamOffice>
+  <RR_UIUnassigned>Unassigned</RR_UIUnassigned>
+  <!-- TrackErrors.xml -->
+  <RR_Fault_BodyClearance>Insufficient clearance for the swept car body</RR_Fault_BodyClearance>
+  <RR_Fault_Branch>Dead-end branch</RR_Fault_Branch>
+  <RR_Fault_CornerContact>Boundary touches itself at a corner</RR_Fault_CornerContact>
+  <RR_Fault_DegenerateTangent>Degenerate tangent</RR_Fault_DegenerateTangent>
+  <RR_Fault_Detached>Detached racing asphalt</RR_Fault_Detached>
+  <RR_Fault_GateDirection>Point marker along the track</RR_Fault_GateDirection>
+  <RR_Fault_GateOnBend>Place gate on a straighter section</RR_Fault_GateOnBend>
+  <RR_Fault_Junction>Ambiguous centreline junction</RR_Fault_Junction>
+  <RR_Fault_MissingAsphalt>Start marker needs racing asphalt</RR_Fault_MissingAsphalt>
+  <RR_Fault_MultipleCycles>Multiple centreline cycles</RR_Fault_MultipleCycles>
+  <RR_Fault_MultipleLoops>Multiple loops or junction</RR_Fault_MultipleLoops>
+  <RR_Fault_Obstructed>Building blocks racing asphalt</RR_Fault_Obstructed>
+  <RR_Fault_Open>Open circuit: connect the road ends</RR_Fault_Open>
+  <RR_Fault_SmallLoop>Loop too small</RR_Fault_SmallLoop>
+  <!-- Trials.xml -->
+  <RR_Drive>Time Trial</RR_Drive>
+  <RR_FinishSpeed>Finish speed</RR_FinishSpeed>
+  <RR_Lap>Lap</RR_Lap>
+  <RR_LastLap>Last lap</RR_LastLap>
+  <RR_StopTrial>End time trial</RR_StopTrial>
+  <RR_TrialChanged>Track or car parameters changed. Start a new time trial.</RR_TrialChanged>
+  <!-- Underpass.xml -->
+  <RR_TunnelBank>Place on open ground beside the circuit.</RR_TunnelBank>
+  <RR_TunnelBlocked>Route obstructed</RR_TunnelBlocked>
+  <RR_TunnelConnect>Connect other end</RR_TunnelConnect>
+  <RR_TunnelFree>Unpaired · build directly across the circuit (up to 18 cells).</RR_TunnelFree>
+  <RR_TunnelLink>Passage {0} · other end {1}</RR_TunnelLink>
+  <RR_TunnelLocate>Locate other end</RR_TunnelLocate>
+  <RR_TunnelUnlink>Disconnect</RR_TunnelUnlink>
+  <RR_TunnelUse>Cross via passage {0}</RR_TunnelUse>
+</LanguageData>

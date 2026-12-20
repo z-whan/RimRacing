@@ -60,10 +60,15 @@ public readonly record struct CircuitTraits(double Straight,double Fast,double T
 }
 
 public readonly record struct SetupSheet(int Front,int Rear,int Suspension,int Brakes,int Transmission) {
-    public int Get(int i)=>i switch {0=>Front,1=>Rear,3=>Suspension,4=>Brakes,5=>Transmission,_=>0};
+    // A single installed brake kit spans both sides. Keep the original
+    // signed endpoints in saves and season plans, then mark half steps.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool HalfBrake {get;init;}
+    internal static int Range(DevelopmentArea area,int level)=>area==DevelopmentArea.Brakes?2*level:level;
+    public int Get(int i)=>i switch {0=>Front,1=>Rear,3=>Suspension,4=>Math.Sign(Brakes)*(HalfBrake?1:2),5=>Transmission,_=>0};
     public SetupSheet Set(int i,int v)=>i switch {
         0=>this with {Front=v},1=>this with {Rear=v},3=>this with {Suspension=v},
-        4=>this with {Brakes=v},5=>this with {Transmission=v},_=>this
+        4=>this with {Brakes=Math.Sign(v),HalfBrake=v is -1 or 1},5=>this with {Transmission=v},_=>this
     };
     internal static SetupSheet Preset(WingSetup preset,int[] hardware){
         int direction=preset==WingSetup.LowDrag?-1:preset==WingSetup.HighLoad?1:0;
@@ -71,7 +76,10 @@ public readonly record struct SetupSheet(int Front,int Rear,int Suspension,int B
     }
     public SetupSheet Clamp(int[] levels){
         var value=this;
-        for(int i=0;i<6;i++)value=value.Set(i,Math.Clamp(Get(i),-levels[i],levels[i]));
+        for(int i=0;i<6;i++){
+            int range=Range((DevelopmentArea)i,levels[i]);
+            value=value.Set(i,Math.Clamp(Get(i),-range,range));
+        }
         return value;
     }
 }
@@ -90,7 +98,54 @@ public static class Engineering {
     public static double Power(int level)=>level switch {
         <=0=>1,1=>1.03,2=>1.06,3=>1.09,4=>1.117,5=>1.141,_=>1.162
     };
-    public static SetupSheet Recommend(CircuitTraits track,CarSpec car,int[] unlocked,int grade,double condition){
+    public static SetupSheet Recommend(CircuitTraits t,CarSpec car,int[] levels,int grade,double condition){
+#if S8_LAB
+        if(LabSettings.Current.BalanceBaseline || LabSettings.Current.OriginalAdvice || LabSettings.Current.PreviousCrew)
+            return PreviousAdvice(t,car,levels,grade,condition);
+#endif
+        if(grade<1)return default;
+        // A long straight and a high fraction of full throttle are different.
+        // A high power/force crossover favours shorter ratios on corner exits.
+        double knee=car.WheelPower/car.DriveForce;
+        bool flat=t.Straight>.82 || t.Tight<.10 && t.Longest>=120;
+        bool open=t.Tight<.10;
+        bool loaded=t.Fast>.09 || t.Tight>.16;
+        int wing=flat?-1:loaded?1:t.Straight>.78?-1:0;
+        int ratio=open?1:knee>=16?-1:1;
+        int front=wing,rear=grade>=2?wing:0;
+        int spring=grade<2?0:condition<.78?-1:loaded?1:0;
+        int braking=0;
+        bool slowExits=knee<16 && t.Fast<.09 && t.Tight>.16;
+        if(grade>=3){
+            if(condition<.70)braking=-1;
+            else if(t.Longest>110)braking=1;
+            if(slowExits)ratio=0;
+        }
+        if(grade>=4){
+            front=rear=wing*2;
+            ratio*=2;
+            if(condition>=.78){
+                spring=flat?0:1;
+                if(wing==0 && t.Straight<.78)front=rear=1;
+                braking=t.Longest<85?-1:1;
+            }
+        }
+        if(grade>=5 && condition>=.78){
+            if(!flat && (t.Fast>.07 || knee>=16 && t.Tight>.12))front=rear=2;
+            if(slowExits && knee>12.7)ratio=-1;
+            if(knee>=16 && !open){
+                spring=condition>=.90?2:1;
+            }else if(t.Longest>100){
+                spring=0;
+                braking=2;
+            }
+        }
+        // Only an installed, firm spring consumes the extra tread budget.
+        var s=new SetupSheet(front,rear,spring,0,ratio).Set(4,braking).Clamp(levels);
+        return s.Suspension>0 && s.Brakes>0?s.Set(4,0):s;
+    }
+#if S8_LAB
+    internal static SetupSheet PreviousAdvice(CircuitTraits track,CarSpec car,int[] unlocked,int grade,double condition){
         // A junior crew leaves extremes neutral. Experienced engineers distinguish
         // a long flat-out sector from many short acceleration zones.
         if(grade<=0)return default;
@@ -102,26 +157,48 @@ public static class Engineering {
         int gears=crossover<15?1:traction || !straight || grade>=4?-1:0;
         int brakes=condition<.70?-1:track.Longest>115 && traction?1:0;
         int spring=condition<.78?-1:track.Fast>.09?1:0;
-        return new SetupSheet(aero*depth,grade>=2?aero:0,grade>=2?spring*depth:0,
+        var sheet=new SetupSheet(aero*depth,grade>=2?aero:0,grade>=2?spring*depth:0,
             grade>=3?brakes:0,gears*depth).Clamp(unlocked);
+        if(LabSettings.Current.BalanceBaseline || LabSettings.Current.OriginalAdvice)return sheet;
+        // Both recommendations consume tread. On fast tracks keep the
+        // suspension choice and leave the extra late braking to the driver.
+        // Evaluate the installed range so a locked spring cannot veto brakes.
+        return sheet.Suspension>0 && sheet.Brakes>0?sheet with {Brakes=0}:sheet;
     }
+#endif
     public static CarSpec Apply(CarSpec car,int grade,int[] hardware,SetupSheet requested,int strategy=0){
         if(car.Version<SimulationVersion.GrandPrix)return car;
         var s=requested.Clamp(hardware);
         int spring=hardware[3],brakes=hardware[4],gears=hardware[5];
         double power=PowerFactor(grade);
+        double compliance=.010,cornering=.003;
+        bool loaded=s.Brakes>0;
+        double brakeSetting=s.Brakes*(s.HalfBrake?.5:1);
+        int scrub=(s.HalfBrake?2:5)*s.Brakes;
+        double high=.020;
+        int gearTrim=s.Transmission;
+#if S8_LAB
+        var lab=LabSettings.Current;
+        if(lab.BalanceBaseline || lab.OriginalSuspension){compliance=.004;cornering=.004;}
+        if(lab.BalanceBaseline || lab.OriginalBraking)loaded=false;
+        if(lab.BalanceBaseline || lab.OriginalTrim){
+            high=.012;gearTrim=0;scrub-=2*s.Transmission;
+        }
+#endif
         // Short ratios trade terminal power for launch force. Firmer springs
         // favour quick direction changes but cost compliance and tread life.
         return car with {
             Crew=grade,StrategyBias=strategy,
-            WheelPower=car.WheelPower*power*(1+.005*gears+.012*s.Transmission),
-            DriveForce=car.DriveForce*power*(1+.006*gears-.017*s.Transmission-.004*s.Suspension),
-            BrakeForce=car.BrakeForce*(1+.025*brakes+.095*s.Brakes),
+            WheelPower=car.WheelPower*power*(1+.005*gears+high*s.Transmission),
+            GearTrim=gearTrim,
+            DriveForce=car.DriveForce*power*(1+.006*gears-.017*s.Transmission-compliance*s.Suspension),
+            BrakeForce=car.BrakeForce*(1+.025*brakes+.095*brakeSetting),
+            LoadedBraking=loaded,HalfBrake=loaded && s.HalfBrake,
             MaxYawRate=car.MaxYawRate*(1+.012*spring+.018*s.Suspension+.011*s.Front),
-            LateralGrip=car.LateralGrip*(1+.007*spring+.004*s.Suspension-.0007*s.Brakes),
+            LateralGrip=car.LateralGrip*(1+.007*spring+cornering*s.Suspension-.0007*brakeSetting),
             Drag=car.Drag*(1+.033*s.Front+.063*s.Rear),
             Downforce=car.Downforce*(1+.042*s.Front+.075*s.Rear),
-            ScrubPercent=3*s.Suspension+5*s.Brakes-2*s.Transmission+Math.Abs(s.Front-s.Rear)
+            ScrubPercent=3*s.Suspension+scrub+Math.Abs(s.Front-s.Rear)
         };
     }
 }
@@ -140,24 +217,25 @@ public sealed record RaceDepartment(string Engineer,int Grade,int Since,int Fund
         var next=this with {SeasonMetres=SeasonMetres+distance,ServiceMetres=Due?SeasonMetres:ServiceMetres};
         return next.Due?next with {ServiceMetres=next.SeasonMetres}:next;
     }
-    static readonly string[] Names=["Neri Voss","Tao Mir","Kira Flint","Basil Ren","Len Sato","Vela Banks","Rui Hahn","Cleo Dane","Inez Moss","Tobias Lowe","Anja Wei","Otis Ball","Quinn Vale","Jade Penn","Piet Fox","Eli Torres"];
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string ChineseEngineer {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string PreviousChinese {get;init;}
     public static RaceDepartment Create(int team,int tier,int seed,int year,bool acquisition){
         var r=new Random(unchecked(seed*571+team*997));
         // Consume the original draw even for the fixed FRA seat, preserving strategy.
         int draw=r.Next(3);
         int grade=acquisition?1:tier switch {0=>1+draw,2=>Math.Max(4,3+draw),_=>2+draw};
-        return new(Names[(team+(int)((uint)seed%16))%16],grade,year,1800+tier*1250,acquisition?3:3+tier,r.Next(-1,2));
+        var n=DriverNames.Pick(seed,~team,Array.Empty<string>());
+        return new(n.Name,grade,year,1800+tier*1250,acquisition?3:3+tier,r.Next(-1,2)){ChineseEngineer=n.Chinese};
     }
     public RaceDepartment Renew(int year,int seed,int team,int income,bool acquisition){
         var r=new Random(unchecked(year*7919+team*127+seed*997));
         int money=Math.Clamp(Funds+income-650-Grade*120,400,12000);
         var next=this with {Funds=money,SeasonMetres=0,ServiceMetres=0};
         if(r.Next(100)<Math.Min(55,8+Math.Max(0,year-Since)*4)){
-            // A succession gets a new identity. At a given generation
-            // the same world/team seed selects a distinct name pair.
-            int index=(team+(int)((uint)seed%16)+3*(Changes+1))%16;
-            string name=Names[index].Split(' ')[0]+" "+Names[(index+Changes+1)%16].Split(' ')[1];
-            next=next with {Previous=Engineer,Engineer=name,Since=year,Changes=Changes+1,Reason=r.Next(12)==0?"Death":"Left",
+            var n=DriverNames.Pick(seed,unchecked(~team-year*37),new[]{Engineer,Previous});
+            next=next with {Previous=Engineer,PreviousChinese=ChineseEngineer,Engineer=n.Name,ChineseEngineer=n.Chinese,Since=year,Changes=Changes+1,Reason=r.Next(12)==0?"Death":"Left",
                 Grade=Math.Clamp(1+r.Next(3)+money/2100,1,5)};
         }
         // The acquisition team can change personnel, but never buys a power upgrade.

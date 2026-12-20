@@ -47,7 +47,7 @@ public sealed class RaceOrganizer : PitWallWindow
         mode=site.Tier==MeetingType.Open?Mode.Open:Mode.Club;
         count=System.Math.Min(site.Cars,gate.Traffic?.Slots.Count??2);laps=site.Laps;
         var cars=HomeCars.ToArray();var team=TeamRegistry.Current;
-        var people=gate.Map.mapPawns.FreeColonistsSpawned.Where(p=>manager.Eligible(p) && ColonyDrivers.Fit(p)).ToList();
+        var people=gate.Map.mapPawns.FreeColonistsSpawned.Where(p=>manager.Eligible(p) && ColonyDrivers.CanDrive(p)).ToList();
         for(int i=0;i<2;i++){
             automatic[i]=RacePlaySettings.Current?.AutomaticLocalStrategy??true;
             nominated[i]=(team.DefaultsSet?cars.FirstOrDefault(c=>c.thingIDNumber==team.Vehicles[i]):null)??cars.Except(nominated).FirstOrDefault();
@@ -62,7 +62,7 @@ public sealed class RaceOrganizer : PitWallWindow
         for(int i=0;i<2;i++){
             automatic[i]=RacePlaySettings.Current?.AutomaticLocalStrategy??true;
             nominated[i]=team.DefaultsSet?defaults.FirstOrDefault(c=>c.thingIDNumber==team.Vehicles[i]):defaults.ElementAtOrDefault(i);
-            drivers[i]=gate.Map.mapPawns.FreeColonistsSpawned.Except(drivers).FirstOrDefault(p=>p.thingIDNumber==team.Pilots[i] && manager.Eligible(p) && ColonyDrivers.Fit(p));
+            drivers[i]=gate.Map.mapPawns.FreeColonistsSpawned.Except(drivers).FirstOrDefault(p=>p.thingIDNumber==team.Pilots[i] && manager.Eligible(p) && ColonyDrivers.CanDrive(p));
         }
         forcePause=true;draggable=true;
     }
@@ -72,7 +72,7 @@ public sealed class RaceOrganizer : PitWallWindow
         if(!driver && viewers.Remove(p))return;
         if(!manager.Eligible(p))return;
         if(driver){
-            if(!ColonyDrivers.Fit(p))return;
+            if(!ColonyDrivers.CanDrive(p))return;
             slot=System.Array.IndexOf(drivers,null);if(slot<0)return;
             viewers.Remove(p);drivers[slot]=p;
         }else if(viewers.Count<9){
@@ -88,7 +88,7 @@ public sealed class RaceOrganizer : PitWallWindow
     int[] Pairs=>Enumerable.Range(0,2).Where(i=>drivers[i]!=null && nominated[i]!=null).ToArray();
     int Fee=>site!=null && !site.FeePaid?LocalRacing.Rules(site.Tier).EntryFee:0;
     bool FeeReady=>Fee==0 || VenueSilver.Count(gate.Map)>=Fee;
-    bool PeopleReady=>drivers.Where(p=>p!=null).All(p=>manager.Eligible(p) && ColonyDrivers.Fit(p));
+    bool PeopleReady=>drivers.Where(p=>p!=null).All(p=>manager.Eligible(p) && ColonyDrivers.CanDrive(p));
     bool AreaReady=>viewers.Count==0 || ViewingArea.Usable(gate.Map,Area);
     bool Ready=>(Local || TeamAvailable) && SlotsReady && TrackFree && CarsReady && PeopleReady && AreaReady && FeeReady && (site==null || site.CanEnter);
     internal bool Submit(){
@@ -113,7 +113,7 @@ public sealed class RaceOrganizer : PitWallWindow
     void SetRole(Pawn p,Role role){
         if(role==Role.None){int i=System.Array.IndexOf(drivers,p);if(i>=0)drivers[i]=null;viewers.Remove(p);return;}
         bool driver=role==Role.Driver;
-        if(driver?drivers.Contains(p):viewers.Contains(p))return;
+        if(driver?System.Array.IndexOf(drivers,p)>=0:viewers.Contains(p))return;
         if(driver?drivers.All(v=>v!=null):viewers.Count>=9){
             Messages.Message((driver?"RR_DriverFull":"RR_ViewerFull").Translate(),MessageTypeDefOf.RejectInput,false);return;
         }
@@ -122,12 +122,12 @@ public sealed class RaceOrganizer : PitWallWindow
     void PickDriver(int slot){
         int other=1-slot;
         var menu=new List<FloatMenuOption>();
-        foreach(var p in gate.Map.mapPawns.FreeColonistsSpawned.Where(manager.Eligible).Where(ColonyDrivers.Fit).OrderBy(p=>p.LabelShort)){
+        foreach(var p in gate.Map.mapPawns.FreeColonistsSpawned.Where(manager.Eligible).Where(ColonyDrivers.CanDrive).OrderBy(p=>p.LabelShort)){
             if(p==drivers[slot])continue;
             string label=p.LabelShortCap;
             if(p==drivers[other])label+=" · "+"RR9_SwapDriver".Translate(other+1);
             menu.Add(new FloatMenuOption(label,()=>{
-                if(!manager.Eligible(p) || !ColonyDrivers.Fit(p))return;
+                if(!manager.Eligible(p) || !ColonyDrivers.CanDrive(p))return;
                 if(p==drivers[other])drivers[other]=drivers[slot];
                 viewers.Remove(p);
                 drivers[slot]=p;
@@ -233,6 +233,31 @@ public sealed class RaceOrganizer : PitWallWindow
             ViewingArea.Picker(new(6,y,w-12,28),gate,Area,a=>gate.SpectatorArea=a,viewers.Count>0,this);
         }finally{RaceUI.EndScroll(ref rulesScroll);}
     }
+    void DriverScores(Pawn p,Rect name,float w){
+        float y=name.y;
+        bool licensed=FraOffice.Current.Book.Licences.TryGetValue(ColonyDrivers.Key(p),out var licence);
+        RaceUI.Tag(new(name.xMax,y+4,85,19),licensed?licence.Number:RaceUI.T("NoLicence"),licensed?RaceUI.Accent:RaceUI.Muted);
+        var effective=ColonyDrivers.Current(p,out var body,gate.CourseKey,gate.FraId);
+        var innate=Current.Game.GetComponent<ColonyDrivers>().Talent(p);
+        string Scores(DriverProfile d)=>$"{d.Pace:P0} / {d.Consistency:P0} / {d.Racecraft:P0} / {d.Aggression:P0} / {d.TyreManagement:P0}";
+        TooltipHandler.TipRegion(new(6,y,w-182,56),RaceUI.T("Innate")+" "+Scores(innate)+"\n"+body+"\n"+RaceUI.T("AtEntry")+" "+Scores(effective));
+        // V1.1: share the row by label length so long names (轮胎管理, Consistency) stay whole.
+        string[] skillKeys={"Pace","Consistency","Racecraft","Aggression","TyreManagement"};
+        var spans=new float[5];
+        var font=Text.Font;try{Text.Font=GameFont.Tiny;for(int k=0;k<5;k++)spans[k]=Text.CalcSize(RaceUI.T(skillKeys[k])).x+24;}finally{Text.Font=font;}
+        float spanSum=spans.Sum(),skillX=8;
+        // Too narrow for full names (high UI scale): equal columns so every short form fits.
+        if(w-186<spanSum){for(int k=0;k<5;k++)spans[k]=1;spanSum=5;}
+        void Skill(int n,string key,double value){
+            float width=(w-186)*spans[n]/spanSum;float x=skillX;skillX+=width;
+            string number=$"{value*100:F0}";
+            float nw;var nf=Text.Font;try{Text.Font=GameFont.Tiny;nw=Text.CalcSize(number).x;}finally{Text.Font=nf;}
+            RaceUI.SkillLabel(new(x,y+27,width-nw-7,18),key);
+            RaceUI.Tiny(new(x,y+27,width-3,18),number,RaceUI.Ink,TextAnchor.MiddleRight);
+            RaceUI.Meter(new(x,y+48,width-5,3),value,RaceUI.Accent);
+        }
+        Skill(0,"Pace",effective.Pace);Skill(1,"Consistency",effective.Consistency);Skill(2,"Racecraft",effective.Racecraft);Skill(3,"Aggression",effective.Aggression);Skill(4,"TyreManagement",effective.TyreManagement);
+    }
     void Roster(Rect r){
         var all=gate.Map.mapPawns.FreeColonistsSpawned;
         var people=all.Where(manager.Eligible).OrderBy(p=>p.LabelShort).ToArray();
@@ -241,39 +266,21 @@ public sealed class RaceOrganizer : PitWallWindow
         var outer=new Rect(r.x,r.y+50,r.width,r.height-78);
         float w=RaceUI.BeginScroll(outer,ref scroll,people.Length*58);
         try{for(int i=0;i<people.Length;i++){
-            Pawn p=people[i];float y=i*58;Role role=drivers.Contains(p)?Role.Driver:viewers.Contains(p)?Role.Viewer:Role.None;
+            Pawn p=people[i];float y=i*58;Role role=System.Array.IndexOf(drivers,p)>=0?Role.Driver:viewers.Contains(p)?Role.Viewer:Role.None;
             RaceUI.RowBackground(new(0,y,w,57),i,role==Role.Driver,false);
             var name=new Rect(8,y,w-272,27);
             RaceUI.Label(name,"<b>"+p.LabelShortCap.ToString().Truncate(name.width)+"</b>",RaceUI.Ink);
             if(Widgets.ButtonInvisible(name))RaceWindows.OpenDriver(p);
-            bool licensed=FraOffice.Current.Book.Licences.TryGetValue(ColonyDrivers.Key(p),out var licence);
-            RaceUI.Tag(new(name.xMax,y+4,85,19),licensed?licence.Number:RaceUI.T("NoLicence"),licensed?RaceUI.Accent:RaceUI.Muted);
-            var effective=ColonyDrivers.Current(p,out var body,gate.CourseKey,gate.FraId);
-            var innate=Current.Game.GetComponent<ColonyDrivers>().Talent(p);
-            string Scores(DriverProfile d)=>$"{d.Pace:P0} / {d.Consistency:P0} / {d.Racecraft:P0} / {d.Aggression:P0} / {d.TyreManagement:P0}";
-            TooltipHandler.TipRegion(new(6,y,w-182,56),RaceUI.T("Innate")+" "+Scores(innate)+"\n"+body+"\n"+RaceUI.T("AtEntry")+" "+Scores(effective));
-            // V1.1: share the row by label length so long names (轮胎管理, Consistency) stay whole.
-            string[] skillKeys={"Pace","Consistency","Racecraft","Aggression","TyreManagement"};
-            var spans=new float[5];
-            var font=Text.Font;try{Text.Font=GameFont.Tiny;for(int k=0;k<5;k++)spans[k]=Text.CalcSize(RaceUI.T(skillKeys[k])).x+24;}finally{Text.Font=font;}
-            float spanSum=spans.Sum(),skillX=8;
-            // Too narrow for full names (high UI scale): equal columns so every short form fits.
-            if(w-186<spanSum){for(int k=0;k<5;k++)spans[k]=1;spanSum=5;}
-            void Skill(int n,string key,double value){
-                float width=(w-186)*spans[n]/spanSum;float x=skillX;skillX+=width;
-                string number=$"{value*100:F0}";
-                float nw;var nf=Text.Font;try{Text.Font=GameFont.Tiny;nw=Text.CalcSize(number).x;}finally{Text.Font=nf;}
-                RaceUI.SkillLabel(new(x,y+27,width-nw-7,18),key);
-                RaceUI.Tiny(new(x,y+27,width-3,18),number,RaceUI.Ink,TextAnchor.MiddleRight);
-                RaceUI.Meter(new(x,y+48,width-5,3),value,RaceUI.Accent);
-            }
-            Skill(0,"Pace",effective.Pace);Skill(1,"Consistency",effective.Consistency);Skill(2,"Racecraft",effective.Racecraft);Skill(3,"Aggression",effective.Aggression);Skill(4,"TyreManagement",effective.TyreManagement);
+            bool adult=ColonyDrivers.OfAge(p);
+            if(adult)DriverScores(p,name,w);
+            else RaceUI.TinyFit(new(8,y+26,w-190,27),ColonyDrivers.MinimumAge,RaceUI.Muted);
             for(int n=0;n<3;n++){
                 var choice=(Role)n;var b=new Rect(w-174+(n==0?0:n==1?47:145),y+14,n==1?96:n==0?45:26,26);
                 RaceUI.Fill(b,choice==role?(role==Role.Driver?RaceUI.Selected:RaceUI.Control):RaceUI.Surface);
+                if(n==0 && !adult){TooltipHandler.TipRegion(b,ColonyDrivers.AgeNotice);}
                 if(n==1)TooltipHandler.TipRegion(b,"RR_InviteWatchHelp".Translate());
                 RaceUI.Tiny(b,n==2?"—":(n==0?"RR_Driver":"RR_Viewer").Translate().ToString(),choice==role?RaceUI.Ink:RaceUI.Disabled,TextAnchor.MiddleCenter);
-                if(Widgets.ButtonInvisible(b))SetRole(p,choice);
+                if((n!=0 || adult) && Widgets.ButtonInvisible(b))SetRole(p,choice);
             }
         }}finally{RaceUI.EndScroll(ref scroll);}
         RaceUI.Tiny(new(r.x+6,r.yMax-26,r.width-10,24),"RR_RosterHidden".Translate(all.Count-people.Length),RaceUI.Muted);

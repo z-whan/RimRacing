@@ -29,6 +29,8 @@
   <RR_SettingsWidthHelp>Sets how far engines pan left and right. At zero, the engine mix is centred.</RR_SettingsWidthHelp>
   <RR_SettingsStrategy>Default to automatic tyre strategy</RR_SettingsStrategy>
   <RR_SettingsStrategyHelp>Preselects automatic strategy when you open a new club or open-race entry. The entry screen can override it for each seat.</RR_SettingsStrategyHelp>
+  <RR_SettingsGrowth>Driver growth rate</RR_SettingsGrowth>
+  <RR_SettingsGrowthHelp>Scales personal learning for new experience at the start of each practice, qualifying session or race. Actual distance and licence progress stay unchanged.</RR_SettingsGrowthHelp>
   <RR_SettingsPractice>Credit free practice to driver careers</RR_SettingsPractice>
   <RR_SettingsPracticeHelp>Whether free practice counts toward driver career experience; applies when each practice starts. When disabled, practice still wears the car and tyres as usual.</RR_SettingsPracticeHelp>
   <RR_SettingsSpectate>Interest in watching races</RR_SettingsSpectate>
@@ -40,7 +42,7 @@
   <RR_SettingsLicenceKm>Super Licence: race distance</RR_SettingsLicenceKm>
   <RR_SettingsLicenceKmHelp>Total race distance needed. Applies only to later applications; issued Super Licences stay valid.</RR_SettingsLicenceKmHelp>
   <RR_SettingsQuickStart>Quick start mode</RR_SettingsQuickStart>
-  <RR_SettingsQuickStartHelp>Applies from the next new game: all racing content and related research open at the start, with an FR seat, Super Licences and two starter cars, on a compact FR calendar. Existing saves are unaffected.</RR_SettingsQuickStartHelp>
+  <RR_SettingsQuickStartHelp>Applies from the next new game: all racing content and related research open at the start, with an FR seat, Super Licences and two starter cars, on a compact FR calendar. Existing saves are unaffected. Driver growth defaults to 5×.</RR_SettingsQuickStartHelp>
   <RR_SettingsStandby>Driver standby after qualifying</RR_SettingsStandby>
   <RR_SettingsStandbyHelp>Applied at qualifying finish, in game hours. Drivers may leave earlier for health or needs.</RR_SettingsStandbyHelp>
   <RR_SettingsDriveJoy>Driving recreation</RR_SettingsDriveJoy>

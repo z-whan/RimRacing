@@ -29,6 +29,8 @@ internal sealed class EngineStream : IAudioStreamSource {
             Pit?.Render(stereo);
             long elapsed=Stopwatch.GetTimestamp()-start;
             tap(stereo,mix.ActiveNear,plan.FarShare,elapsed);
+            // A recording owns this block. Never also send it to the speakers.
+            stereo.Clear();
         }
         return stereo.Length/2;
     }
@@ -81,8 +83,10 @@ internal static class RaceAudio {
         if(Find.TickManager.Paused){
             if(!paused && voice!=null){voice.SetPaused(true);paused=true;}return;
         }
+        // Preserve pre-master PCM for a silent capture. Normal playback still honours the game master.
+        bool render=Prefs.VolumeMaster>0 || EngineStream.Tap!=null;
         bool skipEffects=Find.TickManager.CurTimeSpeed!=TimeSpeed.Normal || prefs.Effects<=0 ||
-            Prefs.VolumeMaster<=0 || Prefs.VolumeGame<=0 || prefs.Master<=0;
+            !render || Prefs.VolumeGame<=0 || prefs.Master<=0;
         if(skipEffects && !pitMuted)stream?.Pit?.Clear();
         pitMuted=skipEffects;
         long now=Stopwatch.GetTimestamp();
@@ -113,7 +117,7 @@ internal static class RaceAudio {
             var view=camera.ViewSpacePosition;
             var listener=new V(view.x*map.Size.x,view.y*map.Size.z);
             double width=camera.RootSize*2*camera.MyCamera.aspect;
-            double volume=prefs.Enabled && Prefs.VolumeMaster>0?prefs.Level*prefs.Master*Prefs.VolumeGame:0;
+            double volume=prefs.Enabled && render?prefs.Level*prefs.Master*Prefs.VolumeGame:0;
             if(stream.Pit!=null)UpdatePit(race,manager.RaceOrigin,listener,width,prefs);
             double dt=last==0 || paused?1d/45:(now-last)/(double)Stopwatch.Frequency;
             last=now;

@@ -6,17 +6,17 @@ Drivers handle the racing and overtaking. You choose the line-up, set up each ca
 
 **What’s new**
 
-- **Manage the team.** Use FR to appoint a race engineer, plan research, sign drivers and check the accounts. Open Car Studio from a car or garage to adjust its setup.
-- **Call the race.** Click a moving car to follow it. Watch track wetness after rain and check grip and pit windows when tyres exceed their nominal life.
-- **Host a race.** Use the start gantry to swap local drivers and promote a meet. Once awarded a Grand Prix, open the host panel from the FRA calendar.
+- **Train drivers.** Colonists discover their talent at biological age 16. Pace sets their usual speed. Consistency helps them avoid poor performances. Set growth for this save under Mod options → RimRacing → Drivers.
+- **Set up the car.** Hover over the circuit name in Car Studio to see its longest straight and corner mix. Braking now has five settings. Try one step past neutral for slightly later braking.
+- **Plan a stop.** Hover over the tyre header on the strategy chart to compare the first medium stint in each plan. Watch for pit box and exit traffic warnings on approach.
 
-You can continue an existing colony. Keep a separate save before updating, especially during a race or trip. Check the in-game calendar for lap counts and times on older schedules.
+Back up your save before updating. Existing calendars retain their layouts and active races keep their settings. Growth defaults to 1× in standard careers and 5× in new and existing Quick Start saves.
 
 ## 1. Getting your first race car
 
 - **Get your first car:** Build a working, powered comms console and wait for a sponsorship offer from the Frontier Racing Authority (FRA). Accept it to receive a packed Sprint race car and three service kits. If you decline, you can contact the FRA through the comms console later. Completing Basic Race Engineering research also unlocks local racing and lets you manufacture your own cars.
 - **Park the car:** Place a free parking spot (3×3 cells) under Architect → RimRacing, then install the car in its centre column.
-- **Meet your drivers:** Select a colonist and open their driver profile to see their racing abilities; click "ⓘ Ability guide" next to the Driving skills heading for what each one means. Local races and free practice do not require a Super Licence.
+- **Meet your drivers**　Colonists discover their driving talent at biological age 16. They can then practise and race. Younger colonists can still watch. Select a colonist, open their driver profile and click “ⓘ Ability guide” for details. Local races and free practice do not require a Super Licence.
 - **You do not need a circuit yet:** Local race events appear periodically on the world map. Send your drivers there by caravan to enter. Their cars remain parked at your base; there is no need to take them along.
 
 ## 2. Building your own circuit
@@ -71,7 +71,7 @@ Open the standings window during a race to see positions, time gaps and tyre con
 - **Servicing and development:** Cars wear with use and need race car service kits for servicing. Race engineering research unlocks new chassis and the racing workshop, where you can adjust setups, replace front and rear wings, upgrade the power unit and customise liveries.
 
 The yellow condition mark at 80% leaves 99% of power and drive force available. Each further point of wear costs twice as much performance until the red mark at 60%, where losses become more severe. Rival teams service their cars after any round that leaves them at or below 70%.
-- **Driver development:** Free practice and races build experience. A driver's health, talent and driving style also influence their performance.
+- **Driver development**　Open Mod options → RimRacing → Drivers to set the growth rate for this save from 0.5× to 5×. Standard careers start at 1×. Each practice, qualifying session and race uses the rate and personal learning ability in effect at its start. Changes during a session apply to the next one. Actual distance, vehicle wear and licence progress stay the same.
 
 ### Engineers and setup
 
@@ -81,7 +81,7 @@ Enable Research for the race engineer. A new project can start every 4.5 days. C
 
 Select a car or an occupied garage and open **Car Studio**. Switch cars at the top. **Engineering & setup** opens even before liveries unlock. Assign fitting, upgrade and service jobs here. Open the car profile at the bottom for performance and settings. Tyres and the helmet in the preview affect only the display.
 
-Each wing, suspension, transmission and brake strip lights up one position. The centre is neutral. Click grey segments to adjust. Dashes mark unavailable positions. Balanced, Low drag and High downforce reset the whole setup sheet. The power unit lights up one segment per installed level. Purple marks FR levels 4–6.
+Each wing, suspension, transmission and brake strip lights up one position. The centre is neutral. Click grey segments to adjust. Dashes mark unavailable positions. Balanced, Low drag and High downforce reset the whole setup sheet. The power unit lights up one segment per installed level. Purple marks FR levels 4–6. Short gearing helps acceleration out of slow corners. Long gearing favours top speed. Stiffer suspension adds lateral grip at the cost of exit traction.
 
 Choose a track and apply the engineer’s recommendation, or enable automatic setup for that car. Confirming a Grand Prix invitation uses that round’s circuit and installed hardware. Without an available engineer and an idle workshop, the car keeps its settings. You can update an entry before travel locks it.
 
@@ -130,4 +130,4 @@ Turn on **Publicity** to preview professional guests and the host bonus. Profess
 - **FR button on the bottom bar:** Manage your team, car assets, championship entry and race history. Features become available as your career progresses.
 - **Mod settings → RimRacing:** Adjust audio, driving and spectator preferences, strategy options, licence requirements and interface appearance. You can also reopen this guide at any time. Updated editions appear once even if you have disabled the guide for new games.
 - **Motorsport moods:** Colonists feel better when the colony has a certified track (more so for a Grade 1 track), after a home official meet finishes, when a colonist driver reaches the podium or wins, and after a world title. A repeated event refreshes the mood instead of stacking. Turn it off under Mod settings → RimRacing → General.
-- **Quick Start mode:** Enable it before starting a new game to go straight to professional racing. All racing features and race engineering research are unlocked, and you receive a free FR entry, Super Licences for your starting colonists, two Sprint cars and six race car service kits. The calendar is more compact, but you still need to install the cars and submit your line-up.
+- **Quick Start mode:** Enable it before starting a new game to go straight to professional racing. All racing features and race engineering research are unlocked, and you receive a free FR entry, Super Licences for your starting colonists, two Sprint cars and six race car service kits. The calendar is more compact, but you still need to install the cars and submit your line-up. New and existing Quick Start saves default to 5× driver growth. You can change the rate at any time.

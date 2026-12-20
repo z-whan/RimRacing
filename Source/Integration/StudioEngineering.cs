@@ -44,7 +44,8 @@ internal sealed partial class CarStudio {
     // Only the physical engine upgrade is cumulative. Level 0 is a stock engine.
     internal static void Strip(Rect r,DevelopmentArea area,int current,int limit,Action<int> set=null){
         bool power=area==DevelopmentArea.Power;
-        int range=ResearchProgramme.Limit(area),count=power?6:range*2+1;
+        int range=SetupSheet.Range(area,ResearchProgramme.Limit(area)),count=power?6:range*2+1;
+        limit=SetupSheet.Range(area,limit);
         float step=(r.width+3)/count;
         for(int n=0;n<count;n++){
             int value=power?n+1:n-range;
@@ -127,9 +128,12 @@ internal sealed partial class CarStudio {
             }
             var track=CircuitTemplates.Find(trackId);
             string trackName=homeTraits.HasValue?homeName:CircuitLibrary.TemplateLabel(track);
-            if(Button(new(x,y,half,30),trackName+" ▾"))TrackMenu();
             bool ready=FraOffice.Traits.TryGetValue(trackId,out var traits);
             if(homeTraits.HasValue){traits=homeTraits.Value;ready=true;}
+            var selector=new Rect(x,y,half,30);
+            string hint=ready && Mouse.IsOver(selector)?L("TrackTraits",traits.Longest.ToString("0"),
+                (100*traits.Straight).ToString("0"),(100*traits.Fast).ToString("0"),(100*traits.Tight).ToString("0")):null;
+            if(Button(selector,trackName+" ▾",Style.Default,hint))TrackMenu();
             if(Button(new(x+half+4,y,half,30),L("Recommend"),can && ready && grade>0?Style.Primary:Style.Disabled,
                 tuning??(grade==0?L("Assign"):L("TuneHelp"))))
                 car.Sheet=car.Recommended(traits,grade);

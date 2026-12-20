@@ -15,10 +15,12 @@ internal sealed class TestTalentWindow : Window {
     internal TestTalentWindow(Pawn p){
         pawn=p;doCloseX=true;forcePause=true;
         var t=Current.Game.GetComponent<ColonyDrivers>().Talent(p);
+        if(t==null)return;
         values=new[]{t.Pace,t.Consistency,t.Racecraft,t.Aggression,t.TyreManagement}.Select(x=>(100*x).ToString("G15",CultureInfo.InvariantCulture)).ToArray();
     }
     public override Vector2 InitialSize=>new(390,340);
     public override void DoWindowContents(Rect r){
+        if(values==null || !ColonyDrivers.OfAge(pawn)){Close(false);return;}
         Widgets.Label(new(0,0,r.width,32),"Permanent talent / 永久天赋   ·   0–100");
         for(int i=0;i<5;i++){
             Widgets.Label(new(0,43+i*38,170,32),RaceUI.T(labels[i]));

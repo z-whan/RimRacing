@@ -22,7 +22,10 @@ public sealed class TeamRegistry : GameComponent
     internal bool DefaultsSet;
     private RivalTeam[] rivals;
     internal RivalTeam[] Rivals(CarSpec[] chassis){
-        rivals??=FactionSeats.Initial(chassis);
+        if(rivals==null){
+            rivals=FactionSeats.Initial(chassis);
+            FraOffice.Current.BindOpeningRoster(rivals);
+        }
         var modern=chassis[0].Version;
         if(rivals.All(t=>t.Specification.Generation==modern))return rivals;
         return rivals.Select(t=>{

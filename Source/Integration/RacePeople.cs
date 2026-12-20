@@ -50,7 +50,7 @@ public sealed partial class RaceManager
     internal RaceWeekend Venue=>(map.Parent as AwayVenue)?.Race;
     internal RaceWeekend Live=>Weekend??Venue;
     bool StandingBy=>standbyUntil>Find.TickManager.TicksGame && Live?.Data.Phase is WeekendPhase.QualifyingResults or WeekendPhase.Grid;
-    bool FitToWait(Pawn p)=>Eligible(p) && ColonyDrivers.Fit(p) && !p.health.HasHediffsNeedingTend() &&
+    bool FitToWait(Pawn p)=>Eligible(p) && ColonyDrivers.CanDrive(p) && !p.health.HasHediffsNeedingTend() &&
         p.needs.food?.CurLevelPercentage>=.25f && (p.needs.rest==null || p.needs.rest.CurLevelPercentage>=.25f);
     internal float ViewerWeight(Pawn p)=>(RacePlaySettings.Current?.SpectatorWeight??1f)*(Members.Any(m=>!m.Driver && m.Pawn==p)?2:1);
     bool CanWatch(Pawn p)=>Live?.Active==true && !Live.Data.Control.Red && Eligible(p) && p.needs.joy!=null &&
@@ -186,13 +186,17 @@ public sealed partial class RaceManager
             if(c.InBounds(map) && !taken.Contains(c) && c.Standable(map) && c.GetEdifice(map)==null && m.Pawn.CanReserveAndReach(c,PathEndMode.OnCell,Danger.Deadly))return c;
         return IntVec3.Invalid;
     }
-    public string DriverName(int id)=>Live?.Data.Seats.FirstOrDefault(s=>s.Driver.Id==id)?.DriverLabel??Members.FirstOrDefault(m=>m.Id==id)?.Name??TeamGrid.DriverCode(id);
+    public string DriverName(int id){
+        var seat=Live?.Data.Seats.FirstOrDefault(s=>s.Driver.Id==id);
+        return DriverText.Show(seat?.CompetitorKey,seat?.DriverLabel)??Members.FirstOrDefault(m=>m.Id==id)?.Name??TeamGrid.DriverCode(id);
+    }
     internal void Bind(IEnumerable<Pawn> drivers,IEnumerable<Pawn> viewers,Area_Allowed area){
         UseArea(area);
         var seats=Weekend.Data.Seats.OrderBy(s=>s.TeamOrder).ThenBy(s=>s.Driver.Id).ToArray();
         int i=0;
         foreach(var p in drivers){
             var seat=seats[i++];if(p==null)continue;int index=Array.IndexOf(Weekend.Data.Seats,seat);
+            if(!ColonyDrivers.OfAge(p)){Weekend.Withdraw(index);continue;}
             seat.DriverLabel=p.LabelShortCap.ToString();seat.CompetitorKey=ColonyDrivers.Key(p);
             seat.Driver=seat.Permanent=ColonyDrivers.Permanent(p,packGate.CourseKey,packGate.FraId);
             int id=seat.Driver.Id; // F2.1: a former professional keeps the professional's ID
@@ -281,14 +285,14 @@ public sealed partial class RaceManager
         // R2: a driver who cannot take the seat does not start this session (DNS), also between qualifying and the race.
         if(sample && w.Run.Version>=SimulationVersion.DriverCareers)
             for(int i=0;i<w.Data.Seats.Length;i++)
-                if(w.Data.Seats[i].Permanent!=null && !w.Data.Seats[i].Withdrawn && !ColonyDrivers.Fit(resolve(w.Data.Seats[i])))w.Withdraw(i);
+                if(w.Data.Seats[i].Permanent!=null && !w.Data.Seats[i].Withdrawn && !ColonyDrivers.CanDrive(resolve(w.Data.Seats[i])))w.Withdraw(i);
         w.Advance();
         if(!sample || w.Run.Version<SimulationVersion.DriverCareers)return;
         foreach(var car in w.Run.Cars){
             var seat=w.Data.Seats[car.Id];
             if(seat.Permanent==null || seat.Withdrawn)continue;
             var pawn=resolve(seat);
-            if(!ColonyDrivers.Fit(pawn)){w.Retire(car.Id);continue;}
+            if(!ColonyDrivers.CanDrive(pawn)){w.Retire(car.Id);continue;}
             seat.Driver=ColonyDrivers.Body(pawn,seat.Permanent,out _);
             car.Driver=DriverState.Start(seat.Driver,w.Run.Seed);
             if(grid){
@@ -322,7 +326,7 @@ public sealed partial class RaceManager
             foreach(var m in Members.Where(x=>x.Driver && AtSeat(x)).ToArray())SeatNow(m);
             if(Find.TickManager.TicksGame%60==0)AssignSeats(false);
             // Waiting for every driver who is here and able to drive, including those still eating or resting.
-            bool waiting=Members.Any(x=>x.Driver && !Seated(x.Pawn) && !Withdrawn(x) && Eligible(x.Pawn) && ColonyDrivers.Fit(x.Pawn));
+            bool waiting=Members.Any(x=>x.Driver && !Seated(x.Pawn) && !Withdrawn(x) && Eligible(x.Pawn) && ColonyDrivers.CanDrive(x.Pawn));
             if(waiting){
                 if(++gatherTicks<2500)return;
                 if(Venue==null){ReleaseAll();Messages.Message("RR_GatherFailed".Translate(),packGate,MessageTypeDefOf.RejectInput,false);return;}

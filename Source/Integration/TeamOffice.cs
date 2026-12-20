@@ -43,7 +43,10 @@ internal sealed class TeamOffice : PitWallWindow
     void Picker(Rect r,int[] ids,int slot,IEnumerable<Thing> items){
         if(Mouse.IsOver(r))RaceUI.Border(r,RaceUI.Disabled);
         if(!Widgets.ButtonInvisible(r))return;
-        var menu=items.Where(t=>t.thingIDNumber!=ids[1-slot]).Select(t=>new FloatMenuOption(Option(t),()=>ids[slot]=t.thingIDNumber)).ToList();
+        var menu=items.Where(t=>t.thingIDNumber!=ids[1-slot] && (t is not Pawn p || ColonyDrivers.OfAge(p)))
+            .Select(t=>new FloatMenuOption(Option(t),()=>{
+                if(t is not Pawn p || ColonyDrivers.OfAge(p))ids[slot]=t.thingIDNumber;
+            })).ToList();
         if(ids==pilots)foreach(var d in FraOffice.Current.Market.Contracts.Where(c=>!c.Released && c.Year>=FraOffice.Year &&
             c.Driver.Token!=ids[1-slot]).OrderBy(c=>c.Year).DistinctBy(c=>c.Driver.Token)){
             menu.Add(new FloatMenuOption(FraOffice.DriverName(d.Driver)+" · FR "+d.Year,()=>ids[slot]=d.Driver.Token));
@@ -148,6 +151,10 @@ internal sealed class TeamOffice : PitWallWindow
         RaceUI.Label(new(r.x,r.y+21,r.width,26),p==null?(FraOffice.DriverName(FraOffice.Current.Contract(id,FraOffice.Year)??FraOffice.Current.Contract(id,FraOffice.Year+1))??Missing(id)).Truncate(r.width):p.LabelShortCap.ToString().Truncate(r.width),RaceUI.Ink);
         var pro=FraOffice.Current.Contract(id,FraOffice.Year)??FraOffice.Current.Contract(id,FraOffice.Year+1);
         if(p==null && pro==null)return;
+        if(p!=null && !ColonyDrivers.OfAge(p)){
+            RaceUI.Label(new(r.x,r.y+49,r.width,61),ColonyDrivers.AgeNotice,RaceUI.Muted,TextAnchor.UpperLeft,GameFont.Tiny,true);
+            return;
+        }
         var licence=pro!=null?"FR · "+(FraOffice.Current.Contract(id,FraOffice.Year)!=null?FraOffice.Year:FraOffice.Year+1):Licence(p);RaceUI.Tag(new(r.x,r.y+48,r.width,18),licence??T("NoLicence")+" · "+Progress(p),licence==null?RaceUI.Warn:RaceUI.Accent);
         var trained=pro?.Pilot.Talent??ColonyDrivers.Permanent(p,null);var current=pro?.Pilot.Talent??ColonyDrivers.Current(p,out _);
         void Skill(int i,string key,double value,double limit){
@@ -195,7 +202,13 @@ internal sealed class TeamOffice : PitWallWindow
                 var c=assets[i];values=new[]{c.VehicleName,c.Condition.ToString("P1"),"Lv."+c.PowerLevel+" · "+c.SetupLabel,$"{c.Metres/1000:F1} km",T(CarState(c))};
                 if(c.Condition<.8)colors[1]=RaceUI.Warn;if(c.Locked)colors[4]=RaceUI.Warn;
             }else{
-                var p=people[i];var lic=Licence(p);var v=FraOffice.Current.Check(p);
+                var p=people[i];
+                if(!ColonyDrivers.OfAge(p)){
+                    RaceUI.RowBackground(new(0,i*26,w,25),i,slot>=0,false);
+                    RaceUI.TinyFit(new(6,i*26,w-12,25),p.LabelShortCap+" · "+ColonyDrivers.MinimumAge,RaceUI.Muted);
+                    continue;
+                }
+                var lic=Licence(p);var v=FraOffice.Current.Check(p);
                 values=new[]{p.LabelShortCap.ToString(),lic??"—",lic==null?Progress(p):T("Licensed"),T(v.fit?"Fit":"Unfit")};
                 if(lic==null)colors[2]=RaceUI.Warn;if(!v.fit)colors[3]=RaceUI.Bad;
             }

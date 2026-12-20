@@ -14,9 +14,15 @@
   <RR_GuideLive>实时</RR_GuideLive>
   <RR_GuidePreparing>正在计算本站策略…</RR_GuidePreparing>
   <RR_GuideUnavailable>当前赛道暂时无法生成预测。</RR_GuideUnavailable>
-  <RR_GuidePitLoss>进站损失</RR_GuidePitLoss>
+  <RR_GuidePitLoss>基础进站损失</RR_GuidePitLoss>
   <RR_GuideClosed>无法进站</RR_GuideClosed>
-  <RR_GuidePitTip>相对正常行驶的预计损失。模型计入维修区路径、限速、换胎与绕过主赛道节省的时间。临近入口时还会检查交通和车位。</RR_GuidePitTip>
+  <RR_GuidePitTip>这里显示进站路线、限速和正常换胎相对留在赛道上的时间损失。临近入口时，方案用时还会考虑车位预约、队友进站指令和预计汇入位置附近的车流。提示只针对眼前的入口，实际等待时间可能不同。</RR_GuidePitTip>
+  <RR_GuideBayRisk>在前方入口进站可能需要等候维修位。</RR_GuideBayRisk>
+  <RR_GuideExitRisk>在前方入口进站，出站时可能遇到其他赛车。</RR_GuideExitRisk>
+  <RR_GuideBothRisks>在前方入口进站可能需要等候维修位，出站时也可能遇到其他赛车。</RR_GuideBothRisks>
+  <RR_GuideMediumFirst>第 {0} 行首段用中胎，约 {1} 圈。</RR_GuideMediumFirst>
+  <RR_GuideMediumLater>第 {0} 行可在第 {1} 圈换中胎。按建议圈进站，约跑 {2} 圈。</RR_GuideMediumLater>
+  <RR_GuideMediumNone>当前显示的方案都没有中胎段。</RR_GuideMediumNone>
   <RR_GuidePlan>正赛策略</RR_GuidePlan>
   <RR_GuideAfter>本次换上{0}后</RR_GuideAfter>
   <RR_GuideWindow>PIT 为进站圈数区间</RR_GuideWindow>
@@ -30,12 +36,12 @@
   <RR_GuideLaps>{0} 圈</RR_GuideLaps>
   <RR_GuideLap>1 圈</RR_GuideLap>
   <RR_GuideGate>第 {0} 圈进站  ·  建议第 {1} 圈</RR_GuideGate>
-  <RR_GuideDelta>相对预计最快方案的用时差。按起步胎和停站次数，比较模型估算的最佳配方与节奏组合。</RR_GuideDelta>
+  <RR_GuideDelta>相对预计最快方案的用时差。按起步胎和停站次数比较用胎与节奏。“自动”标记车队已选的起步胎，后续停站可能变化。</RR_GuideDelta>
   <RR_GuideRule>窗口按每次只调整一停估算，实际用时受交通与胎耗影响。</RR_GuideRule>
   <RR_GuideSingle>当前仅有一种方案的预计用时有竞争力。</RR_GuideSingle>
   <RR_GuideWindowTip>每个区间单独移动一次停站，预计损失不超过单圈用时的 2.5%。色条按实际距离比例绘制，含不完整圈。刻度表示已完成圈数。模型假设每段节奏恒定，车队会随比赛变化修订方案。</RR_GuideWindowTip>
   <RR_GuideSelect>起步胎</RR_GuideSelect>
-  <RR_GuideSelectTip>仅指定起步胎。排位赛使用全新软胎。自动模式会在排位结束后由车队重新选择。</RR_GuideSelectTip>
+  <RR_GuideSelectTip>仅指定起步胎。排位赛使用全新软胎。自动模式下，车队在排位后结合胎耗、停站和车流选胎，可能与预计最快方案不同。</RR_GuideSelectTip>
   <RR_GuidePace>驾驶节奏</RR_GuidePace>
   <RR_GuidePaceTip>节奏指令在换胎后继续生效，选择自动即可交还车队。节奏与进站控制相互独立。</RR_GuidePaceTip>
   <RR_GuideAuto>自动</RR_GuideAuto>

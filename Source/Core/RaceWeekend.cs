@@ -54,6 +54,9 @@ public sealed class WeekendSeat
 
 public sealed record FrozenCar(string Id,long[] Bits)
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public bool LoadedBraking {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int GearTrim {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public bool HalfBrake {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int Crew {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int StrategyBias {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int ScrubPercent {get;init;}
@@ -68,14 +71,18 @@ public sealed record FrozenCar(string Id,long[] Bits)
         var values=new[]{car.Mass,car.MaximumSpeed,car.DriveForce,car.BrakeForce,
         car.LateralGrip,car.Drag,car.Downforce,car.MaxYawRate};
         return new(car.Id,(car.Legacy ? values.AsEnumerable() : values.Append(car.WheelPower)).Select(BitConverter.DoubleToInt64Bits).ToArray()){
-            Crew=car.Crew,StrategyBias=car.StrategyBias,ScrubPercent=car.ScrubPercent,
+            Crew=car.Crew,StrategyBias=car.StrategyBias,ScrubPercent=car.ScrubPercent,LoadedBraking=car.LoadedBraking,
+            GearTrim=car.GearTrim,HalfBrake=car.HalfBrake,
             Endurance=car.Version>=SimulationVersion.Endurance,GrandPrix=car.Version>=SimulationVersion.GrandPrix};
     }
     public CarSpec Thaw()=>Thaw(Generation);
     public CarSpec Thaw(SimulationVersion version){
+        if((LoadedBraking || GearTrim!=0 || HalfBrake) && version<SimulationVersion.GrandPrix ||
+            GearTrim is <-2 or >2 || HalfBrake && !LoadedBraking)throw new InvalidDataException("Invalid trim for frozen chassis");
         if(Bits==null || Bits.Length!=8 && (version==SimulationVersion.Legacy || Bits.Length!=9))throw new InvalidDataException("Invalid frozen chassis");
         var v=Bits.Select(BitConverter.Int64BitsToDouble).ToArray();
-        var car=new CarSpec(Id,v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7]){Version=version,Crew=Crew,StrategyBias=StrategyBias,ScrubPercent=ScrubPercent};
+        var car=new CarSpec(Id,v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7]){Version=version,Crew=Crew,StrategyBias=StrategyBias,ScrubPercent=ScrubPercent,LoadedBraking=LoadedBraking,
+            GearTrim=GearTrim,HalfBrake=HalfBrake};
         if(v.Length==9)car=car with {WheelPower=v[8]};
         else if(version!=SimulationVersion.Legacy){
             // S0 persisted the configured (possibly upgraded) force and drag.
@@ -133,6 +140,14 @@ public sealed class WeekendData
 public sealed partial class RaceWeekend
 {
     private const int QualifyingReleaseTicks=90;
+    // The sporting policy is frozen separately from the layout and car physics.
+    // Policy 1 covers the previous S9 planner. Policy 2 protects signalled pit
+    // entries and preserves braking authority when correcting an outside line.
+    // Policy 3 reserves braking on a loaded flank and reviews no-stop pace.
+    // Policy 4 accounts for pit approach line lengths and paired switchbacks.
+    // Policy 5 separates pace from reliability, with two correlated flying laps.
+    // Policy 6 reviews opening stints and checks fast cars approaching a lane change.
+    internal const int CurrentPolicy=6;
     public WeekendData Data {get;}
     public PackRace Run {get;private set;}
     public bool Active=>Data.Phase is WeekendPhase.Qualifying or WeekendPhase.Race;
@@ -146,8 +161,15 @@ public sealed partial class RaceWeekend
         if(count<2 || (!individualField && count%2!=0) || (!individualField && count>models.Length*2) || laps<1 || laps>50)throw new ArgumentOutOfRangeException();
         Run=new PackRace(course,models,count,3,SessionSeed(seed,false),!individualField,entrantChassis:entrantChassis,assetSpecs:assetSpecs){Qualifying=true};
         if(individualField)foreach(var c in Run.Cars){c.Driver=DriverState.Start(DriverProfile.ForSeat(c.Id),Run.Seed);c.GateTimes=new double[10];}
-        Run.Revised=Run.Version>=SimulationVersion.GrandPrix;
-        Data=new(){Version=2,PolicyVersion=Run.Revised?1:0,Simulation=Run.Version,GridOrigin=course.GridOrigin,UseTyres=useTyres,EventId=eventId??$"{Run.PortableSignature:X}-{seed:X}",Seed=seed,RaceLaps=laps,Models=Run.Models,Chassis=Run.Models.Select(FrozenCar.From).ToArray(),TrackVersion=Run.PortableSignature,
+        Run.WeekendPolicy=Run.Version>=SimulationVersion.GrandPrix?CurrentPolicy:0;
+#if S8_LAB
+        if(Run.Revised && LabSettings.Current.UseOriginalEntry)Run.WeekendPolicy=1;
+        else if(Run.Revised && LabSettings.Current.UsePolicyTwo)Run.WeekendPolicy=2;
+        else if(Run.Revised && LabSettings.Current.UsePolicyThree)Run.WeekendPolicy=3;
+        else if(Run.Revised && LabSettings.Current.UsePolicyFour)Run.WeekendPolicy=4;
+        else if(Run.Revised && LabSettings.Current.PolicyFive)Run.WeekendPolicy=5;
+#endif
+        Data=new(){Version=2,PolicyVersion=Run.WeekendPolicy,Simulation=Run.Version,GridOrigin=course.GridOrigin,UseTyres=useTyres,EventId=eventId??$"{Run.PortableSignature:X}-{seed:X}",Seed=seed,RaceLaps=laps,Models=Run.Models,Chassis=Run.Models.Select(FrozenCar.From).ToArray(),TrackVersion=Run.PortableSignature,
             QualifyingLimit=Math.Max(7200,(int)(course.Track.Length*18)+QualifyingReleaseTicks*count),
             Seats=Run.Cars.Select(c=>new WeekendSeat{Automatic=useTyres,Driver=c.Driver.Profile,Model=c.Model,TeamModel=c.Driver.Profile.Id/2}).ToArray()};
         foreach(var c in Run.Cars){
@@ -206,20 +228,25 @@ public sealed partial class RaceWeekend
                 break;
             case WeekendPhase.QualifyingResults:
                 var sorted=Order().Select(c=>Data.Seats[c.Id]).ToArray();
+#if RRLAB_SEASONS
+                if(SeasonGrid!=null)sorted=SeasonGrid;
+#endif
                 var race=new PackRace(Run.Course,Data.Models,sorted.Length,Data.RaceLaps,SessionSeed(Data.Seed,true));
-                race.Revised=Run.Revised;race.Rain=Data.Rain;race.Water=Data.Water;
+                race.WeekendPolicy=Run.WeekendPolicy;race.Rain=Data.Rain;race.Water=Data.Water;
                 BindBays(race,sorted);
-                var planned=new StintChoice[sorted.Length];
+                StintChoice[] planned=null;
+                if(Data.UseTyres && race.Version>=SimulationVersion.Endurance){
+                    foreach(var seat in sorted)race.LearnQualifying(seat,Run.Cars[Array.IndexOf(Data.Seats,seat)]);
+                    planned=race.Openings(sorted,sorted.Length);
+                }
                 for(int i=0;i<sorted.Length;i++){
                     var seat=sorted[i];var c=race.Cars[i];
                     if(Data.UseTyres){
-                        var q=Run.Cars[Array.IndexOf(Data.Seats,seat)];
-                        double length=Run.Course.Track.Length;
-                        if(race.Version>=SimulationVersion.Endurance){
-                            race.LearnQualifying(seat,q);
-                            var opening=planned[i]=race.Opening(sorted,i,planned);
-                            seat.StartingTyre=opening.Tyre;c.PaceMode=opening.Mode;
+                        if(planned!=null){
+                            seat.StartingTyre=planned[i].Tyre;c.PaceMode=planned[i].Mode;
                         }else{
+                            var q=Run.Cars[Array.IndexOf(Data.Seats,seat)];
+                            double length=Run.Course.Track.Length;
                             seat.LapSeconds=(seat.Best(true)?.Seconds??race.StrategyLap(seat.Model))*1.02;
                             seat.WearLoad=q.Tyre!=null && q.S>length && q.Tyre.QualifyingWear>0
                                 ?Math.Clamp(q.Tyre.QualifyingWear/1e9*TyreSet.Life(Compound.Soft)/q.S,.45,race.Version>=SimulationVersion.DriverBalance?2.4:1.35):.82;
@@ -317,6 +344,13 @@ public sealed partial class RaceWeekend
                 int n=c.Laps;double end=c.GateTimes[n*3],start=c.GateTimes[(n-1)*3];
                 laps.Add(new(n,start,end,!s.Dirty && !(n==1 && start==0 && Run.Course.Slots[0].S>=0) && (!q || n>1 && start<Data.QualifyingLimit/60d)));
                 if(!q && Run.Version>=SimulationVersion.Endurance)Run.LearnLap(s,c);
+                if(q && n<3 && Run.TestRules?.SessionNoise!=false){
+                    if(Run.WeekendPolicy>=5)c.Driver?.BeginFlyingLap(Run.Seed,n);
+#if S8_LAB
+                    else if(Run.WeekendPolicy==4 && LabSettings.Current.FormModel!=0)
+                        c.Driver?.TrialLap(LabSettings.Current.FormModel,Run.Seed,n);
+#endif
+                }
                 s.Dirty=false;
                 if(c.Finish>=0 || (q?end>=Data.QualifyingLimit/60d:end>=flag)){
                     s.Flag=end;Stop(c,!q && n<Data.RaceLaps?EntryStatus.Lapped:EntryStatus.Finished);
@@ -343,7 +377,7 @@ public sealed partial class RaceWeekend
         }finally{Data.Motion=Data.Checksum=null;}
     }
     private RaceWeekend(WeekendData data,TrafficCourse course,long? legacyWitness,bool migrate){
-        if(data?.Version is not (1 or 2) || data.PolicyVersion<0 || data.PolicyVersion>1 ||
+        if(data?.Version is not (1 or 2) || data.PolicyVersion<0 || data.PolicyVersion>CurrentPolicy ||
             data.PolicyVersion!=0 && (data.Version<2 || data.Simulation<SimulationVersion.GrandPrix))
             throw new InvalidDataException("Unsupported weekend save version");
         if(data.Version==2){
@@ -371,7 +405,7 @@ public sealed partial class RaceWeekend
            data.RaceLaps is <1 or >50 || data.Seats.Any(s=>s.Driver?.Valid()!=true || s.Model<0 || s.Model>=data.Models.Length) ||
            data.Seats.Select(s=>s.Driver.Id).Distinct().Count()!=data.Seats.Length)throw new InvalidDataException("Invalid weekend roster");
         Run=new PackRace(course,data.Models,data.Seats.Length,data.RaceSession?data.RaceLaps:3,SessionSeed(data.Seed,data.RaceSession)){Qualifying=!data.RaceSession};
-        Run.Revised=data.PolicyVersion==1;
+        Run.WeekendPolicy=data.PolicyVersion;
         if(data.Version==1 && data.Simulation<SimulationVersion.ModularPits && VersionOf(Run)!=data.TrackVersion && course.Pit!=null){
             // A newly certifiable branch cannot be added mid-session. Match
             // the exact saved main-road signature before resuming without it.

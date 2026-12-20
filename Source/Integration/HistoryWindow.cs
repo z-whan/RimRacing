@@ -49,7 +49,7 @@ internal sealed class HistoryWindow : PitWallWindow {
         internal readonly FinishRow Home=rows.FirstOrDefault(r=>r.TeamId==ColonyTeam.Id);
         internal readonly string Winner=rows.All(r=>r.Status==EntryStatus.DNS)?R("HistDNS"):
             rows.All(r=>r.Status==EntryStatus.Aborted)?R("HistAborted"):
-            rows.FirstOrDefault(r=>r.Rank==1)?.DriverName??"—";
+            DriverText.Show(rows.FirstOrDefault(r=>r.Rank==1))??"—";
     }
     readonly FinishRow[] all;
     readonly Meeting[] meetings;
@@ -92,7 +92,7 @@ internal sealed class HistoryWindow : PitWallWindow {
     void Filter(string driver=null,string team=null,string car=null){
         this.driver=driver;this.team=team;this.car=car;
         var office=Verse.Current.Game.GetComponent<FraOffice>();var pro=office?.ProfessionalOf(driver);person=office?.PawnOf(pro);
-        driverLabel=driver==initialKey && initialLabel!=null?initialLabel:pro?.Name;
+        driverLabel=driver==initialKey && initialLabel!=null?DriverText.Show(driver,initialLabel):DriverText.Show(pro);
         var entries=all.Where(Match).ToArray();identity=entries.LastOrDefault();
         totals=Filtered?CareerTotals.Calculate(all,entries):null;Refresh();
     }
@@ -116,7 +116,7 @@ internal sealed class HistoryWindow : PitWallWindow {
         if(Widgets.ButtonInvisible(titleRect))Reset();
         if(Filtered){
             x=titleRect.xMax;Tiny(new(x,0,12,40),"/",Muted);x+=14;
-            string name=driver!=null?driverLabel??identity?.DriverName??driver:team!=null?identity?.TeamName??team:Vehicle(car);
+            string name=driver!=null?driverLabel??DriverText.Show(identity)??driver:team!=null?identity?.TeamName??team:Vehicle(car);
             float w=Math.Min(Math.Max(64,Text.CalcSize(name).x+34),r.width*.26f);
             var chip=new Rect(x,8,w,24);Fill(chip,Home);Border(chip,TeamRegistry.Tint(0x2F6A63));Fill(new(x,8,3,24),TeamColor(identity));
             FitLabel(new(x+7,8,w-26,24),name,Ink);Label(new(x+w-19,8,18,24),"×",Ink);
@@ -202,7 +202,7 @@ internal sealed class HistoryWindow : PitWallWindow {
         FitLabel(new(x+w*.80f,y,w*.2f,35),f.EventId,Muted,GameFont.Tiny,false,TextAnchor.MiddleRight);
         string day=f.Day.HasValue?RDay(f.Day.Value)+" · ":"";
         FitLabel(new(x,y+33,w,20),day+"RR_MeetingInfo".Translate(circuit,m.Rows.Length,m.Rows.Max(v=>v.CompletedLaps)?.ToString()??"—"),Muted,GameFont.Tiny);
-        if(f.Circuit!=null && records.TryGetValue(f.Circuit,out var record))FitLabel(new(x,y+53,w,20),"RR_CircuitRecord".Translate(record.DriverName??"—",Clock(RecordTime(record))),Purple,GameFont.Tiny);
+        if(f.Circuit!=null && records.TryGetValue(f.Circuit,out var record))FitLabel(new(x,y+53,w,20),"RR_CircuitRecord".Translate(DriverText.Show(record)??"—",Clock(RecordTime(record))),Purple,GameFont.Tiny);
         var body=new Rect(area.x,y+100,area.width,area.height-100);
         float width=RaceUI.ContentWidth(body,m.Rows.Length*28);
         float scale=Math.Min(1,width/550);float flexible=width-380*scale;
@@ -226,7 +226,7 @@ internal sealed class HistoryWindow : PitWallWindow {
                 if(enabled && Widgets.ButtonInvisible(b))action();
             }
             var driverCell=Cell();Fill(new(driverCell.x,driverCell.y+5,3,17),TeamColor(row));driverCell.xMin+=5;
-            Link(driverCell,row.DriverName??"#"+row.DriverId,()=>DriverResult(row),row.CompetitorKey!=null,home?Accent:Ink,home,GameFont.Small);
+            Link(driverCell,DriverText.Show(row)??"#"+row.DriverId,()=>DriverResult(row),row.CompetitorKey!=null,home?Accent:Ink,home,GameFont.Small);
             Link(Cell(),row.TeamCode??row.TeamId??"—",()=>Filter(team:row.TeamId),row.TeamId!=null,Muted);
             Link(Cell(),Vehicle(row.VehicleId),()=>CarResult(row),row.VehicleId!=null,Ink);
             Tiny(Cell(),row.CompletedLaps?.ToString()??"—",Muted,TextAnchor.MiddleRight);

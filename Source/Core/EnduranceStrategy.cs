@@ -45,6 +45,9 @@ public sealed partial class PackRace {
         }
         double length=Course.Track.Length;
         double lap=seat.LapSeconds>0?seat.LapSeconds:f.Lap*(1+.057*(.75-seat.Driver.Pace));
+#if S8_LAB
+        if(open)f.Loss+=TrialPitAllowance(seat,lap);
+#endif
         double wear=seat.WearLoad;
         if(wear<=0){
             double load=Math.Clamp(.43*f.Sensitive-.05,.12,.55);
@@ -53,7 +56,9 @@ public sealed partial class PackRace {
         // Forecast in coarse bands to avoid rebuilding the planner every
         // step during a shower. Handling still follows the continuous ramp.
         return new StintInputs(length,open?Course.Pit.Entry/length:0,open?f.Loss:double.PositiveInfinity,
-            lap,Sensitivity(seat.Model),Math.Round(wear,2),c?.HoldPace==true?c.PaceMode:null,Version>=SimulationVersion.GrandPrix,SurfaceBand,Revised,Revised && open && ModularPits && Course.Pit.Bays.Count==1);
+            lap,Sensitivity(seat.Model),Math.Round(wear,2),c?.HoldPace==true?c.PaceMode:null,Version>=SimulationVersion.GrandPrix,SurfaceBand,Revised,Revised && open && ModularPits && Course.Pit.Bays.Count==1){
+            ReviewPace=WeekendPolicy>=3 && !open && c?.Tyre?.Used>0 && !c.HoldPace
+        };
     }
     internal StintPlanner Planner(WeekendSeat seat,RaceEntry c=null,int previewLaps=0){
         var input=Policy(seat,c);
@@ -67,11 +72,12 @@ public sealed partial class PackRace {
     // A tyre choice costing more than 0.8 s in clean air is never justified
     // by team style or traffic alone. The second car can trade a little time
     // for a different pit window. Both cars re-evaluate actual queues live.
-    internal StintChoice Opening(WeekendSeat[] grid,int index,StintChoice[] planned){
+    StintChoice Opening(WeekendSeat[] grid,int index,StintChoice[] planned,bool project=false){
         var seat=grid[index];
         var planner=Planner(seat);
-        var best=planner.Compare(0,Laps,seat.Prescribed?seat.StartingTyre:null,0).Best;
-        if(Version<SimulationVersion.GrandPrix || seat.Prescribed || !planner.Input.HasPit || seat.Withdrawn)return best;
+        bool fixedTyre=seat.Prescribed && !project;
+        var best=planner.Compare(0,Laps,fixedTyre?seat.StartingTyre:null,0).Best;
+        if(Version<SimulationVersion.GrandPrix || fixedTyre || !planner.Input.HasPit || seat.Withdrawn)return best;
         int mate=-1;
         if(seat.TeamId!=null)
             for(int i=0;i<index;i++)if(!grid[i].Withdrawn && grid[i].TeamId==seat.TeamId){mate=i;break;}
@@ -98,7 +104,8 @@ public sealed partial class PackRace {
     }
     // Account for actual reservations, nearby arrivals and the projected
     // rejoin. Timing uses typical service, never a future random draw.
-    internal double EntryDelaySeconds(RaceEntry car,double ahead,StintInputs input){
+    internal double EntryDelaySeconds(RaceEntry car,double ahead,StintInputs input,out PitRisk risk){
+        risk=PitRisk.None;
         if(!input.HasPit)return 0;
         var pit=Course.Pit;
         double queue=double.PositiveInfinity;
@@ -147,7 +154,21 @@ public sealed partial class PackRace {
             double capacity=input.Lap*60/(TypicalService+BayClearance);
             nextQueue=Math.Min(3.5,Math.Max(0,rivals+1-capacity)*.65)*(1-queue/2);
         }
+#if S8_LAB
+        traffic=TrialApproach(car,input,queue,due*(TypicalService/60d)/available,traffic,clear,nextQueue);
+#endif
+        // Report observed sources separately. The net cost can be negative
+        // when a stop clears traffic or avoids a busier following lap.
+        if(queue>0 || due>0)risk|=PitRisk.Bay;
+        if(traffic>0)risk|=PitRisk.Rejoin;
         return queue+due*(TypicalService/60d)/available+traffic-clear-nextQueue;
+    }
+    internal double EntryReviewRange(RaceEntry car)=>Revised?Math.Max(34,car.Speed*2.65):Math.Max(28,car.Speed*2);
+    internal double DistanceToCommitment(RaceEntry car,out double ahead){
+        double length=Course.Track.Length;
+        var pit=Course.Pit;
+        ahead=pit.Entry-car.S;ahead-=length*Math.Floor(ahead/length);
+        return ahead-(pit.Entry-VisitRoute(car).Start);
     }
     internal void ConsiderEndurance(RaceEntry car,WeekendSeat seat,bool autoPit=true){
         if(car.Inactive || car.Pit!=PitPhase.Track || car.Tyre==null || car.S<0)return;
@@ -157,9 +178,8 @@ public sealed partial class PackRace {
         double ahead=0;
         bool approaching=false;
         if(pit!=null && VisitRoute(car).Fault==null){
-            ahead=pit.Entry-car.S;ahead-=length*Math.Floor(ahead/length);
-            double toStart=ahead-(pit.Entry-VisitRoute(car).Start);
-            approaching=toStart>=Math.Max(1,car.Speed*.3) && toStart<=(Revised?Math.Max(34,car.Speed*2.65):Math.Max(28,car.Speed*2));
+            double toStart=DistanceToCommitment(car,out ahead);
+            approaching=toStart>=Math.Max(1,car.Speed*.3) && toStart<=EntryReviewRange(car);
         }
         // Refresh pace near the line, on release and on the approach only.
         if(!approaching && car.S%length>Math.Max(4,car.Speed) && (car.PitStops==0 || Ticks-car.PitExited>=60))return;
@@ -167,13 +187,31 @@ public sealed partial class PackRace {
         if(from>=finish)return;
         var planner=Planner(seat,car);
         var input=planner.Input;
-        double delay=approaching?EntryDelaySeconds(car,ahead,input):0;
+        double delay=approaching?EntryDelaySeconds(car,ahead,input,out _):0;
         var result=planner.Compare(from,finish,car.Tyre.Compound,car.Tyre.Used/1e9,delay);
         bool call=autoPit && approaching && result.Box.Seconds<result.Stay.Seconds;
+#if S8_LAB
+        if(approaching && input.HasPit && result.Box.Next>0)
+            LabPitReview?.Invoke(car,planner,result,from,finish,delay);
+        // Fork only the decision. The estimate, next compound, pace,
+        // occupancy, request and all subsequent reviews stay live.
+        if(LabBoxSeat==car.Id && autoPit && approaching && result.Box.Next>0)call=true;
+#endif
         var replacement=result.Box.Next>0?planner.After(result.Box.Next):result.Stay;
+#if S8_LAB
+        if(call && Outlook!=null)replacement=Outlook.Replacement(car,planner,result.Box.Next,replacement);
+#endif
         bool accepted=call && RequestPit(car.Id,replacement.Tyre);
+#if S8_LAB
+        if(accepted)LogAccepted(car,ahead,input);
+#endif
         if(!car.HoldPace){
             var pick=accepted?replacement:result.Best;
+#if S8_LAB
+            if(accepted && LabSettings.Current.InLap!=0 && car.Visit!=null)
+                pick=TrialInLap(car,input,ahead,result.Box,replacement,LabSettings.Current.InLap);
+            if(LocalPace!=null)pick=LocalPace.Select(this,car,seat,planner,from,finish,pick);
+#endif
             car.PaceMode=pick.Mode;
         }
         if(approaching && input.HasPit && result.Box.Next>0)

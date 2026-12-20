@@ -11,6 +11,9 @@ public sealed record CarSpec(string Id, double Mass, double MaximumSpeed, double
     double BrakeForce, double LateralGrip, double Drag, double Downforce, double MaxYawRate)
 {
     public SimulationVersion Version {get;init;} = SimulationVersion.RaceDynamics;
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public bool LoadedBraking {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int GearTrim {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public bool HalfBrake {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int Crew {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int StrategyBias {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public int ScrubPercent {get;init;}
@@ -18,16 +21,49 @@ public sealed record CarSpec(string Id, double Mass, double MaximumSpeed, double
     public double WheelPower {get;init;} = MigrationPower(DriveForce,Drag,MaximumSpeed);
     internal static double MigrationPower(double force,double drag,double speed) =>
         Math.Min(force,drag>0 ? drag*speed*speed : force)*speed;
-    public double EngineForce(double speed)=>Legacy ? DriveForce : Math.Min(DriveForce,WheelPower/Math.Max(.001,speed));
-    public double PredictedTopSpeed=>Legacy ? MaximumSpeed :
-        Drag>0 ? Math.Min(Math.Sqrt(DriveForce/Drag),Math.Cbrt(WheelPower/Drag)) : double.PositiveInfinity;
+#if S8_LAB
+    internal double TrialGear {get;init;}
+    internal bool BroadRange {get;init;}
+#endif
+    // Preserve the launch and terminal envelopes. In between, taller
+    // gearing trades available wheel power on exit for top-end power.
+    // F=P(v)/v remains non-increasing for every allowed ratio.
+    public double EngineForce(double speed){
+        if(Legacy)return DriveForce;
+        double power=WheelPower;
+#if S8_LAB
+        if(TrialGear!=0)power*=1-TrialGear*(BroadRange?.046*Math.Clamp((28-speed)/14,0,1):.036*Math.Clamp((25-speed)/13,0,1));
+#endif
+        if(GearTrim!=0 && speed<25)power*=1-.036*GearTrim*Math.Min(1,(25-speed)/13);
+        return Math.Min(DriveForce,power/Math.Max(.001,speed));
+    }
+    public double PredictedTopSpeed {
+        get {
+            if(Legacy)return MaximumSpeed;
+            if(Drag<=0)return double.PositiveInfinity;
+            double top=Math.Min(Math.Sqrt(DriveForce/Drag),Math.Cbrt(WheelPower/Drag));
+            if(GearTrim==0 || top>=25)return top;
+            // Unusually high drag can put the equilibrium inside the transition.
+            double lo=0,hi=25;
+            for(int i=0;i<45;i++){
+                double v=(lo+hi)*.5;
+                if(EngineForce(v)>Drag*v*v)lo=v;else hi=v;
+            }
+            return lo;
+        }
+    }
+    // Nonzero extensions only. Preserve the exact signatures of older sessions.
+    internal int TrimIdentity=>GearTrim+(HalfBrake?8:0);
     internal double IntegrateSpeed(double value)=>Legacy ? Math.Clamp(value,0,MaximumSpeed) : Math.Max(0,value);
     public bool Legacy => Version==SimulationVersion.Legacy;
 
     public void Validate(double surface)
     {
         double[] positive = { Mass, MaximumSpeed, WheelPower, DriveForce, BrakeForce, LateralGrip, MaxYawRate, surface };
-        if (Crew is <0 or >5 || StrategyBias is <-1 or >1 || ScrubPercent is <-30 or >30 || Array.Exists(positive, v => !double.IsFinite(v) || v <= 0) ||
+        // FinalTrajectory also evaluates a modern car with the older line
+        // solver. Enforce generation compatibility at input boundaries.
+        if (GearTrim is <-2 or >2 || HalfBrake && !LoadedBraking ||
+            Crew is <0 or >5 || StrategyBias is <-1 or >1 || ScrubPercent is <-30 or >30 || Array.Exists(positive, v => !double.IsFinite(v) || v <= 0) ||
             !double.IsFinite(Drag + Downforce) || Drag < 0 || Downforce < 0)
             throw new ArgumentException("Invalid car specification or surface grip: " + Id);
     }
@@ -197,7 +233,12 @@ public sealed class SpeedPlan
             double brake=.72*Math.Min(car.BrakeForce/car.Mass,car.Grip(0,surface));
             for(int i=total-1;i>=0;i--){
                 double next=brakingSpeed[i+1], ds=Distance[i+1]-Distance[i];
-                double hi=Math.Min(brakingSpeed[i],Math.Sqrt(next*next+2*brake*ds));
+                // Positive brake setup can plan against the downforce at the
+                // slower end of the interval. Retain the same steering reserve.
+                double bound=car.LoadedBraking && double.IsFinite(next)
+                    ? .72*Math.Min(car.BrakeForce/car.Mass,car.Grip(next,surface)):brake;
+                if(car.HalfBrake)bound=(bound+brake)*.5;
+                double hi=Math.Min(brakingSpeed[i],Math.Sqrt(next*next+2*bound*ds));
                 if(car.Version>=SimulationVersion.Corridor && hi>next && double.IsFinite(hi)){
                     double lo=next;
                     // Under the curvature bound reserve tyre force for steering.
@@ -294,6 +335,8 @@ public sealed class SpeedPlan
         foreach(char ch in Car.Id)Mix(ch);
         foreach(var bits in FrozenCar.From(Car).Bits)Mix(bits);
         Mix(Car.Crew);Mix(Car.StrategyBias);Mix(Car.ScrubPercent);
+        if(Car.LoadedBraking)Mix(1);
+        if(Car.TrimIdentity!=0)Mix(32+Car.TrimIdentity);
         Metric(Track.BodyWidth);Metric(Track.BodyLength);
         foreach(var p in Track.Controls){Metric(p.X);Metric(p.Z);}
         foreach(var p in Track.TimingPlanes){
@@ -310,6 +353,7 @@ public sealed class SpeedPlan
             foreach(double value in new[]{Car.Mass,Car.WheelPower,Car.DriveForce,Car.BrakeForce,Car.LateralGrip,Car.Drag,Car.Downforce,Car.MaxYawRate})
                 hash=unchecked((hash^BitConverter.DoubleToInt64Bits(value))*1099511628211L);
         }
+        if(Car.TrimIdentity!=0)hash=unchecked((hash^(long)(32+Car.TrimIdentity))*1099511628211L);
         if(Car.Version>=SimulationVersion.Corridor){
             foreach(var point in Track.Controls){
                 hash=unchecked((hash^BitConverter.DoubleToInt64Bits(point.X))*1099511628211L);

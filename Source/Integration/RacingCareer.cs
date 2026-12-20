@@ -72,7 +72,7 @@ public sealed class RacingCareer : GameComponent
             rows.Select(r=>r.Status),out bool finished))return false;
         var lead=rows.Where(r=>r.Status!=EntryStatus.DNS).OrderBy(r=>r.Status is EntryStatus.Finished or EntryStatus.Lapped?0:1).ThenBy(r=>r.Rank??int.MaxValue).First();
         string meeting=("RR_Meeting"+w.Data.Meeting).Translate();
-        if(!SecondContact(("RR_SecondContact"+(finished?"Finished":"Retired")).Translate(lead.DriverName??"",meeting,lead.Rank??0)))return false;
+        if(!SecondContact(("RR_SecondContact"+(finished?"Finished":"Retired")).Translate(DriverText.Show(lead)??"",meeting,lead.Rank??0)))return false;
         Log.Message($"[RimRacing] Second contact after a {w.Data.Meeting} race ({w.Data.Seats.Length} cars, colony {(finished?"finished":"retired")}).");
         return true;
     }
@@ -108,6 +108,7 @@ public sealed class RacingCareer : GameComponent
         quickPending=false;
         if(office.Entries.Buy(target,FraOffice.Year,FraOffice.Day,true))office.Entries.Seat=office.Entries.Seat with {Price=0};
         office.Book.Teams.Add(ColonyTeam.Id);
+        // The original quick-start licence gift remains on file. Age still gates listings and entry.
         foreach(var p in map.mapPawns.FreeColonistsSpawned)
             office.Book.Apply(ColonyDrivers.Key(p),0,0,true,FraOffice.Year,FraOffice.Day,0,0);
         var gift=FraWelcome.Gift();gift.AddRange(FraWelcome.Gift());
@@ -160,7 +161,7 @@ public sealed class RacingCareer : GameComponent
     }
     [DebugAction("RimRacing","指定车手能力升至 100 / Driver abilities to 100",actionType=DebugActionType.ToolMapForPawns,allowedGameStates=AllowedGameStates.PlayingOnMap)]
     static void DebugMaximise(Pawn pawn){
-        if(pawn?.RaceProps.Humanlike!=true)return;
+        if(pawn?.RaceProps.Humanlike!=true || !ColonyDrivers.OfAge(pawn))return;
         Verse.Current.Game.GetComponent<ColonyDrivers>().Maximise(pawn);
         Messages.Message("RR_CareerAbilitiesMax".Translate(pawn.LabelShortCap),pawn,MessageTypeDefOf.TaskCompletion,false);
     }

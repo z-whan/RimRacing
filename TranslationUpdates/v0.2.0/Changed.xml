@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Authority.xml -->
+  <RR_FraDeclined>Declined</RR_FraDeclined>
+  <RR_FraGateHint>Select a start gantry and open FRA to register the circuit.</RR_FraGateHint>
+  <RR_FraRequires>Requires a certified circuit with a start gantry, finish line, 20 grid slots and a valid pit lane.</RR_FraRequires>
+  <!-- Brush.xml -->
+  <RR_Sketch>Circuit planner</RR_Sketch>
+  <RR_SketchFinish>Enter builds the complete circuit · click a point or segment to edit</RR_SketchFinish>
+  <RR_SketchHelp>Design your circuit with editable control points.</RR_SketchHelp>
+  <RR_SketchMove>Left-click to move here. Right-click to leave the point in place.</RR_SketchMove>
+  <RR_SketchSettings>Width {0} · {1}, size {2}</RR_SketchSettings>
+  <!-- Career.xml -->
+  <RR_CareerOpenedLocal>Local racing is open: driver profiles, start-gantry events and the FRA pages are now available.</RR_CareerOpenedLocal>
+  <!-- CircuitDesk.xml -->
+  <RR_DeskChkFra>FRA Grade 1 circuit certification</RR_DeskChkFra>
+  <RR_DeskChkGate>Start gantry &amp; finish</RR_DeskChkGate>
+  <RR_DeskFraNone>Below standard</RR_DeskFraNone>
+  <RR_DeskFraNoneNote>Once your circuit is Grade 1 certified and the FRA awards hosting rights, you can host a Formula Rim Grand Prix.</RR_DeskFraNoneNote>
+  <RR_DeskStatusCertified>Registered</RR_DeskStatusCertified>
+  <RR_DeskStatusEligible>Eligible, unregistered</RR_DeskStatusEligible>
+  <!-- CircuitLibrary.xml -->
+  <RR_GradeRequirements>FRA Grade 1 certification requires:\n· A certified pit lane with at least one usable service position\n· 20 legal grid slots\n· Lap length 280–480 m\n· Main road at least 5 m wide at both the pit entry and pit exit connections\n· At least 95% of the lap at least 5 m wide\n· Start straight at least 100 m long and at least 7 m wide\n· At least 20 m of straight ahead of the start gantry\n· Enough straight behind the gantry for the whole grid</RR_GradeRequirements>
+  <!-- Development.xml -->
+  <RR_UIUpgradeCost>Each install uses the matching front wing, rear wing or power unit upgrade kit; race car service kits are only for servicing · Work {0}</RR_UIUpgradeCost>
+  <!-- DriverCareers.xml -->
+  <RR_TrainingGain>Training gains · Pace +{0}, Consistency +{1}, Racecraft +{2}, Tyre care +{3}. Aggression is a driving style.</RR_TrainingGain>
+  <!-- FormulaRim.xml -->
+  <RR_HubCircuitSub>Start gantries: {0} · certified: {1}</RR_HubCircuitSub>
+  <RR_HubFoot>Select FRA on the left or FR on the right. Both are also available at the start gantry.</RR_HubFoot>
+  <RR_HubFootSingle>Start gantries provide both Formula Rim and FRA.</RR_HubFootSingle>
+  <!-- GarageBays.xml -->
+  <RR_BayPartsRequired>Requires Advanced racing components research and the car parked in its assigned racing workshop.</RR_BayPartsRequired>
+  <RR_BayUpgrade>Upgrade in place</RR_BayUpgrade>
+  <RR_BayWorkshopRequired>Requires an available racing workshop and Race workshop engineering research.</RR_BayWorkshopRequired>
+  <!-- Hosting.xml -->
+  <RR_HostDeadline>Re-certify from the start gantry before race day. On race day, designate a viewing area and start before midnight.</RR_HostDeadline>
+  <RR_HostMissing>Registered start gantry unavailable</RR_HostMissing>
+  <!-- Infrastructure.xml -->
+  <RR_Fault_FinishCount>Place exactly one finish stripe on the start gantry's straight, either ahead of or behind the gantry.</RR_Fault_FinishCount>
+  <RR_ServiceHelp>Queue a service under Crafting. A machining table makes one race car service kit from 10 steel and 1 industrial component.</RR_ServiceHelp>
+  <!-- ModularPits.xml -->
+  <RR_CertifiedBay>Pit service bay {0} · certified · locate {1}</RR_CertifiedBay>
+  <RR_PitFaultMixed>Remove the legacy shared pit service box before certifying pit service bays.</RR_PitFaultMixed>
+  <!-- Pits.xml -->
+  <RR_PitHelpBox>Legacy shared pit service box (hidden from the architect menu, kept for older circuits). Remove it before switching to pit service bays.</RR_PitHelpBox>
+  <RR_PitHelpExit>Place one arrow where the pit lane rejoins the main track, downstream of the pit service bays, pointing in the racing direction.</RR_PitHelpExit>
+  <RR_PitHelpPave>Connect the entry and exit with continuous pit lane asphalt. Leave room for the car beside the pit service bays and through the turns. Once certified, select the start gantry to see the actual route in yellow.</RR_PitHelpPave>
+  <!-- Profiles.xml -->
+  <RR_ProfileServiceHelp>Crafting · uses 1 race car service kit</RR_ProfileServiceHelp>
+  <!-- RaceUI.xml -->
+  <RR_UINoLicenceHint>A Super Licence is required for FR Grands Prix</RR_UINoLicenceHint>
+  <!-- Racing.xml -->
+  <RR_GatherFailed>Drivers could not assemble. Check access to the start gantry and try again.</RR_GatherFailed>
+  <RR_Gathering>Drivers heading to the start gantry</RR_Gathering>
+  <!-- Settings.xml -->
+  <RR_SettingsCyclePresetsHelp>Use Q/E to cycle through six player circuit templates, keeping rotation and mirror. Turn off to use the game’s rotation keys.</RR_SettingsCyclePresetsHelp>
+  <RR_SettingsFRAHelp>Shows the FRA button on the bottom bar. Changes take effect immediately.</RR_SettingsFRAHelp>
+  <RR_SettingsFRHelp>Shows the FR button on the bottom bar. Changes take effect immediately.</RR_SettingsFRHelp>
+  <RR_SettingsPracticeHelp>Whether free practice counts toward driver career experience; applies when each practice starts. When disabled, practice still wears the car and tyres as usual.</RR_SettingsPracticeHelp>
+  <RR_SettingsQuickStartHelp>Applies from the next new game: all racing content and related research open at the start, with an FR seat, Super Licences and two starter cars, on a compact FR calendar. Existing saves are unaffected.</RR_SettingsQuickStartHelp>
+</LanguageData>

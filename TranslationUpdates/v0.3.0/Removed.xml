@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- CarStudio.xml -->
+  <RR_StudioEmpty>Empty cockpit</RR_StudioEmpty>
+  <RR_StudioHelmetOn>Driver · Helmet visible</RR_StudioHelmetOn>
+  <RR_StudioRacePreviewHelp>Preview only · Changes are temporary</RR_StudioRacePreviewHelp>
+  <RR_StudioSeated>Driver seated</RR_StudioSeated>
+  <RR_StudioSetup>Wing setup · {0}</RR_StudioSetup>
+</LanguageData>

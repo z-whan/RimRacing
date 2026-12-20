@@ -70,15 +70,22 @@ public sealed partial class FraOffice {
                 if(y==Year || rounds.Any(r=>r.Home && seasonAt.OnSite.GetValueOrDefault(r.Id) && !seasonAt.Decisions.ContainsKey(r.Id) && HostStillRunning(r)))break;
                 var models=ModelsFor(y+1);
                 var results=Verse.Current.Game.GetComponent<RaceArchive>().History().ToArray();
+                int rookieStart=Evolution.NextDriver;
                 var next=Evolution.Close(y,worldSeed,seasonAt,rounds,results,models,Championships.ContainsKey(y+1),Market);
                 AnnualPayment(y,seasonAt);
                 if(next!=null){
                     next.Teams=FactionSeats.Rebrand(next.Teams,seasonAt.Final);
+                    NameNewEngineers(next.Teams,y+1);
                     Sport.PendingSilver+=Market.Open(y+1,next);
                     ClearExpiredPilots();
                     var app=Entries.Applications.GetValueOrDefault(y+1);
                     bool eligible=TravelAvailable && app!=null && Book.Teams.Contains(app.Team) && app.Regulars.All(s=>Nominate(s.Pawn,s.Car,contractYear:y+1)!=null);
                     next.Admission=Entries.Allocate(y+1,next.Teams.Select(t=>t.Id).ToArray(),seasonAt.Final,TravelAvailable,eligible);
+                    foreach(var t in next.Teams)
+                        if(t.Id!=next.Admission?.Replaced)
+                            foreach(var d in t.Drivers)
+                                if(d.Talent.Id>=rookieStart && d.Talent.Id<Evolution.NextDriver)
+                                    BindRookie(t,d,y+1);
                     Championships.Add(y+1,next);TeamRegistry.Current.SetRivals(next.Teams);
                 }
             }

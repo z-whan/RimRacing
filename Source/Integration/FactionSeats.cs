@@ -53,7 +53,9 @@ internal static class FactionSeats
         var teams=CompetitionTeams.Tiered(chassis,Find.World.info.Seed);
         try{
             var seats=FactionTeams.Assign(Describe(),Seed);
-            return FactionTeams.Brand(teams,Enumerable.Range(0,teams.Length).ToArray(),seats,teams);
+            var branded=FactionTeams.Brand(teams,Enumerable.Range(0,teams.Length).ToArray(),seats,teams);
+            FraOffice.NameNewEngineers(branded,0);
+            return branded;
         }catch(Exception ex){
             Log.Error("[RimRacing] Faction seat draw failed, keeping independent teams: "+ex);
             return teams;

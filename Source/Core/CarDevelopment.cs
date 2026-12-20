@@ -34,16 +34,50 @@ internal static class CarDevelopment
         });
     }
 
-    // Existing team packages and historical generators retain their original inputs.
+    // A modern package is a parts list. The engineer (or the player's
+    // single setup sheet) is the only source of adjustable incidence.
+    internal static bool PhysicalPackage(SimulationVersion version){
+#if S8_LAB
+        if(LabSettings.Current.OriginalPackages || LabSettings.Current.BalanceBaseline)return false;
+#endif
+        return version>=SimulationVersion.GrandPrix;
+    }
+    internal static (int Front,int Rear) RivalParts(string id,bool kit,WingSetup type)=>
+        !kit?Standard(id):type switch {WingSetup.LowDrag=>(2,2),WingSetup.HighLoad=>(1,1),_=>(1,2)};
+
+    internal static CarSpec Privateer(CarSpec chassis,int level,WingSetup type,double condition){
+        bool physical=PhysicalPackage(chassis.Version);
+        var parts=RivalParts(chassis.Id,physical && type!=WingSetup.Balanced,type);
+        var car=Compose(chassis,level,parts.Front,parts.Rear,false,physical?WingSetup.Balanced:type,condition);
+        return physical?Engineering.Apply(car,0,new int[6],default):car;
+    }
+
+    // Only unstarted roster entries with the old factory combination
+    // qualify. Preserve power, condition, every other field and custom cars.
+    internal static FrozenCar AlignWings(FrozenCar saved,CarSpec chassis){
+        if(!saved.GrandPrix || saved.Id!=chassis.Id || chassis.Version!=SimulationVersion.GrandPrix)return saved;
+        var car=saved.Thaw();
+        foreach(var type in new[]{WingSetup.LowDrag,WingSetup.HighLoad})
+        foreach(bool kit in new[]{false,true}){
+            var (front,rear)=RivalParts(car.Id,kit,type);
+            var before=Compose(chassis,0,front,rear,false,type,1);
+            if(before.Drag!=car.Drag || before.Downforce!=car.Downforce)continue;
+            var after=Compose(chassis,0,front,rear,false,WingSetup.Balanced,1);
+            return FrozenCar.From(car with {Drag=after.Drag,Downforce=after.Downforce});
+        }
+        return saved;
+    }
+
+    // Historical generators retain their original inputs.
     internal static CarSpec Compose(CarSpec chassis,bool power,bool aero,WingSetup setup,double condition){
         var (front,rear)=Standard(chassis.Id);
         // New AI packages use physical parts also available to the player.
         // Existing cars with the original aero upgrade still use the overload below.
         if(aero && chassis.Version>=SimulationVersion.Endurance){
-            (front,rear)=setup switch {WingSetup.LowDrag=>(2,2),WingSetup.HighLoad=>(1,1),_=>(1,2)};
+            (front,rear)=RivalParts(chassis.Id,true,setup);
             aero=false;
         }
-        return Compose(chassis,power?3:0,front,rear,aero,setup,condition);
+        return Compose(chassis,power?3:0,front,rear,aero,PhysicalPackage(chassis.Version)?WingSetup.Balanced:setup,condition);
     }
 
     internal static CarSpec Compose(CarSpec chassis,int level,int front,int rear,bool legacyAero,WingSetup setup,double condition){

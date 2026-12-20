@@ -64,6 +64,10 @@ public static class CompetitionTeams
     }
     internal static FrozenCar Package(CarSpec chassis,TeamPackage package,int unit){
         var setup=(WingSetup)package.Wing;
+        if(CarDevelopment.PhysicalPackage(chassis.Version)){
+            var parts=CarDevelopment.RivalParts(chassis.Id,package.Aero,setup);
+            return FrozenCar.From(CarDevelopment.Compose(chassis,unit,parts.Front,parts.Rear,false,WingSetup.Balanced,1));
+        }
         var car=CarDevelopment.Compose(chassis,true,package.Aero,setup,1);
         double ratio=Engineering.Power(unit)/Engineering.Power(3);
         return FrozenCar.From(car with {WheelPower=car.WheelPower*ratio,DriveForce=car.DriveForce*ratio});
@@ -79,7 +83,8 @@ public static class CompetitionTeams
     }
     public static RaceWeekend Weekend(TrafficCourse track,RivalTeam[] registry,CarSpec sprint,CarSpec[] player,int count,int laps,int seed,string eventId){
         var teams=Select(registry,count,seed);
-        var bases=new[]{sprint}.Concat(teams.Select(t=>t.Specification.Thaw(sprint.Version))).ToArray();
+        var traits=CircuitTraits.Measure(track.Track);
+        var bases=new[]{sprint}.Concat(teams.Select(t=>RaceCar(t,sprint.Version,traits))).ToArray();
         var w=new RaceWeekend(track,bases,count,laps,seed,eventId,assetSpecs:player);
         foreach(var car in w.Run.Cars){
             var seat=w.Data.Seats[car.Id];

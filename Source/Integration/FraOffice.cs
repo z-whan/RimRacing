@@ -20,9 +20,14 @@ public sealed partial class FraOffice : GameComponent {
     public override void FinalizeInit(){
         base.FinalizeInit();
         // Registry and championship are serialized independently.
+        var models=FactionSeats.Models;
         SeasonUpgrade.LockAcquisition(TeamRegistry.Current.Known);
+        SeasonUpgrade.AlignWings(TeamRegistry.Current.Known,models);
         foreach(var (year,season) in Championships)
-            if(year>=Year && season.Final==null)SeasonUpgrade.LockAcquisition(season.Teams);
+            if(year>=Year && season.Final==null){
+                SeasonUpgrade.LockAcquisition(season.Teams);
+                SeasonUpgrade.AlignWings(season.Teams,models);
+            }
         Book.MigrateMapSlots(c=>{
             if(Book.Seasons.Any(s=>s.Value.Any(r=>r.Home && r.Venue==c.Id && Unfinished(s.Key,r.Id))))return 3;
             if(!CanRelease(c.Id))return 2;
@@ -68,13 +73,14 @@ public sealed partial class FraOffice : GameComponent {
     internal RivalTeam[] Rivals=>TeamRegistry.Current.Rivals(new[]{"RR_A","RR_B","RR_C"}.Select(k=>DefDatabase<RacingCarDef>.GetNamed(k).Spec).ToArray());
     readonly System.Collections.Generic.Dictionary<string,(int revision,int finishes)> counts=new();
     internal (int classified,long metres,bool fit) Check(Pawn p){
+        if(!ColonyDrivers.OfAge(p))return (0,0,false);
         var driver=Verse.Current.Game.GetComponent<ColonyDrivers>();
         var archive=Verse.Current.Game.GetComponent<RaceArchive>();var key=ColonyDrivers.Key(p);
         if(!counts.TryGetValue(key,out var cached) || cached.revision!=archive.EventCount){
             int count=archive.History(key).Where(r=>r.Rank.HasValue && r.Meeting is MeetingType.Open or MeetingType.Club && r.Status is EntryStatus.Finished or EntryStatus.Lapped).Select(r=>r.EventId).Distinct().Count();
             counts[key]=cached=(archive.EventCount,count);
         }
-        return(cached.finishes,driver.Experience(driver.Talent(p).Id).RaceMetres,ColonyDrivers.Fit(p) && p.Spawned && p.Map.GetComponent<RaceManager>().Eligible(p));
+        return(cached.finishes,driver.RaceMetres(p),ColonyDrivers.Fit(p) && p.Spawned && p.Map.GetComponent<RaceManager>().Eligible(p));
     }
     public override void GameComponentTick(){
         if(upgradePending){

@@ -19,7 +19,7 @@ public sealed record DriverProfile(int Id,double Pace,double Consistency,double 
 }
 
 // All state advances on simulation ticks, never on sampling a target or drawing the HUD.
-public sealed class DriverState
+public sealed partial class DriverState
 {
     public DriverProfile Profile {get;set;}
     public uint RandomState {get;set;}

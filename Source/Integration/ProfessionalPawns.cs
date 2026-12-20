@@ -31,12 +31,77 @@ public sealed partial class FraOffice
         if(kinds.Count==0 && faction?.def.basicMemberKind?.RaceProps?.Humanlike==true)kinds.Add(faction.def.basicMemberKind);
         return kinds.Count==0?null:kinds[Math.Abs(id)%kinds.Count];
     }
+    static Faction Owner(RivalTeam team)=>team.Owner!=null && team.Owner!=FactionTeams.Fra?
+        Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f=>f.GetUniqueLoadID()==team.Owner && !f.defeated &&
+            f!=Faction.OfAncients && f!=Faction.OfAncientsHostile):null;
+
+    // Engineers have no world pawn. Use the race or culture's own naming rule without
+    // creating a disposable pawn or advancing the colony's gameplay random stream.
+    internal static void NameNewEngineers(RivalTeam[] teams,int year){
+        var used=new HashSet<string>(teams.SelectMany(t=>t.Drivers.Select(d=>d.Name)),StringComparer.OrdinalIgnoreCase);
+        foreach(var t in teams)if(t.Department is {} dept){
+            if(dept.Since!=year)used.Add(dept.Engineer);
+            if(dept.Previous!=null)used.Add(dept.Previous);
+        }
+        for(int i=0;i<teams.Length;i++){
+            var team=teams[i];
+            if(team.Department is not {} d || d.Since!=year)continue;
+            int seed=unchecked(Find.World.info.Seed*317+year*73+i);
+            var owner=Owner(team);
+            string name=null;
+            if(owner!=null){
+                Rand.PushState(seed);
+                try{
+                    var kind=Kind(owner,i);
+                    var gender=Rand.Bool?Gender.Male:Gender.Female;
+                    var rules=kind?.RaceProps.GetNameGenerator(gender)??owner.ideos?.PrimaryIdeo?.culture?.GetPawnNameMaker(gender);
+                    if(rules!=null)name=NameGenerator.GenerateName(rules);
+                    else if(kind!=null){
+                        var bank=PawnNameDatabaseShuffled.BankOf(PawnNameCategory.HumanStandard);
+                        name=bank.GetName(PawnNameSlot.First,gender,false)+" "+bank.GetName(PawnNameSlot.Last,Gender.None,false);
+                    }
+                }catch(Exception ex){Log.Warning("[RimRacing] Engineer name fallback for "+team.Id+": "+ex.Message);}
+                finally{Rand.PopState();}
+            }
+            if(!string.IsNullOrWhiteSpace(name) && !used.Contains(name))d=d with{Engineer=name,ChineseEngineer=null};
+            if(!used.Add(d.Engineer)){
+                var n=DriverNames.Pick(seed,~i,used);
+                d=d with{Engineer=n.Name,ChineseEngineer=n.Chinese};
+                used.Add(d.Engineer);
+            }
+            teams[i]=team with{Department=d};
+        }
+    }
+
+    internal void BindOpeningRoster(RivalTeam[] teams){
+        // A loaded roster never comes here. Keep the fixed independent opening grid.
+        if(Championships.Count!=0 || Evolution.Drivers.Count!=0)return;
+        Evolution.Prepare(new ChampionshipSeason{Teams=teams},Year,Find.World.info.Seed);
+        foreach(var team in teams)
+            if(Owner(team)!=null)
+                foreach(var d in team.Drivers)BindRookie(team,d,Year);
+    }
+
     // F2.1: the team's faction, the driver's own faction and the team the driver races for are separate relations.
     // A hidden faction (the Ancients) cannot keep free world pawns: vanilla Pawn.Notify_PassedToWorld moves every
     // humanlike Ancients world pawn to a random visible faction. Its teams therefore employ FRA drivers.
-    Pawn Generate(Professional pro,RivalTeam team,int year){
-        Faction owner=team.Owner!=null && team.Owner!=FactionTeams.Fra?
-            Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f=>f.GetUniqueLoadID()==team.Owner && !f.defeated && f!=Faction.OfAncients && f!=Faction.OfAncientsHostile):null;
+    // Decide the official name once, before the new roster is published. Existing
+    // professionals, including those who later change factions, keep their names.
+    void BindRookie(RivalTeam team,RivalDriver driver,int year){
+        int id=driver.Talent.Id;
+        var pro=Evolution.Drivers[id];
+        var pawn=Generate(pro,team,year,true);
+        if(pawn.Faction==null || pawn.Faction==FactionSeats.Fra || pawn.Faction.GetUniqueLoadID()!=team.Owner)return;
+        string name=pawn.Name?.ToStringFull?.Trim();
+        if(string.IsNullOrWhiteSpace(name))return;
+        if(Evolution.Drivers.Any(x=>x.Key!=id && (string.Equals(x.Value.Name,name,StringComparison.OrdinalIgnoreCase) || x.Value.ChineseName==name)))
+            name+=" #"+id;
+        Evolution.Drivers[id]=pro with{Name=name,ChineseName=null};
+        int slot=Array.FindIndex(team.Drivers,d=>d.Talent.Id==id);
+        team.Drivers[slot]=driver with{Name=name};
+    }
+    Pawn Generate(Professional pro,RivalTeam team,int year,bool rookie=false){
+        Faction owner=Owner(team);
         var fra=FactionSeats.Fra??FactionSeats.EnsureFra();
         float age=Math.Clamp(year-pro.Born,18,70);
         Pawn Make(Faction faction,PawnKindDef kind)=>PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,faction,PawnGenerationContext.NonPlayer,
@@ -52,7 +117,11 @@ public sealed partial class FraOffice
             pawn=Make(fra,fallback);
         }
         var parts=pro.Name.Split(new[]{' '},2);
-        if(pawn.Name is NameTriple)pawn.Name=new NameTriple(parts[0],parts[0],parts.Length>1?parts[1]:parts[0]);
+        bool native=rookie && owner!=null && pawn.Faction==owner && !string.IsNullOrWhiteSpace(pawn.Name?.ToStringFull);
+        if(!native && pawn.Name is NameTriple)
+            pawn.Name=pro.ChineseName!=null && parts.Length==2
+                ?new NameTriple(parts[1],parts[1],parts[0])
+                :new NameTriple(parts[0],parts[0],parts.Length>1?parts[1]:parts[0]);
         Find.WorldPawns.PassToWorld(pawn,PawnDiscardDecideMode.KeepForever);
         if(pawn.Faction!=faction && reason==null)Log.Warning($"[RimRacing] Driver {pro.Name}: new world pawn joined {pawn.Faction?.def.defName} instead of {faction?.def.defName}.");
         pro.Pawn=pawn.GetUniqueLoadID();people[pro.Pawn]=pawn;bound=null;
@@ -114,11 +183,11 @@ public sealed partial class FraOffice
                 var next=Evolution.Substitute(season,team.Id,d.Talent.Id,year,seed,reason);
                 if(next==null)continue;
                 changed=true;
-                var fresh=Evolution.Drivers[next.Talent.Id];
                 if(reason==WorldEvolution.Joined)JoinColony(pawn,d.Talent.Id,pro);
-                if(team.Id!=season.Admission?.Replaced)Generate(fresh,season.Teams.First(t=>t.Id==team.Id),year);
+                if(team.Id!=season.Admission?.Replaced)BindRookie(season.Teams.First(t=>t.Id==team.Id),next,year);
+                var fresh=Evolution.Drivers[next.Talent.Id];
                 Log.Message($"[RimRacing] {pro.Name} ({team.Code}) left the season: {reason}; {fresh.Name} takes the seat.");
-                Messages.Message(("RR_Pro"+reason).Translate(pro.Name,team.Name,fresh.Name),MessageTypeDefOf.NeutralEvent,false);
+                Messages.Message(("RR_Pro"+reason).Translate(DriverText.Show(pro),team.Name,DriverText.Show(fresh)),MessageTypeDefOf.NeutralEvent,false);
             }
         }
         if(changed && Championships.Values.Last()==season)TeamRegistry.Current.SetRivals(season.Teams);

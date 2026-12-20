@@ -24,6 +24,7 @@
   <RR9_UnitLimit>Power unit limit · {0} / 6</RR9_UnitLimit>
   <RR9_PickCar>Choose a parked car</RR9_PickCar>
   <RR9_Recommend>Apply setup</RR9_Recommend>
+  <RR9_TrackTraits>Longest straight about {0} m. The circuit is roughly {1}% straight, {2}% gentle bends and {3}% tight turns.\n\nCompare top speed and drag on long straights, downforce and exit acceleration in corners. Chassis, power and condition also matter.</RR9_TrackTraits>
   <RR9_TuneHelp>Click a segment to tune immediately. Resubmit a confirmed entry to change its setup.</RR9_TuneHelp>
   <RR9_Telemetry>Power {0} kW   Drive {1} kN   Brakes {2} kN   Grip {3}   Tyre scrub {4}</RR9_Telemetry>
   <RR9_NextGrade>Next test requires grade {0}</RR9_NextGrade>
@@ -48,8 +49,8 @@
   <RR9_FrontHelp>Steeper incidence improves turn-in and adds drag. Large differences between the wings increase tyre scrub.</RR9_FrontHelp>
   <RR9_RearHelp>More rear load adds downforce and drag. Reduce it for long straights.</RR9_RearHelp>
   <RR9_SuspensionHelp>A firm setup helps through fast direction changes. Softer springs improve traction and save tyres.</RR9_SuspensionHelp>
-  <RR9_BrakesHelp>Late braking increases peak force at the cost of lateral grip and tyre life.</RR9_BrakesHelp>
-  <RR9_TransmissionHelp>Short ratios improve launch force. Long ratios deliver more power at speed and reduce wheelspin.</RR9_TransmissionHelp>
+  <RR9_BrakesHelp>Later braking increases braking force at the cost of lateral grip and tyre life. Earlier braking saves tyres. The kit adds two steps each way.</RR9_BrakesHelp>
+  <RR9_TransmissionHelp>Short ratios help at launch and on slow exits. Long ratios improve high-speed power and top speed on long straights.</RR9_TransmissionHelp>
   <RR9_FitKit>Install kit</RR9_FitKit>
   <RR9_Wings>Change wing</RR9_Wings>
   <RR9_Convert>Upgrade · {0} components</RR9_Convert>

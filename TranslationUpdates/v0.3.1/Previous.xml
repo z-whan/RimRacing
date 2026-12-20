@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Career.xml -->
+  <RR_QuickStart>Quick start mode is enabled: all racing content and race engineering research are unlocked, your starting colonists hold FRA Super Licences, and the FRA has transferred the Formula Rim entry of {0} to you free of charge. You can enter the current season.\n\nTwo packed Sprint race cars and six service kits have been dropped near your base. Place two free parking spots from the RimRacing tab in the Architect menu and install the cars. Then open championship entry from the FR hub, assign two drivers and two cars, and select the option to enter the current season immediately.\n\nThis save uses a compact FR calendar: the first round is scheduled for {1}, with subsequent rounds following in quick succession.</RR_QuickStart>
+  <!-- Motorsport.xml -->
+  <RR9_BrakesHelp>Late braking increases peak force at the cost of lateral grip and tyre life.</RR9_BrakesHelp>
+  <RR9_TransmissionHelp>Short ratios improve launch force. Long ratios deliver more power at speed and reduce wheelspin.</RR9_TransmissionHelp>
+  <!-- Settings.xml -->
+  <RR_SettingsQuickStartHelp>Applies from the next new game: all racing content and related research open at the start, with an FR seat, Super Licences and two starter cars, on a compact FR calendar. Existing saves are unaffected.</RR_SettingsQuickStartHelp>
+  <!-- Strategy.xml -->
+  <RR_GuideDelta>Estimated difference to the quickest remaining plan. Alternate stints include the best predicted combination of compound and pace for each stop count and starting tyre.</RR_GuideDelta>
+  <RR_GuidePitLoss>PIT LOSS</RR_GuidePitLoss>
+  <RR_GuidePitTip>Typical time lost against a flying lap. The forecast accounts for the pit route, speed limit, service and the time saved by bypassing part of the circuit. Near pit entry it also checks traffic and available bays.</RR_GuidePitTip>
+  <RR_GuideSelectTip>Set the starting tyre only. Qualifying uses fresh soft tyres. Auto lets the team pick again after qualifying.</RR_GuideSelectTip>
+</LanguageData>

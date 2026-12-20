@@ -181,7 +181,7 @@ internal sealed partial class FraWindow {
             Cell(Track(q),RaceUI.Muted);Number(q.Laps.ToString());
             string state=State(q);var winner=state=="Complete"?history.FirstOrDefault(a=>a.EventId==q.Id && a.Rank==1):null;
             if(winner!=null)RaceUI.Fill(new(x,top+8,3,17),TeamRegistry.Tint(winner.TeamColor??0x687177));
-            Cell(winner?.DriverName??"—",RaceUI.Ink);Cell(T(state),StateColor(state));
+            Cell(DriverText.Show(winner)??"—",RaceUI.Ink);Cell(T(state),StateColor(state));
             if(Widgets.ButtonInvisible(new Rect(0,top,tableW,34))){selection=i;detailScroll=default;}
         }
         RaceUI.Fill(new(0,r.y,w,26),RaceUI.Stripe);Line(r.y,-1);
@@ -227,11 +227,11 @@ internal sealed partial class FraWindow {
             RaceUI.SectionBar(Row(25),T("Podium"));
             foreach(var a in classified.Where(a=>a.Rank is >=1 and <=3)){
                 var line=Row(25);RaceUI.Fill(new(left+29,line.y+5,3,16),TeamRegistry.Tint(a.TeamColor??0x687177));
-                RaceUI.Label(line,"P"+a.Rank,a.Rank==1?RaceUI.Yellow:RaceUI.Ink);TextCell(new(left+37,line.y,dw-37,25),a.DriverName+" · "+a.TeamCode,RaceUI.Ink);
+                RaceUI.Label(line,"P"+a.Rank,a.Rank==1?RaceUI.Yellow:RaceUI.Ink);TextCell(new(left+37,line.y,dw-37,25),DriverText.Show(a)+" · "+a.TeamCode,RaceUI.Ink);
             }
             var best=classified.Where(a=>a.Best.HasValue).OrderBy(a=>a.Best).FirstOrDefault();
-            if(best!=null)TextCell(Row(25),RaceUI.T("Fastest")+" · "+best.DriverName+" "+best.Best.Value.ToString("F3"),RaceUI.Purple);
-            RaceUI.SectionBar(Row(25),T("OurResult"));var results=classified.Where(a=>a.TeamId==ColonyTeam.Id).Select(a=>a.DriverName+" "+(a.Status is EntryStatus.Finished or EntryStatus.Lapped?"P"+a.Rank:a.Status==EntryStatus.DNS?"DNS":"R"));
+            if(best!=null)TextCell(Row(25),RaceUI.T("Fastest")+" · "+DriverText.Show(best)+" "+best.Best.Value.ToString("F3"),RaceUI.Purple);
+            RaceUI.SectionBar(Row(25),T("OurResult"));var results=classified.Where(a=>a.TeamId==ColonyTeam.Id).Select(a=>DriverText.Show(a)+" "+(a.Status is EntryStatus.Finished or EntryStatus.Lapped?"P"+a.Rank:a.Status==EntryStatus.DNS?"DNS":"R"));
             TextCell(Row(25),string.Join(" · ",results.DefaultIfEmpty("—")),RaceUI.Ink);
             if(classified.Length>0 && RaceUI.Button(Row(28),T("FullResults")))Find.WindowStack.Add(new HistoryWindow(eventId:round.Id));
         }else{

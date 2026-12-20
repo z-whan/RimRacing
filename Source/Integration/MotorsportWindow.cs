@@ -68,7 +68,7 @@ internal sealed class MotorsportWindow : PitWallWindow {
         Heading(L("Engineer"),L("Development",prog.Done));
         var top=Line(33);
         if(Button(Part(top,0,.32f,1),(engineer?.LabelShortCap.ToString()??L("Assign"))+" ▾",Style.Primary)){
-            var menu=FraOffice.Candidates().Where(p=>!p.WorkTypeIsDisabled(WorkTypeDefOf.Research) && FraOffice.Competence(p)>0)
+            var menu=FraOffice.Colonists().Where(p=>!p.WorkTypeIsDisabled(WorkTypeDefOf.Research) && FraOffice.Competence(p)>0)
                 .Select(p=>new FloatMenuOption(p.LabelShortCap+" · "+L("Grade",FraOffice.Competence(p)),()=>prog.Engineer=p.thingIDNumber)).ToList();
             menu.Add(new FloatMenuOption(L("Clear"),()=>{prog.Engineer=-1;prog.Automatic=false;}));
             Find.WindowStack.Add(new FloatMenu(menu));
@@ -162,6 +162,7 @@ internal sealed class MotorsportWindow : PitWallWindow {
             bool hired=market.Protected(d.Id,year);
             Fill(new(r.x,r.y+4,3,40),hired?TeamInk:team==null?Muted:TeamRegistry.Tint(team.Color));
             var label=Part(r,0,.31f,8);
+            if(name!=d.Pilot.Name)TooltipHandler.TipRegion(label,d.Pilot.Name);
             if(RaceWindows.Link(new(label.x,r.y+1,label.width,24),name))RaceWindows.Career(d.Key,name);
             TinyFit(new(label.x,r.y+24,label.width,21),(hired?ColonyTeam.Name:team?.Name??L("Free"))+" · "+L("Points",d.Points),Muted);
             var p=d.Pilot.Talent;
@@ -213,10 +214,10 @@ internal sealed class MotorsportWindow : PitWallWindow {
             if(t.Department is not {} d || office.CurrentSeason.Admission?.Replaced==t.Id)continue;
             var r=Line(37);RowBackground(r,n++,false,false);Fill(new(r.x,r.y,4,r.height),TeamRegistry.Tint(t.Color));
             FitLabel(Part(r,0,.28f,8),t.Name,Ink);
-            FitLabel(Part(r,.28f,.62f,4),d.Engineer+" · "+L("Grade",d.Grade),Accent);
+            FitLabel(Part(r,.28f,.62f,4),DriverText.Engineer(d)+" · "+L("Grade",d.Grade),Accent);
             FitLabel(Part(r,.62f,.84f,3),L("Policy"+(d.Strategy+1)),Muted,GameFont.Tiny);
             FitLabel(Part(r,.84f,1,6),"P"+d.Unit+" · "+d.Funds,Ink,GameFont.Tiny,false,TextAnchor.MiddleRight);
-            TooltipHandler.TipRegion(r,L("Since",d.Since,d.Changes)+(d.Previous==null?"":"\n"+d.Previous+" · "+L(d.Reason)));
+            TooltipHandler.TipRegion(r,L("Since",d.Since,d.Changes)+(d.Previous==null?"":"\n"+DriverText.Engineer(d,true)+" · "+L(d.Reason)));
         }
         Heading(L("Ledger"));
         foreach(var c in office.Market.Contracts.OrderByDescending(c=>c.Year))

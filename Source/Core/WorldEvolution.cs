@@ -6,6 +6,8 @@ using RimRacing.Integration;
 namespace RimRacing.Core;
 
 public sealed record Professional(string Name,DriverProfile Innate,int Born,int RetirementAge) {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string ChineseName {get;init;}
     public DriverExperience Experience {get;set;}=new();
     public int? Retired {get;set;}
     // F2: the bound world pawn (unique load ID), the year the pawn died, why the driver left mid-season,
@@ -76,8 +78,12 @@ public sealed class WorldEvolution {
             Drivers.Add(pilot.Talent.Id,new(pilot.Name,pilot.Talent,year-rng.Next(20,end),end){Fixed=season.Teams[0].Specification.GrandPrix?pilot.Talent:null});
         }
     }
-    static readonly string[] given={"Alba","Sorin","Tess","Ivo","Sena","Neri","Arin","Vera","Elio","Ona","Ravi","Una","Lior","Tala","Nico","Asha"};
-    static readonly string[] family={"Vale","Aster","Cairn","Rowan","Pell","Lark","Flint","Sable","Quill","Moss","Ward","North","Gale","Venn","Cove","Tern"};
+    Professional Rookie(int id,int seed,Random career,DriverProfile talent,int year,int minAge,int maxAge){
+        // Keep the original two name draws in the career stream for old saves and paired simulations.
+        career.Next(16);career.Next(16);
+        var name=DriverNames.Pick(seed,id,Drivers.Values);
+        return new Professional(name.Name,talent,year-career.Next(minAge,maxAge),career.Next(37,44)){ChineseName=name.Chinese};
+    }
     // F2 (Q24 A): a driver who died or stayed unfit leaves the open season; a new professional takes the seat from the next round.
     // Results already raced stay with the departed driver. Returns the new driver, or null when the seat is not on this roster.
     public const string Joined="Joined";
@@ -90,7 +96,7 @@ public sealed class WorldEvolution {
         if(Drivers.TryGetValue(talentId,out var gone)){if(reason==Joined)gone.Departed??=year;else gone.Retired??=year;gone.Left=reason;}
         var rng=new Random(unchecked(seed*991+year*31+talentId));
         int id=NextDriver++;
-        var pro=new Professional(given[rng.Next(given.Length)]+" "+family[rng.Next(family.Length)],DriverTalent.Generate(id,seed),year-rng.Next(20,26),rng.Next(37,44));
+        var pro=Rookie(id,seed,rng,DriverTalent.Generate(id,seed),year,20,26);
         if(team.Specification.GrandPrix)pro.Fixed=DriverTalent.Professional(id,seed);
         Drivers.Add(id,pro);
         var pair=team.Drivers.ToArray();pair[slot]=new(pro.Name,pro.Effective(year));
@@ -118,7 +124,7 @@ public sealed class WorldEvolution {
             }
             // Old rows prove at least one valid qualifying lap when a best exists.
             // Keep an odometer for profiles. Fixed professionals never apply it to ability.
-            driver.Experience.Credit(row.Circuit??row.EventId,
+            driver.Experience.LogProfessional(row.Circuit??row.EventId,
                 row.PracticeMetres??(row.QualifyingBest.HasValue?(long)Math.Round(length):0),
                 row.RaceMetres??(long)Math.Round(length*(row.CompletedLaps??0)));
         }
@@ -143,7 +149,7 @@ public sealed class WorldEvolution {
                         var pick=scout==2?prospects.OrderByDescending(CompetitionTeams.Score).First():prospects.OrderBy(CompetitionTeams.Score).First();
                         talent=pick;id=pick.Id;
                     }
-                    driver=new(given[rng.Next(given.Length)]+" "+family[rng.Next(family.Length)],talent,year+1-rng.Next(18,23),rng.Next(37,44));
+                    driver=Rookie(id,seed,rng,talent,year+1,18,23);
                     if(chassis[0].Version>=SimulationVersion.GrandPrix)driver.Fixed=talent;
                     Drivers.Add(id,driver);
                 }

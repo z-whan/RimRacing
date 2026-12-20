@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Authority.xml -->
+  <RR_FraGateHint>Open FRA at a start gate to register the circuit.</RR_FraGateHint>
+  <RR_FraRequires>Requires a certified circuit, start gate, finish line, 20 grid slots and pit lane.</RR_FraRequires>
+  <!-- Brush.xml -->
+  <RR_Sketch>Continuous track sketch</RR_Sketch>
+  <RR_SketchFinish>Enter to order blueprints · click a point to edit</RR_SketchFinish>
+  <RR_SketchHelp>Click successive corners. Click the first point to close or press Enter to order an open section. Q/E changes width, [ / ] changes corner size, R cycles corner shapes, and Shift snaps direction. Ctrl-click a point to move it or change its settings. Backspace undoes, Esc discards the draft. Reopen the tool to resume. Click a saved endpoint to extend along its tangent. Green is built, cyan ordered, white buildable and red blocked.</RR_SketchHelp>
+  <RR_SketchMove>Click to place edited point · Q/E width · [ ] size · R shape</RR_SketchMove>
+  <RR_SketchSettings>Width {0} (Q/E) · {1} {2} ([ ]) · R shape</RR_SketchSettings>
+  <!-- Career.xml -->
+  <RR_CareerOpenedLocal>Local racing is open: driver profiles, start-gate events and the FRA pages are now available.</RR_CareerOpenedLocal>
+  <RR_FraDeclined>The FRA respects your decision. Its sponsorship offer remains open. If you change your mind, you can contact them through a comms console at any time.</RR_FraDeclined>
+  <!-- CircuitDesk.xml -->
+  <RR_DeskChkFra>FRA circuit certificate</RR_DeskChkFra>
+  <RR_DeskChkGate>Start gate &amp; finish</RR_DeskChkGate>
+  <RR_DeskFraNone>Not issued</RR_DeskFraNone>
+  <RR_DeskFraNoneNote>Grade 1 also checks the start straight, width and length. Apply for registration in FRA.</RR_DeskFraNoneNote>
+  <RR_DeskStatusCertified>FRA certified</RR_DeskStatusCertified>
+  <RR_DeskStatusEligible>Eligible for FRA</RR_DeskStatusEligible>
+  <!-- CircuitLibrary.xml -->
+  <RR_GradeRequirements>Grade 1 requires 280–480 m, a 100 m straight seven cells wide, 20 grid slots, 20 m ahead and a certified pit lane.</RR_GradeRequirements>
+  <!-- Development.xml -->
+  <RR_UIUpgradeCost>1 service kit per upgrade (10 steel, 1 component) · Work {0}</RR_UIUpgradeCost>
+  <!-- DriverCareers.xml -->
+  <RR_TrainingGain>Training gains · pace +{0}, consistency +{1}, racecraft +{2}, tyre care +{3}. Aggression is driving style.</RR_TrainingGain>
+  <!-- FormulaRim.xml -->
+  <RR_HubCircuitSub>Start gates: {0} · certified: {1}</RR_HubCircuitSub>
+  <RR_HubFoot>Select FRA on the left or FR on the right. Both are also available at the start gate.</RR_HubFoot>
+  <RR_HubFootSingle>Start gates provide both Formula Rim and FRA.</RR_HubFootSingle>
+  <!-- GarageBays.xml -->
+  <RR_BayPartsRequired>Requires an assigned engineering workshop and advanced racing components research.</RR_BayPartsRequired>
+  <RR_BayUpgrade>Upgrade workshop (100 steel + 4 components)</RR_BayUpgrade>
+  <RR_BayWorkshopRequired>Requires an available racing workshop and workshop engineering research.</RR_BayWorkshopRequired>
+  <!-- Hosting.xml -->
+  <RR_HostDeadline>Re-certify from the starting gate before race day. On race day, designate a viewing area and start before midnight.</RR_HostDeadline>
+  <RR_HostMissing>Registered starting gate unavailable</RR_HostMissing>
+  <!-- Infrastructure.xml -->
+  <RR_Fault_FinishCount>Place exactly one finish stripe ahead on the starting straight.</RR_Fault_FinishCount>
+  <RR_ServiceHelp>Queue a repair under Crafting. A machining table can make one service kit from 10 steel and one industrial component.</RR_ServiceHelp>
+  <!-- ModularPits.xml -->
+  <RR_CertifiedBay>Bay {0} · certified · locate {1}</RR_CertifiedBay>
+  <RR_PitFaultMixed>Remove the old shared box before certifying modular bays.</RR_PitFaultMixed>
+  <!-- Pits.xml -->
+  <RR_PitHelpBox>Place one shared box inside the pit lane. Allow at least 8 m to entry and exit along the track.</RR_PitHelpBox>
+  <RR_PitHelpExit>Place one arrow on the main track after the box, pointing in the racing direction.</RR_PitHelpExit>
+  <RR_PitHelpPave>Connect both ends with continuous pit asphalt. Leave room on both sides of the box and through the turns. A certified branch appears in yellow on the gate overlay.</RR_PitHelpPave>
+  <!-- Profiles.xml -->
+  <RR_ProfileServiceHelp>Crafting · 1 service kit</RR_ProfileServiceHelp>
+  <!-- RaceUI.xml -->
+  <RR_UINoLicenceHint>Required for FR Grands Prix</RR_UINoLicenceHint>
+  <!-- Racing.xml -->
+  <RR_GatherFailed>Drivers could not assemble. Check access to the start gate and try again.</RR_GatherFailed>
+  <RR_Gathering>Drivers heading to the start gate</RR_Gathering>
+  <!-- Settings.xml -->
+  <RR_SettingsCyclePresetsHelp>Cycle through six player circuits, keeping rotation and mirror. Turn off to use the game’s rotation keys.</RR_SettingsCyclePresetsHelp>
+  <RR_SettingsFRAHelp>Opens the Frontier Racing Authority. Changes take effect immediately.</RR_SettingsFRAHelp>
+  <RR_SettingsFRHelp>Opens the Formula Rim panel. Changes take effect immediately.</RR_SettingsFRHelp>
+  <RR_SettingsPracticeHelp>Applies when a free practice starts. When disabled, that run still wears the car and tyres.</RR_SettingsPracticeHelp>
+  <RR_SettingsQuickStartHelp>Applies from the next new game: all racing content and research open at the start, an FR seat, and a compact FR calendar. Existing saves are unaffected.</RR_SettingsQuickStartHelp>
+</LanguageData>
