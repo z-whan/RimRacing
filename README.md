@@ -100,7 +100,7 @@ RimRacing 目前仍处于持续开发阶段，由于开发期间缺少第三方�
 
 如果你遇到异常，或者有关于赛事、赛道及车队经营的建议，抑或是有兴趣为模组贡献原创或已获得授权的美术资源，欢迎在评论区反馈。
 
-欢迎加入 [RimRacing Discord 社区](https://discord.gg/HwKYNc8TyW)，交流与反馈！
+欢迎加入 [RimRacing Discord 社区](https://discord.gg/pbz5uweHTM)，交流与反馈！
 
 ### 源码与反馈
 
@@ -205,7 +205,7 @@ RimRacing is still in active development. With limited outside testing and feedb
 
 If you run into bugs, have suggestions for races, circuits or team management, or would like to contribute original artwork or art you have permission to share, feel free to leave a comment.
 
-Join the [RimRacing Discord community](https://discord.gg/HwKYNc8TyW) to chat and share feedback!
+Join the [RimRacing Discord community](https://discord.gg/pbz5uweHTM) to chat and share feedback!
 
 ### Source Code & Feedback
 
