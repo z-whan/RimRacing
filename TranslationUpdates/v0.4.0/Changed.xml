@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Analysis.xml -->
+  <RR_AnaPedals>{0:F1} km/h · Throttle {1:P0} · Peak brake {2:P0}</RR_AnaPedals>
+</LanguageData>

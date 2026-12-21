@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- CarStudio.xml -->
+  <RR_StudioBrake>Brake</RR_StudioBrake>
+  <RR_StudioFinish>Finish</RR_StudioFinish>
+  <RR_StudioFinishHint>Applies to all painted panels. Turn the car to see the highlights. The top-down map uses fixed shading. Saved with the livery, separate from colour presets.</RR_StudioFinishHint>
+  <RR_StudioGloss>Gloss</RR_StudioGloss>
+  <RR_StudioMatte>Matte</RR_StudioMatte>
+  <RR_StudioPattern_aurora>Aurora</RR_StudioPattern_aurora>
+  <RR_StudioPattern_mosaic>Afterglow</RR_StudioPattern_mosaic>
+  <RR_StudioPattern_orbit>Orbit</RR_StudioPattern_orbit>
+  <RR_StudioPattern_voltage>Voltage</RR_StudioPattern_voltage>
+  <RR_StudioSatin>Satin</RR_StudioSatin>
+  <RR_StudioStopTunnel>Stop test</RR_StudioStopTunnel>
+  <RR_StudioTunnel>Wind tunnel</RR_StudioTunnel>
+  <RR_StudioTunnelTip>Visual airflow only. Does not change performance.</RR_StudioTunnelTip>
+  <!-- Compat/IsoRim/Languages/English/Keyed/Onboard.xml -->
+  <RR3D_Ahead>Car ahead</RR3D_Ahead>
+  <RR3D_Behind>Car behind</RR3D_Behind>
+  <RR3D_Chase>Chase</RR3D_Chase>
+  <RR3D_Cockpit>Cockpit</RR3D_Cockpit>
+  <RR3D_Leave>Leave</RR3D_Leave>
+  <RR3D_Onboard>Onboard: {0}</RR3D_Onboard>
+  <RR3D_TCam>T-Cam</RR3D_TCam>
+  <!-- RacingPress.xml -->
+  <RR_PressAgain>{0} retains the crown</RR_PressAgain>
+  <RR_PressAhead>{0} takes the lead on {1} points, {3} ahead of {2}.</RR_PressAhead>
+  <RR_PressAnnual>FRA annual</RR_PressAnnual>
+  <RR_PressArchive>Archive</RR_PressArchive>
+  <RR_PressArchiveNote>Reported rounds  {0} / {1}</RR_PressArchiveNote>
+  <RR_PressBulletin>FRA Racing Press</RR_PressBulletin>
+  <RR_PressBy>{0} wins the title by {1} pts</RR_PressBy>
+  <RR_PressCancelOff>Cancel</RR_PressCancelOff>
+  <RR_PressChange>Lead changes between the two drivers: {0}. The last came at {1}.</RR_PressChange>
+  <RR_PressChartHelp>Select a round to read its report</RR_PressChartHelp>
+  <RR_PressClassified>{1} won for {0}.</RR_PressClassified>
+  <RR_PressClimb>{0} started P{1} and finished P{2}, a net gain of {3} places.</RR_PressClimb>
+  <RR_PressClinch>After {0}, {1} led by {2} points. Only {3} were still available to any one driver.</RR_PressClinch>
+  <RR_PressClock>The winning time over {0} laps was {1} s.</RR_PressClock>
+  <RR_PressClose>{0} edges {1} by {2} s</RR_PressClose>
+  <RR_PressCloseRecovery>From P{0} to first, {1} wins by {2} s</RR_PressCloseRecovery>
+  <RR_PressClosest>Closest race  ›</RR_PressClosest>
+  <RR_PressClub>Local</RR_PressClub>
+  <RR_PressColony>Home team</RR_PressColony>
+  <RR_PressConfirmOff>Unsubscribe</RR_PressConfirmOff>
+  <RR_PressConfirmText>Unsubscribe and keep only the latest annual? This will permanently delete {0} older issues.</RR_PressConfirmText>
+  <RR_PressCounts>Their finishing positions decided the order.</RR_PressCounts>
+  <RR_PressCrown>{0} takes the title on {1} points</RR_PressCrown>
+  <RR_PressCurve>Points by round</RR_PressCurve>
+  <RR_PressDay>Day {0}</RR_PressDay>
+  <RR_PressDecided>Title clincher</RR_PressDecided>
+  <RR_PressDefence>Once again, {0} won the title with {1} in second place.</RR_PressDefence>
+  <RR_PressDethroned>{0} held the constructors’ crown for {2} seasons from {1}. This year {3} ended that run with {4} points.</RR_PressDethroned>
+  <RR_PressDouble>First and second for {0}</RR_PressDouble>
+  <RR_PressDriversCrown>Drivers’ champion</RR_PressDriversCrown>
+  <RR_PressDuel>{0} finished the season on {2} points with {1} wins. Runner-up {3} scored {4} points.</RR_PressDuel>
+  <RR_PressDuelTag>Head to head</RR_PressDuelTag>
+  <RR_PressEmpty>A report appears here after a race is classified. Aborted meetings and unranked sessions stay in Race History.</RR_PressEmpty>
+  <RR_PressEmptyShelf>The first annual will appear here when the FRA finalises a season. Find individual race reports in Racing Press.</RR_PressEmptyShelf>
+  <RR_PressEmptyTitle>The next issue awaits a result</RR_PressEmptyTitle>
+  <RR_PressEra>Changing of the guard</RR_PressEra>
+  <RR_PressEven>Level at the top on {0} points</RR_PressEven>
+  <RR_PressFaster>That beats the previous archived best for this class and layout by {0} s.</RR_PressFaster>
+  <RR_PressFinale>{0} turns the title fight around at the finale</RR_PressFinale>
+  <RR_PressFinish>At the flag</RR_PressFinish>
+  <RR_PressFirst>A first win this season for {0}</RR_PressFirst>
+  <RR_PressFlash>Breaking News  ·  {0}   /   {1}</RR_PressFlash>
+  <RR_PressForm>Form</RR_PressForm>
+  <RR_PressFront>{0} finished {1} races after starting first, winning {2} of them.</RR_PressFront>
+  <RR_PressGain>{0} gains {1} places from the grid</RR_PressGain>
+  <RR_PressGrandPrix>Grand Prix</RR_PressGrandPrix>
+  <RR_PressGrid>On the move</RR_PressGrid>
+  <RR_PressGridFinish>Starting grid to final position</RR_PressGridFinish>
+  <RR_PressGridStory>From the front</RR_PressGridStory>
+  <RR_PressHintNotify>Keep every annual. Get alerts for new issues and major race results.</RR_PressHintNotify>
+  <RR_PressHintOff>No alerts. Only the latest annual stays. Older issues are deleted immediately.</RR_PressHintOff>
+  <RR_PressHintSilent>Keep every annual. Read new issues and race reports at your leisure.</RR_PressHintSilent>
+  <RR_PressHome>{0} brings P{1} home for the colony team</RR_PressHome>
+  <RR_PressHomeResult>{1} led the colony’s {0} entry home in P{2}.</RR_PressHomeResult>
+  <RR_PressInPlay>After {4} rounds, {0} has {1} points and {2} has {3}. The season is still in progress.</RR_PressInPlay>
+  <RR_PressIssue>{0} season</RR_PressIssue>
+  <RR_PressIssueCount>Issues held   {0}</RR_PressIssueCount>
+  <RR_PressIssued>The {0} FRA annual is out. {1}</RR_PressIssued>
+  <RR_PressJoint>{0} share the title</RR_PressJoint>
+  <RR_PressKeepResults>Unsubscribing keeps race results, points and honours intact. Resubscribing cannot restore deleted annuals.</RR_PressKeepResults>
+  <RR_PressLap>Among classified finishers, {0} set the quickest valid race lap at {1} s.</RR_PressLap>
+  <RR_PressLeading>{0} leads on {1} points</RR_PressLeading>
+  <RR_PressLevel>{0} and {1} are level on {2} points at the front.</RR_PressLevel>
+  <RR_PressLocalSource>Source  /  Local classification</RR_PressLocalSource>
+  <RR_PressModeNotify>Subscribe with alerts</RR_PressModeNotify>
+  <RR_PressModeOff>Unsubscribe</RR_PressModeOff>
+  <RR_PressModeSilent>Subscribe silently</RR_PressModeSilent>
+  <RR_PressName>Racing Press</RR_PressName>
+  <RR_PressNews>Breaking News</RR_PressNews>
+  <RR_PressNoPath>Endpoints only. Select a driver to open their history.</RR_PressNoPath>
+  <RR_PressOpen>The season is under way</RR_PressOpen>
+  <RR_PressOurTeam>{0} scored {1} points for P{2} in the teams’ standings.</RR_PressOurTeam>
+  <RR_PressPace>Fastest lap</RR_PressPace>
+  <RR_PressPartial>Only {0} of {1} scheduled rounds have usable reports. Official honours are shown where available.</RR_PressPartial>
+  <RR_PressPhoto>{0} s! {1} takes it at the line</RR_PressPhoto>
+  <RR_PressPodiums>{1} takes the title with a podium in all {0} races</RR_PressPodiums>
+  <RR_PressPoints>After this round, {0} leads on {1} points, {3} ahead of {2}.</RR_PressPoints>
+  <RR_PressPole>{0} converts pole into victory</RR_PressPole>
+  <RR_PressPrivateer>Private entry</RR_PressPrivateer>
+  <RR_PressPts>{0} pts</RR_PressPts>
+  <RR_PressRead>Read  ›</RR_PressRead>
+  <RR_PressReclaim>Champions in {2}, {0} lost the title to {1} last year. A season later the trophy is back.</RR_PressReclaim>
+  <RR_PressRecovery>{1} wins from P{0} on the grid</RR_PressRecovery>
+  <RR_PressReign>The streak began in {1}. With {3} points this year, {0} has now won {2} consecutive constructors’ titles.</RR_PressReign>
+  <RR_PressResults>Race History</RR_PressResults>
+  <RR_PressReturn>{0} overturns a {1}-point deficit</RR_PressReturn>
+  <RR_PressReversal>Last year {0} finished second to {1}. This year they swapped places.</RR_PressReversal>
+  <RR_PressRise>{0} climbed from P{1} last season to P{2} this year.</RR_PressRise>
+  <RR_PressRiser>Breakthrough</RR_PressRiser>
+  <RR_PressRivals>Old rivals</RR_PressRivals>
+  <RR_PressRivalsLine>Since {0}, {1} and {2} have occupied the top two spots for {3} seasons in a row. Their title tally over that stretch stands at {4} to {5}.</RR_PressRivalsLine>
+  <RR_PressRound>Round {0}</RR_PressRound>
+  <RR_PressRun>{0} has won {1} consecutive rounds.</RR_PressRun>
+  <RR_PressRunner>{0} finished second with {1} points.</RR_PressRunner>
+  <RR_PressSecond>{0} took second.</RR_PressSecond>
+  <RR_PressSecondGap>{0} crossed the line {1} s later.</RR_PressSecondGap>
+  <RR_PressSecondLap>{0} finished second, at least one lap down.</RR_PressSecondLap>
+  <RR_PressShared>The leaders scored {0} points each. Even the full count of finishing positions could not separate them.</RR_PressShared>
+  <RR_PressShelf>FRA annuals</RR_PressShelf>
+  <RR_PressSource>Source  /  FRA classification</RR_PressSource>
+  <RR_PressStartWin>{0} wins from P{1}</RR_PressStartWin>
+  <RR_PressStreak>{0} makes it {1} wins in a row</RR_PressStreak>
+  <RR_PressSubscribe>Racing Press subscription</RR_PressSubscribe>
+  <RR_PressSummary>Season review</RR_PressSummary>
+  <RR_PressSurprise>In {1} previous starts this season, {0} had finished no higher than P{2}. Their first podium of the season came with a win.</RR_PressSurprise>
+  <RR_PressSwing>At {0}, the champion turned a {1}-point deficit into a {2}-point lead.</RR_PressSwing>
+  <RR_PressTable>Points</RR_PressTable>
+  <RR_PressTalkDescription>Recent results for this colonist and their family or partner, from Racing Press.</RR_PressTalkDescription>
+  <RR_PressTalkEntry>Competitor</RR_PressTalkEntry>
+  <RR_PressTalkFamily>Their {0}, {1}, recently finished P{3} in {2}.</RR_PressTalkFamily>
+  <RR_PressTalkLicensed>FRA licence holder</RR_PressTalkLicensed>
+  <RR_PressTalkPilot>Colony team driver</RR_PressTalkPilot>
+  <RR_PressTalkResult>{0}. Most recent result in {1} was P{2}. Recorded finishes: {3}. Wins: {4}.</RR_PressTalkResult>
+  <RR_PressTalkTag>Racing Press</RR_PressTalkTag>
+  <RR_PressTalkTrait>Personal trait • {0}.</RR_PressTalkTrait>
+  <RR_PressTeamTitle>{0} won the constructors’ championship with {1} points and {2} race wins.</RR_PressTeamTitle>
+  <RR_PressTeams>Constructors</RR_PressTeams>
+  <RR_PressTeamsShare>{0} share the constructors’ crown with {1} points apiece.</RR_PressTeamsShare>
+  <RR_PressThisSave>This colony</RR_PressThisSave>
+  <RR_PressTiebreak>{0} takes the title on countback</RR_PressTiebreak>
+  <RR_PressTight>At {0}, only {3} s separated winner {1} and runner-up {2}.</RR_PressTight>
+  <RR_PressTitle>The title</RR_PressTitle>
+  <RR_PressUnknown>A driver</RR_PressUnknown>
+  <RR_PressUpdate>Season so far</RR_PressUpdate>
+  <RR_PressUpset>{0} wins after a season best of P{1}</RR_PressUpset>
+  <RR_PressVacant>No drivers’ title awarded</RR_PressVacant>
+  <RR_PressVersus>{0} and {1} both finished in {2} rounds. {0} came out ahead in {3} of them, {1} in {4}.</RR_PressVersus>
+  <RR_PressViewDriver>Driver history  ›</RR_PressViewDriver>
+  <RR_PressViewResult>Full classification  ›</RR_PressViewResult>
+  <RR_PressViewTeam>Team history  ›</RR_PressViewTeam>
+  <RR_PressVolumes>Collected annuals</RR_PressVolumes>
+  <RR_PressWaiting>Results pending</RR_PressWaiting>
+  <RR_PressWin>{0} takes the chequered flag</RR_PressWin>
+  <RR_PressWinner>{1} started P{2} and took victory for {0}.</RR_PressWinner>
+  <RR_PressWire>Closest finish</RR_PressWire>
+  <!-- Settings.xml -->
+  <RR_SettingsBrakeSparks>Braking sparks</RR_SettingsBrakeSparks>
+  <RR_SettingsBrakeSparksHelp>Show sparks under heavy braking in overhead and 3D views. Tail lights have their own switch.</RR_SettingsBrakeSparksHelp>
+  <RR_SettingsRealisticSpeed>Realistic speedometer</RR_SettingsRealisticSpeed>
+  <RR_SettingsRealisticSpeedHelp>Shows 3× speed on instruments and readouts only. Car performance, track length, mileage and race timing stay unchanged.</RR_SettingsRealisticSpeedHelp>
+  <RR_SettingsTailLights>Race car tail lights</RR_SettingsTailLights>
+  <RR_SettingsTailLightsHelp>Show tail lights in poor visibility and make them flash when drivers lift off the throttle during races. Applies to overhead and 3D views.</RR_SettingsTailLightsHelp>
+  <RR_SettingsTalkResults>Share recent race results with RimTalk</RR_SettingsTalkResults>
+  <RR_SettingsTalkResultsHelp>Off by default. Driver results, roles, traits and family links may reach your configured RimTalk provider.</RR_SettingsTalkResultsHelp>
+</LanguageData>
