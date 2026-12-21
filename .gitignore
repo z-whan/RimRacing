@@ -5,3 +5,5 @@
 *.user
 .vs/
 .env*
+
+/Compat/IsoRim/Assemblies/

@@ -4,6 +4,12 @@
   <RR_SettingsDisplay>Display</RR_SettingsDisplay>
   <RR_SettingsSmoothEdges>Smooth Circuit Edges</RR_SettingsSmoothEdges>
   <RR_SettingsSmoothEdgesHelp>Draws road edges from the circuit's continuous geometry, hiding stepped cells outside corners. Visual only: construction, pathing, certification and physics are unchanged.</RR_SettingsSmoothEdgesHelp>
+  <RR_SettingsTailLights>Race car tail lights</RR_SettingsTailLights>
+  <RR_SettingsTailLightsHelp>Show tail lights in poor visibility and make them flash when drivers lift off the throttle during races. Applies to overhead and 3D views.</RR_SettingsTailLightsHelp>
+  <RR_SettingsRealisticSpeed>Realistic speedometer</RR_SettingsRealisticSpeed>
+  <RR_SettingsRealisticSpeedHelp>Shows 3× speed on instruments and readouts only. Car performance, track length, mileage and race timing stay unchanged.</RR_SettingsRealisticSpeedHelp>
+  <RR_SettingsBrakeSparks>Braking sparks</RR_SettingsBrakeSparks>
+  <RR_SettingsBrakeSparksHelp>Show sparks under heavy braking in overhead and 3D views. Tail lights have their own switch.</RR_SettingsBrakeSparksHelp>
   <RR_SettingsRacingMoods>Enable motorsport mood bonuses</RR_SettingsRacingMoods>
   <RR_SettingsRacingMoodsHelp>Positive moods for owning a circuit, hosting events, podiums and championships. Turning this off disables every one of them at once, including memories still running.</RR_SettingsRacingMoodsHelp>
   <RR_SettingsRace>Racing</RR_SettingsRace>
@@ -51,4 +57,6 @@
   <RR_SettingsCyclePresetsHelp>Use Q/E to cycle through six player circuit templates, keeping rotation and mirror. Turn off to use the game’s rotation keys.</RR_SettingsCyclePresetsHelp>
   <RR_SettingsEffects>Race effects volume</RR_SettingsEffects>
   <RR_SettingsEffectsHelp>Wheel gun volume during tyre service. Set to zero to mute.</RR_SettingsEffectsHelp>
+  <RR_SettingsTalkResults>Share recent race results with RimTalk</RR_SettingsTalkResults>
+  <RR_SettingsTalkResultsHelp>Off by default. Driver results, roles, traits and family links may reach your configured RimTalk provider.</RR_SettingsTalkResultsHelp>
 </LanguageData>

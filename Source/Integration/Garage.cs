@@ -97,18 +97,22 @@ internal sealed class GarageCarNameDialog : Dialog_Rename<GarageCar>
     protected override AcceptanceReport NameIsValid(string name)=>string.IsNullOrWhiteSpace(name)?AcceptanceReport.WasAccepted:base.NameIsValid(name);
 }
 
-public sealed class RaceArchive : GameComponent
+public sealed partial class RaceArchive : GameComponent
 {
     private Dictionary<string,string> events=new();
     // Read on the game thread. Store only appends immutable classification payloads.
     readonly Dictionary<string,FinishRow[]> decoded=new();
-    public RaceArchive(Game game){}
+    public RaceArchive(Game game){RacingTalk.Clear();}
     internal int EventCount=>events.Count;
     internal string Result(string id)=>events.TryGetValue(id,out var rows)?rows:null;
+    internal FinishRow[] ClassificationRows(string id){
+        if(!events.TryGetValue(id,out var payload))return Array.Empty<FinishRow>();
+        if(!decoded.TryGetValue(id,out var rows))decoded.Add(id,rows=JsonSerializer.Deserialize<FinishRow[]>(payload)??Array.Empty<FinishRow>());
+        return rows;
+    }
     internal IEnumerable<FinishRow> History(string competitorKey=null,string vehicleId=null,string teamId=null){
-        foreach(var (id,payload) in events){
-            if(!decoded.TryGetValue(id,out var rows))decoded.Add(id,rows=JsonSerializer.Deserialize<FinishRow[]>(payload));
-            foreach(var row in rows)
+        foreach(var id in events.Keys){
+            foreach(var row in ClassificationRows(id))
                 if((competitorKey==null || row.CompetitorKey==competitorKey) &&
                    (vehicleId==null || row.VehicleId==vehicleId) && (teamId==null || row.TeamId==teamId))
                     yield return row;
@@ -125,8 +129,10 @@ public sealed class RaceArchive : GameComponent
         if(w.Data.Phase==WeekendPhase.Complete)FraOffice.Current?.CheckBeacon(rows);
         if(w.Data.Meeting!=MeetingType.FraGrandPrix && course!=null && w.Data.Phase==WeekendPhase.Complete)
             Current.Game.GetComponent<ColonyDrivers>().Credit(w,course);
+        if(w.Data.Phase==WeekendPhase.Complete)QueueNews(w.Data.EventId,w.Data.Meeting);
     }
     public override void ExposeData(){
+        ExposePress();
         if(Scribe.mode==LoadSaveMode.LoadingVars)decoded.Clear();
         Scribe_Collections.Look(ref events,"rrClassifications",LookMode.Value,LookMode.Value);events??=new();
     }

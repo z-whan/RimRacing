@@ -1,0 +1,137 @@
+<LanguageData>
+  <RR_PressName>赛事报</RR_PressName>
+  <RR_PressNews>赛事快讯</RR_PressNews>
+  <RR_PressAnnual>FRA 年报</RR_PressAnnual>
+  <RR_PressUpdate>赛季进展</RR_PressUpdate>
+  <RR_PressFlash>赛事快讯  ·  {0}　{1}</RR_PressFlash>
+  <RR_PressIssued>FRA {0} 年报已出版。{1}</RR_PressIssued>
+  <RR_PressUnknown>一名车手</RR_PressUnknown>
+  <RR_PressPrivateer>独立参赛</RR_PressPrivateer>
+  <RR_PressPhoto>只差 {0} 秒！{1} 险胜</RR_PressPhoto>
+  <RR_PressCloseRecovery>从第 {0} 位出发，{1} 仅以 {2} 秒胜出</RR_PressCloseRecovery>
+  <RR_PressClose>{0} 以 {2} 秒优势险胜 {1}</RR_PressClose>
+  <RR_PressUpset>此前最好成绩仅为第 {1} 名，{0} 本站夺冠</RR_PressUpset>
+  <RR_PressRecovery>从第 {0} 位发车，{1} 逆袭夺冠</RR_PressRecovery>
+  <RR_PressDouble>{0} 包揽冠亚军</RR_PressDouble>
+  <RR_PressStreak>{0} 豪取 {1} 连胜</RR_PressStreak>
+  <RR_PressHome>{0} 为殖民地车队拿下第 {1} 名</RR_PressHome>
+  <RR_PressGain>{0} 净升 {1} 位</RR_PressGain>
+  <RR_PressPole>{0} 从杆位起步夺冠</RR_PressPole>
+  <RR_PressFirst>{0} 迎来赛季首胜</RR_PressFirst>
+  <RR_PressStartWin>{0} 从第 {1} 位发车夺冠</RR_PressStartWin>
+  <RR_PressWin>{0} 率先冲过终点</RR_PressWin>
+  <RR_PressEmptyTitle>等候首份赛果</RR_PressEmptyTitle>
+  <RR_PressOpen>赛季进行中</RR_PressOpen>
+  <RR_PressEven>榜首同积 {0} 分</RR_PressEven>
+  <RR_PressLeading>{0} 以 {1} 分领跑</RR_PressLeading>
+  <RR_PressVacant>本季未决出车手冠军</RR_PressVacant>
+  <RR_PressJoint>{0} 并列年度冠军</RR_PressJoint>
+  <RR_PressTiebreak>同分比名次，{0} 夺冠</RR_PressTiebreak>
+  <RR_PressFinale>收官站翻盘，{0} 加冕</RR_PressFinale>
+  <RR_PressAgain>{0} 成功卫冕</RR_PressAgain>
+  <RR_PressReturn>抹平 {1} 分劣势，{0} 折桂</RR_PressReturn>
+  <RR_PressBy>{0} 以 {1} 分优势夺冠</RR_PressBy>
+  <RR_PressCrown>{0} 以 {1} 分加冕世界冠军</RR_PressCrown>
+  <RR_PressArchive>档案</RR_PressArchive>
+  <RR_PressPartial>计划 {1} 站，现有 {0} 站可读取完整赛报。已结算的荣誉沿用官方档案。</RR_PressPartial>
+  <RR_PressTitle>冠军争夺</RR_PressTitle>
+  <RR_PressShared>榜首同积 {0} 分，逐一比较各完赛名次的次数仍难分高下。</RR_PressShared>
+  <RR_PressDuel>{0} 以 {1} 胜、{2} 分夺冠。亚军 {3} 拿到 {4} 分。</RR_PressDuel>
+  <RR_PressCounts>两人的积分相同，最终按各完赛名次的次数分出先后。</RR_PressCounts>
+  <RR_PressSwing>在{0}，冠军从落后 {1} 分反超至领先 {2} 分。</RR_PressSwing>
+  <RR_PressChange>两人之间的领先优势易手 {0} 次，最近一次是在{1}。</RR_PressChange>
+  <RR_PressTeams>车队冠军</RR_PressTeams>
+  <RR_PressTeamsShare>{0} 各得 {1} 分，共享车队冠军。</RR_PressTeamsShare>
+  <RR_PressTeamTitle>{0} 凭借 {1} 分和 {2} 场胜利拿下车队冠军。</RR_PressTeamTitle>
+  <RR_PressRunner>{0} 拿到 {1} 分，位列第二。</RR_PressRunner>
+  <RR_PressTable>积分形势</RR_PressTable>
+  <RR_PressInPlay>已有 {4} 站赛报。{0} 拿到 {1} 分，{2} 得到 {3} 分。赛季仍在进行中。</RR_PressInPlay>
+  <RR_PressDuelTag>正面对决</RR_PressDuelTag>
+  <RR_PressVersus>{0} 与 {1} 共同完赛 {2} 次。{0} 有 {3} 次排在对方之前，{1} 占优 {4} 次。</RR_PressVersus>
+  <RR_PressWire>最小胜差</RR_PressWire>
+  <RR_PressTight>{0} 决出最小胜差，冠军 {1} 与亚军 {2} 仅差 {3} 秒。</RR_PressTight>
+  <RR_PressRiser>突破</RR_PressRiser>
+  <RR_PressRise>{0} 从上赛季第 {1} 名升至本赛季第 {2} 名。</RR_PressRise>
+  <RR_PressColony>殖民地</RR_PressColony>
+  <RR_PressOurTeam>{0} 取得 {1} 分，位列车队榜第 {2}。</RR_PressOurTeam>
+  <RR_PressWinner>代表 {0} 出赛的 {1} 从第 {2} 位起步，最终夺冠。</RR_PressWinner>
+  <RR_PressClassified>{1} 为 {0} 赢下比赛。</RR_PressClassified>
+  <RR_PressSecondGap>{0} 在 {1} 秒后冲线。</RR_PressSecondGap>
+  <RR_PressSecondLap>亚军 {0} 落后冠军至少一圈。</RR_PressSecondLap>
+  <RR_PressSecond>{0} 获得亚军。</RR_PressSecond>
+  <RR_PressClock>冠军完成 {0} 圈，用时 {1} 秒。</RR_PressClock>
+  <RR_PressFinish>冲线</RR_PressFinish>
+  <RR_PressSurprise>本赛季此前 {1} 次发车，{0} 的最好成绩是第 {2} 名。这次一举夺冠，也是本赛季首次登上领奖台。</RR_PressSurprise>
+  <RR_PressForm>近况</RR_PressForm>
+  <RR_PressRun>这是 {0} 连续赢下的第 {1} 站。</RR_PressRun>
+  <RR_PressGrid>名次变化</RR_PressGrid>
+  <RR_PressClimb>{0} 从第 {1} 位发车，以第 {2} 名结束比赛，净升 {3} 位。</RR_PressClimb>
+  <RR_PressPace>最快圈</RR_PressPace>
+  <RR_PressLap>完赛车手中，{0} 用 {1} 秒跑出正赛最快有效圈。</RR_PressLap>
+  <RR_PressFaster>比同组别、同一赛道布局此前的完赛者正赛纪录快 {0} 秒。</RR_PressFaster>
+  <RR_PressHomeResult>{1} 以第 {2} 名完赛，是殖民地车队 {0} 本站名次最高的车手。</RR_PressHomeResult>
+  <RR_PressLevel>本站过后，{0} 和 {1} 同以 {2} 分并列积分榜首。</RR_PressLevel>
+  <RR_PressAhead>{0} 以 {1} 分登上榜首，比 {2} 多 {3} 分。</RR_PressAhead>
+  <RR_PressPoints>本站过后，{0} 以 {1} 分领跑，比 {2} 多 {3} 分。</RR_PressPoints>
+  <RR_PressGrandPrix>大奖赛</RR_PressGrandPrix>
+  <RR_PressClub>本地赛事</RR_PressClub>
+  <RR_PressEmpty>比赛产生正式名次后，本站赛报会出现在这里。取消的赛事和没有正式排名的场次仍可在比赛历史中查看。</RR_PressEmpty>
+  <RR_PressRound>第 {0} 站</RR_PressRound>
+  <RR_PressDay>第 {0} 天</RR_PressDay>
+  <RR_PressIssue>{0} 赛季</RR_PressIssue>
+  <RR_PressArchiveNote>已报道 {0} / {1} 站</RR_PressArchiveNote>
+  <RR_PressSource>资料来源　FRA 正式赛果</RR_PressSource>
+  <RR_PressLocalSource>资料来源　本地赛事成绩</RR_PressLocalSource>
+  <RR_PressViewResult>查看完整赛果  ›</RR_PressViewResult>
+  <RR_PressViewDriver>车手履历  ›</RR_PressViewDriver>
+  <RR_PressViewTeam>车队历史  ›</RR_PressViewTeam>
+  <RR_PressClosest>最接近的一站  ›</RR_PressClosest>
+  <RR_PressCurve>逐站累计积分</RR_PressCurve>
+  <RR_PressChartHelp>点击站次阅读赛报</RR_PressChartHelp>
+  <RR_PressGridFinish>发车位与完赛名次</RR_PressGridFinish>
+  <RR_PressNoPath>仅比较起终点名次，点击车手查阅履历。</RR_PressNoPath>
+  <RR_PressResults>比赛历史</RR_PressResults>
+  <RR_PressPts>{0} 分</RR_PressPts>
+  <RR_PressSummary>赛季回顾</RR_PressSummary>
+  <RR_PressWaiting>等候赛果</RR_PressWaiting>
+  <RR_PressBulletin>FRA 赛事报</RR_PressBulletin>
+  <RR_PressPodiums>{0} 战全部登上领奖台，{1} 加冕世界冠军</RR_PressPodiums>
+  <RR_PressDecided>锁定冠军</RR_PressDecided>
+  <RR_PressClinch>跑完 {0}，{1} 已领先 {2} 分。即使余下比赛全胜，一名车手最多也只能再拿 {3} 分。</RR_PressClinch>
+  <RR_PressGridStory>首位发车</RR_PressGridStory>
+  <RR_PressFront>{0} 有 {1} 次从首位发车并完赛，其中 {2} 次夺冠。</RR_PressFront>
+  <RR_PressTalkDescription>赛事报收录的这名殖民者及其亲属或伴侣的近期赛果。</RR_PressTalkDescription>
+  <RR_PressTalkTag>赛事报</RR_PressTalkTag>
+  <RR_PressTalkPilot>殖民地车队车手</RR_PressTalkPilot>
+  <RR_PressTalkLicensed>FRA 持照车手</RR_PressTalkLicensed>
+  <RR_PressTalkEntry>参赛车手</RR_PressTalkEntry>
+  <RR_PressTalkResult>{0}。最近一次参加{1}获第 {2} 名。档案中共完赛 {3} 次，夺冠 {4} 次。</RR_PressTalkResult>
+  <RR_PressTalkFamily>{0} {1} 最近在{2}中获第 {3} 名。</RR_PressTalkFamily>
+  <RR_PressTalkTrait>人物特性为{0}。</RR_PressTalkTrait>
+  <RR_PressShelf>FRA 年报馆</RR_PressShelf>
+  <RR_PressSubscribe>赛事报订阅</RR_PressSubscribe>
+  <RR_PressThisSave>当前存档</RR_PressThisSave>
+  <RR_PressModeNotify>订阅并接收通知</RR_PressModeNotify>
+  <RR_PressModeSilent>订阅但不通知</RR_PressModeSilent>
+  <RR_PressModeOff>不订阅</RR_PressModeOff>
+  <RR_PressHintNotify>保存每期年报。新年报出版和重要赛果会有消息提示。</RR_PressHintNotify>
+  <RR_PressHintSilent>保存每期年报。年报和快讯均不提醒，随时可来查阅。</RR_PressHintSilent>
+  <RR_PressHintOff>不接收通知。只保留最近一期年报，旧年报将立即删除。</RR_PressHintOff>
+  <RR_PressVolumes>馆藏年报</RR_PressVolumes>
+  <RR_PressIssueCount>馆藏 {0} 期</RR_PressIssueCount>
+  <RR_PressRead>阅读  ›</RR_PressRead>
+  <RR_PressDriversCrown>车手冠军</RR_PressDriversCrown>
+  <RR_PressEmptyShelf>FRA 结算赛季后，本馆会收录第一期年报。赛季进行中可去赛事报阅读分站快讯。</RR_PressEmptyShelf>
+  <RR_PressKeepResults>退订不影响比赛历史、积分和荣誉。重新订阅不会补回已删除的年报。</RR_PressKeepResults>
+  <RR_PressConfirmText>确认退订？此后只保留最新一期。将永久删除 {0} 期旧年报。</RR_PressConfirmText>
+  <RR_PressConfirmOff>确认退订</RR_PressConfirmOff>
+  <RR_PressCancelOff>取消</RR_PressCancelOff>
+  <RR_PressRivals>宿敌重逢</RR_PressRivals>
+  <RR_PressRivalsLine>从 {0} 年起，{1} 和 {2} 已连续 {3} 季包揽冠亚军。其间两人的冠军数是 {4} 比 {5}。</RR_PressRivalsLine>
+  <RR_PressReversal>去年 {0} 屈居亚军，今年终于扳回一局，与 {1} 互换了名次。</RR_PressReversal>
+  <RR_PressDefence>{0} 再次夺冠，{1} 又一次屈居亚军。</RR_PressDefence>
+  <RR_PressEra>车队兴衰</RR_PressEra>
+  <RR_PressReign>{0} 今年拿下 {3} 分。自 {1} 年夺冠以来，他们已连续 {2} 年捧起车队奖杯。</RR_PressReign>
+  <RR_PressDethroned>自 {1} 年起，{0} 连续 {2} 年守住车队冠军。今年，{3} 以 {4} 分终结了这段统治。</RR_PressDethroned>
+  <RR_PressReclaim>{0} 在 {2} 年夺冠，去年奖杯易主 {1}。只隔了一季，他们就把奖杯赢了回来。</RR_PressReclaim>
+</LanguageData>

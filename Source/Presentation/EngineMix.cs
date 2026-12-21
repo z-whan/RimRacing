@@ -12,7 +12,12 @@ internal readonly record struct EngineListening(double Range, int NearLimit, dou
     internal static readonly EngineListening Default=new(DefaultRange,EngineScene.Near,1);
 }
 
-internal sealed class EnginePlan(EngineTone[] tones, double farShare=0) {
+// One immutable camera selection travels with each plan. Only the render thread owns voice state.
+public enum EngineMic { Map, Cockpit, Chase, Trackside }
+public readonly record struct EnginePerspective(EngineMic Mic, int? Focus=null);
+
+internal sealed class EnginePlan(EngineTone[] tones, double farShare=0, EnginePerspective perspective=default) {
+    internal EnginePerspective Perspective {get;}=perspective;
     internal ReadOnlySpan<EngineTone> Tones=>tones;
     internal double FarShare {get;}=farShare;
 }
@@ -25,7 +30,15 @@ internal sealed class EngineScene {
     internal EngineScene()=>Array.Fill(near,-1);
 
     internal EnginePlan Plan(ReadOnlySpan<SoundCar> cars, V camera, double viewWidth, double volume,
-        EngineListening listening, double seconds) {
+        EngineListening listening, double seconds, EnginePerspective perspective=default) {
+        var mic=perspective.Mic;
+        bool follows=mic is EngineMic.Cockpit or EngineMic.Chase;
+        if(follows && (perspective.Focus is not int slotId || (uint)slotId>=(uint)cars.Length)){
+            perspective=default;mic=EngineMic.Map;follows=false;
+        }
+        double rolloff=mic switch {EngineMic.Trackside=>.048, EngineMic.Cockpit=>.072, _=>.12};
+        double propagation=mic==EngineMic.Trackside?123:170;
+        double crowdGain=mic==EngineMic.Trackside?.50:.62;
         var plan = new EngineTone[Count];
         Span<double> priority=stackalloc double[cars.Length];
         Span<double> desired=stackalloc double[cars.Length];
@@ -40,13 +53,14 @@ internal sealed class EngineScene {
             double distance = Math.Sqrt(delta.Dot(delta) + height * height);
             double relative=distance/range;
             if(relative>=1)continue;
-            double attenuation=relative/.15;
+            double attenuation=relative/rolloff;
             double gain=(1-Smooth(relative,.70,1))/(1+attenuation*attenuation);
             double radial = delta.Dot(cars[i].Forward) * t.Speed / distance;
             if (t.State == MotorState.Reverse) radial = -radial;
-            double motion = Math.Clamp(170 / (170 + radial), .88, 1.14);
+            double motion=Math.Clamp(propagation/(propagation+radial),.82,1.22);
             double load = Math.Clamp(t.Load, 0, 1);
             double level = gain * (.33 + .67 * Math.Sqrt(load));
+            if(follows)level*=i==perspective.Focus?1.24:(mic==EngineMic.Cockpit?.24:.58);
             if (t.State == MotorState.Launch) level *= .60;
             if (t.State == MotorState.Finished) level *= .48;
             field[i] = new(i,Math.Max(1400,t.Rpm),load,t.Gear,level,
@@ -109,12 +123,12 @@ internal sealed class EngineScene {
             if(l.Power<=0)continue;
             double detune=contributors>1?1+.024*(n-1):1;
             plan[Near+n]=new(-2-n,l.Rpm/l.Power*detune,l.Load/l.Power,0,
-                Math.Sqrt(l.Power),.66*l.Pan/l.Power,1);
+                crowdGain*Math.Sqrt(l.Power),.66*l.Pan/l.Power,1);
         }
         // The gain depends on the unsplit field. LOD changes cannot change the bus compressor.
-        double master=.68*Math.Clamp(volume,0,1)/Math.Sqrt(1+Count*total);
+        double master=.84*Math.Clamp(volume,0,1)/Math.Sqrt(1+Count*total);
         for(int n=0;n<Count;n++)plan[n]=plan[n] with {Level=master*plan[n].Level};
-        return new EnginePlan(plan,total>0?Math.Clamp(distant/total,0,1):0);
+        return new EnginePlan(plan,total>0?Math.Clamp(distant/total,0,1):0,perspective);
     }
 
     static double Smooth(double x,double start,double end){
@@ -162,7 +176,8 @@ internal sealed class EngineMix {
         stereo.Clear();
         var snapshot=Volatile.Read(ref plan);
         var frame=snapshot.Tones;
-        for(int i=0;i<voices.Length;i++)voices[i].Add(stereo,bank,frame[i],i>=EngineScene.Near);
+        int? cab=snapshot.Perspective.Mic==EngineMic.Cockpit?snapshot.Perspective.Focus:null;
+        for(int i=0;i<voices.Length;i++)voices[i].Add(stereo,bank,frame[i],i>=EngineScene.Near,cab);
         return snapshot;
     }
     internal int ActiveNear {
@@ -175,11 +190,12 @@ internal sealed class EngineMix {
     sealed class Voice {
         int id=int.MinValue,gear;
         double rpm,load,level,pan,doppler=1,cut,blip,filter;
-        double seconds;
+        double seconds, shaft, hiss, rumble, smoothCut;
+        uint random=13871;
         readonly double[] phase=new double[4];
-        internal Voice(int slot){for(int i=0;i<4;i++)phase[i]=((slot+1)*6371+i*1103)%32000;}
+        internal Voice(int slot){random+=(uint)slot*123457;for(int i=0;i<4;i++)phase[i]=((slot+1)*6371+i*1103)%32000;}
         internal bool Active=>level>=.00025;
-        internal void Add(Span<float> output,float[][] bank,EngineTone t,bool crowd) {
+        internal void Add(Span<float> output,float[][] bank,EngineTone t,bool crowd,int? cockpitCar) {
             bool replace=t.Level>0 && id!=t.Id;
             if(replace && level<.00025) {
                 id=t.Id;gear=t.Gear;rpm=t.Rpm;load=t.Load;pan=t.Pan;doppler=t.Doppler;cut=blip=0;replace=false;
@@ -189,6 +205,7 @@ internal sealed class EngineMix {
                 gear=t.Gear;
             }
             if(level<.00001 && t.Level<=0)return;
+            bool cab=id==cockpitCar;
             // Control interpolation per 32 samples, keeps the PCM callback independent of the simulation tick rate.
             for(int p=0;p+1<output.Length;) {
                 int frames=Math.Min(32,(output.Length-p)/2);
@@ -199,21 +216,37 @@ internal sealed class EngineMix {
                     rpm+=(t.Rpm-rpm)*follow;load+=(t.Load-load)*follow;
                     pan+=(t.Pan-pan)*follow;doppler+=(t.Doppler-doppler)*follow;
                 }
-                cut*=Math.Exp(-dt/.042);blip*=Math.Exp(-dt/.065);
+                cut*=Math.Exp(-dt/.063);blip*=Math.Exp(-dt/.082);
                 seconds+=dt;
                 // Each staged engine feathers its throttle independently. Keep dash RPM as the centre.
                 double feather=t.Staged?Math.Sin(seconds*(4.2+.19*(id%7))+id*1.7)
                     + .4*Math.Sin(seconds*(9.4+.13*(id%5))+id):0;
-                double rev=Math.Max(1300,rpm*(1+.10*blip+.030*feather));
+                double rev=Math.Max(1300,rpm*(1+.14*blip-.045*cut+.030*feather));
                 int low=rev<BandRpm[1]?0:1,high=low+1;
                 double blend=Math.Clamp((rev-BandRpm[low])/(BandRpm[high]-BandRpm[low]),0,1);
                 double coast=Math.Clamp((1-load)*.64-.45*blip,0,.68)*Math.Clamp((rev-2200)/2500,0,1);
-                double gain=level*(1-.76*cut)*(1+.08*feather);
+                smoothCut+=(cut-smoothCut)*.38;
+                double gap=Math.Clamp(1.63*smoothCut,0,.94);
+                double gain=level*(1+.08*feather)*(1+.30*blip);
+                double spin=rev*doppler/60/Rate;
+                double whine=(cab?.092:.029)*load;
+                double wind=(cab?.13:.05)*Math.Min(1,rev/9800);
+                double thump=gap*(1-gap)*2.4;
                 double left=gain*Math.Sqrt((1-pan)*.5),right=gain*Math.Sqrt((1+pan)*.5);
                 for(int end=p+2*frames;p<end;p+=2){
                     double sample=(1-coast)*((1-blend)*Next(bank,low,rev)+blend*Next(bank,high,rev));
                     sample+=coast*Next(bank,3,rev);
-                    if(crowd){filter+=.19*(sample-filter);sample=filter;}
+                    if(crowd){filter+=.095*(sample-filter);sample=filter;}
+                    else {
+                        shaft+=spin; if(shaft>=1)shaft--;
+                        random=unchecked(random*1664525u+1013904223u);
+                        double noise=random/2147483648.0-1;
+                        hiss+=.33*(noise-hiss);rumble+=.032*(noise-rumble);
+                        sample=sample*(1-gap)+whine*Math.Sin(shaft*(2*Math.PI*10))
+                            +wind*(hiss+rumble*3)+thump*(.35*hiss+rumble*2.2);
+                        filter+=(cab?.45:.78)*(sample-filter);
+                        sample=filter;
+                    }
                     output[p]+=(float)(sample*left);output[p+1]+=(float)(sample*right);
                 }
             }

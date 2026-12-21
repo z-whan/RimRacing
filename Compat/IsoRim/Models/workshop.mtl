@@ -1,0 +1,60 @@
+newmtl rrw_joint
+Kd 0.246 0.262 0.282
+
+newmtl rrw_floor
+Kd 0.604 0.626 0.655
+
+newmtl rrw_side
+Kd 0.426 0.449 0.474
+
+newmtl rrw_scuff
+Kd 0.560 0.579 0.611
+
+newmtl rrw_white
+Kd 0.928 0.934 0.942
+
+newmtl rrw_beam
+Kd 0.315 0.327 0.350
+
+newmtl rrw_dark
+Kd 0.153 0.163 0.181
+
+newmtl rrw_steel
+Kd 0.374 0.390 0.410
+
+newmtl rrw_light
+Kd 0.571 0.584 0.611
+
+newmtl rrw_bone
+Kd 0.813 0.804 0.788
+
+newmtl rrw_yellow
+Kd 0.836 0.666 0.205
+
+newmtl rrw_red
+Kd 0.631 0.256 0.224
+
+newmtl rrw_reddark
+Kd 0.477 0.179 0.167
+
+newmtl rrw_tyre
+Kd 0.120 0.125 0.135
+
+newmtl rrw_blue
+Kd 0.332 0.472 0.534
+
+newmtl rrw_green
+Kd 0.426 0.562 0.345
+
+newmtl glow_rrw_lamp
+Kd 0.990 0.952 0.840
+
+newmtl glow_rrw_strip
+Kd 0.919 0.958 1.000
+
+newmtl glow_rrw_screen
+Kd 0.250 0.360 0.450
+
+newmtl glow_rrw_bar
+Kd 0.780 0.920 0.960
+

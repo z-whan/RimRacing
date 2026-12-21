@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ShaderDef>
+    <defName>RR_TrackCoat</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RR_TrackCoat.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RR_TrackCoat.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <blendMode>Alpha</blendMode>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <renderQueue>2002</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

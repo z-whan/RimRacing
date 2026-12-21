@@ -4,6 +4,12 @@
   <RR_SettingsDisplay>显示</RR_SettingsDisplay>
   <RR_SettingsSmoothEdges>平滑赛道路面边缘</RR_SettingsSmoothEdges>
   <RR_SettingsSmoothEdgesHelp>根据赛道的连续几何绘制平滑边缘，隐藏弯道外侧的格状阶梯。仅改变显示，不影响施工、通行、认证或赛车物理。</RR_SettingsSmoothEdgesHelp>
+  <RR_SettingsTailLights>赛车尾灯</RR_SettingsTailLights>
+  <RR_SettingsTailLightsHelp>俯视和 3D 视角下，低能见度时亮起尾灯，比赛中收油时闪烁。</RR_SettingsTailLightsHelp>
+  <RR_SettingsRealisticSpeed>拟真表显车速</RR_SettingsRealisticSpeed>
+  <RR_SettingsRealisticSpeedHelp>仅将车速读数放大至 3 倍，不改变赛车实际性能、赛道距离、累计里程或比赛计时。</RR_SettingsRealisticSpeedHelp>
+  <RR_SettingsBrakeSparks>制动火星</RR_SettingsBrakeSparks>
+  <RR_SettingsBrakeSparksHelp>在俯视和 3D 比赛中显示重刹时迸出的火星。关闭后仍可单独保留尾灯。</RR_SettingsBrakeSparksHelp>
   <RR_SettingsRacingMoods>启用赛车运动心情加成</RR_SettingsRacingMoods>
   <RR_SettingsRacingMoodsHelp>殖民地拥有赛道、举办赛事、登上领奖台或夺冠时，可获得正面心情。关闭后，相关心情及尚未结束的记忆立即失效。</RR_SettingsRacingMoodsHelp>
   <RR_SettingsRace>赛事</RR_SettingsRace>
@@ -51,4 +57,6 @@
   <RR_SettingsCyclePresetsHelp>使用 Q/E 在六条玩家赛道模板之间切换，保留当前朝向和镜像状态。关闭后使用原版旋转快捷键。</RR_SettingsCyclePresetsHelp>
   <RR_SettingsEffects>赛事音效音量</RR_SettingsEffects>
   <RR_SettingsEffectsHelp>调节进站换胎时拆卸和锁紧轮毂螺母的工具音效。设为 0 时静音。</RR_SettingsEffectsHelp>
+  <RR_SettingsTalkResults>向 RimTalk 提供近期赛果</RR_SettingsTalkResults>
+  <RR_SettingsTalkResultsHelp>默认关闭。开启后，赛果、身份、特性和亲属关系可能发送给你在 RimTalk 配置的服务商。</RR_SettingsTalkResultsHelp>
 </LanguageData>

@@ -563,10 +563,10 @@ public sealed partial class StartGate : TimingBuilding
         {
             var t = Manager.Trial;
             int laps = t.Splits.Count / 3;
-            string status = $"{t.Plan.Car.Id}   {t.Speed:F2} m/s   {t.Elapsed:F3} s   |   {"RR_Lap".Translate()} {Math.Min(laps+1,3)}/3";
-            if (t.Finished) status = $"{t.Plan.Car.Id}   {"RR_FinishSpeed".Translate()} {t.Speed:F2} m/s   |   {t.Elapsed:F3} s";
+            string status = $"{t.Plan.Car.Id}   {RimRacingMod.SpeedKmh(t.Speed):F0} km/h   {t.Elapsed:F3} s   |   {"RR_Lap".Translate()} {Math.Min(laps+1,3)}/3";
+            if (t.Finished) status = $"{t.Plan.Car.Id}   {"RR_FinishSpeed".Translate()} {RimRacingMod.SpeedKmh(t.Speed):F0} km/h   |   {t.Elapsed:F3} s";
             if(t is TrackedTrial drive)
-                status += $"\n{("RR_Line"+chosenLine).Translate()} · {"RR_Target".Translate()} {drive.Target:F1} m/s" +
+                status += $"\n{("RR_Line"+chosenLine).Translate()} · {"RR_Target".Translate()} {RimRacingMod.SpeedKmh(drive.Target):F0} km/h" +
                     (drive.Blocked ? " · "+ "RR_Blocked".Translate() : "");
             if (laps > 0)
             {

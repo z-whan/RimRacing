@@ -10,6 +10,7 @@ namespace RimRacing.Integration;
 
 internal sealed partial class FraWindow {
     int selectedYear=-1,selection=-1;
+    internal Rect PressButton {get;private set;}
     (int year,int revision,int decisions,ChampionshipSeason season,CalendarRound[] rounds) cacheKey;
     FinishRow[] history=Array.Empty<FinishRow>();
     RaceUI.StandingsTable driversTable,teamsTable;
@@ -91,8 +92,11 @@ internal sealed partial class FraWindow {
         float start=RaceUI.WindowHeader(new(0,0,r.width,40),title,tab is not (4 or 5));
         var info=new Rect(start+CarStudio.Measure(title,GameFont.Medium)+8,8,24,24);
         Widgets.InfoCardButton(info,Archive());
-        var today=new Rect(r.width-222,0,184,40);string todayDate=VanillaDate(FraOffice.Year,FraOffice.Day);
-        RaceUI.Tiny(today,HoverDate(today,FraOffice.Year+" · "+DayLabel(FraOffice.Day),todayDate,todayDate,GameFont.Tiny),RaceUI.Muted,TextAnchor.MiddleRight);
+        float pressX=Math.Max(info.xMax+5,r.width-386);
+        PressButton=new Rect(pressX,6,Math.Min(153,Math.Max(65,r.width-pressX-45)),28);
+        if(RaceUI.Button(PressButton,PressText.L("Name"),RaceUI.Style.Primary))PressWindow.Open(year);
+        var today=new Rect(Math.Max(PressButton.xMax+6,r.width-222),0,Math.Max(0,Math.Min(184,r.width-PressButton.xMax-44)),40);string todayDate=VanillaDate(FraOffice.Year,FraOffice.Day);
+        if(today.width>125)RaceUI.Tiny(today,HoverDate(today,FraOffice.Year+" · "+DayLabel(FraOffice.Day),todayDate,todayDate,GameFont.Tiny),RaceUI.Muted,TextAnchor.MiddleRight);
         string[] keys={"Calendar","WDC","WCC","Honours","Drivers","Teams","Circuits"};int[] pages={3,4,5,6,0,1,2};
         float x=5,group=Math.Min(102,r.width*.12f),step=(r.width-2*group-14)/7;
         for(int i=0;i<7;i++){

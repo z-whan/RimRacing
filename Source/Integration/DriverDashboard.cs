@@ -89,7 +89,7 @@ internal sealed class DriverDashboard:PitWallWindow {
         RaceUI.Fill(new(49,59,1,108),RaceUI.Rule);RaceUI.Fill(new(248,59,1,108),RaceUI.Rule);
         RaceUI.Tiny(new(52,62,77,21),T("Gear"),RaceUI.Muted,TextAnchor.MiddleCenter);
         RaceUI.BigNumber(new(52,82,77,72),v.Gear<0?"R":v.Gear==0?"N":v.Gear.ToString(),RaceUI.Accent,62);
-        RaceUI.BigNumber(new(128,62,110,55),$"{Math.Abs(v.Speed)*3.6:F0}",RaceUI.Ink,44,TextAnchor.MiddleRight);
+        RaceUI.BigNumber(new(128,62,110,55),$"{RimRacingMod.SpeedKmh(v.Speed):F0}",RaceUI.Ink,44,TextAnchor.MiddleRight);
         RaceUI.Tiny(new(128,116,110,18),"km/h",RaceUI.Muted,TextAnchor.MiddleRight);
         RaceUI.Label(new(128,140,110,22),$"{v.Rpm:N0} RPM",RaceUI.Muted,TextAnchor.MiddleRight);
         RaceUI.Tiny(new(255,55,115,18),T("Throttle")+"  "+v.Inputs.Throttle.ToString("P0"),RaceUI.Accent);

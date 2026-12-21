@@ -73,6 +73,7 @@ public sealed partial class FraOffice {
                 int rookieStart=Evolution.NextDriver;
                 var next=Evolution.Close(y,worldSeed,seasonAt,rounds,results,models,Championships.ContainsKey(y+1),Market);
                 AnnualPayment(y,seasonAt);
+                if(seasonAt.Final!=null)Verse.Current.Game.GetComponent<RaceArchive>().QueueAnnual(y,y==Year-1);
                 if(next!=null){
                     next.Teams=FactionSeats.Rebrand(next.Teams,seasonAt.Final);
                     NameNewEngineers(next.Teams,y+1);

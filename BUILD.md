@@ -1,6 +1,6 @@
-# RimRacing 0.3.1 · 从源码编译 / Building from source
+# RimRacing 0.4.0 · 从源码编译 / Building from source
 
-[安装已编译版本 / Install the release](https://github.com/z-whan/RimRacing/releases/tag/v0.3.1) · [素材署名 / Credits](CREDITS.md)
+[安装已编译版本 / Install the release](https://github.com/z-whan/RimRacing/releases/tag/v0.4.0) · [素材署名 / Credits](CREDITS.md)
 
 ## 简体中文
 
@@ -21,3 +21,10 @@ The build writes Assemblies/RimRacing.dll. Follow [INSTALL.md](INSTALL.md), keep
 - [Core](Source/Core) — 赛车模拟、赛事规则与赛道几何 / simulation, competition rules and circuit geometry
 - [Integration](Source/Integration) — 游戏接口、界面和渲染 / RimWorld integration, UI and rendering
 - [Presentation](Source/Presentation) — 引擎与进站混音 / engine and pit audio mixing
+
+## 可选 3D 模块 / Optional 3D module
+
+先完成主程序集编译。下列两个模组路径指向各自根目录。用 IsoRim Waylith API 82 验证。
+Build the main DLL first. Pass the root directories of both mods. Tested with IsoRim Waylith API 82.
+
+    pwsh -NoProfile -File ./Compat/IsoRim/build.ps1 -GamePath "C:\Games\Steam\steamapps\common\RimWorld" -HarmonyPath "C:\Games\Steam\steamapps\workshop\content\294100\2009463077" -IsoRimPath "C:\Games\Steam\steamapps\workshop\content\294100\3819577715"

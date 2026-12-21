@@ -67,6 +67,7 @@ internal sealed class FormulaRimHub : PitWallWindow {
     int service,certified,pending,archiveCount=-1,rank;
     FinishRow[] history;
     int? lastDay;
+    internal Rect PressButton {get;private set;}
     float refreshAfter;
     Vector2 scroll;
     static int dismissedFrame=-1;
@@ -154,7 +155,7 @@ internal sealed class FormulaRimHub : PitWallWindow {
         Label(new(x,0,165,25),"Formula Rim",Ink,TextAnchor.MiddleLeft,GameFont.Medium);
         Tiny(new(x,23,180,16),R("HubSub"),Muted);
         Tiny(new(r.width-133,0,125,40),FraOffice.Year+" · "+FraWindow.DayLabel(FraOffice.Day),Muted,TextAnchor.MiddleRight);
-        float height=40+24+Math.Max(1,alerts.Count)*30+24+4*56+24+(drivers.Length+contracted.Length)*30+6;
+        float height=40+24+Math.Max(1,alerts.Count)*30+24+4*56+36+24+(drivers.Length+contracted.Length)*30+6;
         var body=new Rect(0,40,r.width,r.height-66);
         // V1.1: the hub hugs its content and stays anchored above the main button bar.
         FitHub(40+height+26);
@@ -208,6 +209,14 @@ internal sealed class FormulaRimHub : PitWallWindow {
             else Tile("E",FraWindow.T("ChampionshipEntry"),RacingCareer.Locked(CareerStage.Team),null);
             Tile("R", "RR9_Research".Translate(),"RR9_HubTech".Translate(office.Research.Done),()=>Find.WindowStack.Add(new MotorsportWindow()));
             Tile("M", "RR9_Market".Translate(),"RR9_HubMarket".Translate(contracted.Length),()=>Find.WindowStack.Add(new MotorsportWindow(1)));
+            var press=Row(36).ContractedBy(2);
+            PressButton=press;
+            var paper=Current.Game.GetComponent<RaceArchive>();
+            Fill(press,Mouse.IsOver(press)?Hover:Home);
+            Fill(new(press.x,press.y,4,press.height),Accent);
+            FitLabel(new(press.x+10,press.y,press.width-35,press.height),paper.LastNotice??PressText.L("Bulletin"),Accent,GameFont.Small,true);
+            Tiny(new(press.xMax-22,press.y,20,press.height),"›",Accent);
+            if(Widgets.ButtonInvisible(press))Go(()=>PressWindow.Open(paper.LastNotice==null?null:paper.FeaturedYear,paper.FeaturedEvent));
             SectionBar(Row(24),R("HubDrivers"));
             foreach(var driver in contracted){
                 var b=Row(30);Widgets.DrawHighlightIfMouseover(b);Fill(new(3,b.y+3,3,24),Accent);

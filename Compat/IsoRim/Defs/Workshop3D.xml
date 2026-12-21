@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Loaded only with IsoRim (LoadFolders.xml). The building holds the strip west of the car; the model stands round the car. -->
+  <IsoRim.ModelDef>
+    <defName>R3D_RimRacing_Workshop</defName>
+    <thingDef>RR_RacingWorkshop</thingDef>
+    <model>Compat/IsoRim/Models/workshop.obj</model>
+    <builtFor>(1, 3)</builtFor>
+    <offset>(1, 0, 0)</offset>
+    <surfaceHeight>0</surfaceHeight>
+  </IsoRim.ModelDef>
+</Defs>

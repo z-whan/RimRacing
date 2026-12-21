@@ -1,4 +1,9 @@
 <LanguageData>
+  <RR_StudioFinish>Finish</RR_StudioFinish>
+  <RR_StudioMatte>Matte</RR_StudioMatte>
+  <RR_StudioSatin>Satin</RR_StudioSatin>
+  <RR_StudioGloss>Gloss</RR_StudioGloss>
+  <RR_StudioFinishHint>Applies to all painted panels. Turn the car to see the highlights. The top-down map uses fixed shading. Saved with the livery, separate from colour presets.</RR_StudioFinishHint>
   <RR_StudioChassis>Chassis preview</RR_StudioChassis>
   <RR_StudioIntake>Intake</RR_StudioIntake>
   <RR_StudioFront>Front wing</RR_StudioFront>
@@ -26,6 +31,10 @@
   <RR_StudioPattern_diagonal>Diagonal</RR_StudioPattern_diagonal>
   <RR_StudioPattern_flow>Flow</RR_StudioPattern_flow>
   <RR_StudioPattern_heritage>Heritage</RR_StudioPattern_heritage>
+  <RR_StudioPattern_orbit>Orbit</RR_StudioPattern_orbit>
+  <RR_StudioPattern_voltage>Voltage</RR_StudioPattern_voltage>
+  <RR_StudioPattern_mosaic>Afterglow</RR_StudioPattern_mosaic>
+  <RR_StudioPattern_aurora>Aurora</RR_StudioPattern_aurora>
   <RR_StudioTeamDefault>Team default · Applies to inheriting cars</RR_StudioTeamDefault>
   <RR_StudioIndividual>Individual livery</RR_StudioIndividual>
   <RR_StudioConfiguration>Vehicle configuration</RR_StudioConfiguration>
@@ -83,4 +92,8 @@
   <RR_StudioPresetSaved>Preset {0} overwritten</RR_StudioPresetSaved>
   <RR_StudioReadOnlyShort>Colors cannot be edited in read-only mode</RR_StudioReadOnlyShort>
   <RR_StudioShowHelmet>Show helmet</RR_StudioShowHelmet>
+  <RR_StudioTunnel>Wind tunnel</RR_StudioTunnel>
+  <RR_StudioStopTunnel>Stop test</RR_StudioStopTunnel>
+  <RR_StudioBrake>Brake</RR_StudioBrake>
+  <RR_StudioTunnelTip>Visual airflow only. Does not change performance.</RR_StudioTunnelTip>
 </LanguageData>

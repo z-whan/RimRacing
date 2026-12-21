@@ -1,4 +1,9 @@
 <LanguageData>
+  <RR_StudioFinish>车漆</RR_StudioFinish>
+  <RR_StudioMatte>哑光</RR_StudioMatte>
+  <RR_StudioSatin>缎面</RR_StudioSatin>
+  <RR_StudioGloss>亮面</RR_StudioGloss>
+  <RR_StudioFinishHint>应用于全车漆面。转动车身可观察高光变化，俯视地图采用固定明暗。漆面质感随涂装保存，切换配色预设时保持不变。</RR_StudioFinishHint>
   <RR_StudioChassis>底盘预览</RR_StudioChassis>
   <RR_StudioIntake>进气件</RR_StudioIntake>
   <RR_StudioFront>前翼</RR_StudioFront>
@@ -26,6 +31,10 @@
   <RR_StudioPattern_diagonal>斜纹</RR_StudioPattern_diagonal>
   <RR_StudioPattern_flow>流线</RR_StudioPattern_flow>
   <RR_StudioPattern_heritage>经典</RR_StudioPattern_heritage>
+  <RR_StudioPattern_orbit>星环</RR_StudioPattern_orbit>
+  <RR_StudioPattern_voltage>闪电</RR_StudioPattern_voltage>
+  <RR_StudioPattern_mosaic>余晖</RR_StudioPattern_mosaic>
+  <RR_StudioPattern_aurora>极光</RR_StudioPattern_aurora>
   <RR_StudioTeamDefault>车队默认 · 继承涂装的赛车会同步更新</RR_StudioTeamDefault>
   <RR_StudioIndividual>单车涂装</RR_StudioIndividual>
   <RR_StudioConfiguration>车辆配置</RR_StudioConfiguration>
@@ -83,4 +92,8 @@
   <RR_StudioPresetSaved>已覆盖预设 {0}</RR_StudioPresetSaved>
   <RR_StudioReadOnlyShort>只读模式不能编辑配色</RR_StudioReadOnlyShort>
   <RR_StudioShowHelmet>显示头盔</RR_StudioShowHelmet>
+  <RR_StudioTunnel>风洞演示</RR_StudioTunnel>
+  <RR_StudioStopTunnel>停止风洞</RR_StudioStopTunnel>
+  <RR_StudioBrake>刹车</RR_StudioBrake>
+  <RR_StudioTunnelTip>烟流仅供展示，不影响赛车性能。</RR_StudioTunnelTip>
 </LanguageData>

@@ -59,7 +59,7 @@ internal sealed class TrackAnalysisView
             $"{p.Min(x=>x.Station.Width):F1}–{p.Max(x=>x.Station.Width):F1} m",
             Radius(report.TopologyRadius),Radius(report.DrivenRadius),$"{report.LongestParallel:F0} m",
             $"{c.Slots.Count} / {c.Recommended}",
-            report.MinimumSpeed.HasValue?$"{report.MinimumSpeed:F0}–{report.MaximumSpeed:F0} m/s":"—"};
+            "—"};
         var finishers=Enumerable.Range(0,report.Models.Length).Where(i=>report.Flying[i].HasValue)
             .OrderBy(i=>report.Flying[i]).ToArray();
         advantage=finishers.Length<2?"":string.Format(T("Edge"),ModelName(finishers[0]),ModelName(finishers[1]),
@@ -83,6 +83,8 @@ internal sealed class TrackAnalysisView
     }
     internal void Advance()=>report.Pack?.Advance();
     internal void Draw(Rows rows){
+        if(report.MinimumSpeed is double min && report.MaximumSpeed is double max)
+            stats[^1]=$"{RimRacingMod.SpeedKmh(min):F0}–{RimRacingMod.SpeedKmh(max):F0} km/h";
         string[] labels={"RR_AnaTopologyLength","RR_AnaLineLength","RR_AnaWidth","RR_AnaTopologyRadius",
             "RR_AnaDrivenRadius","RR_AnaParallel","RR_AnaGrid","RR_AnaMeasuredSpeed"};
         for(int row=0;row<3;row++){
@@ -170,7 +172,7 @@ internal sealed class TrackAnalysisView
         else if(Mode==AnalysisLayer.Bottleneck)
             rows.Note(string.Format(T("CentreRoom"),point.CentreRoom));
         else if((Mode is AnalysisLayer.Speed or AnalysisLayer.Braking) && point.Motion is { } m)
-            rows.Note(string.Format(T("Pedals"),m.Speed,m.Throttle,point.PeakBrake));
+            rows.Note(string.Format(T("Pedals"),RimRacingMod.SpeedKmh(m.Speed),m.Throttle,point.PeakBrake));
         else
             rows.Note($"{T("Width")} {station.Width:F1} m");
     }

@@ -379,7 +379,7 @@ public sealed partial class SketchBrush {
             var names=new[]{"Sprint","Apex","Launch"};
             for(int i=0;i<detail.Flying.Length;i++)
                 y+=Wrap(0,y,w,P("LapTime",names[i],detail.Flying[i] is double t?t.ToString("0.0"):"-"),Ink)+2;
-            y+=Wrap(0,y,w,P("Speeds",((detail.MinimumSpeed??0)*3.6).ToString("0"),((detail.MaximumSpeed??0)*3.6).ToString("0")),Ink)+2;
+            y+=Wrap(0,y,w,P("Speeds",RimRacingMod.SpeedKmh(detail.MinimumSpeed??0).ToString("0"),RimRacingMod.SpeedKmh(detail.MaximumSpeed??0).ToString("0")),Ink)+2;
             y+=Wrap(0,y,w,P("Zones",Regions(AnalysisLayer.Braking),Regions(AnalysisLayer.Bottleneck),Regions(AnalysisLayer.Passing)),Ink)+4;
         }else if(Btn(0,y,w,detailQueued?P("Running"):P("RunDetail"),Plan?.Course!=null && !detailQueued)){
             var course=Plan.Course;var forPlan=Plan;detailQueued=true;

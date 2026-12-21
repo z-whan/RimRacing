@@ -9,7 +9,7 @@
   <RR_AnaMeasuredSpeed>Sprint 飞行圈车速</RR_AnaMeasuredSpeed>
   <RR_AnaTrialIncomplete>Sprint 未完成试跑，暂无飞行圈实测数据。</RR_AnaTrialIncomplete>
   <RR_AnaCentreRoom>车身中心可用横向跨度 {0:F1} m</RR_AnaCentreRoom>
-  <RR_AnaPedals>{0:F1} m/s · 油门 {1:P0} · 制动峰值 {2:P0}</RR_AnaPedals>
+  <RR_AnaPedals>{0:F1} km/h · 油门 {1:P0} · 制动峰值 {2:P0}</RR_AnaPedals>
   <RR_AnaParallel>最长并排段</RR_AnaParallel>
   <RR_AnaGrid>发车位 / 建议车数</RR_AnaGrid>
   <RR_AnaPit>维修道</RR_AnaPit>

@@ -6,3 +6,5 @@
 *.surface binary
 *.weights binary
 *.mapweights binary
+
+*.rrp binary

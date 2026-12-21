@@ -30,14 +30,15 @@ public sealed class StudioSprites : GameComponent
     public StudioSprites(Game game){}
     bool failed;
     static StudioSprites owner;
-    internal static void ReleaseGame(){owner?.Clear();owner=null;}
+    internal static void ReleaseGame(){owner?.Clear();owner=null;FlatRaceEffects.Release();}
     internal static StudioSprites Current=>Verse.Current.Game.GetComponent<StudioSprites>();
     internal StudioPaint Rival(int color,string team){
         var key=(color,team);
         if(!rivals.TryGetValue(key,out var paint)){
             uint hash=2166136261;foreach(char c in team??"")hash=unchecked((hash^c)*16777619);
-            string[] names={"arrow","flow","heritage","racing_stripe","diagonal","split","twin_stripe","monochrome"};
-            rivals[key]=paint=StudioPaint.From(color,names[hash%8]);
+            string[] names={"arrow","flow","heritage","racing_stripe","diagonal","split","twin_stripe","monochrome",
+                "orbit","voltage","mosaic","aurora"};
+            rivals[key]=paint=StudioPaint.From(color,names[hash%names.Length]);
         }
         return paint;
     }
@@ -79,17 +80,28 @@ public sealed class StudioSprites : GameComponent
     Material Build(SurfaceKey k){
         int n=Width*Height;
         var data=k.Layer==2?Bytes("helmet.surface",n*4):Bytes(k.Model+".surface",n*3);
-        byte[] masks=k.Layer==0?Bytes(k.Paint.Pattern+".mapweights",n*4):null;
-        var colors=k.Paint?.Colors.Select(h=>RGB(Convert.ToInt32(h.Substring(1),16))).ToArray();
+        var mask=k.Layer==0?PaintLibrary.Open(StudioPaint.Assets)[k.Paint.Pattern]:null;
+        var colors=mask?.Mix(k.Paint.Colors);
         Vector3[] fixedRgb={default,default,RGB(0x202930),RGB(0x5c6770),RGB(0x24282d),RGB(0x85919a)};
         var tint=RGB(k.Color);var visor=RGB(0x222732);
+        var finish=k.Paint?.Finish??PaintFinish.Matte;
         var pixels=new Color32[n];
         for(int i=0;i<n;i++){
             int j=i*(k.Layer==2?4:3),id=data[j];float shade;Vector3 c;
             if(k.Layer==2){if(data[j+3]==0)continue;c=id==0?visor:tint;shade=data[j+2]/255f;}
             else{if(id==0||(k.Layer==1&&id!=8))continue;shade=data[j+1]/255f;
                 if(k.Layer==1)c=tint;
-                else if(id==1){c=Vector3.zero;for(int h=0;h<4;h++)c+=colors[h]*(masks[i*4+h]/255f);}
+                else if(id==1){
+                    c=colors[mask.MapIndex(i)];
+                    if(finish!=PaintFinish.Matte){
+                        // Fixed overhead view. Follow the baked highlights in the
+                        // existing surface, once when making the sprite.
+                        float t=Mathf.Clamp01((data[j+1]-205f)/26f);
+                        bool glossy=finish==PaintFinish.Gloss;
+                        float shine=glossy?.070f*t*t*t*t:.019f*t*t;
+                        c=c*(glossy?.88f:.95f)+new Vector3(.9f,.96f,1f)*shine;
+                    }
+                }
                 else c=id==8?fixedRgb[4]:fixedRgb[id];
             }
             pixels[i]=new Color32(Channel(c.x*shade),Channel(c.y*shade),Channel(c.z*shade),255);

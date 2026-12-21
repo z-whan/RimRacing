@@ -9,7 +9,7 @@
   <RR_AnaMeasuredSpeed>Sprint flying-lap speed</RR_AnaMeasuredSpeed>
   <RR_AnaTrialIncomplete>Sprint did not finish the trial. Flying-lap measurements are unavailable.</RR_AnaTrialIncomplete>
   <RR_AnaCentreRoom>Usable span between car centres {0:F1} m</RR_AnaCentreRoom>
-  <RR_AnaPedals>{0:F1} m/s · Throttle {1:P0} · Peak brake {2:P0}</RR_AnaPedals>
+  <RR_AnaPedals>{0:F1} km/h · Throttle {1:P0} · Peak brake {2:P0}</RR_AnaPedals>
   <RR_AnaParallel>Longest two-wide</RR_AnaParallel>
   <RR_AnaGrid>Grid / advised field</RR_AnaGrid>
   <RR_AnaPit>Pit lane</RR_AnaPit>

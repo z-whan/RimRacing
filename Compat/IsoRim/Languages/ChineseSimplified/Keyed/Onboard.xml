@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR3D_Onboard>车载镜头：{0}</RR3D_Onboard>
+  <RR3D_Cockpit>驾驶舱</RR3D_Cockpit>
+  <RR3D_TCam>T-Cam</RR3D_TCam>
+  <RR3D_Chase>跟车</RR3D_Chase>
+  <RR3D_Ahead>前一辆</RR3D_Ahead>
+  <RR3D_Behind>后一辆</RR3D_Behind>
+  <RR3D_Leave>退出</RR3D_Leave>
+</LanguageData>

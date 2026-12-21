@@ -14,6 +14,7 @@ namespace RimRacing.Integration;
 internal sealed class MotorsportWindow : PitWallWindow {
     readonly FraOffice office=FraOffice.Current;
     int page;
+    internal Rect AnnualButton {get;private set;}
     MarketDriver[] drivers;
     Vector2 scroll;
     float w,y,content=600;
@@ -42,7 +43,9 @@ internal sealed class MotorsportWindow : PitWallWindow {
     }
     public override void DoWindowContents(Rect area){
         Fill(area,Panel);float x=WindowHeader(new(0,0,area.width,43),null);
-        FitLabel(new(x,0,area.width*.6f,43),L("Operations"),Ink,GameFont.Medium);
+        FitLabel(new(x,0,Math.Max(90,area.width-x-380),43),L("Operations"),Ink,GameFont.Medium);
+        AnnualButton=new Rect(area.width-366,7,150,29);
+        if(Button(AnnualButton,PressText.L("Shelf"),RacingCareer.Local?Style.Primary:Style.Disabled))AnnualWindow.Open();
         Tiny(new(area.width-214,0,170,43),ColonyTeam.Code+"   /   FR "+FraOffice.Year,Accent,TextAnchor.MiddleRight);
         if(Widgets.CloseButtonFor(area)){Close();return;}
         float step=area.width/Tabs.Length;

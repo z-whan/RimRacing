@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR3D_Onboard>Onboard: {0}</RR3D_Onboard>
+  <RR3D_Cockpit>Cockpit</RR3D_Cockpit>
+  <RR3D_TCam>T-Cam</RR3D_TCam>
+  <RR3D_Chase>Chase</RR3D_Chase>
+  <RR3D_Ahead>Car ahead</RR3D_Ahead>
+  <RR3D_Behind>Car behind</RR3D_Behind>
+  <RR3D_Leave>Leave</RR3D_Leave>
+</LanguageData>

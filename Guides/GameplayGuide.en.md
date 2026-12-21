@@ -6,9 +6,9 @@ Drivers handle the racing and overtaking. You choose the line-up, set up each ca
 
 **What’s new**
 
-- **Train drivers.** Colonists discover their talent at biological age 16. Pace sets their usual speed. Consistency helps them avoid poor performances. Set growth for this save under Mod options → RimRacing → Drivers.
-- **Set up the car.** Hover over the circuit name in Car Studio to see its longest straight and corner mix. Braking now has five settings. Try one step past neutral for slightly later braking.
-- **Plan a stop.** Hover over the tyre header on the strategy chart to compare the first medium stint in each plan. Watch for pit box and exit traffic warnings on approach.
+- **Ride on board.** With the optional IsoRim Waylith mod, enable models and 3D, then click a car to choose Cockpit, T-Cam or Chase. Tail lights and braking sparks also work in the overhead view.
+- **Race in your colours.** Pick from 12 liveries and choose matte, satin or gloss in Car Studio. Existing cars keep their colours and pattern choices. Some patterns have new lines and colour blocks.
+- **Read Racing Press.** Open FRA on the bottom bar to follow the title fight, close finishes and local races. Manage your subscription in Team operations → FRA annuals.
 
 Back up your save before updating. Existing calendars retain their layouts and active races keep their settings. Growth defaults to 1× in standard careers and 5× in new and existing Quick Start saves.
 
@@ -79,7 +79,9 @@ After researching Advanced racing components, open **Research** in the FR tab to
 
 Enable Research for the race engineer. A new project can start every 4.5 days. Choose a priority, turn on automatic research and give the engineer access to a free racing workshop. Research consumes no materials. Installation needs parts. The cooldown starts when a project finishes. The engineer tries another project if your first choice is blocked. Check the grade needed for the next test, the engineer’s health and their work priorities if progress stalls.
 
-Select a car or an occupied garage and open **Car Studio**. Switch cars at the top. **Engineering & setup** opens even before liveries unlock. Assign fitting, upgrade and service jobs here. Open the car profile at the bottom for performance and settings. Tyres and the helmet in the preview affect only the display.
+Select a car or an occupied garage and open **Car Studio**. Switch cars at the top. The corner icon at the bottom right expands the preview within Car Studio. Click it again to return. **Engineering & setup** opens even before liveries unlock. Assign fitting, upgrade and service jobs here. Open the car profile at the bottom for performance and settings. Tyres and the helmet in the preview affect only the display.
+
+Drag to orbit the car and inspect the highlights. Save the finish with the livery. Changing a colour preset keeps your finish. Existing liveries start matte. Cars without a personal design use the team finish. The top-down map uses fixed shading. Highlights move with the camera in the studio and in supported 3D views.
 
 Each wing, suspension, transmission and brake strip lights up one position. The centre is neutral. Click grey segments to adjust. Dashes mark unavailable positions. Balanced, Low drag and High downforce reset the whole setup sheet. The power unit lights up one segment per installed level. Purple marks FR levels 4–6. Short gearing helps acceleration out of slow corners. Long gearing favours top speed. Stiffer suspension adds lateral grip at the cost of exit traction.
 
@@ -123,6 +125,26 @@ Open **Driver market** from the FR tab. Select active drivers or free agents to 
 Grade 1 accepts lengths of 280–550 metres. A valid Grade 1 certificate with FRA registration grants 20 reputation. Each completed official home Grand Prix adds 20, up to a total of 100. Changing the circuit or withdrawing registration removes the certificate points. Hosting history persists and recertifying only restores the 20 points.
 
 Turn on **Publicity** to preview professional guests and the host bonus. Professionals can join from 40 reputation. A Club meet with at least four cars pays a minimum of 5 silver for publicity. An Open with at least eight cars pays at least 15. These minimums apply even at zero reputation. Claim each publicity award once per year. The first eligible home Open in which your team places on the podium pays a separate annual podium prize.
+
+### Racing Press and FRA annuals
+
+After local racing unlocks, open Racing Press from FRA or the FR menu. Choose a year, a Grand Prix or a local race. Standings are provisional until the FRA closes the season. In the annual, click a round on the points chart to read that day's report. The grid chart compares starts and finishes. Positions may have changed many times in between. Select a name to open a driver history or use the footer to check the full classification.
+
+Open Team management → Team operations → FRA annuals, or use the button at the top of Racing Press. Click a cover to read an issue. Each colony has its own subscription.
+
+- **Subscribe with alerts** is the default. Keep every annual and receive news of important results and new volumes.
+- **Subscribe silently** keeps every annual for you to read in your own time.
+- **Unsubscribe** turns off alerts and immediately deletes all but the latest annual. The next issue replaces it. Renewing will not restore deleted issues. Race results, points and honours remain available.
+
+If a compatible RimTalk is active, you can separately opt in under Mod options → RimRacing → General. This is off by default. Recent results, roles, traits and family links may reach the service you configured in RimTalk. Racing Press works offline.
+
+### Cameras and race effects
+
+The overhead view shows rain lights in poor visibility, flashes on lift-off during races and sparks under heavy braking. Under Display, you can switch off braking sparks and tail lights separately. Both views use those settings. In time trials the lights stay steady.
+
+Under Display, Realistic speedometer defaults to 3× the simulated speed. This changes only speed readouts. Performance, distance, mileage and timing stay the same. Turn it off for actual speed.
+
+For 3D, enable Harmony, IsoRim Waylith and RimRacing in that order. Restart the game and enable models and 3D in IsoRim. Left-click a racing car and choose **Cockpit**, **T-Cam** or **Chase** at the top. Swap cars with **Car ahead** and **Car behind**, or choose **Leave** to return to the map. The wheel shows speed, virtual gear, revs, position and tyre condition. Its lights follow engine speed. The buttons are decorative.
 
 ## 7. Main menus and settings
 

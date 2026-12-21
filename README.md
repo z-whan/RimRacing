@@ -17,6 +17,12 @@
 
 RimRacing 将方程式赛车运动带入 RimWorld。从制造第一辆赛车、培养第一名车手，到经营职业车队、建设一级赛车场，最终角逐 Formula Rim 世界锦标赛。
 
+### 🏁 v0.4.0｜3D视角与媒体
+
+现在你可选择安装 [IsoRim Waylith](https://steamcommunity.com/sharedfiles/filedetails/?id=3819577715)，真正坐进赛车里享受比赛。注意别让你的殖民者无所事事！
+
+赛车的视觉与听觉效果迎来全面升级。在Car Studio里探索全新涂装。在FRA赛报掌握最新围场动态。
+
 ### 🏁 v0.3.1｜平衡性更新
 优化了车手成长，调整了各属性的平衡性，优化了赛车工程师与调校的效果，优化了赛车ai表现，调整了部分赛道。
 
@@ -121,6 +127,12 @@ RimRacing 目前仍处于持续开发阶段，由于开发期间缺少第三方�
 I love F1 and I love RimWorld, so I made this mod to share what makes F1 so special. Forza Kimi!
 
 RimRacing brings formula racing to RimWorld. Go from building your first race car and training your first driver to running a professional racing team, building a Grade 1 circuit and ultimately competing in the Formula Rim World Championship.
+
+### 🏁 v0.4.0 | 3D Views & Racing Press
+
+You can now install [IsoRim Waylith](https://steamcommunity.com/sharedfiles/filedetails/?id=3819577715) and enjoy the race from the cockpit. Just don’t forget to keep your colonists busy!
+
+The cars have a whole new look and sound. Explore the new liveries in Car Studio and catch up on the latest paddock news in FRA Racing Press.
 
 ### 🏁 v0.3.1 | Balance Update
 Improved driver growth, rebalanced driver attributes, refined race engineer recommendations and car setup effects, improved racing AI and adjusted several circuits.

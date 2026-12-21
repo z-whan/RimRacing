@@ -6,13 +6,14 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using RimRacing.Core;
+using RimRacing.Integration;
 using UnityEngine;
 using Verse;
 using Object = UnityEngine.Object;
 
 namespace RimRacing.Showroom;
 
-internal sealed class ShowroomRenderer : IDisposable
+internal sealed partial class ShowroomRenderer : IDisposable
 {
     internal const float Aspect = 1.6f;
     private const int BackdropWidth = 480, BackdropHeight = 300;
@@ -27,12 +28,14 @@ internal sealed class ShowroomRenderer : IDisposable
     }
     private readonly List<Part> parts = new();
     private readonly Material[] materials = new Material[9];
+    private Material coat;
+    private bool coatFailed;
+    internal PaintFinish Finish;
     private readonly string directory;
     private readonly JsonDocument config;
     private readonly Texture2D paint;
     private readonly Color32[] pixels;
-    private byte[] weights;
-    private int loadedPattern = -1;
+    private readonly PaintLibrary library;
     private GameObject rig;
     private Camera camera;
     private Texture2D backdrop, floor, shadow;
@@ -72,6 +75,9 @@ internal sealed class ShowroomRenderer : IDisposable
             var patterns=root.GetProperty("patterns").EnumerateArray().ToArray();
             Patterns=patterns.Select(p=>p.GetProperty("name").GetString()).ToArray();
             patternIds=patterns.Select(p=>p.GetProperty("id").GetString()).ToArray();
+            library=PaintLibrary.Open(directory);
+            if(library.Count!=patterns.Length || patternIds.Distinct().Count()!=patterns.Length || !patternIds.All(library.Contains))
+                throw new InvalidDataException("Studio patterns and paint.rrp differ");
             Pattern=Array.IndexOf(patternIds,"flow");
             Palettes=root.GetProperty("palettes").EnumerateObject()
                 .Select(p=>(p.Name,p.Value.EnumerateArray().Select(e=>e.GetString()).ToArray())).ToArray();
@@ -80,6 +86,7 @@ internal sealed class ShowroomRenderer : IDisposable
             HelmetColor=independent.GetProperty("helmet").GetString();
             Tires=new[]{"S","M","H"}.Select(k=>independent.GetProperty("tire").GetProperty(k).GetString()).ToArray();
             int w=root.GetProperty("width").GetInt32(), h=root.GetProperty("height").GetInt32();
+            if(w!=PaintLibrary.Width || h!=PaintLibrary.Height)throw new InvalidDataException("Studio paint dimensions");
             paint=new Texture2D(w,h,TextureFormat.RGBA32,false);
             paint.wrapMode=TextureWrapMode.Clamp;
             pixels=new Color32[w*h];
@@ -434,38 +441,35 @@ internal sealed class ShowroomRenderer : IDisposable
         ApplyShading();
     }
 
-    private static float Linear(float c)=>c<=.04045f?c/12.92f:MathF.Pow((c+.055f)/1.055f,2.4f);
-    private static byte Encode(float l)=>(byte)Math.Clamp((int)MathF.Round(255*(l<=.0031308f?12.92f*l:1.055f*MathF.Pow(l,1/2.4f)-.055f)),0,255);
-
     private void UpdatePaint()
     {
-        if(loadedPattern!=Pattern)
-        {
-            weights=File.ReadAllBytes(Path.Combine(directory,patternIds[Pattern]+".weights"));
-            if(weights.Length!=4*pixels.Length) throw new InvalidDataException("Mask dimensions");
-            loadedPattern=Pattern;
-        }
-        var palette=Colors.Select(Parse).Select(c=>new Vector3(Linear(c.r),Linear(c.g),Linear(c.b))).ToArray();
-        // Interior pixels share the same four byte weights. Compute transfer functions once per distinct mix.
-        var cache=new Dictionary<uint,Color32>();
-        for(int p=0;p<pixels.Length;p++)
-        {
-            int j=p*4;
-            uint key=BitConverter.ToUInt32(weights,j);
-            if(!cache.TryGetValue(key,out var color))
-            {
-                var mix=Vector3.zero;
-                for(int c=0;c<4;c++) mix+=palette[c]*(weights[j+c]/255f);
-                // V3.1 preview toe: very dark paint keeps some separation from the carbon and the backdrop.
-                if(shading!=ShadingMode.Legacy)
-                    mix=new Vector3(ShowroomShading.DarkLift(mix.x),ShowroomShading.DarkLift(mix.y),ShowroomShading.DarkLift(mix.z));
-                cache[key]=color=new Color32(Encode(mix.x),Encode(mix.y),Encode(mix.z),255);
-            }
-            pixels[p]=color;
-        }
+        var mask=library[patternIds[Pattern]];
+        var table=mask.Resolve(Colors,shading!=ShadingMode.Legacy);
+        var indices=mask.Pixels;
+        for(int p=0;p<pixels.Length;p++)pixels[p]=table[indices[p]];
         paint.SetPixels32(pixels);
         paint.Apply(false,false);
         PaintDirty=false;
+    }
+
+    // The orthographic eye is shared by every painted panel. Retain the original
+    // cutout path for legacy liveries and for renderers without this program.
+    private void PrepareCoat(Vector3 direction)
+    {
+        if(Finish==PaintFinish.Matte || coatFailed)return;
+        try{
+            if(coat==null){
+                var shader=DefDatabase<ShaderDef>.GetNamedSilentFail("RR_StudioCoat")?.Shader
+                    ??throw new InvalidOperationException("Missing studio paint program");
+                coat=new Material(shader){mainTexture=paint};
+            }
+            coat.SetVector("_RREye",new Vector4(direction.x,direction.y,direction.z,Finish==PaintFinish.Gloss?1f:.5f));
+        }catch(Exception e){DisableCoat(e);}
+    }
+    private void DisableCoat(Exception error)
+    {
+        coatFailed=true;
+        Log.Warning("[Car Studio] Showing matte paint: "+error.Message);
     }
 
     private void DrawParts(Camera current)
@@ -500,8 +504,18 @@ internal sealed class ShowroomRenderer : IDisposable
         foreach(var (module,region,mesh) in parts)
         {
             if(!Visible(module)) continue;
-            Draw(materials[region],mesh,Matrix4x4.identity);
             Triangles+=mesh.vertexCount/3;
+            if(region==1 && Finish!=PaintFinish.Matte && !coatFailed){
+                try{Draw(coat,mesh,Matrix4x4.identity);continue;}
+                catch(Exception e){DisableCoat(e);}
+            }
+            Draw(materials[region],mesh,Tunnel && axles.TryGetValue(module,out var pivot)
+                ?Matrix4x4.TRS(pivot,Quaternion.AngleAxis(Spin,Vector3.right),Vector3.one)*Matrix4x4.Translate(-pivot)
+                :Matrix4x4.identity);
+        }
+        if(Tunnel){
+            DrawFlow(camera.transform.forward);
+            Draw(smoke,flow,Matrix4x4.identity);
         }
     }
 
@@ -532,11 +546,12 @@ internal sealed class ShowroomRenderer : IDisposable
         materials[8].color=Parse(Tires[Compound]);
         float a=Yaw*Mathf.Deg2Rad, b=Elevation*Mathf.Deg2Rad;
         var direction=new Vector3(MathF.Sin(a)*MathF.Cos(b),MathF.Sin(b),MathF.Cos(a)*MathF.Cos(b));
+        PrepareCoat(direction);
         var focus=new Vector3(0,.31f,0);
         camera.transform.position=focus+direction*5;
         camera.transform.rotation=Quaternion.LookRotation(-direction,Vector3.up);
         // Preserve the physical proportions and a full-width car at narrow aspect ratios.
-        camera.orthographicSize=1.16f*Math.Max(1f,Aspect/camera.aspect)/Zoom;
+        camera.orthographicSize=(Tunnel?1.39f:1.16f)*Math.Max(1f,Aspect/camera.aspect)/Zoom;
         Camera.onPostRender+=DrawParts;
         try { camera.Render(); }
         finally { Camera.onPostRender-=DrawParts; }
@@ -556,8 +571,9 @@ internal sealed class ShowroomRenderer : IDisposable
         foreach(var (_,_,mesh) in parts) Object.Destroy(mesh);
         parts.Clear();
         foreach(var m in materials) if(m!=null) Object.Destroy(m);
+        if(coat!=null) Object.Destroy(coat);
         if(paint!=null) Object.Destroy(paint);
-        foreach(var resource in new Object[]{backdropMaterial,floorMaterial,ringMaterial,shadowMaterial,floor,shadow,backdrop,quad,ring})
+        foreach(var resource in new Object[]{backdropMaterial,floorMaterial,ringMaterial,shadowMaterial,floor,shadow,backdrop,quad,ring,flow,plume,smoke})
             if(resource!=null) Object.Destroy(resource);
         config?.Dispose();
     }

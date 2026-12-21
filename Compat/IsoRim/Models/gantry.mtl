@@ -1,0 +1,28 @@
+newmtl rr_concrete
+Kd 0.470 0.460 0.440
+
+newmtl rr_steel
+Kd 0.330 0.350 0.370
+
+newmtl rr_shell
+Kd 0.170 0.190 0.215
+
+newmtl rr_rust
+Kd 0.700 0.370 0.180
+
+newmtl rr_bone
+Kd 0.800 0.770 0.690
+
+newmtl rr_lens
+Kd 0.260 0.090 0.085
+
+newmtl glow_rr_red
+Kd 1.000 0.130 0.090
+
+newmtl glow_rr_green
+Kd 0.220 0.950 0.380
+
+newmtl rr_sign
+Kd 1.000 1.000 1.000
+map_Kd RimRacing/Gantry3D/Sign
+

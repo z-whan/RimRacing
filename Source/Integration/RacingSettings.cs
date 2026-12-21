@@ -14,9 +14,10 @@ public sealed class RaceAudioSettings : ModSettings {
     internal bool Enabled=true, CycleCircuitPresets=true;
     // X1: read once when a new game starts; saves already running keep whatever they started with.
     internal bool QuickStart,ShowGuide=true;
+    internal bool TalkResults;
     internal string GuideVersionSeen;
     // V2: visual only. Smooth circuit edges never change construction, pathing, certification or physics.
-    internal bool SmoothCircuitEdges=true, RacingMoods=true;
+    internal bool RealisticSpeed=true, SmoothCircuitEdges=true, TailLights=true, BrakeSparks=true, RacingMoods=true;
     // V3.1: player-level Car Studio preferences, shared by every save. Never part of a livery.
     internal bool StudioSmoothShading=true;
     List<string> studioPresets;
@@ -59,8 +60,13 @@ public sealed class RaceAudioSettings : ModSettings {
         Scribe_Values.Look(ref CycleCircuitPresets,"cycleCircuitPresets",true);
         Scribe_Values.Look(ref ShowGuide,"rrShowGuide",true);
         Scribe_Values.Look(ref GuideVersionSeen,"rrGuideVersionSeen");
+        Scribe_Values.Look(ref RealisticSpeed,"rrRealisticSpeed",true);
         Scribe_Values.Look(ref SmoothCircuitEdges,"rrSmoothCircuitEdges",true);
+        // The first 0.4 builds used one switch. An old 'off' still disables both.
+        Scribe_Values.Look(ref TailLights,"rrRaceEffects",true);
+        Scribe_Values.Look(ref BrakeSparks,"rrBrakeSparks",TailLights,forceSave:true);
         Scribe_Values.Look(ref RacingMoods,"rrRacingMoods",true);
+        Scribe_Values.Look(ref TalkResults,"rrTalkResults",false);
         Scribe_Values.Look(ref StudioSmoothShading,"rrStudioSmoothShading",true);
         if(Scribe.mode==LoadSaveMode.Saving)studioPresets=LiveryColors.Save(presetSlots);
         Scribe_Collections.Look(ref studioPresets,"rrStudioPresets",LookMode.Value);
@@ -129,6 +135,13 @@ public sealed class RimRacingMod : Mod {
     static readonly string[] categories={"General","Display","Audio","Race","Driver"};
     const int GlobalPages=3;
     internal static RaceAudioSettings Audio;
+    // Apply once at the UI boundary. Physics and telemetry stay in metres per second.
+    const double SpeedMultiplier=3.0;
+    public static bool RealisticSpeed=>Audio?.RealisticSpeed!=false;
+    public static double SpeedKmh(double metresPerSecond)=>Math.Abs(metresPerSecond)*3.6*(RealisticSpeed?SpeedMultiplier:1);
+    public static bool ShowTailLights=>Audio?.TailLights!=false;
+    public static bool ShowSparks=>Audio?.BrakeSparks!=false;
+    public static bool RaceEffects=>ShowTailLights || ShowSparks;
     internal static string EngineFolder,GuideFolder;
     int page;
     Vector2 scroll;
@@ -164,7 +177,7 @@ public sealed class RimRacingMod : Mod {
             }
         }
         var outer=new Rect(0,72,r.width,Math.Max(1,r.height-117));
-        float height=page switch{0=>457,1=>100,2=>507,3=>399,_=>285};
+        float height=page switch{0=>RacingTalk.Available?514:457,1=>238,2=>507,3=>399,_=>285};
         if(page<GlobalPages || play!=null){
             float width=RaceUI.BeginScroll(outer,ref scroll,height);
             try{DrawCategory(width,play);}
@@ -174,14 +187,21 @@ public sealed class RimRacingMod : Mod {
         RaceUI.Fill(new(0,footer,r.width,44),RaceUI.TitleBar);
         if(RaceUI.Button(new(r.width-157,footer+7,149,30),T("Reset"),page<GlobalPages || play!=null?RaceUI.Style.Default:RaceUI.Style.Disabled)){
             switch(page){
-                case 0:Audio.InactiveRaceBar=.5f;Audio.VerticalRaceBar=false;Audio.CycleCircuitPresets=Audio.mainButtonFr=Audio.mainButtonFra=true;Audio.QuickStart=false;Audio.ShowGuide=true;Audio.RacingMoods=true;RacingMainButton.ApplyVisibility();break;
-                case 1:Audio.SmoothCircuitEdges=true;CircuitEdges.SettingsChanged();break;
+                case 0:Audio.InactiveRaceBar=.5f;Audio.VerticalRaceBar=false;Audio.CycleCircuitPresets=Audio.mainButtonFr=Audio.mainButtonFra=true;Audio.QuickStart=false;Audio.ShowGuide=true;Audio.RacingMoods=true;SetTalkResults(false);RacingMainButton.ApplyVisibility();break;
+                case 1:Audio.RealisticSpeed=Audio.TailLights=Audio.BrakeSparks=Audio.SmoothCircuitEdges=true;CircuitEdges.SettingsChanged();break;
                 case 2:Audio.ResetAudio();break;
                 case 3:play.AutomaticLocalStrategy=true;play.SpectatorWeight=1;play.ImmediateSeat=false;
                     play.LicenceFinishes=Authority.DefaultFinishes;play.LicenceMetres=(int)Authority.DefaultMetres;break;
                 case 4:play.PracticeExperience=true;play.GrowthTenths=play.GrowthDefault;play.StandbyTicks=1250;play.DrivingJoyFactor=.5f;break;
             }
         }
+    }
+
+    static void SetTalkResults(bool enabled){
+        if(Audio.TalkResults==enabled)return;
+        Audio.TalkResults=enabled;
+        if(!enabled)RacingTalk.Clear();
+        if(Current.ProgramState==ProgramState.Playing)Current.Game?.GetComponent<RaceArchive>()?.RefreshTalk(true);
     }
 
     void DrawCategory(float width,RacePlaySettings play){
@@ -219,6 +239,7 @@ public sealed class RimRacingMod : Mod {
                 Audio.QuickStart=Toggle(T("QuickStart"),"QuickStartHelp",Audio.QuickStart);
                 Audio.ShowGuide=Toggle(T("ShowGuide"),"ShowGuideHelp",Audio.ShowGuide);
                 Audio.RacingMoods=Toggle(T("RacingMoods"),"RacingMoodsHelp",Audio.RacingMoods);
+                if(RacingTalk.Available)SetTalkResults(Toggle(T("TalkResults"),"TalkResultsHelp",Audio.TalkResults));
                 if(RaceUI.Button(new(inset,y,w,30),T("ViewGuide")))GameplayGuide.Open();
                 if(fr!=Audio.mainButtonFr || fra!=Audio.mainButtonFra){
                     Audio.mainButtonFr=fr;Audio.mainButtonFra=fra;RacingMainButton.ApplyVisibility();
@@ -227,6 +248,9 @@ public sealed class RimRacingMod : Mod {
             case 1:
                 bool smooth=Toggle(T("SmoothEdges"),"SmoothEdgesHelp",Audio.SmoothCircuitEdges);
                 if(smooth!=Audio.SmoothCircuitEdges){Audio.SmoothCircuitEdges=smooth;CircuitEdges.SettingsChanged();}
+                Audio.TailLights=Toggle(T("TailLights"),"TailLightsHelp",Audio.TailLights);
+                Audio.BrakeSparks=Toggle(T("BrakeSparks"),"BrakeSparksHelp",Audio.BrakeSparks);
+                Audio.RealisticSpeed=Toggle(T("RealisticSpeed"),"RealisticSpeedHelp",Audio.RealisticSpeed);
                 break;
             case 2:
                 Audio.Enabled=Toggle("RR_EnginesOn".Translate(),"EnginesHelp",Audio.Enabled);

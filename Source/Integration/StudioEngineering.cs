@@ -86,7 +86,7 @@ internal sealed partial class CarStudio {
         Fill(box,Surface);
         SectionBar(new(box.x,box.y,box.width,23),RaceUI.T("Performance"),vehicle.SetupLabel);
         string[] keys=["SpeedCap","Drive","BrakeForce","Grip"];
-        string[] values=[$"{spec.PredictedTopSpeed*3.6:F0} km/h",$"{spec.DriveForce/1000:F2} kN",$"{spec.BrakeForce/1000:F2} kN",$"{spec.LateralGrip:F3}"];
+        string[] values=[$"{RimRacingMod.SpeedKmh(spec.PredictedTopSpeed):F0} km/h",$"{spec.DriveForce/1000:F2} kN",$"{spec.BrakeForce/1000:F2} kN",$"{spec.LateralGrip:F3}"];
         float w=(box.width-8)/4;
         for(int j=0;j<4;j++){
             float x=box.x+8+w*j;

@@ -115,6 +115,7 @@ public sealed partial class RaceManager : MapComponent,IWeekendObserver
         if(Find.CurrentMap==map && sampledRace!=Pack)SampleTelemetry();
         DrawTrial();
         DrawPack();
+        if(Find.CurrentMap==map && (Trial!=null || Pack!=null) && RimRacingMod.RaceEffects)DrawFlatRaceEffects();
         if (!active || Find.CurrentMap != map) return;
         car ??= GraphicDatabase.Get<Graphic_Single>("RimRacing/Prototype",
             ShaderDatabase.Cutout, new Vector2(1, 3), Color.white);

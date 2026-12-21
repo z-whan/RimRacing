@@ -19,6 +19,7 @@ internal sealed partial class CarStudio : PitWallWindow
     }
 
     static readonly string[] Models={"Sprint","Apex","Launch"};
+    static readonly string[] Finishes={"Matte","Satin","Gloss"};
     static readonly string[] Channels={"Primary","Secondary","Accent","Trim"};
     static readonly string[] Tyres={"RR_Soft","RR_Medium","RR_Hard"};
     static readonly Compound[] Compounds={Compound.Soft,Compound.Medium,Compound.Hard};
@@ -35,7 +36,8 @@ internal sealed partial class CarStudio : PitWallWindow
     TeamRegistry team;
     StudioPaint original, draft;
     StudioColorPicker picker;
-    bool dragging, previewWings, autoRotate;
+    bool dragging, previewWings, autoRotate, expanded;
+    internal override float HeaderStripeHeight=>expanded?0:base.HeaderStripeHeight;
     Vector2 screen;
     Vector2 paintScroll, contentScroll, engineeringScroll;
     string error;
@@ -98,9 +100,13 @@ internal sealed partial class CarStudio : PitWallWindow
     void LoadPaint()
     {
         var paint=EffectivePaint;
-        View.Pattern=Math.Max(0,Array.IndexOf(View.patternIds,paint.Pattern));
-        paint.Colors.CopyTo(View.Colors,0);
-        View.PaintDirty=View.Dirty=true;
+        int pattern=Math.Max(0,Array.IndexOf(View.patternIds,paint.Pattern));
+        var colors=paint.Colors;
+        View.PaintDirty|=View.Pattern!=pattern || !View.Colors.SequenceEqual(colors);
+        View.Pattern=pattern;
+        colors.CopyTo(View.Colors,0);
+        View.Finish=paint.Finish;
+        View.Dirty=true;
     }
 
     void Apply(StudioPaint paint)
@@ -178,6 +184,7 @@ internal sealed partial class CarStudio : PitWallWindow
 
     void Fail(Exception e)
     {
+        expanded=false;
         error=T("Missing");
         Log.Warning("[Car Studio] "+e);
         picker?.Close(false);
@@ -219,7 +226,7 @@ internal sealed partial class CarStudio : PitWallWindow
         picker?.Close(false);
         View?.Dispose();
         View=null;
-        autoRotate=dragging=false;
+        expanded=autoRotate=dragging=false;
         base.PostClose();
     }
 
@@ -241,9 +248,10 @@ internal sealed partial class CarStudio : PitWallWindow
             .FirstOrDefault(p=>p.thingIDNumber==id && !p.Dead && !p.Destroyed);
     }
 
-    void HandlePointer(Rect bounds,Rect reset,Event e)
+    void HandlePointer(Rect bounds,Rect controls,Rect resize,Event e)
     {
-        if(e.type==EventType.MouseDown && e.button==0 && bounds.Contains(e.mousePosition) && !reset.Contains(e.mousePosition))
+        if(e.type==EventType.MouseDown && e.button==0 && bounds.Contains(e.mousePosition) &&
+           !controls.Contains(e.mousePosition) && !resize.Contains(e.mousePosition))
         {
             dragging=true;
             e.Use();
@@ -347,6 +355,19 @@ internal sealed partial class CarStudio : PitWallWindow
     public override void DoWindowContents(Rect rect)
     {
         RaceUI.Fill(rect,RaceUI.Panel);
+        var driver=PreviewDriver();
+        if(View!=null){
+            string helmet="#"+(driver?.TryGetComp<DriverCardCommand>()?.Helmet??0xedf1f5).ToString("X6");
+            if(View.HelmetColor!=helmet){
+                View.HelmetColor=helmet;
+                if(View.Driver)View.Dirty=true;
+            }
+            // Reuse the camera and draft. Only the contents of this window change.
+            if(expanded){
+                DrawViewport(rect,driver);
+                return;
+            }
+        }
         float titleX=RaceUI.WindowHeader(new(0,0,rect.width,40),null);
         var choice=new Rect(rect.width-Math.Min(258,rect.width*.36f)-41,5,Math.Min(258,rect.width*.36f),30);
         RaceUI.FitLabel(new(titleX,0,choice.x-titleX-6,40),T("CarTitle"),RaceUI.Ink,GameFont.Medium);
@@ -357,14 +378,6 @@ internal sealed partial class CarStudio : PitWallWindow
         }
         if(Widgets.CloseButtonFor(rect)){Close();return;}
 
-        var driver=PreviewDriver();
-        if(View!=null){
-            string helmet="#"+(driver?.TryGetComp<DriverCardCommand>()?.Helmet??0xedf1f5).ToString("X6");
-            if(View.HelmetColor!=helmet){
-                View.HelmetColor=helmet;
-                if(View.Driver)View.Dirty=true;
-            }
-        }
         var body=new Rect(Gap,40+Gap,rect.width-Gap*2,rect.height-40-44-Gap*2);
         bool narrow=body.width<690;
         float panelWidth=narrow?body.width:Math.Min(PaletteWidth,body.width*.51f);
@@ -448,12 +461,18 @@ internal sealed partial class CarStudio : PitWallWindow
         }
         Mark(Layout,"smooth",smoothRect);Mark(Layout,"orbit",orbit);Mark(Layout,"view",reset);Mark(Layout,"viewport",bounds);
         if(Event.current.type==EventType.Repaint) ViewportOnScreen=GUIUtility.GUIToScreenRect(bounds);
-        HandlePointer(bounds,Rect.MinMaxRect(smoothRect.x,reset.y,reset.xMax,reset.yMax),Event.current);
+        var resize=new Rect(bounds.xMax-40,bounds.yMax-40,32,32);
+        Mark(Layout,"expand",resize);
+        var tunnel=new Rect(reset.xMax-132,reset.yMax+7,132,30);
+        var brake=new Rect(tunnel.x-91,tunnel.y,86,30);
+        HandlePointer(bounds,Rect.MinMaxRect(expanded?Math.Min(brake.x,smoothRect.x):smoothRect.x,reset.y,reset.xMax,
+            expanded?tunnel.yMax:reset.yMax),resize,Event.current);
         if(Event.current.type==EventType.Repaint)
         {
             try
             {
                 v.SizeTarget(bounds.width*Prefs.UIScale,bounds.width/bounds.height);
+                v.StepTunnel();
                 v.Refresh();
                 GUI.DrawTexture(bounds,v.Target,ScaleMode.StretchToFill);
             }
@@ -472,15 +491,46 @@ internal sealed partial class CarStudio : PitWallWindow
             v.Dirty=true;
         }
 
+        if(expanded){
+            Mark(Layout,"tunnel",tunnel);
+            if(Segment(tunnel,T(v.Tunnel?"StopTunnel":"Tunnel"),v.Tunnel,tip:T("TunnelTip")))v.ToggleTunnel();
+            if(v.Tunnel){
+                Mark(Layout,"brake",brake);
+                if(Segment(brake,T("Brake"),v.Braking,RaceUI.Warn))v.Brake();
+            }
+        }
         float chipWidth=smoothRect.x-bounds.x-14;
         string model=v.Chassis.ToUpperInvariant();
         string modelParts=$"{model} · {WingName(true,v.Front)} · {WingName(false,v.Rear)}";
         if(chipWidth>=Measure(model)+10)
             Chip(new(bounds.x+8,bounds.y+8,chipWidth,22),Measure(modelParts)+10<=chipWidth?modelParts:model,RaceUI.Muted);
         if(previewWings)
-            Chip(new(bounds.x+8,bounds.y+33,bounds.width-16,20),
+            Chip(new(bounds.x+8,bounds.y+33,expanded?brake.x-bounds.x-16:bounds.width-16,20),
                 "RR_StudioWingPreviewTag".Translate(WingName(true,v.Front),WingName(false,v.Rear)),RaceUI.Warn);
-        Chip(new(bounds.x+8,bounds.yMax-27,bounds.width-16,19),T("Hint"),RaceUI.Muted);
+        Chip(new(bounds.x+8,bounds.yMax-27,bounds.width-56,19),T("Hint"),RaceUI.Muted);
+        if(ExpandButton(resize,expanded)){
+            if(v.Tunnel)v.ToggleTunnel();
+            expanded=!expanded;
+            dragging=false;
+        }
+    }
+
+    static bool ExpandButton(Rect r,bool inward)
+    {
+        if(Event.current.type==EventType.Repaint){
+            bool over=Mouse.IsOver(r);
+            RaceUI.Fill(r,over?RaceUI.Hover:Overlay);
+            RaceUI.Border(r,over?RaceUI.Accent:RaceUI.Frame);
+            var ink=over?RaceUI.Accent:RaceUI.Ink;
+            // Four mirrored corner strokes. Reverse the elbows when the preview fills the window.
+            for(int sx=-1;sx<=1;sx+=2)
+            for(int sy=-1;sy<=1;sy+=2){
+                float x=r.center.x+(sx<0?-9:2),y=r.center.y+(sy<0?-9:2);
+                RaceUI.Fill(new(x,y+((sy>0)^inward?5:0),7,2),ink);
+                RaceUI.Fill(new(x+((sx>0)^inward?5:0),y,2,7),ink);
+            }
+        }
+        return Widgets.ButtonInvisible(r);
     }
 
     static void Chip(Rect r,string text,Color color)
@@ -588,11 +638,13 @@ internal sealed partial class CarStudio : PitWallWindow
         lowContrast=Math.Abs(primary-Luminance(View.Colors[1]))<.08f;
     }
 
+    private float PatternHeight=>28*((View.patternIds.Length+1)/2);
+
     private float PaintHeight(float width,bool editable)
     {
         ColorWarnings(out bool dark,out bool contrast);
         float warning=(dark?Height(T("DarkWarning"),width-16)+4:0)+(contrast?Height(T("ContrastWarning"),width-16)+4:0);
-        return 335+PresetToolsHeight+(car==null?0:35)+warning+(editable?0:Height(T("ReadOnly"),width-16)+12);
+        return 223+PatternHeight+FinishHeight+PresetToolsHeight+(car==null?0:35)+warning+(editable?0:Height(T("ReadOnly"),width-16)+12);
     }
 
     private void DrawPaint(Rect area,bool editable,ref Vector2 scroll)
@@ -633,12 +685,15 @@ internal sealed partial class CarStudio : PitWallWindow
         for(int i=0;i<View.patternIds.Length;i++)
         {
             var pattern=new Rect(x+i%2*(cell+4),y+i/2*28,cell,24);
+            Mark(Layout,"pattern"+i,pattern);
             bool selected=View.Pattern==i;
             if(Button(pattern,PatternName(View.patternIds[i]),!editable?RaceUI.Style.Disabled:selected?RaceUI.Style.On:RaceUI.Style.Default))
                 Apply(EffectivePaint with{Pattern=View.patternIds[i]});
             if(selected) RaceUI.Border(pattern,editable?RaceUI.Accent:RaceUI.Disabled);
         }
-        y+=112;
+        y+=PatternHeight;
+        FinishRow(x,y,w,editable);
+        y+=FinishHeight;
         PaintSection(new(x,y,w,23),T("Palette"));
         y+=25;
         float sharedWidth=Math.Min(Measure(T("PresetsShared"))+4,w*.5f);
@@ -673,6 +728,22 @@ internal sealed partial class CarStudio : PitWallWindow
         y=PresetTools(x,y+2,w,editable);
         if(dark) y=Warning(x,y,w,T("DarkWarning"));
         if(contrast) Warning(x,y,w,T("ContrastWarning"));
+    }
+
+    const float FinishHeight=34;
+    private void FinishRow(float x,float y,float width,bool editable)
+    {
+        float title=Math.Min(width*.25f,Measure(T("Finish"))+14);
+        RaceUI.FitLabel(new(x,y,title,26),T("Finish"),RaceUI.Muted,GameFont.Tiny);
+        float cell=(width-title-8)/3;
+        for(int i=0;i<Finishes.Length;i++){
+            var item=new Rect(x+title+(cell+4)*i,y,cell,26);
+            Mark(Layout,"finish"+i,item);
+            bool current=(int)View.Finish==i;
+            if(Button(item,T(Finishes[i]),!editable?RaceUI.Style.Disabled:current?RaceUI.Style.On:RaceUI.Style.Default,T("FinishHint")))
+                Apply(EffectivePaint with{Finish=(PaintFinish)i});
+            if(current)RaceUI.Border(item,editable?RaceUI.Accent:RaceUI.Disabled);
+        }
     }
 
     const float PresetToolsHeight=48;

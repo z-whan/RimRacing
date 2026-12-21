@@ -15,6 +15,11 @@ public sealed partial class StartGate {
     int paintedMask;
     bool paintedFar;
     Mesh[] paintMeshes;
+    // The optional renderer borrows the two original strips. The gate owns its derived mesh
+    // and retires it with the originals on previews, zoom changes and despawn.
+    Mesh kerbRelief;
+    public delegate bool KerbRenderer(IntVec3 origin,Mesh red,Mesh white,Color redTint,Color whiteTint,ref Mesh relief);
+    public static KerbRenderer RenderKerbs { private get; set; }
     // V2: smooth road edges. Visual only and cached until the course, nearby terrain or the setting changes.
     TrafficCourse edgeCourse;
     int edgeSetting=-1;
@@ -22,9 +27,13 @@ public sealed partial class StartGate {
     // Polygons per map cell, printed by SectionLayer_CircuitEdges with the terrain's own materials.
     internal Dictionary<IntVec3,List<(Material mat,V[] poly)>> EdgePieces;
     internal int EdgeMeshCount=>EdgePieces?.Sum(p=>p.Value.Count)??0;
-    internal void ClearPaint(){
+    void ClearMarkings(){
         if(paintMeshes!=null)foreach(var mesh in paintMeshes)if(mesh!=null)UnityEngine.Object.Destroy(mesh);
-        paintMeshes=null;paintedCourse=null;
+        if(kerbRelief!=null)UnityEngine.Object.Destroy(kerbRelief);
+        kerbRelief=null;paintMeshes=null;paintedCourse=null;
+    }
+    internal void ClearPaint(){
+        ClearMarkings();
         ClearEdges();
     }
     void ClearEdges(){
@@ -52,6 +61,7 @@ public sealed partial class StartGate {
     }
     void DrawEdges(TrafficCourse course,HashSet<Cell> road,IntVec3 origin){
         if(course==null || !CircuitEdges.Enabled){if(EdgePieces!=null)ClearEdges();return;}
+        CircuitEdges.SyncMaterials();
         if(course!=edgeCourse || edgeSetting!=CircuitEdges.Version || edgeTerrainDirty){
             edgeCourse=course;edgeSetting=CircuitEdges.Version;edgeTerrainDirty=false;
             EdgePieces=CircuitEdges.Build(course,Map,road,origin);
@@ -62,18 +72,20 @@ public sealed partial class StartGate {
     internal void DrawPaint(){
         var (course,road,origin,mask)=DecorSource();
         DrawEdges(course,road,origin);
-        if(mask==0){if(paintMeshes!=null){foreach(var mesh in paintMeshes)if(mesh!=null)UnityEngine.Object.Destroy(mesh);paintMeshes=null;paintedCourse=null;}return;}
+        if(mask==0){if(paintMeshes!=null)ClearMarkings();return;}
         if(course==null){ClearPaint();return;}
         // Lines a few pixels wide shimmer when zoomed out: a second, slightly wider set is used there.
         bool far=Find.CameraDriver.CurrentZoom>=CameraZoomRange.Far;
         if(course!=paintedCourse || mask!=paintedMask || far!=paintedFar){
-            if(paintMeshes!=null)foreach(var mesh in paintMeshes)if(mesh!=null)UnityEngine.Object.Destroy(mesh);
+            ClearMarkings();
             paintedCourse=course;paintedMask=mask;paintedFar=far;
             paintMeshes=CircuitPaint.Build(course,mask,far);
         }
-        for(int i=0;i<paintMeshes.Length;i++)if(paintMeshes[i]!=null)
+        var colors=CircuitPaint.Colors;
+        bool raised=paintMeshes[1]!=null && RenderKerbs?.Invoke(origin,paintMeshes[1],paintMeshes[2],colors[1],colors[2],ref kerbRelief)==true;
+        for(int i=0;i<paintMeshes.Length;i++)if(paintMeshes[i]!=null && !(raised && i is 1 or 2))
             Graphics.DrawMesh(paintMeshes[i],new Vector3(origin.x,AltitudeLayer.FloorEmplacement.AltitudeFor()+.005f*i,origin.z),Quaternion.identity,
-                SolidColorMaterials.SimpleSolidColorMaterial(CircuitPaint.Colors[i],false),0);
+                SolidColorMaterials.SimpleSolidColorMaterial(colors[i],false),0);
     }
 }
 
@@ -98,7 +110,22 @@ internal static class CircuitEdges {
         }
         return copy;
     }
-    const double Reach=.9,Bias=.06;
+    // A ground style can change the source texture in place, e.g. soil becomes grass
+    // in IsoRim. Keep the clipped pieces in step without rebuilding terrain sections.
+    static int lastSync=-8;
+    internal static void SyncMaterials(){
+        int frame=Time.frameCount;
+        if(frame-lastSync<8)return;
+        lastSync=frame;
+        foreach(var (source,copy) in raised){
+            if(source==null || copy==null)continue;
+            var tex=source.mainTexture;
+            // Ignore the temporary 1x1 sampler while anisotropic filtering changes.
+            if(tex!=null && (tex.width>1 || tex.height>1) && tex!=copy.mainTexture)copy.mainTexture=tex;
+            if(source.color!=copy.color)copy.color=source.color;
+        }
+    }
+    const double Reach=.9,PavementReach=1.55,Bias=.06;
     const int Window=6;
     internal static double[] SmoothWidths(Circuit track,int count,int side){
         var raw=new double[count];
@@ -158,9 +185,16 @@ internal static class CircuitEdges {
                 var mid=(edge[a]+edge[b])*.5;
                 if(branch.Any(p=>(mid-p).Norm<1.6))continue;
                 var outward=new List<V>{edge[a],edge[b],edge[b]+normal[b]*Reach,edge[a]+normal[a]*Reach};
-                var inward=new List<V>{edge[a]-normal[a]*Reach,edge[b]-normal[b]*Reach,edge[b],edge[a]};
+                // A vanilla soft terrain corner can reach diagonally across an asphalt cell.
+                // Cover that blend on existing pavement only. Never widen the fill off the road.
+                List<V> Inside(double reach){
+                    var poly=new List<V>{edge[a]-normal[a]*reach,edge[b]-normal[b]*reach,edge[b],edge[a]};
+                    if(Area(poly)<0)poly.Reverse();
+                    return poly;
+                }
+                var inward=Inside(Reach);
+                var pavement=Inside(PavementReach);
                 if(Area(outward)<0)outward.Reverse();
-                if(Area(inward)<0)inward.Reverse();
                 // The ground beside this stretch: the first non-paved cell outward (raster steps can reach a cell out).
                 TerrainDef ground=null;
                 foreach(double d in new[]{1.35,2.1,2.9,3.7}){
@@ -170,8 +204,8 @@ internal static class CircuitEdges {
                     if(!Other(t)){ground=t;break;}
                 }
                 bool mask=ground!=null && !ground.IsWater && ground.DrawMatSingle!=null;
-                double minX=Math.Min(outward.Min(p=>p.X),inward.Min(p=>p.X)),maxX=Math.Max(outward.Max(p=>p.X),inward.Max(p=>p.X));
-                double minZ=Math.Min(outward.Min(p=>p.Z),inward.Min(p=>p.Z)),maxZ=Math.Max(outward.Max(p=>p.Z),inward.Max(p=>p.Z));
+                double minX=Math.Min(outward.Min(p=>p.X),pavement.Min(p=>p.X)),maxX=Math.Max(outward.Max(p=>p.X),pavement.Max(p=>p.X));
+                double minZ=Math.Min(outward.Min(p=>p.Z),pavement.Min(p=>p.Z)),maxZ=Math.Max(outward.Max(p=>p.Z),pavement.Max(p=>p.Z));
                 for(int x=(int)Math.Floor(minX);x<=(int)Math.Floor(maxX);x++)for(int z=(int)Math.Floor(minZ);z<=(int)Math.Floor(maxZ);z++){
                     var c=new IntVec3(x+origin.x,0,z+origin.z);if(!c.InBounds(map))continue;
                     var cell=new Cell(x,z);
@@ -180,7 +214,7 @@ internal static class CircuitEdges {
                         // Paved cells: ground over the steps outside the edge, and clean asphalt inside it
                         // so the vanilla soft border does not show through along the smooth line.
                         var inner=square;
-                        for(int k=0;k<inward.Count && inner.Count>0;k++)inner=Clip(inner,inward[k],inward[(k+1)%inward.Count]);
+                        for(int k=0;k<pavement.Count && inner.Count>0;k++)inner=Clip(inner,pavement[k],pavement[(k+1)%pavement.Count]);
                         Add(c,Raised(asphalt.DrawMatSingle),inner);
                         if(!mask)continue;
                         var poly=square;
@@ -265,9 +299,10 @@ internal static class CircuitPaint {
             V Edge(int index,double inset)=>edge[index]-normal[index]*inset;
             var skip=new bool[count];
             for(int i=0;i<count;i++)skip[i]=branch.Any(p=>(edge[i]-p).Norm<1.22);
+            double lineEdge=far?.25:.29;
             if((mask&1)!=0){
                 // One continuous strip with shared vertices: no cracks or overlaps at the joints.
-                double inner=far?.46:.42,outer=far?.25:.29;
+                double inner=far?.46:.42,outer=lineEdge;
                 for(int i=0;i<count;i++){
                     int a=i,b=(i+1)%count;
                     if(skip[a] || skip[b])continue;
@@ -291,7 +326,8 @@ internal static class CircuitPaint {
                     double stripe=total/stripes;
                     double Inset(double at,bool outerSide){
                         double t=Math.Clamp(Math.Min(at,total-at)/Taper,0,1);
-                        double full=outerSide?-.16:.28;
+                        // Meet the painted line exactly at either zoom. A gap here aliases to black dots.
+                        double full=outerSide?-.16:(mask&1)!=0?lineEdge:.28;
                         return outerSide?.06+(full-.06)*(.25+.75*t):full;
                     }
                     V At(double s,double inset){

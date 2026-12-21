@@ -1,0 +1,6 @@
+<loadFolders>
+  <v1.7>
+    <li>/</li>
+    <li IfModActive="Peren.IsoRim17">Compat/IsoRim</li>
+  </v1.7>
+</loadFolders>

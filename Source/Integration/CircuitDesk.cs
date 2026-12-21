@@ -194,7 +194,7 @@ internal sealed class CircuitDesk : PitWallWindow {
         if(manager.Owns(gate)){
             var t=manager.Trial;var r=rows.Next(40);Fill(r,Panel);Border(r,Rule);
             BigNumber(Part(r,0,3),$"{R("Lap")} {Math.Min(3,t.Splits.Count/3+1)}/3",Ink,18);
-            BigNumber(Part(r,1,3),$"{t.Speed:F2} m/s",Ink,18);BigNumber(Part(r,2,3),$"{t.Elapsed:F3} s",Ink,18);
+            BigNumber(Part(r,1,3),$"{RimRacingMod.SpeedKmh(t.Speed):F0} km/h",Ink,18);BigNumber(Part(r,2,3),$"{t.Elapsed:F3} s",Ink,18);
             foreach(var line in gate.GetInspectString().Split('\n').Skip(1))rows.Note(line,t is TrackedTrial drive && drive.Blocked?Warn:Muted);
             if(Button(rows.Next(30),R("StopTrial"),Style.Default,null,Bad))manager.Cancel(gate);
             return;
