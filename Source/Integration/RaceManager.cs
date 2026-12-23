@@ -140,6 +140,5 @@ public sealed partial class RaceManager : MapComponent,IWeekendObserver
         ExposePack();ExposePeople();ExposePassages();
     }
 
-    [DebugAction("RimRacing", "切换椭圆演示 / Toggle oval demo", allowedGameStates = AllowedGameStates.PlayingOnMap)]
-    private static void ToggleDemo() => Find.CurrentMap.GetComponent<RaceManager>().Toggle();
+    internal static void ToggleDemo() => Find.CurrentMap.GetComponent<RaceManager>().Toggle();
 }

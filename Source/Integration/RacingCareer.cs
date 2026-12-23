@@ -153,20 +153,17 @@ public sealed class RacingCareer : GameComponent
         }
     }
 
-    [DebugAction("RimRacing","推进生涯阶段 / Advance career stage",allowedGameStates=AllowedGameStates.Playing)]
-    static void DebugAdvance(){
+    internal static void DebugAdvance(){
         var career=Current;
         if(career?.Progress.Next is {} next)career.Advance(next);
         else Messages.Message("RR_CareerFinal".Translate(),MessageTypeDefOf.RejectInput,false);
     }
-    [DebugAction("RimRacing","指定车手能力升至 100 / Driver abilities to 100",actionType=DebugActionType.ToolMapForPawns,allowedGameStates=AllowedGameStates.PlayingOnMap)]
-    static void DebugMaximise(Pawn pawn){
+    internal static void DebugMaximise(Pawn pawn){
         if(pawn?.RaceProps.Humanlike!=true || !ColonyDrivers.OfAge(pawn))return;
         Verse.Current.Game.GetComponent<ColonyDrivers>().Maximise(pawn);
         Messages.Message("RR_CareerAbilitiesMax".Translate(pawn.LabelShortCap),pawn,MessageTypeDefOf.TaskCompletion,false);
     }
-    [DebugAction("RimRacing","全部殖民者车手能力升至 100 / All colonists driver abilities to 100",allowedGameStates=AllowedGameStates.PlayingOnMap)]
-    static void DebugMaximiseColonists(){
+    internal static void DebugMaximiseColonists(){
         var drivers=Verse.Current.Game.GetComponent<ColonyDrivers>();
         foreach(var pawn in PawnsFinder.AllMaps_FreeColonists)drivers.Maximise(pawn);
     }

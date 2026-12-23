@@ -621,7 +621,7 @@ public sealed partial class StartGate : TimingBuilding
             yield return RaceUI.Command("RR_StopTrial".Translate(),RaceUI.Icon("Stop"),()=>Manager.Cancel(this));
         }else if(!Manager.ActivityBusy && Traffic.Slots.Count>=2){
             if(Prefs.DevMode && DebugSettings.godMode)
-                yield return RaceUI.Command("S7 Test / 测试赛事",RaceUI.Icon("Grid"),()=>Find.WindowStack.Add(new TestMeetingWindow(this)));
+                yield return RaceUI.Command("RR_DebugTestRace".Translate(),RaceUI.Icon("Grid"),()=>Find.WindowStack.Add(new TestMeetingWindow(this)));
             int capacity=Traffic.Slots.Count;
             int recommended=Traffic.Recommended & ~1;
             int count=Math.Clamp(requestedField==0?recommended:requestedField,2,capacity) & ~1;

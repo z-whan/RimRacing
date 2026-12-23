@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Logistics.xml -->
+  <RR_DebugContact1>Trigger first FRA contact</RR_DebugContact1>
+  <RR_DebugContact2>Trigger second FRA contact</RR_DebugContact2>
+  <RR_DebugHomeGP>Start home Grand Prix</RR_DebugHomeGP>
+  <RR_DebugAwayGP>Dispatch shuttle to away Grand Prix</RR_DebugAwayGP>
+  <RR_DebugClubMeet>Spawn local Club meet</RR_DebugClubMeet>
+  <RR_DebugOpenMeet>Spawn local Open meet</RR_DebugOpenMeet>
+  <RR_DebugPreset>Place preset circuit</RR_DebugPreset>
+  <RR_DebugOval>Toggle oval demo</RR_DebugOval>
+  <RR_DebugCareer>Advance career stage</RR_DebugCareer>
+  <RR_DebugMaxDriver>Max out selected driver (100)</RR_DebugMaxDriver>
+  <RR_DebugMaxAll>Max out all colonists’ driving skills (100)</RR_DebugMaxAll>
+  <RR_DebugRadio>Play team radio</RR_DebugRadio>
+  <RR_DebugRadioDashboard>Open the driver dashboard first.</RR_DebugRadioDashboard>
+  <RR_DebugRadioOwnCar>Open the dashboard for your own car during a race first.</RR_DebugRadioOwnCar>
+  <RR_DebugEditTalent>Edit talent</RR_DebugEditTalent>
+  <RR_DebugTalent>Permanent talent · 0–100</RR_DebugTalent>
+  <RR_DebugTestRace>Test race</RR_DebugTestRace>
+  <RR_DebugTestHelp>List drivers in Grid from pole to last. Driver attributes range from 0 to 100.\nTelemetry is saved to RimRacingTests.</RR_DebugTestHelp>
+  <RR_DebugStartTest>Start test</RR_DebugStartTest>
+  <RR_DebugUnavailable>Cannot start a test race right now.</RR_DebugUnavailable>
+</LanguageData>

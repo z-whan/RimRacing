@@ -19,7 +19,6 @@ internal static class DebugGrandPrix
     internal static bool Is(CalendarRound r)=>r?.Id?.StartsWith(Prefix,StringComparison.Ordinal)==true;
     static void Reject(string key,params NamedArgument[] args)=>Messages.Message(("RR_Debug"+key).Translate(args),MessageTypeDefOf.RejectInput,false);
 
-    [DebugAction("RimRacing","立即触发 FRA 首次联系 / FRA first contact now",allowedGameStates=AllowedGameStates.Playing)]
     internal static void FirstContact(){
         var career=RacingCareer.Current;
         if(career==null)return;
@@ -31,7 +30,6 @@ internal static class DebugGrandPrix
         FraWelcome.Invite(FraWelcome.Console(Find.CurrentMap));
     }
 
-    [DebugAction("RimRacing","立即触发 FRA 第二次联系 / FRA second contact now",allowedGameStates=AllowedGameStates.Playing)]
     internal static void SecondContact(){
         var career=RacingCareer.Current;
         if(career==null)return;
@@ -50,7 +48,6 @@ internal static class DebugGrandPrix
     static ChampionshipSeason Copy(ChampionshipSeason s)=>new(){Teams=s.Teams,Packages=s.Packages,Admission=s.Admission,FirstDay=s.FirstDay};
     static int Seed(CalendarRound r)=>unchecked(Find.World.info.Seed*397 ^ FraOffice.Year*61+r.Day ^ r.Id.GetHashCode());
 
-    [DebugAction("RimRacing","立即举行主场大奖赛 / FR home Grand Prix now",allowedGameStates=AllowedGameStates.PlayingOnMap)]
     internal static void HomeNow()=>StartHome(Find.CurrentMap);
     internal static bool StartHome(Map map){
         var office=FraOffice.Current;
@@ -91,7 +88,6 @@ internal static class DebugGrandPrix
     static Pawn Pawn(EntrySeat s)=>FraOffice.Candidates().FirstOrDefault(p=>p.thingIDNumber==s.Pawn);
     static GarageCar Car(RaceManager manager,EntrySeat s)=>manager.Entries().FirstOrDefault(c=>c.thingIDNumber==s.Car);
 
-    [DebugAction("RimRacing","立即派遣客场穿梭机 / FRA shuttle to an away Grand Prix now",allowedGameStates=AllowedGameStates.PlayingOnMap)]
     internal static void AwayNow()=>StartAway();
     internal static AwayVenue StartAway(){
         var office=FraOffice.Current;int tick=Find.TickManager.TicksGame;

@@ -8,11 +8,9 @@ namespace RimRacing.Integration;
 
 public static class PresetCircuit
 {
-    [DebugAction("RimRacing","放置大奖赛测试赛道 / Place Grand Prix test circuit",actionType=DebugActionType.ToolMap,allowedGameStates=AllowedGameStates.PlayingOnMap)]
     private static void PlaceAtMouse()=>Place(Find.CurrentMap,UI.MouseCell());
 
-    [DebugAction("RimRacing","放置预设赛道 / Place preset circuit",allowedGameStates=AllowedGameStates.PlayingOnMap)]
-    private static System.Collections.Generic.List<DebugActionNode> ChoosePreset()=>CircuitTemplates.Library.Concat(CircuitTemplates.Official)
+    internal static System.Collections.Generic.List<DebugActionNode> ChoosePreset()=>CircuitTemplates.Library.Concat(CircuitTemplates.Official)
             .Select(t=>new DebugActionNode(CircuitLibrary.TemplateLabel(t),DebugActionType.Action,()=>{
                 var tool=new CircuitLibrary(true);tool.Choose(t);Find.DesignatorManager.Select(tool);
             })).ToList();

@@ -72,4 +72,24 @@
   <RR_AlertGridHelp>{0}的排位赛已结束。车手休息后会前往发车格上车，正赛将自动开始。</RR_AlertGridHelp>
   <RR_AlertRestNow>车手还可休息 {0}。</RR_AlertRestNow>
   <RR_AlertGridNow>车手到齐即可发车。最多再等 {0}，还没上车的车手将错过发车。</RR_AlertGridNow>
+  <RR_DebugContact1>立即触发 FRA 首次联系</RR_DebugContact1>
+  <RR_DebugContact2>立即触发 FRA 第二次联系</RR_DebugContact2>
+  <RR_DebugHomeGP>立即举行主场大奖赛</RR_DebugHomeGP>
+  <RR_DebugAwayGP>立即派遣客场穿梭机</RR_DebugAwayGP>
+  <RR_DebugClubMeet>生成俱乐部赛事</RR_DebugClubMeet>
+  <RR_DebugOpenMeet>生成公开邀请赛</RR_DebugOpenMeet>
+  <RR_DebugPreset>放置预设赛道</RR_DebugPreset>
+  <RR_DebugOval>切换椭圆演示</RR_DebugOval>
+  <RR_DebugCareer>推进生涯阶段</RR_DebugCareer>
+  <RR_DebugMaxDriver>将指定车手的各项能力升至 100</RR_DebugMaxDriver>
+  <RR_DebugMaxAll>将所有殖民者的车手能力升至 100</RR_DebugMaxAll>
+  <RR_DebugRadio>播放车队无线电</RR_DebugRadio>
+  <RR_DebugRadioDashboard>请先打开车手仪表盘。</RR_DebugRadioDashboard>
+  <RR_DebugRadioOwnCar>请先在比赛中打开己方赛车的仪表盘。</RR_DebugRadioOwnCar>
+  <RR_DebugEditTalent>编辑天赋</RR_DebugEditTalent>
+  <RR_DebugTalent>永久天赋 · 0–100</RR_DebugTalent>
+  <RR_DebugTestRace>测试赛事</RR_DebugTestRace>
+  <RR_DebugTestHelp>按发车顺序填写 Grid 数组，车手各项能力范围为 0–100。\n遥测数据保存到 RimRacingTests。</RR_DebugTestHelp>
+  <RR_DebugStartTest>开始测试</RR_DebugStartTest>
+  <RR_DebugUnavailable>当前无法开始测试。</RR_DebugUnavailable>
 </LanguageData>

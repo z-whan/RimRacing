@@ -269,8 +269,6 @@ public sealed class LocalCircuit : GameComponent
         }
     }
 
-    [DebugAction("RimRacing","生成俱乐部赛事 / Spawn local Club meet",allowedGameStates=AllowedGameStates.Playing)]
-    static void DebugClub()=>Current?.Spawn(MeetingType.Club,true);
-    [DebugAction("RimRacing","生成公开邀请赛 / Spawn local Open meet",allowedGameStates=AllowedGameStates.Playing)]
-    static void DebugOpen()=>Current?.Spawn(MeetingType.Open,true);
+    internal static void DebugClub()=>Current?.Spawn(MeetingType.Club,true);
+    internal static void DebugOpen()=>Current?.Spawn(MeetingType.Open,true);
 }

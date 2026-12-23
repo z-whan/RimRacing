@@ -21,12 +21,12 @@ internal sealed class TestTalentWindow : Window {
     public override Vector2 InitialSize=>new(390,340);
     public override void DoWindowContents(Rect r){
         if(values==null || !ColonyDrivers.OfAge(pawn)){Close(false);return;}
-        Widgets.Label(new(0,0,r.width,32),"Permanent talent / 永久天赋   ·   0–100");
+        Widgets.Label(new(0,0,r.width,32),"RR_DebugTalent".Translate());
         for(int i=0;i<5;i++){
             Widgets.Label(new(0,43+i*38,170,32),RaceUI.T(labels[i]));
             values[i]=Widgets.TextField(new(180,43+i*38,110,32),values[i]);
         }
-        if(Widgets.ButtonText(new(0,245,180,35),"Apply / 应用") && Prefs.DevMode && DebugSettings.godMode){
+        if(Widgets.ButtonText(new(0,245,180,35),"RR_DeskApply".Translate()) && Prefs.DevMode && DebugSettings.godMode){
             var v=new double[5];
             for(int i=0;i<5;i++)if(!double.TryParse(values[i],NumberStyles.Float,CultureInfo.InvariantCulture,out v[i]) || !(v[i]>=0 && v[i]<=100))return;
             var data=Current.Game.GetComponent<ColonyDrivers>();
@@ -50,15 +50,15 @@ internal sealed class TestMeetingWindow : Window {
     }
     public override Vector2 InitialSize=>new(Math.Min(730,UI.screenWidth-20),Math.Min(720,UI.screenHeight-20));
     public override void DoWindowContents(Rect r){
-        Widgets.Label(new(0,0,r.width-24,58),"S7 Test · Grid order = P1 → last · Driver attributes 0–100\n独立测试赛事 · Grid 数组按发车顺序排列 · 遥测保存到 RimRacingTests");
+        Widgets.Label(new(0,0,r.width-24,58),"RR_DebugTestHelp".Translate());
         var view=new Rect(0,60,r.width,r.height-110);
         var inner=new Rect(0,0,view.width-20,Math.Max(view.height,Text.CalcHeight(draft,view.width-34)+100));
         Widgets.BeginScrollView(view,ref scroll,inner);draft=Widgets.TextArea(inner,draft);Widgets.EndScrollView();
         Widgets.Label(new(0,r.height-42,r.width-180,42),error??"");
-        if(Widgets.ButtonText(new(r.width-175,r.height-40,175,36),"Start test / 开始测试")){
+        if(Widgets.ButtonText(new(r.width-175,r.height-40,175,36),"RR_DebugStartTest".Translate())){
             try{
                 var test=JsonSerializer.Deserialize<TestMeeting>(draft,editor);
-                if(gate.Map.GetComponent<RaceManager>().StartTestPack(gate,test))Close();else error="Test unavailable / 当前无法开始测试";
+                if(gate.Map.GetComponent<RaceManager>().StartTestPack(gate,test))Close();else error="RR_DebugUnavailable".Translate();
             }catch(Exception e){error=e.Message;}
         }
     }

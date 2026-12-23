@@ -118,7 +118,7 @@ internal sealed class DriverCard:ProfileWindow<Pawn> {
         if(footer){RaceUI.Fill(new(0,r.height-footerH,r.width,footerH),RaceUI.TitleBar);RaceUI.Fill(new(0,r.height-footerH,r.width,1),RaceUI.Rule);}
         if(Subject.IsColonistPlayerControlled && Subject.TryGetComp<DriverCardCommand>() is {} helmet && HelmetButton(new(10,r.height-36,136,28),helmet.Helmet))
             Find.WindowStack.Add(new HelmetPalette(helmet,new Vector2(windowRect.x+10,windowRect.y+r.height-36)));
-        if(Prefs.DevMode && DebugSettings.godMode && Widgets.ButtonText(new(156,r.height-36,160,28),"Edit talent / 编辑天赋"))
+        if(Prefs.DevMode && DebugSettings.godMode && Widgets.ButtonText(new(156,r.height-36,160,28),"RR_DebugEditTalent".Translate()))
             Find.WindowStack.Add(new TestTalentWindow(Subject));
         if(Widgets.CloseButtonFor(r))Close();
     }

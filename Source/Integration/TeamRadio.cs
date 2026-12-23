@@ -119,19 +119,31 @@ internal sealed class TeamRadio(RaceManager manager) {
 
     // ---- developer options, to see a line without waiting for it ----
     static DriverDashboard Dash=>Find.WindowStack.WindowOfType<DriverDashboard>();
-    [DebugAction("RimRacing","播放车队无线电 / Play team radio",allowedGameStates=AllowedGameStates.PlayingOnMap)]
-    static void PlayAny(){
+    internal static void PlayAny(){
         var keys=LanguageDatabase.activeLanguage.keyedReplacements.Keys.Concat(LanguageDatabase.defaultLanguage.keyedReplacements.Keys)
-            .Where(k=>k.StartsWith(Prefix)).Select(k=>k[Prefix.Length..k.LastIndexOf('_')]).Distinct().OrderBy(k=>k);
-        Find.WindowStack.Add(new Dialog_DebugOptionListLister(keys.Select(k=>new DebugMenuOption(k,DebugMenuOptionMode.Action,()=>{
-            if(Dash==null)Messages.Message("Open the driver dashboard first",RimWorld.MessageTypeDefOf.RejectInput,false);
-            else Dash.Speak(null,k);
-        })),null));
+            .Where(k=>k.StartsWith(Prefix,StringComparison.Ordinal) && (k.EndsWith("_1D") || k.EndsWith("_1E")))
+            .Distinct().OrderBy(k=>k,StringComparer.Ordinal);
+        var options=new List<DebugMenuOption>();
+        var counts=new Dictionary<string,int>();
+        var font=Text.Font;
+        try{
+            Text.Font=GameFont.Small;
+            foreach(var first in keys){
+                string key=first[Prefix.Length..^3];
+                string label=first.Translate().ToString().Replace('\n',' ').Truncate(160);
+                int number=counts[label]=counts.GetValueOrDefault(label)+1;
+                if(number>1)label+=$" ({number})";
+                options.Add(new DebugMenuOption(label,DebugMenuOptionMode.Action,()=>{
+                    if(Dash==null)Messages.Message("RR_DebugRadioDashboard".Translate(),RimWorld.MessageTypeDefOf.RejectInput,false);
+                    else Dash.Speak(null,key);
+                }));
+            }
+        }finally{Text.Font=font;}
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(options,null));
     }
-    [DebugAction("RimRacing","把屏幕上的车当作 3 级引擎的阿隆索 / Radio: car on screen is Alonso with a Lv.3 engine",allowedGameStates=AllowedGameStates.PlayingOnMap)]
     static void PretendLegend(){
         var radio=Find.CurrentMap.GetComponent<RaceManager>().Radio;
-        if(radio?.Pretend()!=true)Messages.Message("Open the dashboard on your own car during a race first",RimWorld.MessageTypeDefOf.RejectInput,false);
+        if(radio?.Pretend()!=true)Messages.Message("RR_DebugRadioOwnCar".Translate(),RimWorld.MessageTypeDefOf.RejectInput,false);
     }
     // In memory only, gone with this race.
     internal bool Pretend(){

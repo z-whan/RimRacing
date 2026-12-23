@@ -10,7 +10,6 @@ using Verse;
 namespace RimRacing.Integration;
 
 internal static class PitDiagnostics {
-    [DebugAction("RimRacing","维修区测试 / Pit lane diagnostics",allowedGameStates=AllowedGameStates.PlayingOnMap)]
     static void Open(){
         var manager=Find.CurrentMap.GetComponent<RaceManager>();var weekend=manager.Weekend;
         if(weekend?.Run.ModernPits!=true)return;
