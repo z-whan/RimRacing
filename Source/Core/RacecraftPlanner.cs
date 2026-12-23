@@ -6,15 +6,16 @@ public sealed partial class PackRace
 {
     private readonly RacecraftRoad[] roads;
     private readonly Motion[][] opponentForecasts;
-    private readonly int[] forecastTicks,nearby;
-    private const int Horizon=12;
+    private readonly int[] forecastTicks,forecastDepth,nearby;
+    private readonly Motion[] rivalReply;
+    private const int Horizon=12,LongHorizon=18;
     private static double Interval(int step)=>step<=4?.10:.20;
 
     private static double FollowingLimit(double gap,double speed,double leaderSpeed,double leaderAcceleration,
-        double brake,double length,double caution,double reading=0,double slowing=0){
+        double brake,double length,double caution,double reading=0,double slowing=0,double delay=.20,double floor=0){
         double usable=Math.Max(0,gap-length-.34-caution);
         double closing=Math.Max(0,speed-leaderSpeed);
-        double reaction=.20+.04*Math.Min(2,closing);
+        double reaction=delay+.04*Math.Min(2,closing);
         double ahead=Math.Max(0,leaderSpeed+.35*Math.Min(0,leaderAcceleration));
         // Braking consumes time AND road. The former projection assumed
         // a lower future leader speed without crediting any travel. Bound
@@ -27,8 +28,32 @@ public sealed partial class PackRace
         // t at the current braking demand, then a full stop. Credit only
         // deceleration already observed AND still requested by the line.
         double residual=slowing<=0?head:reaction*(brake-Math.Min(brake*.90,slowing*reading));
+        // Policy 9. The car ahead keeps rolling at its corner speed, so only the
+        // speed above that has to be lost within the gap. Zero is a full stop.
+        floor=Math.Min(floor,ahead);
+        if(floor>0){
+            double over=ahead-floor;
+            return Math.Min(floor+Math.Sqrt(head*residual+over*over+2*brake*usable)-residual,
+                Math.Max(0,ahead+1.6*(gap-length-.30-caution)));
+        }
         return Math.Min(Math.Sqrt(head*residual+ahead*ahead+2*brake*usable)-residual,
             Math.Max(0,ahead+1.6*(gap-length-.30-caution)));
+    }
+
+    // Policy 9. A driver in a queue may have to stop at any moment, so only a
+    // leader with an open road is trusted to keep its corner speed.
+    private void SampleQueues(){
+        foreach(var c in Cars){
+            c.RoadClear=false;
+            if(c.Inactive || c.OnGravel || c.Pit!=PitPhase.Track || OnGridLine(c))continue;
+            double reach=InteractionDistance(c,c.Speed,roads[c.Model].Sample(c.S,0).Curvature,c.Air);
+            c.RoadClear=true;
+            foreach(var o in Cars){
+                if(o==c || o.Inactive)continue;
+                double gap=Delta(o.S-c.S);
+                if(gap>=0 && gap<reach){c.RoadClear=false;break;}
+            }
+        }
     }
 
     private double AvailableBrake(RaceEntry car,double v,double k,FollowingAir air=default)=>
@@ -46,7 +71,10 @@ public sealed partial class PackRace
         foreach(var other in Cars){
             if(other==car || other.Inactive || OffMainLine(other))continue;
             double gap=TrafficGap(car,other);
-            if(gap<0 || gap>horizon)continue;
+            // On the inside of a hairpin the way along the line can be twice the
+            // real distance. Do not lose sight of a car right in front.
+            if(gap<0 || gap>horizon && !(WeekendPolicy>=8 && gap<2*horizon &&
+                (other.Pose.P-car.Pose.P).Norm<Course.Track.BodyLength+2))continue;
             var state=new Motion(car.S,car.Speed,car.Pose);
             var lead=new Motion(other.S,Math.Max(0,other.Speed),other.Pose);
             double bound=NeighborLimit(car,car.Join,state,frame,other,lead,gap,other.Disturbed?.65:0,car.Air);
@@ -151,6 +179,10 @@ public sealed partial class PackRace
             state.S>=path.Start+path.Length)
             metres=references[car.Model].Final.DistanceBetween(state.S,state.S+gap);
         if(nose)metres=Math.Min(metres,longitudinal);
+        // In a hairpin the straight distance to a crawling car is what counts,
+        // not the longer way along the line.
+        bool crawl=WeekendPolicy>=8 && state.Speed<6 && (nose || longitudinal>.6*length);
+        if(crawl)metres=Math.Min(metres,relative.Norm);
         double speed=lead.Speed;
         if(Version>=SimulationVersion.Endurance && nose && longitudinal<1.7*length &&
             lateral*drift<0 && Math.Abs(lateral)<sweepWidth+Math.Abs(drift)*.3){
@@ -161,10 +193,33 @@ public sealed partial class PackRace
         double reading=Version>=SimulationVersion.Endurance && !other.Disturbed && speed>4 &&
             !OffMainLine(other) && metres>length+.5?.40+.6*(car.Driver?.Profile.Racecraft??.5):0;
         double brake=AvailableBrake(car,state.Speed,frame.Curvature,air);
+        // Weekend policy 11. Closing on a slower car into a bend, the tyres soon have to turn as
+        // well and leave less for the brakes, least of all in the wet. When what is left there
+        // cannot take off the difference in speed, plan with that instead of the present brakes.
+        if(WeekendPolicy>=11 && state.Speed>lead.Speed+1 && state.Speed>5){
+            double closing=state.Speed-lead.Speed,need=closing*closing/(2*Math.Max(.1,metres-length-.34));
+            double left=AvailableBrake(car,.5*(state.Speed+lead.Speed),road.At(state.S+.5*gap,path).Curvature,air);
+            if(need>left)brake=Math.Min(brake,left);
+        }
         if(merging)margin+=.32;
+        // Follow closer only a car that is racing normally. One that is giving
+        // way or merging can brake at any moment.
+        bool close=WeekendPolicy>=8 && !merging && !car.YieldingTraffic && !other.YieldingTraffic && !other.Disturbed && !car.Disturbed &&
+            car.Pit==PitPhase.Track && other.Pit==PitPhase.Track && state.Speed>5 && speed>5;
+        double floor=0;
+        if(close && WeekendPolicy>=9 && other.RoadClear && car.BlueFor==0 && other.BlueFor==0 && (Marshal==null || Marshal.Flag==MarshalFlag.Green)){
+            // Braking is expected where the line asks for it. Anything harder
+            // is a surprise, and the car behind prepares for a full stop again.
+            var theirs=roads[other.Model];
+            if(other.HardBraking==0 || -theirs.Sample(lead.S,0).Feed>=RaceMoves.Expected*other.HardBraking)
+                floor=Math.Min(speed,theirs.Slowest(lead.S)*other.ReferenceSpeedFactor*(RaceMoves.Trust+RaceMoves.TrustSkill*(car.Driver?.Profile.Racecraft??.5)));
+        }
         double limit=FollowingLimit(metres,state.Speed,speed,other.ObservedAcceleration,
             brake,length,margin,reading,
-            Math.Min(-car.ObservedAcceleration,-frame.Feed));
+            Math.Min(-car.ObservedAcceleration,-frame.Feed),close?RaceMoves.Reaction:.20,floor);
+        // Let a car ahead clear before moving off, instead of matching its
+        // speed inside the gap.
+        if(crawl && metres<length+.3)limit=Math.Min(limit,Math.Max(0,speed+5*(metres-length-.3)));
         // The smoothed observation saturates at 10 m/s². In a full stop a
         // high-load car can brake much harder than the car behind. Compare
         // the latter's reserved braking budget with v² / (2 * clear road),
@@ -173,8 +228,8 @@ public sealed partial class PackRace
         // cannot exceed the existing tyre, pedal and steering limits.
         if(Version>=SimulationVersion.GrandPrix && other.HardBraking>0 && state.Speed>4 &&
             (nose || Math.Abs(across)<extent)){
-            double room=Math.Max(0,metres-length-.34-margin)+speed*speed/(2*other.HardBraking);
-            double required=state.Speed*state.Speed/(2*Math.Max(.1,room));
+            double room=Math.Max(0,metres-length-.34-margin)+(speed*speed-floor*floor)/(2*other.HardBraking);
+            double required=(state.Speed*state.Speed-floor*floor)/(2*Math.Max(.1,room));
             if(required>brake){
                 double demand=Math.Min(required*1.12,brake/.78);
                 limit=Math.Min(limit,Math.Max(0,state.Speed-demand/7));
@@ -256,6 +311,17 @@ public sealed partial class PackRace
                     (car.Handling.Version<SimulationVersion.Endurance || (car.DefendedAgainst>=0 || !ReferenceEquals(path,car.Join)) && car.BlueFor==0 &&
                      !car.YieldingTraffic)?car.Driver.Profile.Aggression:0,car.PaceMode,car.Handling.Version>=SimulationVersion.GrandPrix);
         }
+        // Late braking works the front tyres past the apex. Power comes back
+        // later, and a driver with better racecraft loses less of the exit.
+        // Nobody, the driver included, sees a mistake coming before it happens.
+        if(car.DiveTo>state.S && car.S>=car.DiveFrom){
+            if(state.S>=car.DiveFrom){
+                throttle*=1-car.DiveLoss;
+                double slow=1-RaceMoves.MissDrop*car.DiveMiss;
+                limit*=slow;feed*=slow*slow;
+            }
+        }else if(path is {Approach: {Commit: >1} over} && state.S>=path.Start && state.S<path.Start+RaceMoves.ExitMetres)
+            throttle*=1-RaceMoves.CleanLoss(over.Commit,car.Driver?.Profile.Racecraft??.5);
         if(car.BlueLift && path?.Side==car.Join?.Side)throttle=Math.Min(throttle,.66);
         // Limit wheel demand independently. Adding the gradient of the
         // free line to an already lower traffic target brakes twice.
@@ -330,6 +396,7 @@ public sealed partial class PackRace
 #if S8_LAB
         if(c==BrakeSubject){cap=0;source=SpeedLimitSource.RuleOrSafety;}
 #endif
+        if(SpeedCaps!=null)cap=Math.Min(cap,SpeedCaps[c.Id]);
         double yellow=YellowDistance(c);
         if(!double.IsFinite(cap) && !double.IsFinite(yellow))frame=FinishStraight(c,frame);
         if(double.IsFinite(yellow)){
@@ -396,10 +463,10 @@ public sealed partial class PackRace
         return state;
     }
 
-    private Motion[] Opponent(RaceEntry other){
+    private Motion[] Opponent(RaceEntry other,int depth=Horizon){
         var samples=opponentForecasts[other.Id];
-        if(forecastTicks[other.Id]==Ticks+1)return samples;
-        forecastTicks[other.Id]=Ticks+1;
+        if(forecastTicks[other.Id]==Ticks+1 && forecastDepth[other.Id]>=depth)return samples;
+        forecastTicks[other.Id]=Ticks+1;forecastDepth[other.Id]=depth;
         var state=samples[0]=new(other.S,Math.Max(0,other.Speed),other.Pose);
         var road=roads[other.Model];
         if(ModernPits && other.Pit>=PitPhase.Inbound){
@@ -411,7 +478,7 @@ public sealed partial class PackRace
                 // Holding its old limiter acceleration understates both
                 // its forward reach and its closing angle onto that rail.
                 var spec=other.Handling;
-                for(int j=1;j<=Horizon;j++){
+                for(int j=1;j<=depth;j++){
                     double dt=Interval(j),v=state.Speed;
                     double accel=spec.EngineForce(v)/spec.Mass-spec.DragDeceleration(v);
                     var frame=s>=route.End?road.Sample(s,route.ExitSide):default;
@@ -425,7 +492,7 @@ public sealed partial class PackRace
                 }
                 return samples;
             }
-            for(int j=1;j<=Horizon;j++){
+            for(int j=1;j<=depth;j++){
                 double dt=Interval(j);double v=other.Pit==PitPhase.Service?0:Math.Max(0,Math.Min(state.Speed+.5*dt,VisitRoute(other).Target(s)));
                 double ds=v*dt/VisitRoute(other).Scale(s);
                 if(other.Pit==PitPhase.Inbound)ds=Math.Min(ds,Math.Max(0,BoxStation(other)-s));
@@ -437,7 +504,7 @@ public sealed partial class PackRace
         }
         var join=other.Join??road.Join(other.S,other.Pose,other.Speed,0);
         double time=0;
-        for(int j=1;j<=Horizon;j++){
+        for(int j=1;j<=depth;j++){
             double dt=Interval(j);time+=dt;
             if(Ticks+time*60>=other.Launch && !other.Reversing && other.Pit!=PitPhase.Service){
                 // A recent queue/braking observation constrains the near forecast. The
@@ -458,7 +525,8 @@ public sealed partial class PackRace
     }
 
     private DecisionReason Rollout(RaceEntry car,TrafficJoin path,int neighbors,out double score,out double progress,out int blockedBy,
-        int rival=-1,bool yielding=false){
+        int rival=-1,bool yielding=false,int depth=Horizon,bool contest=false,double apex=double.PositiveInfinity){
+        contestLead=double.NegativeInfinity;contestPress=0;
         score=double.NegativeInfinity;
         progress=0;
         blockedBy=-1;
@@ -469,14 +537,16 @@ public sealed partial class PackRace
         var state=new Motion(car.S,car.Speed,car.Pose);
         var road=roads[car.Model];
         double risk=0,length=Course.Track.BodyLength,width=Course.Track.BodyWidth;
-        for(int j=1;j<=Horizon;j++){
+        if(contest)rivalReply[0]=opponentForecasts[rival][0];
+        for(int j=1;j<=depth;j++){
+            if(contest)rivalReply[j]=Reply(Cars[rival],rivalReply[j-1],car,path,state,j);
             var frame=road.At(state.S,path);
             double cap=double.PositiveInfinity,dt=Interval(j);
             int leader=-1;
             var air=CandidateAir(car,state,neighbors,j-1);
             double horizon=InteractionDistance(car,state.Speed,frame.Curvature,air);
             for(int i=0;i<neighbors;i++){
-                var other=Cars[nearby[i]];var lead=opponentForecasts[other.Id][j-1];
+                var other=Cars[nearby[i]];var lead=contest && other.Id==rival?rivalReply[j-1]:opponentForecasts[other.Id][j-1];
                 if(yielding && other.Id==rival)cap=Math.Min(cap,YieldLimit(state.S,other,lead.S,lead.Speed));
                 double gap=Delta(lead.S-state.S);
                 if(gap<0 || gap>horizon)continue;
@@ -507,19 +577,27 @@ public sealed partial class PackRace
             progress=state.S-car.S;
             if(!Course.DrivingSweep(state.Pose,next.Pose))return DecisionReason.Sweep;
             for(int i=0;i<neighbors;i++){
-                var f=opponentForecasts[nearby[i]];
+                var f=contest && nearby[i]==rival?rivalReply:opponentForecasts[nearby[i]];
                 if(BodyContact.Conflicts(state.Pose,next.Pose,f[j-1].Pose,f[j].Pose,width+.06,length+.10))
                     return DecisionReason.Occupied;
+            }
+            if(contest){
+                double lead=-Delta(rivalReply[j].S-next.S);
+                if(state.S<apex && next.S>=apex)contestLead=lead;
+                // How far the rival has to lift while we are still beside it.
+                if(lead<length+.2)contestPress=Math.Max(contestPress,opponentForecasts[rival][j].Speed-rivalReply[j].Speed);
             }
             state=next;
         }
         progress=state.S-car.S;
         score=progress+.55*state.Speed-risk;
+        // Position is worth more than the distance itself.
+        if(contest && Delta(rivalReply[depth].S-state.S)<-length)score+=RaceMoves.PlaceValue*(.4+aggression);
 #if S8_LAB
         score+=(LabSettings.Current.ExitWeight-1)*.55*state.Speed;
 #endif
         if(tactics && !yielding){
-            score+=ExitValue(car,path,state,rival,craft);
+            score+=ExitValue(car,path,state,rival,craft,contest?rivalReply[depth]:rival>=0?opponentForecasts[rival][depth]:default);
             score-=risk*(.30+.65*craft-.25*aggression);
         }
         return DecisionReason.Accepted;
@@ -527,13 +605,11 @@ public sealed partial class PackRace
 
     // Compare the next 18 m at equal station. This coarse continuation ranks
     // already safe candidates. It neither advances the forecast nor certifies a pass.
-    private double ExitValue(RaceEntry car,TrafficJoin path,Motion state,int rival,double craft){
+    private double ExitValue(RaceEntry car,TrafficJoin path,Motion state,int rival,double craft,Motion other){
         var road=roads[car.Model];
         double speed=state.Speed,seconds=0,convergence=0,queueLoss=0;
         double gap=double.PositiveInfinity,side=0;
-        Motion other=default;
         if(rival>=0){
-            other=opponentForecasts[rival][Horizon];
             gap=Delta(other.S-state.S);
             var frame=road.At(state.S,path).Pose;
             side=(other.Pose.P-road.At(state.S+gap,path).Pose.P).Dot(frame.F.Left);
@@ -602,6 +678,7 @@ public sealed partial class PackRace
             }
         }
         if(Qualifying || c.Reversing || c.Realigning || c.OnGravel || c.Pit!=PitPhase.Track && !(ModernPits && c.Visit?.Task==PitTask.Requested) || Ticks<c.Launch)return;
+        if(WeekendPolicy>=11 && c.YieldingTraffic && c.DefendedAgainst>=0 && OwesRoom(c,Cars[c.DefendedAgainst])==false)StopYielding(c,Cars[c.DefendedAgainst]);
         if(c.YieldingTraffic && c.Join.Side==0)return;
         bool launch=OnGridLine(c);
         bool tactics=Version>=SimulationVersion.DriverStyles && !launch;
@@ -677,18 +754,33 @@ public sealed partial class PackRace
         if(blue){defend=false;attack=false;}
         bool change=c.Join.Start+c.Join.Length>c.S;
         if(caution){attack=Version>=SimulationVersion.PitLane2 && attack && rival.IncidentTicks>=42 && rival.Speed<1.5;defend=false;}
-        if(!blue && !launch && !attack && !defend && !c.YieldingTraffic && (c.Join.Side==0 || engaged))return;
+        bool near=WeekendPolicy>=8 && RaceMoves.Guard>0 && !blue && !launch && !caution && rivalGap<0 && engaged;
+        if(!blue && !launch && !attack && !defend && !c.YieldingTraffic && !near && !(WeekendPolicy>=8 && c.DiveMiss>0 && c.S<c.DiveTo) && (c.Join.Side==0 || engaged))return;
 #if S8_TIMING
         Meter?.Phase(LabPhase.Forecast);
 #endif
-        for(int i=0;i<neighbors;i++)Opponent(Cars[nearby[i]]);
+        bool moves=WeekendPolicy>=8 && !launch && !caution && !blue && !c.YieldingTraffic && rival!=null &&
+            !rival.Disturbed && !c.Disturbed && rival.Pit==PitPhase.Track && c.Pit==PitPhase.Track;
+        RacecraftRoad.Bend corner=default;
+        bool turn=moves && road.Ahead(c.S,out corner);
+        bool zone=turn && attack && rivalGap>-1 && corner.Apex-c.S<4+RaceMoves.ZoneSeconds*c.Speed;
+        // Skill decides how much of the grip a driver uses off the racing line.
+        double lineCommit=moves?RaceMoves.LineCommit+RaceMoves.LineSkill*craft:0;
+        // Cover the inside once, before braking, if a car is close enough to try
+        // it there. Whether a driver does is a matter of temperament.
+        bool guard=turn && RaceMoves.Guard>0 && engaged && rivalGap< -Course.Track.BodyLength &&
+            rivalGap>-Course.Track.BodyLength-RaceMoves.GuardSeconds*c.Speed && rival.Speed>c.Speed-1.5 && c.S<corner.Entry && corner.Entry-c.S<1.4*c.Speed && c.Speed>corner.Speed+3 &&
+            Chance(c,corner.Key,1)<RaceMoves.Guard*(.15+.85*aggression);
+        int depth=Horizon;
+        for(int i=0;i<neighbors;i++)Opponent(Cars[nearby[i]],depth);
 #if S8_TIMING
         Meter?.Phase(LabPhase.AI);
 #endif
         int id=rival?.Id??-1;
         string label=blue?"blue-yield":defend?"defense":attack?"attack":"rejoin";
-        void Log(int side,DecisionReason reason)=>Diagnostics?.Decision?.Invoke(new(Ticks,c.Id,id,label,side,reason));
-        DecisionReason EvaluatePath(TrafficJoin path,out double score,out double progress,out int blockedBy){
+        string move=null;
+        void Log(int side,DecisionReason reason)=>Diagnostics?.Decision?.Invoke(new(Ticks,c.Id,id,move??label,side,reason));
+        DecisionReason EvaluatePath(TrafficJoin path,out double score,out double progress,out int blockedBy,bool contest=false,double apex=double.PositiveInfinity){
 #if S8_LAB
             LabPath?.Invoke(c,path,id);
 #endif
@@ -697,7 +789,7 @@ public sealed partial class PackRace
 #endif
             score=double.NegativeInfinity;
             progress=0;blockedBy=-1;
-            var inspect=road.Inspect(path,c.Speed,c.Handling,engaged && path.Side!=0 && path.Grid==null,out _,c.S);
+            var inspect=road.Inspect(path,c.Speed,c.Handling,engaged && path.Side!=0 && path.Grid==null && !(path.Approach?.Commit>1) && path.Reach==0,out _,c.S);
 #if S8_LAB
             if(inspect==DecisionReason.NoRoom && options is >=28 and <=31 && WeekendPolicy>=3 &&
                !caution && !launch && !blue && !c.YieldingTraffic && (attack || options==30 && defend) && rival!=null &&
@@ -708,13 +800,32 @@ public sealed partial class PackRace
 #endif
             if(inspect!=DecisionReason.Accepted)return inspect;
             if(!ReferenceEquals(path,c.Join)){
+                if(path.Approach is { Commit: >1, Braking: null } first)road.PrepareJoin(first);
                 road.PrepareJoin(path);
                 if(Version>=SimulationVersion.Endurance && BlocksPitRelease(c,path))return DecisionReason.Occupied;
             }
             return Rollout(c,path,neighbors,out score,out progress,out blockedBy,
-                c.YieldingTraffic?c.DefendedAgainst:id,c.YieldingTraffic);
+                c.YieldingTraffic?c.DefendedAgainst:id,c.YieldingTraffic,depth,contest,apex);
         }
-        var baseline=EvaluatePath(c.Join,out double best,out double baselineProgress,out int blockedBy);
+        // A dive is one decision: hold it through the apex unless it stops being safe.
+        bool diving=moves && c.S<c.Join.Start+2 && c.Join.Approach?.Commit>1;
+        var baseline=EvaluatePath(c.Join,out double best,out double baselineProgress,out int blockedBy,diving && rivalGap>-Course.Track.BodyLength*2 && id==c.DefendedAgainst);
+        // A driver who covered the inside stays there until the apex.
+        if(WeekendPolicy>=8 && c.S<c.GuardTo && c.Join.Side!=0 && !blue && !caution && !c.YieldingTraffic && baseline==DecisionReason.Accepted){
+            Log(c.Join.Side,DecisionReason.Baseline);return;
+        }
+        if(moves && c.DiveMiss>0 && c.S>=c.DiveFrom && c.S<c.DiveTo && c.Join.Approach?.Commit>1 && !diving){
+            // Too deep. The car drifts out if nobody is there.
+            int inner=c.Join.Side;bool beside=false;
+            for(int i=0;i<neighbors;i++)beside|=Math.Abs(Delta(Cars[nearby[i]].S-c.S))<Course.Track.BodyLength+1.5;
+            var wide=road.Join(c.S,c.Pose,c.Speed,-inner,1,Math.Min(1.6,.5+c.DiveMiss));
+            if(!beside && inner!=0 && EvaluatePath(wide,out _,out _,out _)==DecisionReason.Accepted && !CutsOffRival(c,wide,neighbors,baseline)){
+                Diagnostics?.Decision?.Invoke(new(Ticks,c.Id,id,"overrun",wide.Side,DecisionReason.Accepted));
+                c.Join=wide;c.Changes++;c.LastDecision=Ticks;c.LastChange=c.S;c.FollowingReference=false;forecastTicks[c.Id]=0;
+                return;
+            }
+        }
+        if(diving && baseline==DecisionReason.Accepted){Log(c.Join.Side,DecisionReason.Baseline);return;}
         if(launch){
             // A nearby car is insufficient: it must actually restrict the
             // straight launch in the shared acceleration/braking rollout.
@@ -741,6 +852,7 @@ public sealed partial class PackRace
             }
             // Stable ID only resolves an otherwise indistinguishable tie.
             bool giveWay=gap>.25 || gap>=-.25 && c.Id>partner.Id;
+            if(WeekendPolicy>=11 && !partner.Disturbed && OwesRoom(c,partner) is { } owes)giveWay=owes;
             if(giveWay && !(partner.YieldingTraffic && partner.DefendedAgainst==c.Id) &&
                 double.IsFinite(YieldLimit(c.S,partner,partner.S,partner.Speed))){
                 c.YieldingTraffic=true;
@@ -761,16 +873,40 @@ public sealed partial class PackRace
 #if S8_LAB
         int alternate=0,choice=options==9?2:options<5?options:0;
 #endif
-        void Evaluate(TrafficJoin candidate){
-            int side=candidate.Side;
+        string plan=null;
+        // Policy 11. A move the rules forbid is no option, unless the present line cannot be kept.
+        bool code=WeekendPolicy>=11 && !launch && !blue && !caution && !c.YieldingTraffic && c.BlueFor==0;
+        bool forced=code && urgent && !CanHoldLine(c,baseline,blockedBy),covering=false,bending=false;
+        double longScore=double.NaN,bestMove=0,miss=0;
+        // Committed moves are judged over a longer forecast, against holding
+        // the present line for the same time. Ordinary options keep theirs.
+        void Commit(TrafficJoin candidate,string name){
+            depth=LongHorizon;
+            if(double.IsNaN(longScore)){
+                for(int i=0;i<neighbors;i++)Opponent(Cars[nearby[i]],depth);
+                var hold=EvaluatePath(c.Join,out longScore,out _,out _);
+                if(hold!=DecisionReason.Accepted)longScore=baselineScore;
+            }
+            Evaluate(candidate,name);
+            depth=Horizon;
+        }
+        void Evaluate(TrafficJoin candidate,string name=null){
+            int side=candidate.Side;move=name;
+            var first=name=="late-brake"?candidate.Approach:candidate;
             if(blue && !BlueRoom(c,rival,candidate,candidate.Start+candidate.Length)){Log(side,DecisionReason.NoRoom);return;}
             if(Version>=SimulationVersion.Endurance && !launch &&
-                RejoiningAcrossOverlap(c,candidate,neighbors)){Log(side,DecisionReason.Occupied);return;}
+                RejoiningAcrossOverlap(c,first,neighbors)){Log(side,DecisionReason.Occupied);return;}
 #if S8_LAB
             if(WeekendPolicy>=3 && options>=32 && !launch && side==0 &&
                 TrialReturn(c,candidate,neighbors,options)){Log(side,DecisionReason.Occupied);return;}
 #endif
-            var reason=EvaluatePath(candidate,out double score,out double progress,out _);
+            var reason=EvaluatePath(candidate,out double score,out double progress,out _,moves && attack && side!=0 && rivalGap>0,
+                name=="late-brake"?corner.Apex:double.PositiveInfinity);
+            // A dive that does not reach the apex level with the rival is not a
+            // move. Aggressive drivers accept being up to a third of a car back.
+            if(reason==DecisionReason.Accepted && name=="late-brake" && contestLead<-RaceMoves.Hope-aggression)reason=DecisionReason.Forecast;
+            // Nor is one that only works if the car beside us backs out of it.
+            if(reason==DecisionReason.Accepted && moves && contestPress>RaceMoves.Press+RaceMoves.PressNerve*aggression)reason=DecisionReason.Occupied;
 #if S8_LAB
             if(choice>0 && side!=0 && candidate.Approach==null &&
                 (reason==DecisionReason.NoRoom || choice>=2 && reason==DecisionReason.Profile ||
@@ -782,11 +918,13 @@ public sealed partial class PackRace
 #endif
             if(launch && reason==DecisionReason.Accepted && progress<baselineProgress+.65)
                 reason=DecisionReason.Score;
+            bool covers=false,breaks=reason==DecisionReason.Accepted && code && BreaksCode(c,candidate,neighbors,out covers);
+            if(breaks && !forced)reason=DecisionReason.Conduct;
             if(reason!=DecisionReason.Accepted){Log(side,reason);return;}
             // Differential progress plus exit velocity, cost of changing line, and
             // hysteresis for an already safe commitment. Only scores depend on aggression.
             double commitment=tactics?.32+.42*aggression:.60;
-            score-=.30+.12*Math.Abs(candidate.Offset)+(change?commitment:0);
+            score-=.30+.12*Math.Abs(first.Offset)+(change?commitment:0);
             if(side==0){
                 // During the pit handoff, retain the safe exit rail when an
                 // occupied racing line would already cost predicted progress.
@@ -797,7 +935,7 @@ public sealed partial class PackRace
             if(defend && side==Math.Sign(road.Sample(c.S+Math.Max(4,c.Speed),0).Curvature))score+=.7;
             if(attack && side!=0)score+=(tactics?.24:.20)*aggression;
             double minimum=tactics && side!=0?.15+.55*(1-aggression):.10;
-            if(tactics && candidate.Approach!=null)minimum+=.30;
+            if(tactics && candidate.Approach!=null)minimum+=name==null?.30:0;
             if(Version>=SimulationVersion.DriverBalance && attack && side!=0 && rival!=null && !launch){
                 double closing=c.Speed-rival.Speed;
 #if S8_LAB
@@ -816,11 +954,16 @@ public sealed partial class PackRace
 #endif
             // Apply the cost of abandoning the current plan once. An option
             // tested later does not have to beat a provisional winner by it too.
+            if(name!=null){
+                score-=miss*RaceMoves.Caution*(1.3-aggression);
+                if(score<=longScore+minimum || plan!=null && score<=bestMove){Log(side,DecisionReason.Score);return;}
+                bestMove=score;selected=candidate;plan=name;covering=covers;bending=breaks;return;
+            }
             bool reject=Version>=SimulationVersion.Endurance?
                 (!blue && score<=baselineScore+minimum || selected!=null && score<=best):
                 !(blue && selected==null) && score<=best+minimum;
             if(!c.YieldingTraffic && reject){Log(side,DecisionReason.Score);return;}
-            best=score;selected=candidate;
+            best=score;selected=candidate;plan=name;covering=covers;bending=breaks;
         }
         // The nominal join assumes constant speed. On an open exit the car
         // may gain speed throughout the transition. A longer arc leaves
@@ -830,7 +973,9 @@ public sealed partial class PackRace
             c.Join.Side==0 && rivalGap>Course.Track.BodyLength+.5 && c.Speed>9 && rivalGap>1.4*(c.Speed-rival.Speed);
         foreach(int side in Choices){
             if(!launch && side==c.Join.Side || side!=0 && !attack && !defend && !blue)continue;
-            var candidate=road.Join(c.S,c.Pose,c.Speed,side);
+            // Moving away from the inside in front of a bend is not a defence.
+            if(near && turn && defend && side==-corner.Side && corner.Apex-c.S<2.5*c.Speed)continue;
+            var candidate=road.Join(c.S,c.Pose,c.Speed,side,lineCommit);
             if(gaining && side!=0){
                 double span=Math.Min(245,candidate.Length*1.3);
                 var end=road.Sample(c.S+span,side);
@@ -844,10 +989,22 @@ public sealed partial class PackRace
             }
             Evaluate(candidate);
         }
+        // Lines placed beside the rival's actual position rather than at a fixed
+        // offset from the racing line. The forecast discards the unsafe ones.
+        if(moves && attack && rivalGap>Course.Track.BodyLength && (!change || urgent)){
+            var beside=road.Sample(rival.S,0).Pose;
+            double at=(rival.Pose.P-beside.P).Dot(beside.F.Left);
+            for(int option=0;option<4;option++){
+                double offset=option switch{0=>at-RaceMoves.Berth,1=>at+RaceMoves.Berth,2=>at-RaceMoves.Berth-1,_=>at+RaceMoves.Berth+1};
+                if(!road.Line(rival.S,offset,out int side,out double reach) || Math.Abs(reach-1)<.15 ||
+                    side==c.Join.Side && Math.Abs(reach-(c.Join.Reach==0?1:c.Join.Reach))<.15)continue;
+                Evaluate(road.Join(c.S,c.Pose,c.Speed,side,lineCommit,reach));
+            }
+        }
         // When covered on entry, carry the existing approach into the bend and
         // change direction for the exit. The queued join is part of the snapshot.
         double bend=road.Sample(c.S+4,0).Curvature;
-        if(!launch && attack && rivalGap>0 && !change && Math.Abs(bend)>.025){
+        if(!launch && attack && rivalGap>0 && !change && Math.Abs(bend)>.025 && !moves){
             int inside=Math.Sign(bend);
             if(c.Join.Side!=inside){
                 double pivot=c.S+Math.Clamp(.48*c.Speed,3,8);
@@ -856,6 +1013,24 @@ public sealed partial class PackRace
                     Approach=c.Join.Approach==null?c.Join:c.Join with {Approach=null}};
                 Evaluate(switchback);
             }
+        }
+        // Late braking down the inside. Also available to a car already on that
+        // side, whose join only has to raise its commitment.
+        if(zone && RaceMoves.Dive>0 &&
+            (!change || c.Join.Side==corner.Side && c.Join.Commit<=1 && c.Join.Approach==null) && c.Join.Side!=-corner.Side &&
+            rivalGap>0 && rivalGap<RaceMoves.Reach && c.Speed>corner.Speed+2 &&
+            c.S<corner.Entry+RaceMoves.LastCall*(corner.Apex-corner.Entry) &&
+            c.S>c.DiveTo+RaceMoves.Rest*Course.Track.Length &&
+            Chance(c,corner.Key,2)<RaceMoves.Dive*aggression*aggression){
+            // Aggression picks how late, skill how often that works.
+            double commit=1.3+.7*aggression;
+            miss=RaceMoves.MissRisk(commit,craft,c.Driver?.Profile.Consistency??.5);
+            var dive=c.Join.Side==corner.Side?c.Join with {Commit=commit,Braking=null,Approach=null}:
+                road.Join(c.S,c.Pose,c.Speed,corner.Side,commit);
+            double late=Math.Max(corner.Apex+1,dive.Start+dive.Length);
+            var apex=road.At(late,dive);
+            // Leave the other car its road on the way out.
+            Commit(road.Join(late,apex.Pose,Math.Min(c.Speed,apex.Limit),corner.Side,1) with {Approach=dive},"late-brake");
         }
 #if S8_LAB
         if(WeekendPolicy>=3 && (options is >=10 and <=27 or 31) && !launch && !caution && !blue && !change &&
@@ -893,14 +1068,36 @@ public sealed partial class PackRace
             }
         }
 #endif
+        move=null;
+        if(guard && !change && selected==null && c.Join.Side!=corner.Side && baseline==DecisionReason.Accepted){
+            var cover=road.Join(c.S,c.Pose,c.Speed,corner.Side,lineCommit);
+            var reason=EvaluatePath(cover,out _,out double kept,out _);
+            if(reason==DecisionReason.Accepted && kept<baselineProgress-RaceMoves.GuardCost*(.5+aggression))reason=DecisionReason.Score;
+            if(reason==DecisionReason.Accepted && code && BreaksCode(c,cover,neighbors,out covering))reason=DecisionReason.Conduct;
+            if(reason==DecisionReason.Accepted){selected=cover;label="cover";defend=true;}
+            else Diagnostics?.Decision?.Invoke(new(Ticks,c.Id,id,"cover",cover.Side,reason));
+        }
         if(selected==null)return;
-        if(WeekendPolicy>=6 && !launch && CutsOffRival(c,selected,neighbors,baseline))return;
+        if(WeekendPolicy>=6 && !launch && CutsOffRival(c,plan=="late-brake"?selected.Approach:selected,neighbors,baseline))return;
 #if S8_LAB
         if(RearTrial>0 && !launch && CheckClosing(c,selected,neighbors,baseline))return;
 #endif
+        if(covering && road.NextApex(c.S,out double defended,out _))c.CoveredTo=defended;
+        if(bending)c.ForcedAt=Ticks;
         if(blue)c.BlueHoldUntil=Ticks+90;
-        if(selected.Approach!=null)label="switchback";
+        if(selected.Approach!=null)label=plan??"switchback";
         Log(selected.Side,DecisionReason.Accepted);
+        c.GuardTo=label=="cover"?corner.Apex:0;
+        if(plan=="late-brake"){
+            // The attempt is settled here, from the race seed, driver, lap and
+            // bend. It does not depend on when a game was saved.
+            double craftLoss=RaceMoves.CleanLoss(selected.Approach.Commit,craft);
+            bool failed=Chance(c,corner.Key,3)<miss;
+            c.DiveMiss=failed?.4+.6*Chance(c,corner.Key,4):0;
+            c.DiveFrom=corner.Apex-(failed?RaceMoves.MissEarly:0);
+            c.DiveTo=corner.Apex+RaceMoves.ExitMetres+RaceMoves.MissMetres*c.DiveMiss;
+            c.DiveLoss=Math.Min(.95,craftLoss+RaceMoves.MissLoss*c.DiveMiss);
+        }
         c.Join=selected;c.Changes++;c.LastDecision=Ticks;c.LastChange=c.S;
         if(!c.YieldingTraffic)c.DefendedAgainst=id;
         c.FollowingReference=selected.Side==0;
@@ -951,6 +1148,11 @@ public sealed partial class PackRace
             double gap=Delta(other.S-c.S);
             bool closing=gap>length+.25 && other.Join.Side==path.Side && c.Speed>other.Speed+1 &&
                 gap<length+.35+1.25*(c.Speed-other.Speed);
+            // Policy 9. The same from the other seat: do not swing across the
+            // nose of a car that is arriving fast on the line we want.
+            bool rear=WeekendPolicy>=9 && path.Side!=0 && gap< -length-.25 && other.Join.Side==path.Side && other.Speed>c.Speed+1 &&
+                -gap<length+.35+1.25*(other.Speed-c.Speed);
+            closing|=rear;
             if(!closing && Math.Abs(gap)>length+.25)continue;
             var relative=other.Pose.P-c.Pose.P;
             double ahead=relative.Dot(c.Pose.F);
@@ -970,6 +1172,13 @@ public sealed partial class PackRace
             // A free rollout of a car boxed in beside us can be optimistic.
             // Before heading into its lane, leave the same braking margin as
             // a follower, even if its current plan accelerates away.
+            if(rear){
+                // Refuse when that car could no longer follow us by its own rule.
+                double brake=AvailableBrake(other,other.Speed,roads[other.Model].At(other.S,other.Join).Curvature,other.Air);
+                if(ahead<0 && c.Pose.F.Dot(other.Pose.F)>.9 &&
+                    other.Speed>FollowingLimit(-ahead,other.Speed,c.Speed,c.ObservedAcceleration,brake,length,0))return true;
+                continue;
+            }
             if(closing){
                 var frame=roads[c.Model].At(c.S,c.Join);
                 double brake=AvailableBrake(c,c.Speed,frame.Curvature,c.Air);

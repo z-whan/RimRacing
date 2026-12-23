@@ -29,12 +29,14 @@ internal sealed class PitStrategy(RaceManager manager,RaceWeekend weekend,Weeken
         if(!automatic && c.Pit==PitPhase.Requested)weekend.OverridePit(c.Id,null);
         else weekend.Data.Seats[c.Id].Automatic=automatic;
     }
+    // Why this car cannot be called in now, or null.
+    internal string Blocked(RaceEntry c)=>weekend.Run.Course.Pit==null?manager.ActivePitStatus??"RR_PitAbsent".Translate().ToString():
+        (weekend.Run.ModernPits?weekend.Run.VisitRoute(c).Fault:null)??(c.Pit>PitPhase.Requested?"RR_PitCommitted".Translate().ToString():null);
     internal void StrategyMenu(RaceEntry c){
         if(!CanCommand(c))return;
         var s=weekend.Data.Seats[c.Id];
         var options=new System.Collections.Generic.List<FloatMenuOption>();
-        string blocked=weekend.Run.Course.Pit==null?manager.ActivePitStatus??"RR_PitAbsent".Translate().ToString():
-            (weekend.Run.ModernPits?weekend.Run.VisitRoute(c).Fault:null)??(c.Pit>PitPhase.Requested?"RR_PitCommitted".Translate().ToString():null);
+        string blocked=Blocked(c);
         void Option(string label,string reason,Action action){
             options.Add(new FloatMenuOption(reason==null?label:label+" ("+reason+")",reason==null?action:null));
         }

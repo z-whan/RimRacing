@@ -22,11 +22,11 @@ public sealed partial class FraOffice : GameComponent {
         // Registry and championship are serialized independently.
         var models=FactionSeats.Models;
         SeasonUpgrade.LockAcquisition(TeamRegistry.Current.Known);
-        SeasonUpgrade.AlignWings(TeamRegistry.Current.Known,models);
+        SeasonUpgrade.AlignCars(TeamRegistry.Current.Known,models);
         foreach(var (year,season) in Championships)
             if(year>=Year && season.Final==null){
                 SeasonUpgrade.LockAcquisition(season.Teams);
-                SeasonUpgrade.AlignWings(season.Teams,models);
+                SeasonUpgrade.AlignCars(season.Teams,models);
             }
         Book.MigrateMapSlots(c=>{
             if(Book.Seasons.Any(s=>s.Value.Any(r=>r.Home && r.Venue==c.Id && Unfinished(s.Key,r.Id))))return 3;

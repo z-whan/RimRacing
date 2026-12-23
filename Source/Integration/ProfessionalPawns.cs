@@ -19,7 +19,8 @@ public sealed partial class FraOffice
         if(pro?.Pawn==null)return null;
         if(people.TryGetValue(pro.Pawn,out var cached) && cached!=null && (!cached.Destroyed || cached.Dead))return cached;
         var found=PawnsFinder.All_AliveOrDead.FirstOrDefault(p=>p.GetUniqueLoadID()==pro.Pawn);
-        people[pro.Pawn]=found;
+        // A past driver returned to world-pawn cleanup must not be kept alive by this cache.
+        if(!pro.Released && found!=null)people[pro.Pawn]=found;
         return found;
     }
     internal Professional ProfessionalOf(string competitorKey)=>
@@ -40,12 +41,12 @@ public sealed partial class FraOffice
     internal static void NameNewEngineers(RivalTeam[] teams,int year){
         var used=new HashSet<string>(teams.SelectMany(t=>t.Drivers.Select(d=>d.Name)),StringComparer.OrdinalIgnoreCase);
         foreach(var t in teams)if(t.Department is {} dept){
-            if(dept.Since!=year)used.Add(dept.Engineer);
+            if(dept.Since!=year || dept.Chief?.From!=null)used.Add(dept.Engineer);
             if(dept.Previous!=null)used.Add(dept.Previous);
         }
         for(int i=0;i<teams.Length;i++){
             var team=teams[i];
-            if(team.Department is not {} d || d.Since!=year)continue;
+            if(team.Department is not {} d || d.Since!=year || d.Chief?.From!=null)continue;
             int seed=unchecked(Find.World.info.Seed*317+year*73+i);
             var owner=Owner(team);
             string name=null;
@@ -166,6 +167,20 @@ public sealed partial class FraOffice
             if(!Dismiss(c,true,due,involuntary))continue;
             Messages.Message("RR9_ContractVoid".Translate(DriverName(c.Driver),due),MessageTypeDefOf.NeutralEvent,false);
         }
+        // An unseated driver may already have a world pawn. Never create a new one just to populate a list.
+        foreach(var a in season.Applicants??[]){
+            int id=a.Pilot.Talent.Id;
+            if(!Evolution.Drivers.TryGetValue(id,out var pro) || PawnOf(pro) is not {} pawn || Market.Protected(id,year))continue;
+            if(pawn.Dead){pro.Died??=year;pro.Retired??=year;pro.Left="Died";}
+            else if(JoinedColony(pawn)){pro.Departed??=year;pro.Left=WorldEvolution.Joined;JoinColony(pawn,id,pro);}
+            else{
+                if(!daily)continue;
+                pro.UnfitDays=ColonyDrivers.Fit(pawn) && !Held(pawn)?0:pro.UnfitDays+1;
+                if(pro.UnfitDays<UnfitLimit)continue;
+                pro.Left="Unfit";pro.Retired??=year;
+            }
+            season.Applicants=season.Applicants.Where(x=>x.Pilot.Talent.Id!=id).ToArray();
+        }
         foreach(var team in season.Teams.ToArray()){
             if(team.Id==season.Admission?.Replaced && !team.Drivers.Any(d=>Evolution.Drivers.GetValueOrDefault(d.Talent.Id)?.Pawn!=null))continue;
             foreach(var d in team.Drivers){
@@ -192,16 +207,30 @@ public sealed partial class FraOffice
         }
         if(changed && Championships.Values.Last()==season)TeamRegistry.Current.SetRivals(season.Teams);
         // Retired or departed professionals who join the colony later keep their career too.
-        foreach(var (id,pro) in Evolution.Drivers.Where(p=>p.Value.Pawn!=null && (p.Value.Retired.HasValue || p.Value.Departed.HasValue)))
-            if(PawnOf(pro) is {} joined && JoinedColony(joined))JoinColony(joined,id,pro);
+        // A century of released drivers may refer to pawns already discarded by vanilla.
+        // Build one transient lookup over the same population as PawnOf, preserving career order.
+        Dictionary<string,Pawn> colonists=null;
+        foreach(var (id,pro) in Evolution.Drivers){
+            if(pro.Pawn==null || pro.Retired==null && pro.Departed==null && pro.Inactive==null)continue;
+            if(!pro.Released){
+                if(PawnOf(pro) is {} joined && JoinedColony(joined))JoinColony(joined,id,pro);
+                continue;
+            }
+            if(colonists==null){
+                colonists=new(StringComparer.Ordinal);
+                foreach(var pawn in PawnsFinder.All_AliveOrDead)
+                    if(JoinedColony(pawn))colonists.TryAdd(pawn.GetUniqueLoadID(),pawn);
+            }
+            if(colonists.TryGetValue(pro.Pawn,out var member))JoinColony(member,id,pro);
+        }
         // Q22 A: one year after retirement the pawn returns to vanilla clean-up, unless it is related to the colony.
-        foreach(var pro in Evolution.Drivers.Values.Where(p=>p.Retired.HasValue && Year>=p.Retired+1 && p.Pawn!=null && !p.Released)){
+        foreach(var pro in Evolution.Drivers.Values.Where(p=>p.Pawn!=null && !p.Released && (p.Retired??p.Inactive) is int last && Year>last)){
             var pawn=PawnOf(pro);
             if(pawn!=null && !pawn.Dead && (RelatedToPlayer(pawn) || pawn.Faction==Faction.OfPlayer || pawn.IsPrisonerOfColony))continue;
             if(pawn!=null && Find.WorldPawns.Contains(pawn) && Find.WorldPawns.ForcefullyKeptPawns.Contains(pawn)){
                 Find.WorldPawns.RemovePawn(pawn);Find.WorldPawns.PassToWorld(pawn,PawnDiscardDecideMode.Decide);
             }
-            pro.Released=true;bound=null;
+            people.Remove(pro.Pawn);pro.Released=true;bound=null;
         }
     }
 }

@@ -84,10 +84,10 @@ public sealed partial class RaceManager
     private void DrawTrial()
     {
         if (Trial == null || Trial.Finished || Find.CurrentMap != map) return;
-        var pose = Trial.Pose;
-        var position = new Vector3((float)pose.Position.X, AltitudeLayer.Pawn.AltitudeFor(), (float)pose.Position.Z);
+        var pose = ShownTrial();
+        var position = new Vector3((float)pose.P.X, AltitudeLayer.Pawn.AltitudeFor(), (float)pose.P.Z);
         car ??= GraphicDatabase.Get<Graphic_Single>("RimRacing/Prototype", ShaderDatabase.Cutout, new Vector2(1, 3), Color.white);
-        var yaw = (float)(Math.Atan2(pose.Forward.X, pose.Forward.Z) * 180 / Math.PI);
+        var yaw = (float)(Math.Atan2(pose.F.X, pose.F.Z) * 180 / Math.PI);
         var tracked=Trial as TrackedTrial;
         if(StudioSprites.Current.Draw(StudioPaint.Model(model.defName),practiceCar?.CustomPaint??TeamRegistry.Current.DefaultPaint,tracked?.Tyre?.Compound??Compound.Medium,Practising?PackHelmet(practiceId,practiceDriver,practiceDriver?.GetUniqueLoadID()):tracked?.Driver==null?null:StudioPaint.DriverColor(tracked.Driver.Profile.Id),position,Quaternion.AngleAxis(yaw,Vector3.up),practiceCar?.SurfaceModel))return;
         Graphics.DrawMesh(car.MeshAt(Rot4.North), position, Quaternion.AngleAxis(yaw, Vector3.up), car.MatSingle, 0);

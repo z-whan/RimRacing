@@ -87,6 +87,16 @@
   <RR9_Policy1>Balanced</RR9_Policy1>
   <RR9_Policy2>Early attack</RR9_Policy2>
   <RR9_Since>Since {0} · {1} changes</RR9_Since>
+  <RR9_Retired>Retired</RR9_Retired>
+  <RR9_Standing>Brand prestige {0} · recent form {1}</RR9_Standing>
+  <RR9_Income>{0} · Entry income {1}, prize money {2}, sponsorship {3}, owner funding {4}</RR9_Income>
+  <RR9_Spending>Operations {0}, driver pay {1}, engineer pay {2}, maintenance {3}</RR9_Spending>
+  <RR9_Winter>R&amp;D {0}, including {1} for next season’s car · Recruitment {2}</RR9_Winter>
+  <RR9_Agreement>Team contract through {0} · annual salary {1}</RR9_Agreement>
+  <RR9_OnMarket>Free agent</RR9_OnMarket>
+  <RR9_Out>Off the grid since {0}</RR9_Out>
+  <RR9_Capital>Investment {0} · transfer income {1}</RR9_Capital>
+  <RR9_CashFlow>Opening balance {0}, bridge funding {1}, dividends {2}, closing balance {3}</RR9_CashFlow>
   <RR9_Death>Died</RR9_Death>
   <RR9_Left>Left the team</RR9_Left>
   <RR9_Ledger>Annual fee / premium / compensation / refund</RR9_Ledger>
@@ -149,10 +159,10 @@
   <RR9_FrSpec>Levels 1–3 are standard. Levels 4–6 are FR specification. Each step requires a kit.</RR9_FrSpec>
   <RR9_BrakeForce>Braking</RR9_BrakeForce>
   <RR9_Performance>Power {0} kW   /   Scrub {1}   /   Drag {2}   /   Downforce {3}</RR9_Performance>
-  <RR9_AutoTune>Auto-apply before each Grand Prix  ·  {0}</RR9_AutoTune>
+  <RR9_AutoTune>Auto setup on Grand Prix entry  ·  {0}</RR9_AutoTune>
   <RR9_AutoBadge>Auto setup</RR9_AutoBadge>
-  <RR9_AutoHelp>For this car only. When confirming a Grand Prix entry, retune for the actual track. Requires an available engineer and an idle workshop. No parts will be fitted.</RR9_AutoHelp>
-  <RR9_AutoWarning>Auto setup is on. Confirming a Grand Prix entry replaces manual settings for that circuit.</RR9_AutoWarning>
+  <RR9_AutoHelp>On by default for this car. Confirming a Grand Prix entry applies the track’s recommended setup to that entry only. Your garage setup stays unchanged and no parts are fitted. Requires an available engineer and a free workshop.</RR9_AutoHelp>
+  <RR9_AutoWarning>Auto setup is on. It applies only to the Grand Prix entry, leaving your garage setup unchanged.</RR9_AutoWarning>
   <RR9_PresetHelp>Apply a preset within the unlocked wing ranges and reset the other settings to neutral. Click individual segments to fine-tune.</RR9_PresetHelp>
   <RR9_Upgrade>Fit · {0} parts</RR9_Upgrade>
   <RR9_NotOpen>Locked</RR9_NotOpen>

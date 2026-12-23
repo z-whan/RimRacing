@@ -165,7 +165,9 @@ internal sealed class MotorsportWindow : PitWallWindow {
             bool hired=market.Protected(d.Id,year);
             Fill(new(r.x,r.y+4,3,40),hired?TeamInk:team==null?Muted:TeamRegistry.Tint(team.Color));
             var label=Part(r,0,.31f,8);
-            if(name!=d.Pilot.Name)TooltipHandler.TipRegion(label,d.Pilot.Name);
+            if(!hired && d.Pilot.Deal is {} terms)
+                TooltipHandler.TipRegion(label,d.Pilot.Name+"\n"+L("Agreement",terms.Through,terms.Salary));
+            else if(name!=d.Pilot.Name)TooltipHandler.TipRegion(label,d.Pilot.Name);
             if(RaceWindows.Link(new(label.x,r.y+1,label.width,24),name))RaceWindows.Career(d.Key,name);
             TinyFit(new(label.x,r.y+24,label.width,21),(hired?ColonyTeam.Name:team?.Name??L("Free"))+" · "+L("Points",d.Points),Muted);
             var p=d.Pilot.Talent;
@@ -220,7 +222,14 @@ internal sealed class MotorsportWindow : PitWallWindow {
             FitLabel(Part(r,.28f,.62f,4),DriverText.Engineer(d)+" · "+L("Grade",d.Grade),Accent);
             FitLabel(Part(r,.62f,.84f,3),L("Policy"+(d.Strategy+1)),Muted,GameFont.Tiny);
             FitLabel(Part(r,.84f,1,6),"P"+d.Unit+" · "+d.Funds,Ink,GameFont.Tiny,false,TextAnchor.MiddleRight);
-            TooltipHandler.TipRegion(r,L("Since",d.Since,d.Changes)+(d.Previous==null?"":"\n"+DriverText.Engineer(d,true)+" · "+L(d.Reason)));
+            string note=L("Since",d.Since,d.Changes)+(d.Previous==null?"":"\n"+DriverText.Engineer(d,true)+" · "+L(d.Reason));
+            if(d.Development is {} plan){
+                var a=plan.Accounts;
+                note+="\n"+L("Standing",plan.Heritage,plan.Form)+"\n"+L("Income",a.Year,a.Entry,a.Prize,a.Sponsors,a.Support)
+                    +"\n"+L("Spending",a.Operations,a.Drivers,a.Engineer,a.Upkeep)+"\n"+L("Winter",a.Research,plan.Advanced,a.Recruitment)
+                    +"\n"+L("CashFlow",a.Opening,a.Relief,a.Distribution,a.Closing)+"\n"+L("Capital",a.Capital,a.TransferIncome);
+            }
+            TooltipHandler.TipRegion(r,note);
         }
         Heading(L("Ledger"));
         foreach(var c in office.Market.Contracts.OrderByDescending(c=>c.Year))

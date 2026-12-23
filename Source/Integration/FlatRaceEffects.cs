@@ -16,15 +16,15 @@ public sealed partial class RaceManager
     {
         if(FlatRaceEffects.Failed || Find.CameraDriver.RootSize>45)return;
         try{
-            if(!FlatRaceEffects.Begin(map,(object)Pack??Trial,Pack?.Ticks??Trial.Steps))return;
+            if(!FlatRaceEffects.Begin(map,(object)Pack??Trial,Pack!=null?ShownTicks:Trial.Steps))return;
             if(Trial is {Finished:false} t){
                 var pose=t.Pose;
                 FlatRaceEffects.Add(t,0,pose.Position,pose.Forward,t.Speed,(t as TrackedTrial)?.Brake??0,false);
             }
-            if(Pack!=null && (Weekend==null || Weekend.Active || Weekend.Data.Phase==WeekendPhase.Grid)){
+            if(Pack!=null && (Weekend==null || Weekend.Active || Weekend.Data.Phase==WeekendPhase.Grid || Lingering)){
                 var origin=RaceOrigin;
                 foreach(var c in Pack.Cars){
-                    if(c.Inactive || !TryTelemetry(c.Id,out var sample))continue;
+                    if(!Driven(c) || !TryTelemetry(c.Id,out var sample))continue;
                     var pose=RenderPose(c);
                     bool racing=sample.State==MotorState.Racing;
                     FlatRaceEffects.Add(c,c.Id,pose.P+new V(origin.x,origin.z),pose.F,sample.Speed,

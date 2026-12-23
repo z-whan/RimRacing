@@ -62,4 +62,14 @@
   <RR_EarlyFlight>Departed early · arrival in {0}</RR_EarlyFlight>
   <RR_FlightETA>In flight · arrival in {0}</RR_FlightETA>
   <RR_ReturnRoster>Gathering for return · {0} / {1} aboard</RR_ReturnRoster>
+  <RR_AlertShuttle>Team shuttle: {0} left to board</RR_AlertShuttle>
+  <RR_AlertShuttleHelp>The FRA shuttle to {0} is boarding. Drivers who miss the deadline will miss this round.\n\n{1}\n\nWith automatic boarding on, the shuttle can leave early once everyone is aboard.</RR_AlertShuttleHelp>
+  <RR_AlertReturn>Return shuttle: {0} left to board</RR_AlertReturn>
+  <RR_AlertReturnLate>Return shuttle waiting for drivers</RR_AlertReturnLate>
+  <RR_AlertReturnHelp>The race at {0} is over. The shuttle will leave for home as soon as everyone is aboard. After the deadline, drivers still on their way have up to one more hour before they’re brought aboard.</RR_AlertReturnHelp>
+  <RR_AlertRest>Away race: break ends in {0}</RR_AlertRest>
+  <RR_AlertGrid>Away race: drivers heading to the grid</RR_AlertGrid>
+  <RR_AlertGridHelp>Qualifying at {0} is over. After a break, the drivers will head to the grid and get into their cars. The race will start automatically.</RR_AlertGridHelp>
+  <RR_AlertRestNow>The drivers have {0} left to rest.</RR_AlertRestNow>
+  <RR_AlertGridNow>The race can start once everyone is seated. Drivers have up to {0} to get in their cars or miss the start.</RR_AlertGridNow>
 </LanguageData>

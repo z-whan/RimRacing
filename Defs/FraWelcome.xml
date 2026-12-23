@@ -4,6 +4,14 @@
     <letterClass>RimRacing.Integration.FraInvitationLetter</letterClass>
     <bounce>true</bounce>
   </LetterDef>
+  <LetterDef>
+    <defName>RR_RoundInvitation</defName>
+    <letterClass>RimRacing.Integration.RoundInvitationLetter</letterClass>
+    <color>(175, 176, 185)</color>
+    <flashColor>(160, 170, 180)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+  </LetterDef>
   <JobDef>
     <defName>RR_ContactFra</defName>
     <driverClass>RimRacing.Integration.ContactFraJob</driverClass>

@@ -85,7 +85,7 @@ public static class LocalRacing
         if(professionals>0 && pros.Length>0){
             var drivers=pros.SelectMany(t=>t.Drivers.Select((d,i)=>(t,d,i))).ToArray();rng.Shuffle(drivers);
             foreach(var (t,d,i) in drivers.Take(professionals))
-                field.Add(new(new WeekendSeat{TeamId=t.Id,TeamCode=t.Code,TeamName=t.Name,TeamColor=t.Color,Driver=d.Talent,DriverLabel=d.Name,
+                field.Add(new(new WeekendSeat{TeamId=t.Id,TeamCode=t.Code,TeamName=t.Name,TeamColor=t.Color,Origin=t.Origin(),Driver=d.Talent,DriverLabel=d.Name,
                     VehicleId=t.Cars[i].Id,CompetitorKey="rr-driver-"+d.Talent.Id,Automatic=true},CompetitionTeams.RaceCar(t,chassis[0].Version,traits)));
         }
         var locals=pool.ToArray();rng.Shuffle(locals);

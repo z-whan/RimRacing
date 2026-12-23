@@ -50,7 +50,7 @@ internal static class OnboardSound
                 var at=Turn(t.Position-ear,yaw);
                 // Doppler from how the two move against each other, not from the other car's speed alone.
                 double speed=t.State==MotorState.Reverse?-t.Speed:t.Speed;
-                var going=Turn(new V(c.Pose.F.X*speed-motion.X,c.Pose.F.Z*speed-motion.Z),yaw);
+                var f=manager.Heading(c);var going=Turn(new V(f.X*speed-motion.X,f.Z*speed-motion.Z),yaw);
                 double pace=Math.Sqrt(going.X*going.X+going.Z*going.Z);
                 double sign=t.State==MotorState.Reverse?-1:1;
                 var ahead=pace<1e-6?new V(0,1):new V(sign*going.X/pace,sign*going.Z/pace);

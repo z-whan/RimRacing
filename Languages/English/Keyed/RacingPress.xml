@@ -14,8 +14,6 @@
   <RR_PressRecovery>{1} wins from P{0} on the grid</RR_PressRecovery>
   <RR_PressDouble>First and second for {0}</RR_PressDouble>
   <RR_PressStreak>{0} makes it {1} wins in a row</RR_PressStreak>
-  <RR_PressHome>{0} brings P{1} home for the colony team</RR_PressHome>
-  <RR_PressGain>{0} gains {1} places from the grid</RR_PressGain>
   <RR_PressPole>{0} converts pole into victory</RR_PressPole>
   <RR_PressFirst>A first win this season for {0}</RR_PressFirst>
   <RR_PressStartWin>{0} wins from P{1}</RR_PressStartWin>
@@ -28,8 +26,7 @@
   <RR_PressJoint>{0} share the title</RR_PressJoint>
   <RR_PressTiebreak>{0} takes the title on countback</RR_PressTiebreak>
   <RR_PressFinale>{0} turns the title fight around at the finale</RR_PressFinale>
-  <RR_PressAgain>{0} retains the crown</RR_PressAgain>
-  <RR_PressReturn>{0} overturns a {1}-point deficit</RR_PressReturn>
+  <RR_PressReturn>{0} overturns a {1}-point deficit to win the world title</RR_PressReturn>
   <RR_PressBy>{0} wins the title by {1} pts</RR_PressBy>
   <RR_PressCrown>{0} takes the title on {1} points</RR_PressCrown>
   <RR_PressArchive>Archive</RR_PressArchive>
@@ -130,8 +127,166 @@
   <RR_PressRivalsLine>Since {0}, {1} and {2} have occupied the top two spots for {3} seasons in a row. Their title tally over that stretch stands at {4} to {5}.</RR_PressRivalsLine>
   <RR_PressReversal>Last year {0} finished second to {1}. This year they swapped places.</RR_PressReversal>
   <RR_PressDefence>Once again, {0} won the title with {1} in second place.</RR_PressDefence>
-  <RR_PressEra>Changing of the guard</RR_PressEra>
+  <RR_PressEra>Team title runs</RR_PressEra>
   <RR_PressReign>The streak began in {1}. With {3} points this year, {0} has now won {2} consecutive constructors’ titles.</RR_PressReign>
   <RR_PressDethroned>{0} held the constructors’ crown for {2} seasons from {1}. This year {3} ended that run with {4} points.</RR_PressDethroned>
   <RR_PressReclaim>Champions in {2}, {0} lost the title to {1} last year. A season later the trophy is back.</RR_PressReclaim>
+  <RR_PressDeskOwnership>Ownership changes</RR_PressDeskOwnership>
+  <RR_PressDeskDrivers>Driver market</RR_PressDeskDrivers>
+  <RR_PressDeskEngineering>Engineering</RR_PressDeskEngineering>
+  <RR_PressDeskForm>Team form</RR_PressDeskForm>
+  <RR_PressCustody>The FRA took over {0}’s entry. The team now races as {1}.</RR_PressCustody>
+  <RR_PressManagement>Management took over {0}. The team now races as {1}.</RR_PressManagement>
+  <RR_PressRevival>{1} returned to the grid by taking over {0}’s entry.</RR_PressRevival>
+  <RR_PressInvestment>{0} secured a further {1} silver in funding.</RR_PressInvestment>
+  <RR_PressKeptBadge>{0} acquired {1} and kept the team name.</RR_PressKeptBadge>
+  <RR_PressBuyout>{1} bought {0}’s entry and will race under its own name.</RR_PressBuyout>
+  <RR_PressCapital>The team received {0} silver in new funding.</RR_PressCapital>
+  <RR_PressEngineerMove>Technical director {0} left {1} for {2}.</RR_PressEngineerMove>
+  <RR_PressTitleHolder>{0} world champion {1}</RR_PressTitleHolder>
+  <RR_PressRetired>{0} retired from Formula Rim.</RR_PressRetired>
+  <RR_PressSigned>{0} signed rookie {1}.</RR_PressSigned>
+  <RR_PressRejoined>{0} returned to the grid with {1}.</RR_PressRejoined>
+  <RR_PressPaidMove>{0} moved from {1} to {2} for a buyout fee of {3} silver.</RR_PressPaidMove>
+  <RR_PressTransfer>{0} left {1} for {2}.</RR_PressTransfer>
+  <RR_PressDrought>{0} won its first constructors’ title since {1}.</RR_PressDrought>
+  <RR_PressRally>After three seasons outside the top six from {1}, {0} climbed to P{2} this year.</RR_PressRally>
+  <RR_PressSlump>{0}, the {1} constructors’ champion, finished P{2} this year, a third straight season outside the top six.</RR_PressSlump>
+  <RR_PressOpening>{0} paddock news  ·  {1}</RR_PressOpening>
+  <RR_PressLineage>Team lineage</RR_PressLineage>
+  <RR_PressOnFile>On record since {0}</RR_PressOnFile>
+  <RR_PressEntryRecord>Entry including predecessors</RR_PressEntryRecord>
+  <RR_PressBrandRecord>Current brand  /  {0}</RR_PressBrandRecord>
+  <RR_PressHonours>Constructors’ titles  {0}   ·   GP wins  {1}</RR_PressHonours>
+  <RR_PressByManagement>Team management</RR_PressByManagement>
+  <RR_PressByTrust>In FRA custody</RR_PressByTrust>
+  <RR_PressByFra>FRA</RR_PressByFra>
+  <RR_PressBacker>Backer   /   {0}</RR_PressBacker>
+  <RR_PressRoster>Roster   /   {0}</RR_PressRoster>
+  <RR_PressRaced>Starters   /   {0}</RR_PressRaced>
+  <RR_PressStockAero>Standard aero</RR_PressStockAero>
+  <RR_PressLowDrag>Low drag</RR_PressLowDrag>
+  <RR_PressHighLoad>High downforce</RR_PressHighLoad>
+  <RR_PressBalanced>Balanced</RR_PressBalanced>
+  <RR_PressChief>PU{0}   /   {1} (G{2})</RR_PressChief>
+  <RR_PressYearResult>P{0}   ·   Points {1}   ·   Wins {2}</RR_PressYearResult>
+  <RR_PressPending>No final standings yet</RR_PressPending>
+  <RR_PressSharedSeat>Multiple brands</RR_PressSharedSeat>
+  <RR_PressLineageNote>Entry and brand totals overlap. In a season with multiple brands, only the entry gets the title. GP wins go to the brand used on race day.</RR_PressLineageNote>
+  <RR_PressBackToResults>‹  Back to race history</RR_PressBackToResults>
+  <RR_PressFreeSigning>{0} signed free agent {1}.</RR_PressFreeSigning>
+  <RR_PressHeadColonyPodium>{0} wins as {1} takes P{2} for the colony</RR_PressHeadColonyPodium>
+  <RR_PressHeadTitleEarly>{0} clinches the world title with {1} to go</RR_PressHeadTitleEarly>
+  <RR_PressHeadTitleFinal>{0} clinches the world title at the season finale</RR_PressHeadTitleFinal>
+  <RR_PressNoteTitleEarly>After {0}, {1} leads {2} by {3} points. With {4} to go, a driver can score at most {5} more.</RR_PressNoteTitleEarly>
+  <RR_PressNoteTitleFinal>{0} finished on {1} points and {2} on {3}.</RR_PressNoteTitleFinal>
+  <RR_PressNoteTitleTie>{0} and {1} finished level on {2} points. {0} took the title on countback.</RR_PressNoteTitleTie>
+  <RR_PressTagTitle>World title</RR_PressTagTitle>
+  <RR_PressHeadDebutWin>{0} wins on Grand Prix debut</RR_PressHeadDebutWin>
+  <RR_PressHeadYoungestWin>{0} becomes the youngest winner in FRA history</RR_PressHeadYoungestWin>
+  <RR_PressHeadRookieWin>Rookie {0} takes maiden Grand Prix win</RR_PressHeadRookieWin>
+  <RR_PressHeadFirstWin>{0} takes maiden Grand Prix win</RR_PressHeadFirstWin>
+  <RR_PressHeadWinsRecord>{0} sets an FRA record with win number {1}</RR_PressHeadWinsRecord>
+  <RR_PressHeadFactionFirstWin>{0} claims the first Grand Prix win for {1}</RR_PressHeadFactionFirstWin>
+  <RR_PressHeadChampionLowerTeamWin>World champion {0} wins for {1}</RR_PressHeadChampionLowerTeamWin>
+  <RR_PressHeadTeamFirstWin>{0} claims first Grand Prix victory</RR_PressHeadTeamFirstWin>
+  <RR_PressHeadDriverDrought>{0} ends a {1}-race winless streak</RR_PressHeadDriverDrought>
+  <RR_PressHeadTeamDrought>{0} ends a {1}-race winless streak</RR_PressHeadTeamDrought>
+  <RR_PressNoteDebutWin>This was {0}’s Grand Prix debut.</RR_PressNoteDebutWin>
+  <RR_PressNoteFirstWin>{0} debuted in {2} and earned a first win on Grand Prix start number {1}.</RR_PressNoteFirstWin>
+  <RR_PressNoteYoungestWin>{0} won at age {1}. The previous youngest winner was {2}, aged {3}.</RR_PressNoteYoungestWin>
+  <RR_PressNoteWinsRecord>{0} now has {1} Grand Prix wins, beating the previous mark of {3} set by {2}.</RR_PressNoteWinsRecord>
+  <RR_PressNoteFactionFirstWin>This is the first Grand Prix win for a team from {0} since records began in {1}.</RR_PressNoteFactionFirstWin>
+  <RR_PressNoteChampionLowerTeamWin>World champion {0} (×{1}) joined {2} this season. The team finished P{3} last year.</RR_PressNoteChampionLowerTeamWin>
+  <RR_PressNoteTeamFirstWin>{0} took its first win on Grand Prix start number {1}, counting from {2}.</RR_PressNoteTeamFirstWin>
+  <RR_PressNoteDrought>{0} last won at {2} in {1}. A {3}-race winless run ended here.</RR_PressNoteDrought>
+  <RR_PressNoteColonyPodium>{0} took P{1} for a first Grand Prix podium.</RR_PressNoteColonyPodium>
+  <RR_PressNoteColonyPath>{0} first raced in a Grand Prix in {3}. Local starts {1} · Wins {2}.</RR_PressNoteColonyPath>
+  <RR_PressYearRookie>Rookie {0} wins the world title</RR_PressYearRookie>
+  <RR_PressYearYoungest>{0} becomes the youngest world champion in FRA history</RR_PressYearYoungest>
+  <RR_PressYearTitlesRecord>{0} sets an FRA record with world title number {1}</RR_PressYearTitlesRecord>
+  <RR_PressYearRegained>{0} regains the world title after {1} years</RR_PressYearRegained>
+  <RR_PressYearLateFirst>{0} claims first world title in season {1}</RR_PressYearLateFirst>
+  <RR_PressYearZeroWins>{0} wins the world title without a Grand Prix victory</RR_PressYearZeroWins>
+  <RR_PressYearAgain>{0} makes it {1} world titles in a row</RR_PressYearAgain>
+  <RR_PressYearFirst>{0} claims first world title</RR_PressYearFirst>
+  <RR_PressYearFirstOnRecord>{0} wins the world title</RR_PressYearFirstOnRecord>
+  <RR_PressYearNth>{0} claims world title number {1}</RR_PressYearNth>
+  <RR_PressNoteChampionCareer>{0} · Seasons {1}, GP wins {2}, podiums {3}, world titles {4}.</RR_PressNoteChampionCareer>
+  <RR_PressNoteChampionAge>{0}, aged {1}</RR_PressNoteChampionAge>
+  <RR_PressNoteYoungestCrown>{0} previously held the record, winning the title at age {1}.</RR_PressNoteYoungestCrown>
+  <RR_PressNoteTitlesRecord>{0} held the previous record of {1}.</RR_PressNoteTitlesRecord>
+  <RR_PressNoteOnRecord>Figures are based on results on file since {0}.</RR_PressNoteOnRecord>
+  <RR_PressTagCareer>Career</RR_PressTagCareer>
+  <RR_PressTagRecord>Record</RR_PressTagRecord>
+  <RR_PressTagTeam>Team</RR_PressTagTeam>
+  <RR_PressYearEraEnds>{0} wins the world title, ending {3} years of dominance by {1} and {2}</RR_PressYearEraEnds>
+  <RR_PressYearReignEnds>{0} takes the world title, ending {1}’s run of {2} straight titles</RR_PressYearReignEnds>
+  <RR_PressYearFirstAfterSeconds>{0} wins first world title after {1} runner-up finishes</RR_PressYearFirstAfterSeconds>
+  <RR_PressNoteEra>From {0} to {1}, two drivers shared all {2} titles. {3} won {4} and {5} won {6}. Other drivers won {8} of the {7} Grands Prix.</RR_PressNoteEra>
+  <RR_PressNoteReignEnds>{0} won {3} straight titles from {1} to {2}, then finished P{4} this season.</RR_PressNoteReignEnds>
+  <RR_PressNoteReignLeft>{0} won {3} straight titles from {1} to {2} and did not race this season.</RR_PressNoteReignLeft>
+  <RR_PressNoteMostWinsLost>{0} led the field with {1} wins but finished P{2} in the standings. World champion {3} won {4}.</RR_PressNoteMostWinsLost>
+  <RR_PressNoteSplitTitles>{0} won the drivers’ title for {1}. {2} took the constructors’ title.</RR_PressNoteSplitTitles>
+  <RR_PressNoteTeammatesOneTwo>{2} took the top two spots in the drivers’ standings, with {0} ahead of {1}.</RR_PressNoteTeammatesOneTwo>
+  <RR_PressNoteChampionSlump>Defending champion {0} finished P{1} this season.</RR_PressNoteChampionSlump>
+  <RR_PressTagEra>Title history</RR_PressTagEra>
+  <RR_PressTagSeason>Season stats</RR_PressTagSeason>
+  <RR_PressMoveChampionLower>World champion {1} (×{0}) leaves {2} for {4}. The teams finished P{3} and P{5} last season.</RR_PressMoveChampionLower>
+  <RR_PressMoveChampion>World champion {1} (×{0}) leaves {2} for {3}.</RR_PressMoveChampion>
+  <RR_PressMoveFee>The contract buyout cost {0} silver.</RR_PressMoveFee>
+  <RR_PressMoveChampionOut>World champion {1} (×{0}) leaves {2} with no seat for next season.</RR_PressMoveChampionOut>
+  <RR_PressMoveChampionRetired>World champion {1} retires. Debut {2} · GP starts {3}, wins {4}, podiums {5}, world titles {0}.</RR_PressMoveChampionRetired>
+  <RR_PressMoveChampionGone>World champion {1} leaves the FRA roster. Debut {2} · GP starts {3}, wins {4}, podiums {5}, world titles {0}.</RR_PressMoveChampionGone>
+  <RR_PressMoveUncrowned>{0} retires without a world title. GP starts {1} · Wins {2} · Best season finish P{3}.</RR_PressMoveUncrowned>
+  <RR_PressMoveUncrownedGone>{0} leaves the FRA roster without a world title. GP starts {1} · Wins {2} · Best season finish P{3}.</RR_PressMoveUncrownedGone>
+  <RR_PressMoveRivalLeaves>{0} leaves the grid while {1} races on. The pair finished first and second in {2} seasons and shared {3} podiums. Their world title tally stands at {4}–{5}.</RR_PressMoveRivalLeaves>
+  <RR_PressMidDied>{0} died during the season while with {1}.</RR_PressMidDied>
+  <RR_PressMidJoined>{0} left {1} mid-season to join the colony.</RR_PressMidJoined>
+  <RR_PressMidUnfit>After 15 days unfit to race, {0} left {1} and withdrew for the rest of the season.</RR_PressMidUnfit>
+  <RR_PressMidRecord>Career record · GP wins {0}, world titles {1}.</RR_PressMidRecord>
+  <RR_PressTagMidseason>Mid-season exits</RR_PressTagMidseason>
+  <RR_PressRecords>FRA records</RR_PressRecords>
+  <RR_PressRecordsStamp>Records</RR_PressRecordsStamp>
+  <RR_PressRecordsSpan>{0}–{1}</RR_PressRecordsSpan>
+  <RR_PressRecordsHelp>Select a record to view the driver’s career or the race results.</RR_PressRecordsHelp>
+  <RR_PressRecordsGap>Some results are missing. Win totals and other figures use only the results on file.</RR_PressRecordsGap>
+  <RR_PressRecordAnd>, </RR_PressRecordAnd>
+  <RR_PressRecordOpenRace>View race results</RR_PressRecordOpenRace>
+  <RR_PressRecordOpenDriver>View driver history</RR_PressRecordOpenDriver>
+  <RR_PressRecordTitles>Most world titles</RR_PressRecordTitles>
+  <RR_PressRecordTitlesValue>{0} · Titles {1}</RR_PressRecordTitlesValue>
+  <RR_PressRecordTitlesNote>Title years · {0}. Seasons {1} · Wins {2} · Podiums {3}.</RR_PressRecordTitlesNote>
+  <RR_PressRecordReign>Most consecutive world titles</RR_PressRecordReign>
+  <RR_PressRecordReignValue>{0}, {1} in a row</RR_PressRecordReignValue>
+  <RR_PressRecordReignNote>Won every world title from {0} to {1}.</RR_PressRecordReignNote>
+  <RR_PressRecordReignEnded>Won every title from {0} to {1}. {2} ended the streak in {3}.</RR_PressRecordReignEnded>
+  <RR_PressRecordWins>Most Grand Prix wins</RR_PressRecordWins>
+  <RR_PressRecordWinsValue>{0} · Wins {1}</RR_PressRecordWinsValue>
+  <RR_PressRecordWinsNote>GP starts {0}. First win at {2} in {1}, most recent at {4} in {3}.</RR_PressRecordWinsNote>
+  <RR_PressRecordUncrowned>Most wins without a world title</RR_PressRecordUncrowned>
+  <RR_PressRecordUncrownedValue>{0} · Wins {1}</RR_PressRecordUncrownedValue>
+  <RR_PressRecordUncrownedNote>GP starts {0} · Podiums {1}.</RR_PressRecordUncrownedNote>
+  <RR_PressRecordBest>Best championship finish · P{0}.</RR_PressRecordBest>
+  <RR_PressRecordComeback>Biggest title comeback at the finale</RR_PressRecordComeback>
+  <RR_PressRecordComebackValue>{0}, a {1}-point deficit</RR_PressRecordComebackValue>
+  <RR_PressRecordComebackNote>{2} led the championship going into the {0} finale at {1}.</RR_PressRecordComebackNote>
+  <RR_PressRecordComebackWon>{0} won the title with a {1}-point lead.</RR_PressRecordComebackWon>
+  <RR_PressRecordComebackTied>The top two finished level on points. {0} won the title on countback.</RR_PressRecordComebackTied>
+  <RR_PressRecordLowGrid>Furthest back on the grid to win</RR_PressRecordLowGrid>
+  <RR_PressRecordLowGridValue>{0}, P{1}</RR_PressRecordLowGridValue>
+  <RR_PressRecordGridNote>Won for {2} at {1} in {0}.</RR_PressRecordGridNote>
+  <RR_PressRecordGridWon>Won for {2} at {1} in {0}, finishing {3} s ahead of {4}.</RR_PressRecordGridWon>
+  <RR_PressRecordYoungCrown>Youngest world champion</RR_PressRecordYoungCrown>
+  <RR_PressRecordYoungCrownValue>{0}, aged {1}</RR_PressRecordYoungCrownValue>
+  <RR_PressRecordYoungCrownNote>Won the title in {0}. Career season {1} · GP wins that year {2}.</RR_PressRecordYoungCrownNote>
+  <RR_PressRecordYoungWin>Youngest Grand Prix winner</RR_PressRecordYoungWin>
+  <RR_PressRecordYoungWinValue>{0}, aged {1}</RR_PressRecordYoungWinValue>
+  <RR_PressRecordYoungWinNote>Won for {2} at {1} in {0} on Grand Prix start number {3}.</RR_PressRecordYoungWinNote>
+  <RR_PressRecordLevel>Also held by {0}.</RR_PressRecordLevel>
+  <RR_PressRecordNext>Next best: {0}.</RR_PressRecordNext>
+  <RR_PressRecordMore>{0} and others ({1} in all)</RR_PressRecordMore>
+  <RR_PressBrief>{0} FRA annual · World title — {1}</RR_PressBrief>
+  <RR_PressMidWins>Career Grand Prix wins · {0}.</RR_PressMidWins>
+  <RR_PressMidTitles>Career world titles · {0}.</RR_PressMidTitles>
 </LanguageData>

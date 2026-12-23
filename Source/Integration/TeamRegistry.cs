@@ -12,9 +12,15 @@ public sealed class TeamRegistry : GameComponent
     internal string Name="Colony Racing",Code="COL";
     private StudioPaint defaultPaint;
     private System.Collections.Generic.Dictionary<string,StudioPaint> externalPaint=new();
+    // Keep saved paints for frozen races. A new owner can use the same seat with a different colour.
+    readonly System.Collections.Generic.Dictionary<(string,int),StudioPaint> resolved=new();
     internal StudioPaint External(string id,int identity){
-        if(!externalPaint.TryGetValue(id,out var result))externalPaint[id]=result=StudioSprites.Current.Rival(identity,id);
-        return result;
+        if(resolved.TryGetValue((id,identity),out var cached))return cached;
+        if(!externalPaint.TryGetValue(id,out var result) ||
+            !string.Equals(result?.Primary,"#"+(identity&0xffffff).ToString("X6"),System.StringComparison.OrdinalIgnoreCase))
+            result=StudioSprites.Current.Rival(identity,id);
+        externalPaint.TryAdd(id,result);
+        return resolved[(id,identity)]=result;
     }
     internal StudioPaint DefaultPaint {get=>defaultPaint??=StudioPaint.From(Color);set=>defaultPaint=value;}
     internal int Color=0x19c2ba;
@@ -50,6 +56,7 @@ public sealed class TeamRegistry : GameComponent
         if(Scribe.mode==LoadSaveMode.LoadingVars)defaultPaint??=StudioPaint.From(Color);
         string liveries=Scribe.mode==LoadSaveMode.Saving?JsonSerializer.Serialize(externalPaint):null;
         Scribe_Values.Look(ref liveries,"rrExternalLiveries");
+        if(Scribe.mode==LoadSaveMode.LoadingVars)resolved.Clear();
         if(Scribe.mode==LoadSaveMode.LoadingVars&&liveries!=null)externalPaint=JsonSerializer.Deserialize<System.Collections.Generic.Dictionary<string,StudioPaint>>(liveries)??new();
         string json=Scribe.mode==LoadSaveMode.Saving && rivals!=null?JsonSerializer.Serialize(rivals):null;
         Scribe_Values.Look(ref json,"rrRivalTeams");

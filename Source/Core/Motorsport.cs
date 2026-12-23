@@ -29,6 +29,9 @@ public sealed class DriverMarket {
     public const int LegendFee=2800;
     public const string LegendName="Fernando Alonso Díaz";
     public const int Freelance=18000000;
+    static readonly string[] Founders=["Noé Silva","Sen Matsuda","Kian Alder","Vera Fox","Rami Cruz","Naia Tor"];
+    internal static int AgencySize=>Founders.Length;
+    internal static RivalDriver Original(int index,int seed)=>new(Founders[index],DriverTalent.Professional(Freelance+index,seed));
     public const int ReserveStart=40000000;
     public static int Reserve(int id)=>ReserveStart+id;
     public List<DriverContract> Contracts {get;set;}=new();
@@ -55,11 +58,12 @@ public sealed class DriverMarket {
                 yield return new MarketDriver(d,t.Id,i,t.Department?.Funds??1800,points.GetValueOrDefault("rr-driver-"+d.Talent.Id)){Pool=t.Id==season.Admission?.Replaced};
             }
         }
-        string[] names=["Noé Silva","Sen Matsuda","Kian Alder","Vera Fox","Rami Cruz","Naia Tor"];
-        for(int i=0;i<names.Length;i++){
-            int id=Freelance+i;
-            yield return new(new(names[i],DriverTalent.Professional(id,seed)),null,-1,0,points.GetValueOrDefault("rr-driver-"+id));
+        foreach(var a in season.Applicants??[]){
+            int id=a.Pilot.Talent.Id;
+            yield return new(a.Pilot,null,-1,0,points.GetValueOrDefault("rr-driver-"+id));
         }
+        for(int i=Math.Clamp(season.AgencyJoined,0,AgencySize);i<AgencySize;i++)
+            yield return new(Original(i,seed),null,-1,0,points.GetValueOrDefault("rr-driver-"+(Freelance+i)));
         if(Unlocked)yield return new(new(LegendName,new(Legend,1,1,1,1){TrainedTyreManagement=1}),null,-1,0,points.GetValueOrDefault("rr-driver-"+Legend));
     }
     public ContractQuote Quote(MarketDriver candidate,int year,bool immediate){
@@ -82,7 +86,10 @@ public sealed class DriverMarket {
     }
     static bool HomeSlot(ChampionshipSeason season,MarketDriver d,out int index){
         index=Array.FindIndex(season.Teams,t=>t.Id==d.Team);
-        return d.Team==null || index>=0 && d.Slot is 0 or 1 && season.Teams[index].Drivers[d.Slot].Talent.Id==d.Id;
+        if(d.Team==null)return d.Id==Legend ||
+            d.Id>=Freelance+season.AgencyJoined && d.Id<Freelance+AgencySize ||
+            season.Applicants?.Any(a=>a.Pilot.Talent.Id==d.Id)==true;
+        return index>=0 && d.Slot is 0 or 1 && season.Teams[index].Drivers[d.Slot].Talent.Id==d.Id;
     }
     static RivalTeam Replace(RivalTeam team,int slot,RivalDriver pilot){
         var pair=team.Drivers.ToArray();pair[slot]=pilot;return team with {Drivers=pair};

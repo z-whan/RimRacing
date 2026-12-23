@@ -1,23 +1,30 @@
 <LanguageData>
   <RR_DashOpen>仪表盘</RR_DashOpen>
-  <RR_DashGear>挡位</RR_DashGear>
-  <RR_DashThrottle>油门</RR_DashThrottle>
-  <RR_DashBrake>刹车</RR_DashBrake>
-  <RR_DashSteer>转向需求</RR_DashSteer>
   <RR_DashSwitch>切换车手</RR_DashSwitch>
   <RR_DashLocate>定位</RR_DashLocate>
   <RR_DashFollow>跟随</RR_DashFollow>
-  <RR_DashIdle>怠速</RR_DashIdle>
-  <RR_DashLaunch>起步准备</RR_DashLaunch>
-  <RR_DashRacing>竞速</RR_DashRacing>
-  <RR_DashPit>维修区</RR_DashPit>
-  <RR_DashReverse>倒车</RR_DashReverse>
-  <RR_DashRed>红旗</RR_DashRed>
-  <RR_DashFinished>完赛</RR_DashFinished>
-  <RR_DashRetired>退赛</RR_DashRetired>
-  <RR_DashRequested>已申请进站</RR_DashRequested>
   <RR_DashInbound>进站中</RR_DashInbound>
-  <RR_DashService>停车服务</RR_DashService>
+  <RR_DashService>正在换胎</RR_DashService>
   <RR_DashOutbound>出站中</RR_DashOutbound>
   <RR_DashLapDelta>最近完成圈与本节最快有效圈的时间差。没有有效计时时显示横线。</RR_DashLapDelta>
+  <RR_DashOn>开</RR_DashOn>
+  <RR_DashOff>关</RR_DashOff>
+  <RR_DashTyres>轮胎策略</RR_DashTyres>
+  <RR_DashHide>收起</RR_DashHide>
+  <RR_DashExpand>点击方向盘展开</RR_DashExpand>
+  <RR_DashControls>车手与镜头</RR_DashControls>
+  <RR_DashRadio>车队无线电</RR_DashRadio>
+  <RR_DashWhichTyre>换哪种胎？</RR_DashWhichTyre>
+  <RR_DashBack>返回</RR_DashBack>
+  <RR_DashRadioOwn>只能指挥本队的车</RR_DashRadioOwn>
+  <RR_DashLast>上一圈</RR_DashLast>
+  <RR_DashBest>最佳</RR_DashBest>
+  <RR_DashOrderBox>进站换胎</RR_DashOrderBox>
+  <RR_DashOrderAuto>自动策略</RR_DashOrderAuto>
+  <RR_DashTapCancel>点击取消</RR_DashTapCancel>
+  <RR_DashSayWall>维修墙：{0}</RR_DashSayWall>
+  <RR_DashSayDriver>{0}：{1}</RR_DashSayDriver>
+  <RR_DashOnboard>车载镜头</RR_DashOnboard>
+  <RR_DashOnboardShow>显示 3D 车载镜头控制栏。</RR_DashOnboardShow>
+  <RR_DashOnboardHide>收起车载镜头控制栏，返回地图视角。</RR_DashOnboardHide>
 </LanguageData>

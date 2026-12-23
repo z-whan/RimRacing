@@ -3,11 +3,12 @@ param(
     [string]$HarmonyPath = (Join-Path $GamePath '../../workshop/content/294100/2009463077/1.7/Assemblies/0Harmony.dll')
 )
 $ErrorActionPreference = 'Stop'
-if ([Environment]::Version.Major -ne 10) { throw 'Use PowerShell 7.6 on .NET 10.' }
+if ($PSVersionTable.PSVersion -lt [version]'7.6') { throw 'Use PowerShell 7.6 or later.' }
 Add-Type -Path "$PSHOME/Microsoft.CodeAnalysis.dll"
 Add-Type -Path "$PSHOME/Microsoft.CodeAnalysis.CSharp.dll"
 $references = [Collections.Generic.List[Microsoft.CodeAnalysis.MetadataReference]]::new()
-$paths = @(Get-ChildItem "$PSHOME/ref/*.dll" | ForEach-Object FullName)
+$paths = @(Get-ChildItem "$PSHOME/ref/*.dll" | ForEach-Object { Join-Path $GamePath $_.Name } | Where-Object { Test-Path $_ })
+$paths += @(Get-ChildItem "$GamePath/System.Private.*.dll" | ForEach-Object FullName)
 foreach ($name in 'Assembly-CSharp','UnityStubs','Waylith','Waylith.UnityCompat') {
     $paths += Join-Path $GamePath "$name.dll"
 }
@@ -18,7 +19,7 @@ foreach ($path in $paths) {
 $files = @(Get-ChildItem "$PSScriptRoot/Source" -Filter *.cs -Recurse)
 $trees = [Collections.Generic.List[Microsoft.CodeAnalysis.SyntaxTree]]::new()
 foreach ($file in $files) {
-    $trees.Add([Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree]::ParseText([IO.File]::ReadAllText($file.FullName), $null, $file.Name))
+    $trees.Add([Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree]::ParseText([IO.File]::ReadAllText($file.FullName).ReplaceLineEndings("`r`n"), $null, $file.Name))
 }
 $options = [Microsoft.CodeAnalysis.CSharp.CSharpCompilationOptions]::new([Microsoft.CodeAnalysis.OutputKind]::DynamicallyLinkedLibrary).WithOptimizationLevel([Microsoft.CodeAnalysis.OptimizationLevel]::Release).WithDeterministic($true)
 $assemblyName = 'RimRacing'

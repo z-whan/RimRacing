@@ -11,6 +11,20 @@ public sealed class RacingGarage : Building
 {
     public override CellRect? CustomRectForSelector=>Footprint(Position);
 
+    // The game clears plants under a building's own cells only, one column of the three here.
+    public override void SpawnSetup(Map map,bool respawningAfterLoad){
+        base.SpawnSetup(map,respawningAfterLoad);
+        // Wait until the map's plants and growing zones have been restored.
+        if(respawningAfterLoad)LongEventHandler.ExecuteWhenFinished(ClearPlants);else ClearPlants();
+    }
+    void ClearPlants(){
+        if(!Spawned)return;
+        foreach(var cell in Footprint(Position))
+            if(cell.InBounds(Map) && cell.GetPlant(Map) is {} plant && !Protected(plant))plant.Destroy();
+    }
+    // A sown plant can outlive the growing zone that made it a crop.
+    internal static bool Protected(Plant plant)=>plant!=null && (plant.sown || plant.IsCrop);
+
     public override void Print(SectionLayer layer){
         if(!Workshop){base.Print(layer);return;}
         var center=Anchor.ToVector3Shifted();
@@ -49,7 +63,7 @@ public sealed class RacingGarage : Building
     }
     internal static IEnumerable<IntVec3> Parking(IntVec3 anchor)=>GenAdj.OccupiedRect(anchor,Rot4.North,new IntVec2(1,3)).Cells;
     internal static bool Clear(Map map,IntVec3 anchor,Thing except=null)=>Parking(anchor).All(c=>c.InBounds(map) && (c.Standable(map) || except is GarageCar car && car.Spawned && car.OccupiedRect().Contains(c) && c.GetTerrain(map).passability!=Traversability.Impassable) &&
-        !c.GetThingList(map).Any(t=>t!=except && t is Building or Blueprint or Frame));
+        !Protected(c.GetPlant(map)) && !c.GetThingList(map).Any(t=>t!=except && t is Building or Blueprint or Frame));
     internal void Receive(GarageCar car){
         if(!Available || Car!=null || car.Faction!=Faction.OfPlayer || !car.Spawned || car.Map!=Map || car.Position!=Anchor)return;
         // A car installed or reinstalled on this bay leaves the bay it was packed from.
@@ -204,6 +218,7 @@ public sealed class PlaceGarage : PlaceWorker
         var existing=anchor.InBounds(map)?anchor.GetThingList(map).OfType<GarageCar>().FirstOrDefault(c=>c.Position==anchor && c.Faction==Faction.OfPlayer):null;
         foreach(var cell in RacingGarage.Footprint(loc)){
             if(!cell.InBounds(map) || RacingGarage.Reserved(map,cell,ignore))return "RR_BayRequired".Translate();
+            if(RacingGarage.Protected(cell.GetPlant(map)))return "RR_BayCrop".Translate();
             if(cell.GetThingList(map).Any(t=>t!=existing && t!=ignore && t is Building or Blueprint or Frame))
                 return "RR_BayRequired".Translate();
             if(!cell.Standable(map) && !(existing?.OccupiedRect().Contains(cell)??false))return "RR_BayRequired".Translate();
@@ -232,12 +247,19 @@ internal static class GarageConstruction
             prefix:new HarmonyMethod(typeof(GarageConstruction),nameof(Before)));
         new Harmony("deltag.rimracing.garage").Patch(AccessTools.Method(typeof(Designator_Uninstall),nameof(Designator_Uninstall.CanDesignateThing)),
             postfix:new HarmonyMethod(typeof(GarageConstruction),nameof(Uninstall)));
+        new Harmony("deltag.rimracing.garage").Patch(AccessTools.Method(typeof(PlantUtility),nameof(PlantUtility.CanEverPlantAt),
+                new[]{typeof(ThingDef),typeof(IntVec3),typeof(Map),typeof(Thing).MakeByRefType(),typeof(bool),typeof(bool),typeof(bool)}),
+            postfix:new HarmonyMethod(typeof(GarageConstruction),nameof(KeepClear)));
     }
     static void CheckReserved(BuildableDef entDef,IntVec3 center,Rot4 rot,Map map,Thing thingToIgnore,ref AcceptanceReport __result){
         if(!__result.Accepted || entDef is not ThingDef {category:ThingCategory.Building} d ||
             d.thingClass==typeof(GarageCar) || d.thingClass==typeof(RacingGarage))return;
         foreach(var cell in GenAdj.OccupiedRect(center,rot,d.Size))
             if(RacingGarage.Reserved(map,cell,thingToIgnore)){__result="RR_BayRequired".Translate();return;}
+    }
+    // Nothing grows or is sown on the three columns of a garage, as under any other building.
+    static void KeepClear(IntVec3 __1,Map __2,ref AcceptanceReport __result){
+        if(__result.Accepted && RacingGarage.Reserved(__2,__1,null))__result=false;
     }
     // A car in a race weekend or practice stays where it is.
     static void Uninstall(Thing __0,ref AcceptanceReport __result){

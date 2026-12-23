@@ -27,7 +27,8 @@ public sealed partial class GarageCar {
     int spring,brakes,gearbox;
     double wearDelta;
     internal SetupSheet Sheet;
-    internal bool AutoTune;
+    // For Grands Prix only: the entry gets the recommended setup, the car keeps its own.
+    internal bool AutoTune=true;
     internal SetupSheet Recommended(CircuitTraits traits,int grade)=>
         Engineering.Recommend(traits,Chassis.Spec,Hardware,grade,Condition);
     internal int PowerLimit=>FraOffice.Current?.Research.UnitLimit??3;
@@ -51,7 +52,7 @@ public sealed partial class GarageCar {
         return gp?Engineering.Apply(car,FraOffice.Current?.Crew??0,Hardware,requested??Sheet):car;
     }
     void ExposeEngineering(){
-        Scribe_Values.Look(ref AutoTune,"rrAutoTune");
+        Scribe_Values.Look(ref AutoTune,"rrAutoTune",true);
         Scribe_Values.Look(ref spring,"rrSpring");Scribe_Values.Look(ref brakes,"rrBrakes");Scribe_Values.Look(ref gearbox,"rrGearbox");
         long bits=BitConverter.DoubleToInt64Bits(wearDelta);
         Scribe_Values.Look(ref bits,"rrEngineWear");

@@ -6,6 +6,7 @@
   <RR_WeekendDistance>正赛圈数</RR_WeekendDistance>
   <RR_AbortWeekend>中止赛事</RR_AbortWeekend>
   <RR_CloseWeekend>关闭成绩</RR_CloseWeekend>
+  <RR_CooldownSkip>查看成绩</RR_CooldownSkip>
   <RR_Next_Preparation>开始排位赛</RR_Next_Preparation>
   <RR_Next_QualifyingResults>确认正赛发车顺序</RR_Next_QualifyingResults>
   <RR_Next_Grid>正赛发车</RR_Next_Grid>
@@ -66,4 +67,6 @@
   <RR_UITyresStops>轮胎 · 停站</RR_UITyresStops>
   <RR_ViewFarShort>距赛道超过 {0} 格，仍可在此观赛</RR_ViewFarShort>
   <RR_LegacyView>原观赛区</RR_LegacyView>
+  <RR_BarFold>点击收起进程条，只保留标题。</RR_BarFold>
+  <RR_BarOpen>点击展开赛事进程条，按住拖动可调整位置。</RR_BarOpen>
 </LanguageData>

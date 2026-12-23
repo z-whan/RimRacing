@@ -449,13 +449,16 @@ public sealed partial class PackRace {
         path??=other.Join;
         var road=roads[other.Model];
         double error=(other.Pose.P-road.At(other.S,path).Pose.P).Norm;
+        // Adjacent racing rails can be as close as 1.35 m where the lane ends.
+        // Ask for the clearance used between cars running side by side, not more.
+        double pad=WeekendPolicy>=7?.20:.35;
         double start=route.Release;
         double otherStart=other.S+Delta(start-other.S);
         var a=route.At(start);var b=road.At(otherStart,path).Pose;
         for(double s=start;s<route.End;){
             s=Math.Min(route.End,s+2);
             var next=route.At(s);var traffic=road.At(otherStart+s-start,path).Pose;
-            if(BodyContact.Swept(a,next,b,traffic,Course.Track.BodyWidth+.35+2*error,Course.Track.BodyLength+.5)){
+            if(BodyContact.Swept(a,next,b,traffic,Course.Track.BodyWidth+pad+2*error,Course.Track.BodyLength+.5)){
                 double at=Math.Max(start,s-2);
                 return Version<SimulationVersion.Endurance || !ClearsAhead(c,other,route,at,otherStart+at-start,path);
             }
@@ -648,6 +651,9 @@ public sealed partial class PackRace {
             // A car leaving its stall waits while still fully parked. Once
             // moving out, following through traffic yields to its swept merge.
             if(c.Pit==PitPhase.Outbound && bay!=null && AtBerth(c,bay,s) &&
+#if S8_LAB
+                !StopsShort(o,bay) &&
+#endif
                 o.Pit>=PitPhase.Inbound && o.Pit!=PitPhase.Service && d<5 && d> -Math.Max(8,1.4*o.Speed) &&
                 (Math.Abs((o.Pose.P-Course.Pit.Frame(s+d).P).Dot(bay.Parked.F.Left))<1.25 ||
                  BlockedDeparture(c,s,bay,o,d) ||

@@ -101,7 +101,7 @@ public sealed class LocalMeetSite : MapParent
             return;
         }
         var w=manager.Weekend;
-        if(!Started || w==null)return;
+        if(!Started || w==null || manager.Lingering)return;
         if(w.Data.Phase is WeekendPhase.Complete or WeekendPhase.Aborted){Completed=w.Data.Phase==WeekendPhase.Complete;Done=true;SyncQuest();return;}
         // The meet moves on by itself if the player does not, and retries a gathering that failed.
         if(!w.Active && !manager.Gathering && w.Data.Phase is WeekendPhase.Preparation or WeekendPhase.QualifyingResults or WeekendPhase.Grid){

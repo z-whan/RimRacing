@@ -3,13 +3,20 @@ using System.Linq;
 
 namespace RimRacing.Core;
 
-public sealed record RivalDriver(string Name,DriverProfile Talent);
+public sealed record RivalDriver(string Name,DriverProfile Talent){
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public DriverDeal Deal {get;init;}
+}
 public sealed record RivalCar(string Id);
 public sealed record RivalTeam(string Id,string Name,string Code,int Color,FrozenCar Specification,RivalDriver[] Drivers,RivalCar[] Cars){
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public RaceDepartment Department {get;init;}
     // Null on teams saved before faction ownership existed; "fra" or a faction load ID afterwards.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string Owner {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string OwnerDef {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string BrandId {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string Investor {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string PaintKey {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public TeamBoard Board {get;init;}
     // K1 development resources: 2 high (big four), 1 midfield, 0 back of the grid. Null keeps the uniform pre-K1 evolution.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public int? Tier {get;init;}
 }
@@ -92,7 +99,7 @@ public static class CompetitionTeams
             int slot=seat.Driver.Id%2;
             var team=teams[seat.TeamOrder-1];
             var pilot=team.Drivers[slot];
-            seat.TeamId=team.Id;seat.TeamName=team.Name;seat.TeamCode=team.Code;seat.TeamColor=team.Color;
+            seat.TeamId=team.Id;seat.TeamName=team.Name;seat.TeamCode=team.Code;seat.TeamColor=team.Color;seat.Origin=team.Origin();
             seat.VehicleId=team.Cars[slot].Id;seat.Driver=pilot.Talent;seat.DriverLabel=pilot.Name;
             seat.CompetitorKey="rr-driver-"+pilot.Talent.Id;
             car.Driver=DriverState.Start(pilot.Talent,w.Run.Seed);

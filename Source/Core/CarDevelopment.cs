@@ -68,6 +68,15 @@ internal static class CarDevelopment
         return saved;
     }
 
+    // BAL3 raised two chassis. The garage reads the new figure at once, so the running AI season gets it too.
+    // Only the former factory grip qualifies. Custom cars and frozen weekends keep theirs.
+    internal static FrozenCar AlignGrip(FrozenCar saved,CarSpec chassis){
+        if(!saved.GrandPrix || saved.Id!=chassis.Id || chassis.Version!=SimulationVersion.GrandPrix)return saved;
+        double former=saved.Id switch {"RR_B"=>1.724,"RR_C"=>1.64,_=>0};
+        var car=saved.Thaw();
+        return former>0 && car.LateralGrip==former && chassis.LateralGrip!=former?FrozenCar.From(car with {LateralGrip=chassis.LateralGrip}):saved;
+    }
+
     // Historical generators retain their original inputs.
     internal static CarSpec Compose(CarSpec chassis,bool power,bool aero,WingSetup setup,double condition){
         var (front,rear)=Standard(chassis.Id);

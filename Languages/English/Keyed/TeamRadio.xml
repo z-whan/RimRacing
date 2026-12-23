@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Step 1 -->
+  <RR_Radio_Egg_Gp2_01_1D>GP2 engine! GP2! Argh!</RR_Radio_Egg_Gp2_01_1D>
+  <RR_Radio_Egg_Embarrassing_01_1D>They pass me on the straight like a GP2. This is embarrassing. Very embarrassing.</RR_Radio_Egg_Embarrassing_01_1D>
+  <RR_Radio_Egg_LessPower_01_1D>I have never raced with less power in my life.</RR_Radio_Egg_LessPower_01_1D>
+
+  <!-- Step 2 -->
+  <RR_Radio_BoxSoft_Any01_1E>Box, box. Softs.</RR_Radio_BoxSoft_Any01_1E>
+  <RR_Radio_BoxSoft_Any01_2D>Copy, boxing.</RR_Radio_BoxSoft_Any01_2D>
+  <RR_Radio_BoxSoft_Any02_1E>Box this lap. Softs.</RR_Radio_BoxSoft_Any02_1E>
+  <RR_Radio_BoxSoft_Any02_2D>OK, coming in.</RR_Radio_BoxSoft_Any02_2D>
+  <RR_Radio_BoxMedium_Any01_1E>Box, box. Mediums.</RR_Radio_BoxMedium_Any01_1E>
+  <RR_Radio_BoxMedium_Any01_2D>Copy, boxing.</RR_Radio_BoxMedium_Any01_2D>
+  <RR_Radio_BoxMedium_Any02_1E>Box this lap. Mediums.</RR_Radio_BoxMedium_Any02_1E>
+  <RR_Radio_BoxMedium_Any02_2D>OK, coming in.</RR_Radio_BoxMedium_Any02_2D>
+  <RR_Radio_BoxHard_Any01_1E>Box, box. Hards.</RR_Radio_BoxHard_Any01_1E>
+  <RR_Radio_BoxHard_Any01_2D>Copy, boxing.</RR_Radio_BoxHard_Any01_2D>
+  <RR_Radio_BoxHard_Any02_1E>Box this lap. Hards.</RR_Radio_BoxHard_Any02_1E>
+  <RR_Radio_BoxHard_Any02_2D>Hards? OK.</RR_Radio_BoxHard_Any02_2D>
+  <RR_Radio_BoxLate_Any01_1E>Box, box.</RR_Radio_BoxLate_Any01_1E>
+  <RR_Radio_BoxLate_Any01_2D>Too late. Next lap.</RR_Radio_BoxLate_Any01_2D>
+  <RR_Radio_BoxLate_Any02_1E>Box, box.</RR_Radio_BoxLate_Any02_1E>
+  <RR_Radio_BoxLate_Any02_2D>Say it earlier! Next lap.</RR_Radio_BoxLate_Any02_2D>
+  <RR_Radio_BoxCancel_Any01_1E>Stay out, stay out.</RR_Radio_BoxCancel_Any01_1E>
+  <RR_Radio_BoxCancel_Any01_2D>OK, staying out.</RR_Radio_BoxCancel_Any01_2D>
+  <RR_Radio_BoxCancel_Hot01_1E>Cancel that. Stay out.</RR_Radio_BoxCancel_Hot01_1E>
+  <RR_Radio_BoxCancel_Hot01_2D>Make up your mind!</RR_Radio_BoxCancel_Hot01_2D>
+  <RR_Radio_BoxCancel_Cool01_1E>Cancel that. Stay out.</RR_Radio_BoxCancel_Cool01_1E>
+  <RR_Radio_BoxCancel_Cool01_2D>Understood.</RR_Radio_BoxCancel_Cool01_2D>
+  <RR_Radio_BoxMissed_Any01_1D>Missed it. Next lap.</RR_Radio_BoxMissed_Any01_1D>
+  <RR_Radio_BoxMissed_Any02_1D>Entry was blocked. Couldn't get in.</RR_Radio_BoxMissed_Any02_1D>
+  <RR_Radio_Push_Any01_1E>Push now, push now.</RR_Radio_Push_Any01_1E>
+  <RR_Radio_Push_Any01_2D>Copy, pushing.</RR_Radio_Push_Any01_2D>
+  <RR_Radio_Push_Any02_1E>You're free to push.</RR_Radio_Push_Any02_1E>
+  <RR_Radio_Push_Any02_2D>OK.</RR_Radio_Push_Any02_2D>
+  <RR_Radio_Push_Hot01_1E>Push. Flat out.</RR_Radio_Push_Hot01_1E>
+  <RR_Radio_Push_Hot01_2D>Finally.</RR_Radio_Push_Hot01_2D>
+  <RR_Radio_Push_Cool01_1E>Push now, push now.</RR_Radio_Push_Cool01_1E>
+  <RR_Radio_Push_Cool01_2D>Yep.</RR_Radio_Push_Cool01_2D>
+  <RR_Radio_Normal_Any01_1E>Back to normal pace.</RR_Radio_Normal_Any01_1E>
+  <RR_Radio_Normal_Any01_2D>Copy.</RR_Radio_Normal_Any01_2D>
+  <RR_Radio_Normal_Any02_1E>Ease off. Hold this pace.</RR_Radio_Normal_Any02_1E>
+  <RR_Radio_Normal_Any02_2D>OK.</RR_Radio_Normal_Any02_2D>
+  <RR_Radio_Save_Any01_1E>Look after the tyres.</RR_Radio_Save_Any01_1E>
+  <RR_Radio_Save_Any01_2D>Understood, managing.</RR_Radio_Save_Any01_2D>
+  <RR_Radio_Save_Any02_1E>We need these tyres to last.</RR_Radio_Save_Any02_1E>
+  <RR_Radio_Save_Any02_2D>I'll try.</RR_Radio_Save_Any02_2D>
+  <RR_Radio_Save_Hot01_1E>Save the tyres.</RR_Radio_Save_Hot01_1E>
+  <RR_Radio_Save_Hot01_2D>Are we racing or not?</RR_Radio_Save_Hot01_2D>
+  <RR_Radio_Save_Cool01_1E>Look after the tyres.</RR_Radio_Save_Cool01_1E>
+  <RR_Radio_Save_Cool01_2D>Already am.</RR_Radio_Save_Cool01_2D>
+  <RR_Radio_Auto_Any01_1E>Back to the team plan.</RR_Radio_Auto_Any01_1E>
+  <RR_Radio_Auto_Any01_2D>Copy.</RR_Radio_Auto_Any01_2D>
+  <RR_Radio_Auto_Any02_1E>Leave the strategy to us.</RR_Radio_Auto_Any02_1E>
+  <RR_Radio_Auto_Any02_2D>OK, your call.</RR_Radio_Auto_Any02_2D>
+  <RR_Radio_StartGood_Any01_1E>Great start.</RR_Radio_StartGood_Any01_1E>
+  <RR_Radio_StartGood_Any01_2D>Thanks. Car feels good.</RR_Radio_StartGood_Any01_2D>
+  <RR_Radio_StartGood_Any02_1E>Good first lap. Keep going.</RR_Radio_StartGood_Any02_1E>
+  <RR_Radio_StartGood_Hot01_1D>Did you see that? Did you see that?</RR_Radio_StartGood_Hot01_1D>
+  <RR_Radio_StartBad_Any01_1D>Terrible start.</RR_Radio_StartBad_Any01_1D>
+  <RR_Radio_StartBad_Any01_2E>It's fine. Long race.</RR_Radio_StartBad_Any01_2E>
+  <RR_Radio_StartBad_Any02_1D>Everyone just boxed me in.</RR_Radio_StartBad_Any02_1D>
+  <RR_Radio_StartBad_Cool01_1D>No rush. One at a time.</RR_Radio_StartBad_Cool01_1D>
+  <RR_Radio_Overtook_Any01_1E>Nice move. Next one.</RR_Radio_Overtook_Any01_1E>
+  <RR_Radio_Overtook_Any02_1D>Got him.</RR_Radio_Overtook_Any02_1D>
+  <RR_Radio_Overtook_Any02_2E>Good job.</RR_Radio_Overtook_Any02_2E>
+  <RR_Radio_Overtook_Any03_1E>Good pass. Head down.</RR_Radio_Overtook_Any03_1E>
+  <RR_Radio_Overtook_Hot01_1D>Bye bye!</RR_Radio_Overtook_Hot01_1D>
+  <RR_Radio_Overtook_Cool01_1D>Done. Where's the next one?</RR_Radio_Overtook_Cool01_1D>
+  <RR_Radio_Passed_Any01_1D>He's through.</RR_Radio_Passed_Any01_1D>
+  <RR_Radio_Passed_Any01_2E>Stay with him.</RR_Radio_Passed_Any01_2E>
+  <RR_Radio_Passed_Any02_1D>Couldn't hold him. He's much quicker.</RR_Radio_Passed_Any02_1D>
+  <RR_Radio_Passed_Any03_1E>OK, stay calm. Keep him in sight.</RR_Radio_Passed_Any03_1E>
+  <RR_Radio_Passed_Hot01_1D>I'll get that back.</RR_Radio_Passed_Hot01_1D>
+  <RR_Radio_Passed_Cool01_1D>It's fine. His tyres won't last.</RR_Radio_Passed_Cool01_1D>
+  <RR_Radio_PassedStraight_Any01_1D>I'm a sitting duck on the straights.</RR_Radio_PassedStraight_Any01_1D>
+  <RR_Radio_PassedStraight_Any02_1D>He's so quick on the straight.</RR_Radio_PassedStraight_Any02_1D>
+  <RR_Radio_PassedStraight_Any02_2E>Get it back in the corners.</RR_Radio_PassedStraight_Any02_2E>
+  <RR_Radio_PassedStraight_Hot01_1D>No power! I have no power!</RR_Radio_PassedStraight_Hot01_1D>
+  <RR_Radio_Attack_Any01_1E>You're quicker. Find a way past.</RR_Radio_Attack_Any01_1E>
+  <RR_Radio_Attack_Any02_1D>I'm faster. I just can't get past.</RR_Radio_Attack_Any02_1D>
+  <RR_Radio_Attack_Any03_1E>His tyres are going. Go get him.</RR_Radio_Attack_Any03_1E>
+  <RR_Radio_Attack_Hot01_1D>He's so slow!</RR_Radio_Attack_Hot01_1D>
+  <RR_Radio_Attack_Hot02_1D>I'll have him next corner.</RR_Radio_Attack_Hot02_1D>
+  <RR_Radio_Attack_Cool01_1D>No rush. He'll make a mistake.</RR_Radio_Attack_Cool01_1D>
+  <RR_Radio_Defend_Any01_1E>Car right behind you.</RR_Radio_Defend_Any01_1E>
+  <RR_Radio_Defend_Any01_2D>I see him.</RR_Radio_Defend_Any01_2D>
+  <RR_Radio_Defend_Any02_1E>Cover the inside.</RR_Radio_Defend_Any02_1E>
+  <RR_Radio_Defend_Hot01_1D>He's not getting past.</RR_Radio_Defend_Hot01_1D>
+  <RR_Radio_Defend_Cool01_1D>It's fine. I've got him covered.</RR_Radio_Defend_Cool01_1D>
+  <RR_Radio_BlueFlag_Any01_1E>Blue flag. Let him by.</RR_Radio_BlueFlag_Any01_1E>
+  <RR_Radio_BlueFlag_Any01_2D>OK, OK.</RR_Radio_BlueFlag_Any01_2D>
+  <RR_Radio_BlueFlag_Any02_1E>Blue flags. Don't lose time.</RR_Radio_BlueFlag_Any02_1E>
+  <RR_Radio_BlueFlag_Hot01_1D>I can see the flag. Give me a second.</RR_Radio_BlueFlag_Hot01_1D>
+  <RR_Radio_Lapping_Any01_1D>Where are the blue flags? Get him out of the way!</RR_Radio_Lapping_Any01_1D>
+  <RR_Radio_Lapping_Any02_1E>Traffic ahead. Be careful.</RR_Radio_Lapping_Any02_1E>
+  <RR_Radio_Lapping_Cool01_1D>Traffic ahead. I'll wait.</RR_Radio_Lapping_Cool01_1D>
+  <RR_Radio_Contact_Any01_1D>He hit me!</RR_Radio_Contact_Any01_1D>
+  <RR_Radio_Contact_Any01_2E>We saw it. Car's fine, keep going.</RR_Radio_Contact_Any01_2E>
+  <RR_Radio_Contact_Any02_1E>Contact. Data looks OK.</RR_Radio_Contact_Any02_1E>
+  <RR_Radio_Contact_Hot01_1D>What is he doing?!</RR_Radio_Contact_Hot01_1D>
+  <RR_Radio_Contact_Cool01_1D>Bit of contact. Car's OK.</RR_Radio_Contact_Cool01_1D>
+  <RR_Radio_Excursion_Any01_1D>Sorry. Locked up.</RR_Radio_Excursion_Any01_1D>
+  <RR_Radio_Excursion_Any01_2E>No problem. Rejoin safely.</RR_Radio_Excursion_Any01_2E>
+  <RR_Radio_Excursion_Any02_1D>Went off. My mistake.</RR_Radio_Excursion_Any02_1D>
+  <RR_Radio_Excursion_Hot01_1D>Damn it!</RR_Radio_Excursion_Hot01_1D>
+  <RR_Radio_Weaving_Any01_1D>He moved twice! Twice!</RR_Radio_Weaving_Any01_1D>
+  <RR_Radio_Weaving_Any01_2E>We saw it. We've reported it.</RR_Radio_Weaving_Any01_2E>
+  <RR_Radio_Crowded_Any01_1D>He left me no room!</RR_Radio_Crowded_Any01_1D>
+  <RR_Radio_TyresWorn_Any01_1D>Tyres are starting to go.</RR_Radio_TyresWorn_Any01_1D>
+  <RR_Radio_TyresWorn_Any01_2E>Copy. We're looking at it.</RR_Radio_TyresWorn_Any01_2E>
+  <RR_Radio_TyresWorn_Any02_1D>Rears are going.</RR_Radio_TyresWorn_Any02_1D>
+  <RR_Radio_TyresWorn_Any03_1E>How are the tyres?</RR_Radio_TyresWorn_Any03_1E>
+  <RR_Radio_TyresWorn_Any03_2D>Not great.</RR_Radio_TyresWorn_Any03_2D>
+  <RR_Radio_TyresWorn_Hot01_1D>No grip. Box me!</RR_Radio_TyresWorn_Hot01_1D>
+  <RR_Radio_TyresWorn_Cool01_1D>I can do a few more laps on these.</RR_Radio_TyresWorn_Cool01_1D>
+  <RR_Radio_TyresGone_Any01_1D>Tyres are gone. Completely gone.</RR_Radio_TyresGone_Any01_1D>
+  <RR_Radio_TyresGone_Any02_1D>It's like driving on ice.</RR_Radio_TyresGone_Any02_1D>
+  <RR_Radio_TyresGone_Any02_2E>Hang in there.</RR_Radio_TyresGone_Any02_2E>
+  <RR_Radio_TyresGone_Hot01_1D>What are you waiting for?</RR_Radio_TyresGone_Hot01_1D>
+  <RR_Radio_TyresGone_Cool01_1D>Tyres are finished. I'll bring it home.</RR_Radio_TyresGone_Cool01_1D>
+  <RR_Radio_RainStart_Any01_1D>It's raining.</RR_Radio_RainStart_Any01_1D>
+  <RR_Radio_RainStart_Any01_2E>Copy. Take care.</RR_Radio_RainStart_Any01_2E>
+  <RR_Radio_RainStart_Any02_1E>Rain now. Watch the grip.</RR_Radio_RainStart_Any02_1E>
+  <RR_Radio_RainStart_Hot01_1D>Rain. Good.</RR_Radio_RainStart_Hot01_1D>
+  <RR_Radio_TrackWet_Any01_1D>So slippery. Everywhere.</RR_Radio_TrackWet_Any01_1D>
+  <RR_Radio_TrackWet_Any02_1E>Everyone is slow. No risks.</RR_Radio_TrackWet_Any02_1E>
+  <RR_Radio_TrackWet_Cool01_1D>Very wet. I'll back off.</RR_Radio_TrackWet_Cool01_1D>
+  <RR_Radio_TrackDrying_Any01_1D>The line is drying.</RR_Radio_TrackDrying_Any01_1D>
+  <RR_Radio_TrackDrying_Any02_1E>Track's drying. Grip is coming back.</RR_Radio_TrackDrying_Any02_1E>
+  <RR_Radio_PitGood_Any01_1E>Great stop. Go, go, go.</RR_Radio_PitGood_Any01_1E>
+  <RR_Radio_PitGood_Any02_1D>Great stop, guys.</RR_Radio_PitGood_Any02_1D>
+  <RR_Radio_PitFine_Any01_1E>New tyres. Bring them in gently.</RR_Radio_PitFine_Any01_1E>
+  <RR_Radio_PitFine_Any02_1E>You're out. Head down.</RR_Radio_PitFine_Any02_1E>
+  <RR_Radio_PitFine_Any02_2D>Copy.</RR_Radio_PitFine_Any02_2D>
+  <RR_Radio_PitSlow_Any01_1D>Why so slow?</RR_Radio_PitSlow_Any01_1D>
+  <RR_Radio_PitSlow_Any01_2E>Sorry, our fault.</RR_Radio_PitSlow_Any01_2E>
+  <RR_Radio_PitSlow_Hot01_1D>What was that? A tea break?</RR_Radio_PitSlow_Hot01_1D>
+  <RR_Radio_PitSlow_Cool01_1D>Bit slow. It's OK.</RR_Radio_PitSlow_Cool01_1D>
+  <RR_Radio_PitQueue_Any01_1D>I'm queueing? Seriously?</RR_Radio_PitQueue_Any01_1D>
+  <RR_Radio_PitQueue_Any01_2E>Sorry. We had to double stack.</RR_Radio_PitQueue_Any01_2E>
+  <RR_Radio_PitQueue_Cool01_1E>Sorry. You had to wait for your team-mate.</RR_Radio_PitQueue_Cool01_1E>
+  <RR_Radio_PitQueue_Cool01_2D>Let's split the stops next time.</RR_Radio_PitQueue_Cool01_2D>
+  <RR_Radio_Yellow_Any01_1E>Yellow flag, yellow flag. Careful.</RR_Radio_Yellow_Any01_1E>
+  <RR_Radio_Yellow_Any01_2D>I see it.</RR_Radio_Yellow_Any01_2D>
+  <RR_Radio_Yellow_Any02_1E>Incident ahead. Slow down.</RR_Radio_Yellow_Any02_1E>
+  <RR_Radio_Red_Any01_1E>Red flag, red flag. Stop the car.</RR_Radio_Red_Any01_1E>
+  <RR_Radio_Red_Any01_2D>Copy.</RR_Radio_Red_Any01_2D>
+  <RR_Radio_Red_Any02_1D>Red flag? What happened?</RR_Radio_Red_Any02_1D>
+  <RR_Radio_Red_Any02_2E>Something's up. Stand by.</RR_Radio_Red_Any02_2E>
+  <RR_Radio_Restart_Any01_1E>Get ready, we're going again.</RR_Radio_Restart_Any01_1E>
+  <RR_Radio_Restart_Any01_2D>OK. I'm ready.</RR_Radio_Restart_Any01_2D>
+  <RR_Radio_Restart_Any02_1E>OK, go. Tyres are cold.</RR_Radio_Restart_Any02_1E>
+  <RR_Radio_Animal_Any01_1D>There's an animal on the track!</RR_Radio_Animal_Any01_1D>
+  <RR_Radio_Animal_Any01_2E>We see it. We're moving it.</RR_Radio_Animal_Any01_2E>
+  <RR_Radio_Animal_Any02_1E>Red flag. Animal on track.</RR_Radio_Animal_Any02_1E>
+  <RR_Radio_Animal_Any02_2D>Seriously?</RR_Radio_Animal_Any02_2D>
+  <RR_Radio_LapsLeft_Any01_1E>Five laps to go.</RR_Radio_LapsLeft_Any01_1E>
+  <RR_Radio_LapsLeft_Any01_2D>Copy.</RR_Radio_LapsLeft_Any01_2D>
+  <RR_Radio_LapsLeft_Any02_1E>Last five laps. Stay focused.</RR_Radio_LapsLeft_Any02_1E>
+  <RR_Radio_LapsLeft_Hot01_1E>Five laps to go.</RR_Radio_LapsLeft_Hot01_1E>
+  <RR_Radio_LapsLeft_Hot01_2D>That's enough. Watch me.</RR_Radio_LapsLeft_Hot01_2D>
+  <RR_Radio_LastLap_Any01_1E>Last lap, last lap.</RR_Radio_LastLap_Any01_1E>
+  <RR_Radio_LastLap_Any02_1E>Last lap. Bring it home.</RR_Radio_LastLap_Any02_1E>
+  <RR_Radio_LastLap_Any02_2D>Copy.</RR_Radio_LastLap_Any02_2D>
+  <RR_Radio_LastLap_Hot01_1E>Last lap. Give it everything.</RR_Radio_LastLap_Hot01_1E>
+  <RR_Radio_Quiet_Any01_1E>Clear ahead and behind. Good pace.</RR_Radio_Quiet_Any01_1E>
+  <RR_Radio_Quiet_Any02_1D>Anyone there?</RR_Radio_Quiet_Any02_1D>
+  <RR_Radio_Quiet_Any02_2E>Yes. You're doing great.</RR_Radio_Quiet_Any02_2E>
+  <RR_Radio_Quiet_Cool01_1D>Nice and quiet.</RR_Radio_Quiet_Cool01_1D>
+  <RR_Radio_Win_Any01_1E>P1! We won!</RR_Radio_Win_Any01_1E>
+  <RR_Radio_Win_Any01_2D>Yes! Thank you, everyone!</RR_Radio_Win_Any01_2D>
+  <RR_Radio_Win_Any02_1E>Get in there! You've won it!</RR_Radio_Win_Any02_1E>
+  <RR_Radio_Win_Any02_2D>Haha! Yes!</RR_Radio_Win_Any02_2D>
+  <RR_Radio_Win_Hot01_1D>That's how you do it!</RR_Radio_Win_Hot01_1D>
+  <RR_Radio_Win_Cool01_1D>Good job. Thank you, everyone.</RR_Radio_Win_Cool01_1D>
+  <RR_Radio_Podium_Any01_1E>That's a podium! Great job!</RR_Radio_Podium_Any01_1E>
+  <RR_Radio_Podium_Any01_2D>Thanks. That one's for everybody.</RR_Radio_Podium_Any01_2D>
+  <RR_Radio_Podium_Any02_1D>Podium. I'll take that.</RR_Radio_Podium_Any02_1D>
+  <RR_Radio_Podium_Hot01_1D>Next time, I want the win.</RR_Radio_Podium_Hot01_1D>
+  <RR_Radio_Points_Any01_1E>Points. Good job.</RR_Radio_Points_Any01_1E>
+  <RR_Radio_Points_Any01_2D>Thanks, everyone.</RR_Radio_Points_Any01_2D>
+  <RR_Radio_Points_Any02_1D>Points are points.</RR_Radio_Points_Any02_1D>
+  <RR_Radio_NoPoints_Any01_1E>No points today. We go again.</RR_Radio_NoPoints_Any01_1E>
+  <RR_Radio_NoPoints_Any02_1D>That's all the car had today.</RR_Radio_NoPoints_Any02_1D>
+  <RR_Radio_NoPoints_Cool01_1D>Keep the data. We'll look at it.</RR_Radio_NoPoints_Cool01_1D>
+  <RR_Radio_BadDay_Any01_1D>Rough day. Sorry, guys.</RR_Radio_BadDay_Any01_1D>
+  <RR_Radio_BadDay_Any01_2E>Head up. There's always the next one.</RR_Radio_BadDay_Any01_2E>
+  <RR_Radio_BadDay_Hot01_1D>What a mess.</RR_Radio_BadDay_Hot01_1D>
+  <RR_Radio_BadDay_Cool01_1D>Let's forget about today.</RR_Radio_BadDay_Cool01_1D>
+  <RR_Radio_Retired_Any01_1D>That's it. I've stopped.</RR_Radio_Retired_Any01_1D>
+  <RR_Radio_Retired_Any01_2E>Copy. As long as you're OK.</RR_Radio_Retired_Any01_2E>
+  <RR_Radio_Retired_Any02_1E>Stop the car. We're retiring.</RR_Radio_Retired_Any02_1E>
+  <RR_Radio_Retired_Any02_2D>OK.</RR_Radio_Retired_Any02_2D>
+
+  <!-- Step 3 -->
+  <RR_Radio_Egg_DontWant_01_1E>Look after the tyres.</RR_Radio_Egg_DontWant_01_1E>
+  <RR_Radio_Egg_DontWant_01_2D>I don't want, I don't want.</RR_Radio_Egg_DontWant_01_2D>
+  <RR_Radio_Egg_Disconnect_01_1D>If you speak to me every lap, I will disconnect the radio.</RR_Radio_Egg_Disconnect_01_1D>
+  <RR_Radio_Egg_SlowEngine_01_1D>The engine feels good. Much slower than before.</RR_Radio_Egg_SlowEngine_01_1D>
+  <RR_Radio_Egg_Points1800_01_1E>Push now. There's a point in it.</RR_Radio_Egg_Points1800_01_1E>
+  <RR_Radio_Egg_Points1800_01_2D>I have 1800 points.</RR_Radio_Egg_Points1800_01_2D>
+  <RR_Radio_Egg_Points1800_01_3E>Well, for me, make it 1801.</RR_Radio_Egg_Points1800_01_3E>
+  <RR_Radio_Egg_LeaveSpace_01_1D>You have to leave a space. All the time you have to leave a space!</RR_Radio_Egg_LeaveSpace_01_1D>
+  <RR_Radio_Egg_Faster_01_1E>Fernando is faster than you. Can you confirm you understood that message?</RR_Radio_Egg_Faster_01_1E>
+  <RR_Radio_Egg_Hammer_01_1E>OK, it's hammer time.</RR_Radio_Egg_Hammer_01_1E>
+  <RR_Radio_Egg_Hammer_01_2D>Copy.</RR_Radio_Egg_Hammer_01_2D>
+  <RR_Radio_Egg_AllTheTime_01_1E>Look after the tyres.</RR_Radio_Egg_AllTheTime_01_1E>
+  <RR_Radio_Egg_AllTheTime_01_2D>Yes, yes, yes, yes. I'm doing it all the time. You don't have to remind me every second.</RR_Radio_Egg_AllTheTime_01_2D>
+  <RR_Radio_Egg_Checking_01_1D>So what's the plan?</RR_Radio_Egg_Checking_01_1D>
+  <RR_Radio_Egg_Checking_01_2E>We are checking.</RR_Radio_Egg_Checking_01_2E>
+  <RR_Radio_Egg_LeaveMeAlone_01_1E>Five laps to go. You're leading.</RR_Radio_Egg_LeaveMeAlone_01_1E>
+  <RR_Radio_Egg_LeaveMeAlone_01_2D>Just leave me alone. I know what I'm doing.</RR_Radio_Egg_LeaveMeAlone_01_2D>
+  <RR_Radio_Egg_Paradise_01_1D>It's paradise! Traffic paradise!</RR_Radio_Egg_Paradise_01_1D>
+  <RR_Radio_Egg_PingPong_01_1D>Honestly, what are we doing? Racing or ping pong?</RR_Radio_Egg_PingPong_01_1D>
+  <RR_Radio_Egg_HitUs_01_1D>What happened?</RR_Radio_Egg_HitUs_01_1D>
+  <RR_Radio_Egg_HitUs_01_2E>I think somebody hit us.</RR_Radio_Egg_HitUs_01_2E>
+  <RR_Radio_Egg_Stupid_01_1D>I am stupid. I am stupid.</RR_Radio_Egg_Stupid_01_1D>
+  <RR_Radio_Egg_StayCool_01_1D>I can't see anything!</RR_Radio_Egg_StayCool_01_1D>
+  <RR_Radio_Egg_StayCool_01_2E>Stay cool, baby. Stay cool.</RR_Radio_Egg_StayCool_01_2E>
+  <RR_Radio_Egg_Gloves_01_1D>Gloves and steering wheel! Somebody tell him to give it to me! Come on!</RR_Radio_Egg_Gloves_01_1D>
+  <RR_Radio_Egg_Lizard_01_1D>There's a giant lizard on the track! I'm not joking!</RR_Radio_Egg_Lizard_01_1D>
+  <RR_Radio_Egg_Lizard_01_2E>Face to face with Godzilla, mate.</RR_Radio_Egg_Lizard_01_2E>
+  <RR_Radio_Egg_Pillow_01_1D>This is boring. I should have brought my pillow.</RR_Radio_Egg_Pillow_01_1D>
+  <RR_Radio_Egg_Drink_01_1D>Is the drink on now?</RR_Radio_Egg_Drink_01_1D>
+  <RR_Radio_Egg_Drink_01_2E>Not yet.</RR_Radio_Egg_Drink_01_2E>
+  <RR_Radio_Egg_Multi21_01_1E>Multi 21. Multi 21.</RR_Radio_Egg_Multi21_01_1E>
+  <RR_Radio_Egg_NumberTwo_01_1D>Not bad for a number two driver.</RR_Radio_Egg_NumberTwo_01_1D>
+  <RR_Radio_Egg_Lovely_01_1E>P1! We won!</RR_Radio_Egg_Lovely_01_1E>
+  <RR_Radio_Egg_Lovely_01_2D>Simply, simply lovely.</RR_Radio_Egg_Lovely_01_2D>
+
+  <!-- On the way home -->
+  <RR_Radio_AfterWon_Any01_1D>Thank you, everyone. This win is yours.</RR_Radio_AfterWon_Any01_1D>
+  <RR_Radio_AfterWon_Any01_2E>You drove it. Drinks when you get back.</RR_Radio_AfterWon_Any01_2E>
+  <RR_Radio_AfterWon_Any02_1E>Do you know what you just did?</RR_Radio_AfterWon_Any02_1E>
+  <RR_Radio_AfterWon_Any02_2D>I do. Say it again anyway.</RR_Radio_AfterWon_Any02_2D>
+  <RR_Radio_AfterWon_Any02_3E>You won!</RR_Radio_AfterWon_Any02_3E>
+  <RR_Radio_AfterWon_Hot01_1D>Who said we couldn't do it? Send them to me!</RR_Radio_AfterWon_Hot01_1D>
+  <RR_Radio_AfterWon_Hot01_2E>Bring the trophy home first.</RR_Radio_AfterWon_Hot01_2E>
+  <RR_Radio_AfterWon_Cool01_1D>Good car. Thank the crew for me.</RR_Radio_AfterWon_Cool01_1D>
+  <RR_Radio_AfterWon_Cool01_2E>That's it? You won!</RR_Radio_AfterWon_Cool01_2E>
+  <RR_Radio_AfterWon_Cool01_3D>Yes, I noticed.</RR_Radio_AfterWon_Cool01_3D>
+  <RR_Radio_AfterMateWon_Any01_1E>Just so you know, your team-mate won.</RR_Radio_AfterMateWon_Any01_1E>
+  <RR_Radio_AfterMateWon_Any01_2D>Oh. I'm so happy.</RR_Radio_AfterMateWon_Any01_2D>
+  <RR_Radio_AfterMateWon_Any01_3E>You don't sound it.</RR_Radio_AfterMateWon_Any01_3E>
+  <RR_Radio_AfterMateWon_Any02_1D>Who won?</RR_Radio_AfterMateWon_Any02_1D>
+  <RR_Radio_AfterMateWon_Any02_2E>Your team-mate.</RR_Radio_AfterMateWon_Any02_2E>
+  <RR_Radio_AfterMateWon_Any02_3D>...I think my radio is broken.</RR_Radio_AfterMateWon_Any02_3D>
+  <RR_Radio_AfterMateWon_Hot01_1E>Your team-mate won. Team photo later.</RR_Radio_AfterMateWon_Hot01_1E>
+  <RR_Radio_AfterMateWon_Hot01_2D>Where do I stand?</RR_Radio_AfterMateWon_Hot01_2D>
+  <RR_Radio_AfterMateWon_Hot01_3E>At the back.</RR_Radio_AfterMateWon_Hot01_3E>
+  <RR_Radio_AfterMateWon_Cool01_1D>Congratulations to my team-mate. Put the trophy far away.</RR_Radio_AfterMateWon_Cool01_1D>
+  <RR_Radio_AfterMateWon_Cool01_2E>How far?</RR_Radio_AfterMateWon_Cool01_2E>
+  <RR_Radio_AfterMateWon_Cool01_3D>Where I can't see it.</RR_Radio_AfterMateWon_Cool01_3D>
+  <RR_Radio_AfterMateHit_Any01_1D>I touched my team-mate. Whose fault was it?</RR_Radio_AfterMateHit_Any01_1D>
+  <RR_Radio_AfterMateHit_Any01_2E>We'll talk later.</RR_Radio_AfterMateHit_Any01_2E>
+  <RR_Radio_AfterMateHit_Any01_3D>So not mine, then.</RR_Radio_AfterMateHit_Any01_3D>
+  <RR_Radio_AfterMateHit_Any02_1E>You two touched today.</RR_Radio_AfterMateHit_Any02_1E>
+  <RR_Radio_AfterMateHit_Any02_2D>All that track, and my team-mate picks my car.</RR_Radio_AfterMateHit_Any02_2D>
+  <RR_Radio_AfterMateHit_Hot01_1D>Tell my team-mate to wait in the garage!</RR_Radio_AfterMateHit_Hot01_1D>
+  <RR_Radio_AfterMateHit_Hot01_2E>Let's talk first.</RR_Radio_AfterMateHit_Hot01_2E>
+  <RR_Radio_AfterMateHit_Hot01_3D>No talking!</RR_Radio_AfterMateHit_Hot01_3D>
+  <RR_Radio_AfterMateHit_Cool01_1D>Ask my team-mate if those mirrors ever get cleaned.</RR_Radio_AfterMateHit_Cool01_1D>
+  <RR_Radio_AfterMateHit_Cool01_2E>You ask them.</RR_Radio_AfterMateHit_Cool01_2E>
+  <RR_Radio_AfterRival_Any01_1D>What was that guy doing out there?</RR_Radio_AfterRival_Any01_1D>
+  <RR_Radio_AfterRival_Any01_2E>We saw it too.</RR_Radio_AfterRival_Any01_2E>
+  <RR_Radio_AfterRival_Any01_3D>Good. I thought I dreamed it.</RR_Radio_AfterRival_Any01_3D>
+  <RR_Radio_AfterRival_Any02_1D>Was that car out there just for me today?</RR_Radio_AfterRival_Any02_1D>
+  <RR_Radio_AfterRival_Any02_2E>They may be saying the same about you.</RR_Radio_AfterRival_Any02_2E>
+  <RR_Radio_AfterRival_Hot01_1D>Which garage is that guy in?</RR_Radio_AfterRival_Hot01_1D>
+  <RR_Radio_AfterRival_Hot01_2E>Park the car first.</RR_Radio_AfterRival_Hot01_2E>
+  <RR_Radio_AfterRival_Hot01_3D>I asked you which garage!</RR_Radio_AfterRival_Hot01_3D>
+  <RR_Radio_AfterRival_Hot02_1D>Did that guy buy his licence?</RR_Radio_AfterRival_Hot02_1D>
+  <RR_Radio_AfterRival_Hot02_2E>Everybody heard that.</RR_Radio_AfterRival_Hot02_2E>
+  <RR_Radio_AfterRival_Hot02_3D>Good!</RR_Radio_AfterRival_Hot02_3D>
+  <RR_Radio_AfterRival_Cool01_1D>Send that driver a present from me.</RR_Radio_AfterRival_Cool01_1D>
+  <RR_Radio_AfterRival_Cool01_2E>What present?</RR_Radio_AfterRival_Cool01_2E>
+  <RR_Radio_AfterRival_Cool01_3D>A rule book.</RR_Radio_AfterRival_Cool01_3D>
+  <RR_Radio_AfterQueue_Any01_1D>I had to queue in the pits? Queue?</RR_Radio_AfterQueue_Any01_1D>
+  <RR_Radio_AfterQueue_Any01_2E>You both came in together.</RR_Radio_AfterQueue_Any01_2E>
+  <RR_Radio_AfterQueue_Any01_3D>And whose idea was that?</RR_Radio_AfterQueue_Any01_3D>
+  <RR_Radio_AfterQueue_Any02_1E>Sorry about the queue. That's on us.</RR_Radio_AfterQueue_Any02_1E>
+  <RR_Radio_AfterQueue_Any02_2D>Next time I'll take a number.</RR_Radio_AfterQueue_Any02_2D>
+  <RR_Radio_AfterQueue_Hot01_1D>I sat there watching somebody else's stop!</RR_Radio_AfterQueue_Hot01_1D>
+  <RR_Radio_AfterQueue_Hot01_2E>That was your team-mate.</RR_Radio_AfterQueue_Hot01_2E>
+  <RR_Radio_AfterQueue_Hot01_3D>Even worse!</RR_Radio_AfterQueue_Hot01_3D>
+  <RR_Radio_AfterQueue_Cool01_1D>Nice view outside the garage.</RR_Radio_AfterQueue_Cool01_1D>
+  <RR_Radio_AfterQueue_Cool01_2E>...</RR_Radio_AfterQueue_Cool01_2E>
+  <RR_Radio_AfterQueue_Cool01_3D>I had plenty of time for it.</RR_Radio_AfterQueue_Cool01_3D>
+  <RR_Radio_AfterSlowStop_Any01_1D>Why did that stop take so long?</RR_Radio_AfterSlowStop_Any01_1D>
+  <RR_Radio_AfterSlowStop_Any01_2E>We're asking ourselves the same thing.</RR_Radio_AfterSlowStop_Any01_2E>
+  <RR_Radio_AfterSlowStop_Any02_1E>The stop was slow. That's on us.</RR_Radio_AfterSlowStop_Any02_1E>
+  <RR_Radio_AfterSlowStop_Any02_2D>I thought you were washing the car.</RR_Radio_AfterSlowStop_Any02_2D>
+  <RR_Radio_AfterSlowStop_Hot01_1D>How long do four wheels take?!</RR_Radio_AfterSlowStop_Hot01_1D>
+  <RR_Radio_AfterSlowStop_Hot01_2E>A little longer today.</RR_Radio_AfterSlowStop_Hot01_2E>
+  <RR_Radio_AfterSlowStop_Hot01_3D>I could have done it myself!</RR_Radio_AfterSlowStop_Hot01_3D>
+  <RR_Radio_AfterSlowStop_Cool01_1D>I nearly fell asleep during that stop.</RR_Radio_AfterSlowStop_Cool01_1D>
+  <RR_Radio_AfterSlowStop_Cool01_2E>Sorry.</RR_Radio_AfterSlowStop_Cool01_2E>
+  <RR_Radio_AfterSlowStop_Cool01_3D>Don't be. I needed the rest.</RR_Radio_AfterSlowStop_Cool01_3D>
+  <RR_Radio_AfterStrategy_Any01_1D>Whose strategy was that?</RR_Radio_AfterStrategy_Any01_1D>
+  <RR_Radio_AfterStrategy_Any01_2E>We all agreed on it.</RR_Radio_AfterStrategy_Any01_2E>
+  <RR_Radio_AfterStrategy_Any01_3D>Then you can all be sorry together.</RR_Radio_AfterStrategy_Any01_3D>
+  <RR_Radio_AfterStrategy_Any02_1D>Who were we racing today, exactly?</RR_Radio_AfterStrategy_Any02_1D>
+  <RR_Radio_AfterStrategy_Any02_2E>We'll look at the data.</RR_Radio_AfterStrategy_Any02_2E>
+  <RR_Radio_AfterStrategy_Hot01_1D>Were you watching the same race?!</RR_Radio_AfterStrategy_Hot01_1D>
+  <RR_Radio_AfterStrategy_Hot01_2E>Calm down and bring it home.</RR_Radio_AfterStrategy_Hot01_2E>
+  <RR_Radio_AfterStrategy_Cool01_1D>Very creative strategy.</RR_Radio_AfterStrategy_Cool01_1D>
+  <RR_Radio_AfterStrategy_Cool01_2E>Thank you.</RR_Radio_AfterStrategy_Cool01_2E>
+  <RR_Radio_AfterStrategy_Cool01_3D>That wasn't praise.</RR_Radio_AfterStrategy_Cool01_3D>
+  <RR_Radio_AfterSlowCar_Any01_1D>Everybody passes me on the straight.</RR_Radio_AfterSlowCar_Any01_1D>
+  <RR_Radio_AfterSlowCar_Any01_2E>We know. We're working on it.</RR_Radio_AfterSlowCar_Any01_2E>
+  <RR_Radio_AfterSlowCar_Any02_1D>Was the engine on?</RR_Radio_AfterSlowCar_Any02_1D>
+  <RR_Radio_AfterSlowCar_Any02_2E>It was.</RR_Radio_AfterSlowCar_Any02_2E>
+  <RR_Radio_AfterSlowCar_Any02_3D>Really?</RR_Radio_AfterSlowCar_Any02_3D>
+  <RR_Radio_AfterSlowCar_Hot01_1D>I was flat out! Flat out!</RR_Radio_AfterSlowCar_Hot01_1D>
+  <RR_Radio_AfterSlowCar_Hot01_2E>We saw it in the data.</RR_Radio_AfterSlowCar_Hot01_2E>
+  <RR_Radio_AfterSlowCar_Hot01_3D>Did you see the speed trace?</RR_Radio_AfterSlowCar_Hot01_3D>
+  <RR_Radio_AfterSlowCar_Cool01_1D>I said hello to a few drivers on the straight.</RR_Radio_AfterSlowCar_Cool01_1D>
+  <RR_Radio_AfterSlowCar_Cool01_2E>When?</RR_Radio_AfterSlowCar_Cool01_2E>
+  <RR_Radio_AfterSlowCar_Cool01_3D>As they went past.</RR_Radio_AfterSlowCar_Cool01_3D>
+  <RR_Radio_AfterGood_Any01_1E>Easy on the way in. Nice drive.</RR_Radio_AfterGood_Any01_1E>
+  <RR_Radio_AfterGood_Any01_2D>Good car, too. Thank everyone for me.</RR_Radio_AfterGood_Any01_2D>
+  <RR_Radio_AfterGood_Any02_1D>What's for dinner?</RR_Radio_AfterGood_Any02_1D>
+  <RR_Radio_AfterGood_Any02_2E>We scored. Something nice.</RR_Radio_AfterGood_Any02_2E>
+  <RR_Radio_AfterGood_Hot01_1D>Two more laps and I had the next one too.</RR_Radio_AfterGood_Hot01_1D>
+  <RR_Radio_AfterGood_Hot01_2E>The race is over.</RR_Radio_AfterGood_Hot01_2E>
+  <RR_Radio_AfterGood_Hot01_3D>Pity.</RR_Radio_AfterGood_Hot01_3D>
+  <RR_Radio_AfterGood_Cool01_1D>Points. Done for the day.</RR_Radio_AfterGood_Cool01_1D>
+  <RR_Radio_AfterGood_Cool01_2E>Done for the day.</RR_Radio_AfterGood_Cool01_2E>
+  <RR_Radio_AfterBad_Any01_1E>Easy on the way in.</RR_Radio_AfterBad_Any01_1E>
+  <RR_Radio_AfterBad_Any01_2D>Can we pretend today never happened?</RR_Radio_AfterBad_Any01_2D>
+  <RR_Radio_AfterBad_Any01_3E>It's in the report already.</RR_Radio_AfterBad_Any01_3E>
+  <RR_Radio_AfterBad_Any02_1D>What did we learn today?</RR_Radio_AfterBad_Any02_1D>
+  <RR_Radio_AfterBad_Any02_2E>Not to do that again.</RR_Radio_AfterBad_Any02_2E>
+  <RR_Radio_AfterBad_Hot01_1D>Don't talk to me.</RR_Radio_AfterBad_Hot01_1D>
+  <RR_Radio_AfterBad_Hot01_2E>Okay.</RR_Radio_AfterBad_Hot01_2E>
+  <RR_Radio_AfterBad_Hot01_3D>Don't go quiet on me either!</RR_Radio_AfterBad_Hot01_3D>
+  <RR_Radio_AfterBad_Cool01_1D>At least I saw the scenery.</RR_Radio_AfterBad_Cool01_1D>
+  <RR_Radio_AfterBad_Cool01_2E>Was it nice?</RR_Radio_AfterBad_Cool01_2E>
+  <RR_Radio_AfterBad_Cool01_3D>Nicer than the result.</RR_Radio_AfterBad_Cool01_3D>
+  <RR_Radio_HomeSilent_Any01_1E>Cool-down lap. You can lift.</RR_Radio_HomeSilent_Any01_1E>
+  <RR_Radio_HomeSilent_Any01_2D>...</RR_Radio_HomeSilent_Any01_2D>
+  <RR_Radio_HomeSilent_Any01_3E>...Are you overtaking?</RR_Radio_HomeSilent_Any01_3E>
+  <RR_Radio_HomeSilent_Any01_4D>...</RR_Radio_HomeSilent_Any01_4D>
+  <RR_Radio_HomeSilent_Any01_5E>Fine. See you in the garage.</RR_Radio_HomeSilent_Any01_5E>
+  <RR_Radio_HomeSilent_Any02_1E>Cool-down lap, look after the car.</RR_Radio_HomeSilent_Any02_1E>
+  <RR_Radio_HomeSilent_Any02_2D>...</RR_Radio_HomeSilent_Any02_2D>
+  <RR_Radio_HomeSilent_Any02_3E>Can you hear me?</RR_Radio_HomeSilent_Any02_3E>
+  <RR_Radio_HomeSilent_Any02_4D>...</RR_Radio_HomeSilent_Any02_4D>
+  <RR_Radio_HomeSilent_Any02_5E>Right. Off home, then.</RR_Radio_HomeSilent_Any02_5E>
+  <RR_Radio_HomeSeen_Any01_1D>Who was that? Isn't the race over?</RR_Radio_HomeSeen_Any01_1D>
+  <RR_Radio_HomeSeen_Any01_2E>It is.</RR_Radio_HomeSeen_Any01_2E>
+  <RR_Radio_HomeSeen_Any02_1D>Somebody passed me! Are we still racing?</RR_Radio_HomeSeen_Any02_1D>
+  <RR_Radio_HomeSeen_Any02_2E>No. That one wants to go home.</RR_Radio_HomeSeen_Any02_2E>
+  <RR_Radio_HomeSeen_Hot01_1D>That guy passed me! I want that place back!</RR_Radio_HomeSeen_Hot01_1D>
+  <RR_Radio_HomeSeen_Hot01_2E>The race is over!</RR_Radio_HomeSeen_Hot01_2E>
+  <RR_Radio_HomeSeen_Cool01_1D>Somebody is late for dinner.</RR_Radio_HomeSeen_Cool01_1D>
+  <RR_Radio_HomeSeen_Cool01_2E>We saw.</RR_Radio_HomeSeen_Cool01_2E>
+  <RR_Radio_AfterBad_Any03_1D>Where did everybody go?</RR_Radio_AfterBad_Any03_1D>
+  <RR_Radio_AfterBad_Any03_2E>They're home already.</RR_Radio_AfterBad_Any03_2E>
+  <RR_Radio_AfterBad_Any04_1E>At least the car is in one piece.</RR_Radio_AfterBad_Any04_1E>
+  <RR_Radio_AfterBad_Any04_2D>Is that supposed to help?</RR_Radio_AfterBad_Any04_2D>
+  <RR_Radio_AfterBad_Hot02_1D>No interviews today!</RR_Radio_AfterBad_Hot02_1D>
+  <RR_Radio_AfterBad_Hot02_2E>They're queueing already.</RR_Radio_AfterBad_Hot02_2E>
+  <RR_Radio_AfterBad_Cool02_1D>We're one step closer to the title.</RR_Radio_AfterBad_Cool02_1D>
+  <RR_Radio_AfterBad_Cool02_2E>How so?</RR_Radio_AfterBad_Cool02_2E>
+  <RR_Radio_AfterBad_Cool02_3D>On the calendar.</RR_Radio_AfterBad_Cool02_3D>
+  <RR_Radio_AfterGood_Any03_1E>Good work, points in the bag.</RR_Radio_AfterGood_Any03_1E>
+  <RR_Radio_AfterGood_Any03_2D>A few more next time.</RR_Radio_AfterGood_Any03_2D>
+  <RR_Radio_AfterStrategy_Any03_1D>Was there a backup for that plan?</RR_Radio_AfterStrategy_Any03_1D>
+  <RR_Radio_AfterStrategy_Any03_2E>That was the backup.</RR_Radio_AfterStrategy_Any03_2E>
+  <RR_Radio_AfterSlowStop_Any03_1D>What happened at the stop?</RR_Radio_AfterSlowStop_Any03_1D>
+  <RR_Radio_AfterSlowStop_Any03_2E>Nothing happened.</RR_Radio_AfterSlowStop_Any03_2E>
+  <RR_Radio_AfterSlowStop_Any03_3D>Yes, that's how it felt.</RR_Radio_AfterSlowStop_Any03_3D>
+  <RR_Radio_AfterClimb_Any01_1E>What a drive through the field!</RR_Radio_AfterClimb_Any01_1E>
+  <RR_Radio_AfterClimb_Any01_2D>The car was great. Thank you, everyone.</RR_Radio_AfterClimb_Any01_2D>
+  <RR_Radio_AfterClimb_Any02_1E>Do you know how many places you made up?</RR_Radio_AfterClimb_Any02_1E>
+  <RR_Radio_AfterClimb_Any02_2D>I lost count. I was busy.</RR_Radio_AfterClimb_Any02_2D>
+  <RR_Radio_AfterClimb_Any03_1D>The car was brilliant today.</RR_Radio_AfterClimb_Any03_1D>
+  <RR_Radio_AfterClimb_Any03_2E>So was the driver.</RR_Radio_AfterClimb_Any03_2E>
+  <RR_Radio_AfterClimb_Hot01_1D>Did you see that! One after another!</RR_Radio_AfterClimb_Hot01_1D>
+  <RR_Radio_AfterClimb_Hot01_2E>We saw them all. Beautiful!</RR_Radio_AfterClimb_Hot01_2E>
+  <RR_Radio_AfterClimb_Cool01_1E>Great drive.</RR_Radio_AfterClimb_Cool01_1E>
+  <RR_Radio_AfterClimb_Cool01_2D>Helps to have someone to chase.</RR_Radio_AfterClimb_Cool01_2D>
+  <RR_Radio_AfterFastStop_Any01_1D>Quick stop today. Thank everyone for me.</RR_Radio_AfterFastStop_Any01_1D>
+  <RR_Radio_AfterFastStop_Any01_2E>They heard you. They're clapping.</RR_Radio_AfterFastStop_Any01_2E>
+  <RR_Radio_AfterFastStop_Any02_1D>I'd hardly stopped and you sent me off!</RR_Radio_AfterFastStop_Any02_1D>
+  <RR_Radio_AfterFastStop_Any02_2E>That's how quick they were.</RR_Radio_AfterFastStop_Any02_2E>
+  <RR_Radio_AfterFastStop_Any02_3D>Impressive!</RR_Radio_AfterFastStop_Any02_3D>
+  <RR_Radio_AfterFastStop_Any03_1E>How was the stop?</RR_Radio_AfterFastStop_Any03_1E>
+  <RR_Radio_AfterFastStop_Any03_2D>Perfect. Drinks are on me.</RR_Radio_AfterFastStop_Any03_2D>
+  <RR_Radio_AfterFastStop_Hot01_1D>That pit crew is on fire! Feed them well!</RR_Radio_AfterFastStop_Hot01_1D>
+  <RR_Radio_AfterFastStop_Hot01_2E>They're cheering!</RR_Radio_AfterFastStop_Hot01_2E>
+  <RR_Radio_AfterFastStop_Cool01_1D>Good stop. Nothing to complain about.</RR_Radio_AfterFastStop_Cool01_1D>
+  <RR_Radio_AfterFastStop_Cool01_2E>Nothing? From you?</RR_Radio_AfterFastStop_Cool01_2E>
+  <RR_Radio_AfterFastStop_Cool01_3D>I did look.</RR_Radio_AfterFastStop_Cool01_3D>
+  <RR_Radio_AfterFairFight_Any01_1D>Great battle. Clean, too.</RR_Radio_AfterFairFight_Any01_1D>
+  <RR_Radio_AfterFairFight_Any01_2E>Our hands are still sweating.</RR_Radio_AfterFairFight_Any01_2E>
+  <RR_Radio_AfterFairFight_Any02_1D>Tell that driver from me: well driven.</RR_Radio_AfterFairFight_Any02_1D>
+  <RR_Radio_AfterFairFight_Any02_2E>Their team says the same about you.</RR_Radio_AfterFairFight_Any02_2E>
+  <RR_Radio_AfterFairFight_Hot01_1D>That was so much fun! Same again next time!</RR_Radio_AfterFairFight_Hot01_1D>
+  <RR_Radio_AfterFairFight_Hot01_2E>Have a rest first.</RR_Radio_AfterFairFight_Hot01_2E>
+  <RR_Radio_AfterFairFight_Cool01_1D>That one was hard to shake off. It's a compliment.</RR_Radio_AfterFairFight_Cool01_1D>
+  <RR_Radio_AfterFairFight_Cool01_2E>I'll pass it on.</RR_Radio_AfterFairFight_Cool01_2E>
+  <RR_Radio_AfterBothPoints_Any01_1E>Both cars in the points!</RR_Radio_AfterBothPoints_Any01_1E>
+  <RR_Radio_AfterBothPoints_Any01_2D>Congratulate my team-mate. That was all of us.</RR_Radio_AfterBothPoints_Any01_2D>
+  <RR_Radio_AfterBothPoints_Any02_1E>Points for you and your team-mate. Great job.</RR_Radio_AfterBothPoints_Any02_1E>
+  <RR_Radio_AfterBothPoints_Any02_2D>Then we both eat well tonight.</RR_Radio_AfterBothPoints_Any02_2D>
+  <RR_Radio_AfterBothPoints_Hot01_1D>Both of us? Fantastic!</RR_Radio_AfterBothPoints_Hot01_1D>
+  <RR_Radio_AfterBothPoints_Hot01_2E>The whole garage is jumping!</RR_Radio_AfterBothPoints_Hot01_2E>
+  <RR_Radio_AfterBothPoints_Cool01_1E>Both cars in the points.</RR_Radio_AfterBothPoints_Cool01_1E>
+  <RR_Radio_AfterBothPoints_Cool01_2D>My team-mate did well. Don't say I said so.</RR_Radio_AfterBothPoints_Cool01_2D>
+  <RR_Radio_AfterMateWon_Any03_1E>Your team-mate won!</RR_Radio_AfterMateWon_Any03_1E>
+  <RR_Radio_AfterMateWon_Any03_2D>Brilliant! What a drive, well deserved.</RR_Radio_AfterMateWon_Any03_2D>
+  <RR_Radio_AfterMateWon_Any04_1D>Congratulate my team-mate. Quickest out there today.</RR_Radio_AfterMateWon_Any04_1D>
+  <RR_Radio_AfterMateWon_Any04_2E>Your team-mate says thanks to you too.</RR_Radio_AfterMateWon_Any04_2E>
+  <RR_Radio_AfterMateWon_Hot02_1D>We won? We won! Give my team-mate a hug!</RR_Radio_AfterMateWon_Hot02_1D>
+  <RR_Radio_AfterMateWon_Hot02_2E>Come and do it yourself!</RR_Radio_AfterMateWon_Hot02_2E>
+  <RR_Radio_AfterMateWon_Cool02_1D>Well won by my team-mate. My turn next.</RR_Radio_AfterMateWon_Cool02_1D>
+  <RR_Radio_AfterMateWon_Cool02_2E>That's what we want to hear.</RR_Radio_AfterMateWon_Cool02_2E>
+  <RR_Radio_AfterGood_Any04_1D>The car did all I asked today. Thank you.</RR_Radio_AfterGood_Any04_1D>
+  <RR_Radio_AfterGood_Any04_2E>You drove it well.</RR_Radio_AfterGood_Any04_2E>
+  <RR_Radio_AfterGood_Hot02_1D>This car is brilliant! Who set it up? Hugs!</RR_Radio_AfterGood_Hot02_1D>
+  <RR_Radio_AfterGood_Hot02_2E>We'll form a line.</RR_Radio_AfterGood_Hot02_2E>
+  <RR_Radio_AfterWon_Hot02_1D>You're the best! The best!</RR_Radio_AfterWon_Hot02_1D>
+  <RR_Radio_AfterWon_Hot02_2E>No, you are!</RR_Radio_AfterWon_Hot02_2E>
+  <RR_Radio_AfterWon_Cool02_1E>A perfect race.</RR_Radio_AfterWon_Cool02_1E>
+  <RR_Radio_AfterWon_Cool02_2D>I have no complaints.</RR_Radio_AfterWon_Cool02_2D>
+  <RR_Radio_AfterWon_Cool02_3E>We're keeping that on tape.</RR_Radio_AfterWon_Cool02_3E>
+  <RR_Radio_Egg_NeverLeft_01_1D>For anyone who thought I left: I never left. Just moved aside for a while.</RR_Radio_Egg_NeverLeft_01_1D>
+  <RR_Radio_Egg_Concerned_01_1D>To whom it may concern: f*** you.</RR_Radio_Egg_Concerned_01_1D>
+  <RR_Radio_Egg_Dreaming_01_1D>I hope I'm not dreaming.</RR_Radio_Egg_Dreaming_01_1D>
+  <RR_Radio_Egg_Comprehend_01_1D>I don't think I can comprehend what we've just done.</RR_Radio_Egg_Comprehend_01_1D>
+  <RR_Radio_Egg_MacCheese_01_1D>Holy mac 'n' cheese balls!</RR_Radio_Egg_MacCheese_01_1D>
+  <RR_Radio_Egg_Smooth_01_1D>Do you know what that was? That was a Smooth Operator!</RR_Radio_Egg_Smooth_01_1D>
+  <RR_Radio_Egg_Smooth_01_2E>Check the radio, we seem to have picked up some dodgy music channel again.</RR_Radio_Egg_Smooth_01_2E>
+  <RR_Radio_Egg_Braking_01_1E>My bad, speaking through your braking. It just got me.</RR_Radio_Egg_Braking_01_1E>
+  <RR_Radio_Egg_Braking_01_2D>You got very excited there. Very excited!</RR_Radio_Egg_Braking_01_2D>
+  <RR_Radio_Egg_Upset_01_1D>Are you upset with me or something?</RR_Radio_Egg_Upset_01_1D>
+  <RR_Radio_Egg_Upset_01_2E>...</RR_Radio_Egg_Upset_01_2E>
+  <RR_Radio_Egg_MostBeautiful_01_1E>This is one of the most beautiful.</RR_Radio_Egg_MostBeautiful_01_1E>
+  <RR_Radio_Egg_Pleasure_01_1D>Thank you for all these years. It has been a pleasure to work with you.</RR_Radio_Egg_Pleasure_01_1D>
+  <RR_Radio_Code_Any01_1E>Potato mode.</RR_Radio_Code_Any01_1E>
+  <RR_Radio_Code_Any02_1E>Plan B, plus five.</RR_Radio_Code_Any02_1E>
+  <RR_Radio_Code_Any03_1E>Strat seven, confirm, strat seven.</RR_Radio_Code_Any03_1E>
+  <RR_Radio_Code_Any04_1E>Switch four, position two.</RR_Radio_Code_Any04_1E>
+  <RR_Radio_Code_Any05_1E>As we discussed this morning.</RR_Radio_Code_Any05_1E>
+  <RR_Radio_Code_Any06_1E>Lemon, lemon.</RR_Radio_Code_Any06_1E>
+  <RR_Radio_Code_Any07_1E>Red three.</RR_Radio_Code_Any07_1E>
+  <RR_Radio_Code_Any08_1E>Banana, stand by.</RR_Radio_Code_Any08_1E>
+  <RR_Radio_Code_Any09_1E>Mode twelve, repeat, mode twelve.</RR_Radio_Code_Any09_1E>
+  <RR_Radio_Code_Any10_1E>Think about C minus.</RR_Radio_Code_Any10_1E>
+  <RR_Radio_Code_Any11_1E>The Tuesday one.</RR_Radio_Code_Any11_1E>
+  <RR_Radio_Code_Any12_1E>Click twice if you copy.</RR_Radio_Code_Any12_1E>
+</LanguageData>

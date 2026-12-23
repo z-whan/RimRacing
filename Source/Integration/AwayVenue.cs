@@ -261,6 +261,15 @@ public sealed class AwayVenue : MapParent {
         passengers=Listed.Where(s=>s.Pawn>=0 && Aboard(s.Pawn)).Select(s=>s.Pawn).ToList();
         Ship.TakeOff();Flight=FlightPhase.Outbound;due=Find.TickManager.TicksGame+FraTimetable.Schedule(Round).OutboundTicks;return true;
     }
+    // Ticks left for boarding, for the alert on the right; -1 when the shuttle is not waiting. On the way home it can
+    // reach 0 and stay there: the last drivers may still be walking to it.
+    internal int LeavesIn(out bool home){
+        home=recallUntil>=0;
+        if(Ship==null || !Ship.Spawned)return -1;
+        int until=Flight==FlightPhase.Boarding && scheduled?cutoff:Flight==FlightPhase.Parked && home?recallUntil:-1;
+        return until<0?-1:Math.Max(0,until-Find.TickManager.TicksGame);
+    }
+    internal string BoardingRoster()=>Roster();
     string Roster()=>string.Join("\n",Listed.Select(s=>"· "+s.Name+" — "+(Aboard(s.Pawn)?s.Pawn< -1?"RR9_Independent":"RR_ShuttleAboard":"RR_ShuttleNotAboard").Translate()));
     internal string ShuttleInspect(){
         var round=Round;if(round==null)return null;int tick=Find.TickManager.TicksGame;
@@ -505,9 +514,10 @@ public sealed class AwayVenue : MapParent {
             manager.VenueTraffic(w,tick);
             w.SetRain(Map.weatherManager.RainRate);
             w.AdvanceTick(manager);
-            if(!w.Active && Map==Find.CurrentMap && w.Data.Phase is (WeekendPhase.QualifyingResults or WeekendPhase.Complete))
+            if(!w.Active && !manager.Lingering && Map==Find.CurrentMap && w.Data.Phase is (WeekendPhase.QualifyingResults or WeekendPhase.Complete))
                 Find.TickManager.Pause();
-            if(!w.Active)manager.VenueSessionEnded();
+            if(!w.Active && !manager.Lingering)manager.VenueSessionEnded();
+        }else if(manager.TickCooldown()){
         }else if(w.Data.Phase is WeekendPhase.Complete or WeekendPhase.Aborted){
             if(Debug){
                 Season.Decisions.TryAdd(Event,w.Data.Phase.ToString());
@@ -525,7 +535,7 @@ public sealed class AwayVenue : MapParent {
             for(int i=0;i<2;i++)if(enteredCars[i]!=null && enteredCars[i].Destroyed)w.Withdraw(carIndex[i]);
             manager.RequestVenueSession(w);
         }else RaceManager.StartSession(w,Resolve);
-        if(!w.Active && !manager.Gathering)manager.VenueTraffic(null,tick);
+        if(!w.Active && !manager.Gathering && !manager.Lingering)manager.VenueTraffic(null,tick);
     }
     public override void GetChildHolders(List<IThingHolder> holders){base.GetChildHolders(holders);if(Ship!=null && !Ship.Spawned)holders.Add(Ship);}
     public override void ExposeData(){

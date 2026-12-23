@@ -304,6 +304,8 @@ public sealed partial class RaceManager
         }
         return !occupied;
     }
+    // Same cells as TrackOccupied.
+    internal bool AnimalOnTrack()=>Closure!=null && map.mapPawns.AllPawnsSpawned.Any(p=>p.RaceProps.Animal && Closure.Side(p.Position)<0 && !InPassage(p));
     private bool TrackOccupied(bool directExit){
         if(Closure==null)return false;
         bool occupied=false;

@@ -78,4 +78,6 @@
   <RR_FraTeamChampion>车队冠军</RR_FraTeamChampion>
   <RR_FraTitleCount>冠军数</RR_FraTitleCount>
   <RR_FraDriverFitness>身体状态</RR_FraDriverFitness>
+  <RR_OpenEntry>查看报名表</RR_OpenEntry>
+  <RR_EntryClosed>报名已截止</RR_EntryClosed>
 </LanguageData>

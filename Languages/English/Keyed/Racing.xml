@@ -6,6 +6,7 @@
   <RR_WeekendDistance>Race laps</RR_WeekendDistance>
   <RR_AbortWeekend>Abort weekend</RR_AbortWeekend>
   <RR_CloseWeekend>Close results</RR_CloseWeekend>
+  <RR_CooldownSkip>See results</RR_CooldownSkip>
   <RR_Next_Preparation>Start qualifying</RR_Next_Preparation>
   <RR_Next_QualifyingResults>Set starting grid</RR_Next_QualifyingResults>
   <RR_Next_Grid>Start Grand Prix</RR_Next_Grid>
@@ -66,4 +67,6 @@
   <RR_UITyresStops>TYRES · STOPS</RR_UITyresStops>
   <RR_ViewFarShort>Over {0} cells from track · selection allowed</RR_ViewFarShort>
   <RR_LegacyView>Spectator stands</RR_LegacyView>
+  <RR_BarFold>Click to collapse the bar to its title.</RR_BarFold>
+  <RR_BarOpen>Click to expand the race control bar. Drag to move it.</RR_BarOpen>
 </LanguageData>

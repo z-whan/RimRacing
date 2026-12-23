@@ -20,6 +20,7 @@ public sealed partial class RaceManager {
         if(race==null)return;
         var w=Weekend;var origin=RaceOrigin;
         foreach(var c in race.Cars)
-            samples[c.Id]=VirtualPowertrain.Sample(samples[c.Id],race,c,w,new V(origin.x,origin.z));
+            samples[c.Id]=Cooling && cooldown.Out(c.Id)?VirtualPowertrain.Step(samples[c.Id],cooldown.Car(c.Id).Pose.P+new V(origin.x,origin.z),
+                cooldown.Car(c.Id).Speed,race.Models[c.Model],cooldown.Inputs(c.Id),MotorState.Racing):VirtualPowertrain.Sample(samples[c.Id],race,c,w,new V(origin.x,origin.z));
     }
 }

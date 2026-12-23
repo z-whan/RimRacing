@@ -9,6 +9,7 @@
   <RR_BayPartsRequired>需完成「先进部件研发」研究，并将赛车停放在分配给它的赛车工程车库内。</RR_BayPartsRequired>
   <RR_BayWorkshopRequired>需要可用的赛车工程车库，并完成「赛车工程技术」研究。</RR_BayWorkshopRequired>
   <RR_BayRequired>将赛车对准空闲车位的中央，并确保停车空间畅通。</RR_BayRequired>
+  <RR_BayCrop>请先收获或移除车库范围内的作物。</RR_BayCrop>
   <RR_BayUnavailable>请检查停车空间、赛车是否空闲，以及基地范围内的升级材料是否充足。</RR_BayUnavailable>
   <RR_BayPark>停回原车位</RR_BayPark>
 </LanguageData>

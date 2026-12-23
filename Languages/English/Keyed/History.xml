@@ -18,4 +18,14 @@
   <RR_HistAborted>Aborted</RR_HistAborted>
   <RR_HistDay>Colony day {0}</RR_HistDay>
   <RR_HistDNS>DNS</RR_HistDNS>
+  <RR_Replay>Replay</RR_Replay>
+  <RR_ReplayNote>Experimental. The last 3 replays are saved automatically. Select Keep replay to prevent automatic deletion.</RR_ReplayNote>
+  <RR_ReplayKeep>Keep replay</RR_ReplayKeep>
+  <RR_ReplayIsKept>Kept</RR_ReplayIsKept>
+  <RR_ReplayIsKeptTip>This replay won’t be deleted automatically. To remove it, open it and click Delete replay.</RR_ReplayIsKeptTip>
+  <RR_ReplayDelete>Delete replay</RR_ReplayDelete>
+  <RR_ReplayDeleteConfirm>Delete this replay? The race results will be kept.</RR_ReplayDeleteConfirm>
+  <RR_ReplayRefused>Couldn’t save the change. Check write access to the replay folder.</RR_ReplayRefused>
+  <RR_ReplayFailed>Couldn’t open this replay. Your race results and save are safe.</RR_ReplayFailed>
+  <RR_ReplayLoading>Loading replay…</RR_ReplayLoading>
 </LanguageData>

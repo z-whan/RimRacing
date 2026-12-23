@@ -25,7 +25,7 @@
   <RR_SettingsEnginesHelp>播放当前观察地图上的赛车引擎声，包括自由练习与单车计时。</RR_SettingsEnginesHelp>
   <RR_SettingsMaster>RimRacing 总音量</RR_SettingsMaster>
   <RR_SettingsMasterHelp>调节赛车声浪与发车信号的整体音量。</RR_SettingsMasterHelp>
-  <RR_SettingsEngineHelp>在总音量基础上，单独调节发动机声浪。</RR_SettingsEngineHelp>
+  <RR_SettingsEngineHelp>在总音量的基础上单独调节发动机音量，最高可调至 300%。</RR_SettingsEngineHelp>
   <RR_SettingsDistance>声浪传播距离</RR_SettingsDistance>
   <RR_SettingsDistanceHelp>超过设定距离时，赛车声浪逐渐淡出。缩小地图视角也会增加等效听音距离。</RR_SettingsDistanceHelp>
   <RR_SettingsMetres>{0} 米</RR_SettingsMetres>
@@ -59,4 +59,18 @@
   <RR_SettingsEffectsHelp>调节进站换胎时拆卸和锁紧轮毂螺母的工具音效。设为 0 时静音。</RR_SettingsEffectsHelp>
   <RR_SettingsTalkResults>向 RimTalk 提供近期赛果</RR_SettingsTalkResults>
   <RR_SettingsTalkResultsHelp>默认关闭。开启后，赛果、身份、特性和亲属关系可能发送给你在 RimTalk 配置的服务商。</RR_SettingsTalkResultsHelp>
+  <RR_SettingsWheelSize>方向盘大小</RR_SettingsWheelSize>
+  <RR_SettingsWheelSizeHelp>调整方向盘仪表盘的大小。实际显示大小还受游戏界面缩放影响。</RR_SettingsWheelSizeHelp>
+  <RR_SettingsWheelSizeLimited>屏幕空间不足，实际缩放比例为 {0}。</RR_SettingsWheelSizeLimited>
+  <RR_SettingsWheelSizeFolded>屏幕空间不足，仪表盘将保持收起。</RR_SettingsWheelSizeFolded>
+  <RR_SettingsWheelTurns>方向盘随车转动</RR_SettingsWheelTurns>
+  <RR_SettingsWheelTurnsHelp>让 2D 仪表盘上的方向盘随赛车转向。关闭后，方向盘保持居中。</RR_SettingsWheelTurnsHelp>
+  <RR_SettingsRadioTalk>车队无线电对话</RR_SettingsRadioTalk>
+  <RR_SettingsRadioTalkHelp>比赛仪表盘打开时，车手和维修墙会说起赛况。关掉后只留你下指令时的回话。</RR_SettingsRadioTalkHelp>
+  <RR_SettingsRadioEnglish>用英文显示车队无线电</RR_SettingsRadioEnglish>
+  <RR_SettingsRadioEnglishHelp>从下一段对话起，车队无线电改用英文。其他界面语言不变，无需重启。</RR_SettingsRadioEnglishHelp>
+  <RR_SettingsPitTimes>换胎用时提醒</RR_SettingsPitTimes>
+  <RR_SettingsPitTimesHelp>换胎完成后，屏幕左上角会显示车手姓名和换胎用时。关闭提醒后，仍可在赛果中查看最快换胎用时。</RR_SettingsPitTimesHelp>
+  <RR_SettingsCooldownLap>显示冷却圈</RR_SettingsCooldownLap>
+  <RR_SettingsCooldownLapHelp>赛车冲线后会减速驶回，冷却圈结束后显示成绩。名次、积分和奖金在冲线时就已确定。</RR_SettingsCooldownLapHelp>
 </LanguageData>

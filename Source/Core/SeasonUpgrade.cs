@@ -4,14 +4,14 @@ using System.Linq;
 namespace RimRacing.Core;
 
 public static class SeasonUpgrade {
-    internal static void AlignWings(RivalTeam[] teams,CarSpec[] chassis){
+    internal static void AlignCars(RivalTeam[] teams,CarSpec[] chassis){
         if(teams==null)return;
         for(int i=0;i<teams.Length;i++){
             var team=teams[i];
             if(team?.Specification is not {GrandPrix:true} frozen)continue;
             var basis=chassis.FirstOrDefault(c=>c.Id==frozen.Id);
             if(basis==null)continue;
-            var spec=CarDevelopment.AlignWings(frozen,basis);
+            var spec=CarDevelopment.AlignGrip(CarDevelopment.AlignWings(frozen,basis),basis);
             if(spec!=frozen)teams[i]=team with {Specification=spec};
         }
     }

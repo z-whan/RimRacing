@@ -26,6 +26,7 @@ public sealed class WeekendSeat
     public string VehicleId {get;set;}
     public string TeamId {get;set;}
     public string TeamName {get;set;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public TeamOrigin Origin {get;set;}
     public string TeamCode {get;set;}
     public int? TeamColor {get;set;}
     public string DriverLabel {get;set;}
@@ -120,6 +121,8 @@ public sealed class WeekendData
     public int ReleaseAt {get;set;}
     public double GridOrigin {get;set;}
     public RaceControl Control {get;set;}=new();
+    // Policy 11. The referee's log of the race. For reading only.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public Stewards Stewards {get;set;}
     public MeetingType Meeting {get;set;}
     public int QualifyingTicks {get;set;}
     public int QualifyingLimit {get;set;}
@@ -134,6 +137,7 @@ public sealed class WeekendData
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public Dictionary<string,string> BayOwners {get;set;}
     public string Motion {get;set;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string Film {get;set;}
 }
 
 // One weekend owns one fixed entry list and at most one fixed-step session.
@@ -147,9 +151,19 @@ public sealed partial class RaceWeekend
     // Policy 4 accounts for pit approach line lengths and paired switchbacks.
     // Policy 5 separates pace from reliability, with two correlated flying laps.
     // Policy 6 reviews opening stints and checks fast cars approaching a lane change.
-    internal const int CurrentPolicy=6;
+    // Policy 7 lets a pit exit join beside main traffic at side-by-side clearance.
+    // Policy 8 races on lines beside the rival, covers the inside and may brake late.
+    // Policy 9 trusts a leader with an open road to keep rolling through its corners,
+    // and does not move across a car arriving fast on the wanted line.
+    // Policy 10 slows a car to the pace of the one it runs into, and puts a stranded car
+    // back on the line instead of retiring it. One incident retires one car at most.
+    // Policy 11 has drivers keep the sporting rules: no change of line under braking, one
+    // defensive move per attack, and room for a rival who is entitled to it.
+    internal const int CurrentPolicy=11;
     public WeekendData Data {get;}
     public PackRace Run {get;private set;}
+    // The replay of an official Grand Prix in the making. The race never reads it.
+    public RaceFilm Film {get;internal set;}
     public bool Active=>Data.Phase is WeekendPhase.Qualifying or WeekendPhase.Race;
     public bool IsQualifying=>!Data.RaceSession;
     public int TotalTicks=>Data.RaceSession?Data.QualifyingTicks+Data.SignalElapsed+Run.Ticks:Run.Ticks;
@@ -168,6 +182,10 @@ public sealed partial class RaceWeekend
         else if(Run.Revised && LabSettings.Current.UsePolicyThree)Run.WeekendPolicy=3;
         else if(Run.Revised && LabSettings.Current.UsePolicyFour)Run.WeekendPolicy=4;
         else if(Run.Revised && LabSettings.Current.PolicyFive)Run.WeekendPolicy=5;
+        else if(Run.Revised && LabSettings.Current.PolicySix)Run.WeekendPolicy=6;
+        else if(Run.Revised && LabSettings.Current.PolicySeven)Run.WeekendPolicy=7;
+        else if(Run.Revised && LabSettings.Current.PolicyEight)Run.WeekendPolicy=8;
+        else if(Run.Revised && LabSettings.Current.FrozenPolicy>=9)Run.WeekendPolicy=LabSettings.Current.FrozenPolicy;
 #endif
         Data=new(){Version=2,PolicyVersion=Run.WeekendPolicy,Simulation=Run.Version,GridOrigin=course.GridOrigin,UseTyres=useTyres,EventId=eventId??$"{Run.PortableSignature:X}-{seed:X}",Seed=seed,RaceLaps=laps,Models=Run.Models,Chassis=Run.Models.Select(FrozenCar.From).ToArray(),TrackVersion=Run.PortableSignature,
             QualifyingLimit=Math.Max(7200,(int)(course.Track.Length*18)+QualifyingReleaseTicks*count),
@@ -194,7 +212,9 @@ public sealed partial class RaceWeekend
             .ThenBy(c=>seats[c.Id].Best(true)?.End??double.MaxValue).ThenBy(c=>seats[c.Id].Driver.Id);
         if(Data.Phase==WeekendPhase.Grid)return Run.Cars;
         return Run.Cars.OrderBy(c=>seats[c.Id].Status is EntryStatus.Retired or EntryStatus.Timeout or EntryStatus.Aborted?1:seats[c.Id].Status==EntryStatus.DNS?2:0)
-            .ThenByDescending(c=>c.Laps).ThenBy(c=>seats[c.Id].Flag>=0?seats[c.Id].Flag:double.MaxValue)
+            // At equal laps a running car crossed this line before the chequered flag.
+            // Its -1 sorts before lapped finishers, whose exact crossing times decide ties.
+            .ThenByDescending(c=>c.Laps).ThenBy(c=>seats[c.Id].Flag)
             .ThenByDescending(c=>c.NextGate).ThenByDescending(c=>c.S).ThenBy(c=>c.Id);
     }
     public IEnumerable<string> PitTeams=>Data.Seats.Select(s=>s.TeamId).Where(t=>t!=null).Distinct().OrderBy(t=>t,StringComparer.Ordinal);
@@ -310,6 +330,10 @@ public sealed partial class RaceWeekend
     }
     public void Step(){
         if(!Active)return;
+        if(Film!=null)Run.LiveInputs??=new DriverInputs[Run.Cars.Length]; // display only; a background race has no viewer to ask for it
+        Integrate();Film?.Look(this);
+    }
+    void Integrate(){
         var control=Data.Control;
         var previousFlag=control.Flag;
         if(!Holding && !control.Red)control.Observe(this);
@@ -334,6 +358,11 @@ public sealed partial class RaceWeekend
             Run.ReviewStrategy(Data.Seats,false);
         Run.Step();
         bool q=IsQualifying;
+        if(!q && Run.WeekendPolicy>=11 && Run.Version>=SimulationVersion.GrandPrix
+#if S8_LAB || RULES_LAB
+            && !Stewards.Off
+#endif
+            )(Data.Stewards??=Stewards.For(Run.Cars.Length)).Observe(Run,control.Caution);
         double flag=double.MaxValue;
         if(!q)foreach(var c in Run.Cars)if(c.Finish>=0)flag=Math.Min(flag,c.Finish);
         foreach(var c in Run.Cars){
@@ -370,11 +399,11 @@ public sealed partial class RaceWeekend
     static string Digest(WeekendData data)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
         JsonSerializer.SerializeToUtf8Bytes(data,RacePersistence.Weekend)));
     public string Save(){
-        Data.Motion=Run.Save();
+        Data.Motion=Run.Save();Data.Film=Film?.Pack();
         try{
             if(Data.Version==2)Data.Checksum=Digest(Data);
             return JsonSerializer.Serialize(Data,Data.Version==2 || Data.Simulation>=SimulationVersion.PitLane2?RacePersistence.Weekend:null);
-        }finally{Data.Motion=Data.Checksum=null;}
+        }finally{Data.Motion=Data.Checksum=Data.Film=null;}
     }
     private RaceWeekend(WeekendData data,TrafficCourse course,long? legacyWitness,bool migrate){
         if(data?.Version is not (1 or 2) || data.PolicyVersion<0 || data.PolicyVersion>CurrentPolicy ||
@@ -400,7 +429,7 @@ public sealed partial class RaceWeekend
         Data=data;data.Models=data.Chassis.Select(c=>c.Thaw(data.Simulation)).ToArray();
         if(data.Control==null || data.Control.SectorHold?.Length!=3 || data.Control.SectorHold.Any(t=>t<0 || t>120) ||
            data.Control.ClearanceCar< -1 || data.Control.ClearanceCar>=data.Seats.Length || data.Control.RedClear is <0 or >60 ||
-           data.Control.ClearanceTicks is <0 or >180 || data.Control.Restart is <0 or >120 || !Enum.IsDefined(data.Phase) || data.QualifyingLimit<1 || data.QualifyingTicks<0 ||
+           data.Control.ClearanceTicks is <0 or >180 || data.Control.Restart is <0 or >120 || data.Control.IncidentCooldown is <0 or >RaceControl.CooldownTicks || data.Control.IncidentReturns<0 || data.Stewards?.Valid(data.Seats.Length)==false || !Enum.IsDefined(data.Phase) || data.QualifyingLimit<1 || data.QualifyingTicks<0 ||
            string.IsNullOrEmpty(data.EventId) || data.Seats.Length<2 || data.Seats.Length>course.Slots.Count ||
            data.RaceLaps is <1 or >50 || data.Seats.Any(s=>s.Driver?.Valid()!=true || s.Model<0 || s.Model>=data.Models.Length) ||
            data.Seats.Select(s=>s.Driver.Id).Distinct().Count()!=data.Seats.Length)throw new InvalidDataException("Invalid weekend roster");
@@ -418,6 +447,7 @@ public sealed partial class RaceWeekend
         if(migrate && data.Version==1){data.Version=2;data.TrackVersion=Run.PortableSignature;}
         Run.Rain=data.Rain;Run.Water=data.Water;
         BindBays(Run,data.Seats);Run.Restore(data.Motion);data.Motion=null;
+        Film=RaceFilm.Unpack(data.Film);data.Film=null;
         if(!data.RaceSession && data.UseTyres)
             foreach(var c in Run.Cars)c.Tyre?.UseQualifyingRule();
         if(Run.Cars.Any(c=>c.GateTimes==null || c.Driver?.Profile!=data.Seats[c.Id].Driver || c.Model!=data.Seats[c.Id].Model))throw new InvalidDataException("Weekend identity mismatch");

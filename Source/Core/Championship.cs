@@ -8,6 +8,12 @@ namespace RimRacing.Core;
 public sealed class ChampionshipSeason {
     public RivalTeam[] Teams {get;set;}
     public AnnualResult Final {get;set;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public List<OwnershipChange> Ownership {get;set;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public FreeAgent[] Applicants {get;set;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public List<DriverMove> Moves {get;set;}
+    // Original six agency drivers already represented by persistent careers, in opening list order.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public int AgencyJoined {get;set;}
     public TeamPackage[] Packages {get;set;}
     public SeasonAdmission Admission {get;set;}
     public Dictionary<string,bool> OnSite {get;set;}=new();
@@ -40,10 +46,11 @@ public sealed class ChampionshipSeason {
         w.Data.Meeting=MeetingType.FraGrandPrix;
         foreach(var c in w.Run.Cars){
             var seat=w.Data.Seats[c.Id];var t=field[seat.Model];int slot=seat.Driver.Id%2;
-            seat.TeamId=t.Id;seat.TeamName=t.Name;seat.TeamCode=t.Code;seat.TeamColor=t.Color;
+            seat.TeamId=t.Id;seat.TeamName=t.Name;seat.TeamCode=t.Code;seat.TeamColor=t.Color;seat.Origin=t.Origin();
             seat.VehicleId=t.Cars[slot].Id;seat.Driver=t.Drivers[slot].Talent;seat.DriverLabel=t.Drivers[slot].Name;
             seat.CompetitorKey="rr-driver-"+seat.Driver.Id;c.Driver=DriverState.Start(seat.Driver,w.Run.Seed);
         }
+        if(!round.Home)w.Film=new(round.Track); // a home circuit is the player's own
         w.PrepareBays();return w;
     }
     public RaceWeekend StartVenue(CalendarRound round,TrafficCourse course,int seed,RoundInvitation invite){
@@ -51,7 +58,7 @@ public sealed class ChampionshipSeason {
         var traits=CircuitTraits.Measure(course.Track);
         var field=new List<(WeekendSeat seat,CarSpec spec)>();
         foreach(var t in Teams.Where(t=>t.Id!=Admission?.Replaced)){
-            for(int i=0;i<2;i++)field.Add((new WeekendSeat{TeamId=t.Id,TeamCode=t.Code,TeamName=t.Name,TeamColor=t.Color,
+            for(int i=0;i<2;i++)field.Add((new WeekendSeat{TeamId=t.Id,TeamCode=t.Code,TeamName=t.Name,TeamColor=t.Color,Origin=t.Origin(),
                 TeamModel=Array.IndexOf(Teams,t)+1,Driver=t.Drivers[i].Talent,DriverLabel=t.Drivers[i].Name,VehicleId=t.Cars[i].Id,
                 CompetitorKey="rr-driver-"+t.Drivers[i].Talent.Id,Automatic=true},CompetitionTeams.RaceCar(t,round.Rules??SimulationVersion.DriverCareers,traits)));
         }
@@ -69,6 +76,7 @@ public sealed class ChampionshipSeason {
             var e=grid[c.Id];var s=w.Data.Seats[c.Id]=e.seat;
             s.Model=c.Model=Array.IndexOf(specs,e.spec);c.Driver=DriverState.Start(s.Driver,w.Run.Seed);
         }
+        if(!round.Home)w.Film=new(round.Track); // a home circuit is the player's own
         w.PrepareBays();return w;
     }
     public static void Advance(RaceWeekend w,int steps){
@@ -79,7 +87,10 @@ public sealed class ChampionshipSeason {
     }
     static readonly int[] points={25,18,15,12,10,8,6,4,2,1};
     internal static int RoundPoints(FinishRow r)=>r.Status is EntryStatus.Finished or EntryStatus.Lapped && r.Rank>=1 && r.Rank<=points.Length?points[r.Rank.Value-1]:0;
-    public record Standing(string Id,string Name,int Points,int[] Places);
+    public record Standing(string Id,string Name,int Points,int[] Places){
+        [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string Brand {get;init;}
+        [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public bool Mixed {get;init;}
+    }
     public Standing[] Table(IEnumerable<FinishRow> rows,bool teams){
         var entries=Teams.Where(t=>t.Id!=Admission?.Replaced).SelectMany(t=>teams?new[]{(t.Id,t.Name)}:t.Drivers.Select(d=>("rr-driver-"+d.Talent.Id,d.Name))).ToArray();
         if(Admission!=null){

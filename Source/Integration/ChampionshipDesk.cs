@@ -66,28 +66,25 @@ public sealed partial class FraOffice {
             }
             if(seats.All(s=>s==null))return false;
         }
-        // Only a successful reply changes the garage. A seat preview, declined
-        // invitation or failed edit must never overwrite a manual setup.
-        var pending=new List<(GarageCar car,SetupSheet? sheet)>();
-        if(!decline && round.Rules is >=SimulationVersion.GrandPrix){
-            var assets=Assets();
-            for(int i=0;i<seats.Length;i++){
-                if(seats[i] is not {} seat || assets.FirstOrDefault(v=>v.thingIDNumber==seat.Car) is not {AutoTune:true} car)continue;
-                if(!car.CanTune || Crew==0 || RoundTraits(round) is not {} traits){
-                    pending.Add((car,null));continue;
-                }
-                var sheet=car.Recommended(traits,Crew);
-                var spec=car.EngineerSpec(car.Chassis.ForVersion(round.Rules.Value),car.PowerLevel,car.Front,car.Rear,car.Aero,sheet);
-                seats[i]=seat with {Spec=FrozenCar.From(spec)};
-                pending.Add((car,sheet));
-            }
-        }
+        var kept=new List<GarageCar>();
+        if(!decline)Tune(seats,round,kept);
         if(!invite.Respond(seats))return false;
-        foreach(var (car,sheet) in pending){
-            if(sheet.HasValue)car.Sheet=sheet.Value;
-            else Messages.Message("RR9_TuneSkipped".Translate(car.VehicleName),car,MessageTypeDefOf.CautionInput,false);
-        }
+        foreach(var car in kept)Messages.Message("RR9_TuneSkipped".Translate(car.VehicleName),car,MessageTypeDefOf.CautionInput,false);
         return true;
+    }
+    // A reply can be given and changed until boarding starts or the round closes.
+    internal bool Editable(CalendarRound round,RoundInvitation invite)=>!invite.Closed && invite.Arrived.Length==0 &&
+        GetVenue(round,false)?.Flight is not (FlightPhase.HomeApproach or FlightPhase.Outbound or FlightPhase.Parked or FlightPhase.Boarding);
+    // The recommended setup goes into the entry alone. The car in the garage keeps the setup the player gave it.
+    internal void Tune(EntrySeat[] seats,CalendarRound round,List<GarageCar> kept=null){
+        if(round.Rules is not >=SimulationVersion.GrandPrix)return;
+        var assets=Assets();
+        for(int i=0;i<seats.Length;i++){
+            if(seats[i] is not {} seat || assets.FirstOrDefault(v=>v.thingIDNumber==seat.Car) is not {AutoTune:true} car)continue;
+            if(!car.CanTune || Crew==0 || RoundTraits(round) is not {} traits){kept?.Add(car);continue;}
+            var spec=car.EngineerSpec(car.Chassis.ForVersion(round.Rules.Value),car.PowerLevel,car.Front,car.Rear,car.Aero,car.Recommended(traits,Crew));
+            seats[i]=seat with {Spec=FrozenCar.From(spec)};
+        }
     }
     // The transport layer supplies stable IDs after the physical journey has finished.
     // Never re-freeze setup or driver ability when confirming arrival.
@@ -119,8 +116,33 @@ public sealed partial class FraOffice {
         foreach(var round in Calendar(Year)){
             if(Championships.GetValueOrDefault(Year)?.Decisions.ContainsKey(round.Id)==true || !Entries.Invite(Year,Day,round))continue;
             var kind=Championships.GetValueOrDefault(Year)?.Admission==null?"PrepOnly":"Invitation";
-            Find.LetterStack.ReceiveLetter(FraWindow.T("Invitation"),FraWindow.RoundName(round)+" GP · "+FraWindow.DayLabel(round.Day)+"\n"+FraWindow.T(kind)+"\n"+FraWindow.T("DeskPath"),LetterDefOf.NeutralEvent);
+            var letter=(RoundInvitationLetter)LetterMaker.MakeLetter(FraWindow.T("Invitation"),FraWindow.RoundName(round)+" GP · "+FraWindow.DayLabel(round.Day)+"\n"+FraWindow.T(kind)+"\n"+FraWindow.T("DeskPath"),
+                DefDatabase<LetterDef>.GetNamed("RR_RoundInvitation"));
+            letter.Year=Year;letter.Round=round.Id;
+            Find.LetterStack.ReceiveLetter(letter);
         }
+    }
+}
+// A round's invitation, with a way straight to its entry form.
+public sealed class RoundInvitationLetter : ChoiceLetter {
+    internal int Year;internal string Round;
+    bool Open=>FraOffice.Current is {} office && FraOffice.Year==Year && office.Entries.Invitations.TryGetValue(Round,out var invite) &&
+        office.Championships.GetValueOrDefault(Year)?.Decisions.ContainsKey(Round)!=true &&
+        office.Calendar(Year).FirstOrDefault(r=>r.Id==Round) is {} round && round.Day>FraOffice.Day && office.Editable(round,invite);
+    public override IEnumerable<DiaOption> Choices{
+        get{
+            var entry=new DiaOption("RR_OpenEntry".Translate()){resolveTree=true,action=()=>{
+                Find.LetterStack.RemoveLetter(this);
+                Find.WindowStack.WindowOfType<ChampionshipDesk>()?.Close(false);
+                Find.WindowStack.Add(new ChampionshipDesk(Round));
+            }};
+            if(!Open)entry.Disable("RR_EntryClosed".Translate());
+            yield return entry;
+            yield return Option_Close;
+        }
+    }
+    public override void ExposeData(){
+        base.ExposeData();Scribe_Values.Look(ref Year,"rrYear");Scribe_Values.Look(ref Round,"rrRound");
     }
 }
 internal sealed class ChampionshipDesk : PitWallWindow {
@@ -213,7 +235,7 @@ internal sealed class ChampionshipDesk : PitWallWindow {
         var head=Row(20);RaceUI.Tiny(new(10,head.y,25,20),"#",RaceUI.Muted);
         RaceUI.Tiny(new(33,head.y,width*.3f,20),RaceUI.T("Driver"),RaceUI.Muted);RaceUI.Tiny(new(width*.36f,head.y,width*.4f,20),RaceUI.T("Car"),RaceUI.Muted);
         RaceUI.Tiny(new(width*.76f,head.y,width*.22f,20),RaceUI.T("State"),RaceUI.Muted);
-        bool ready=false,valid=!inv.Closed && inv.Arrived.Length==0 && office.GetVenue(round,false)?.Flight is not (FlightPhase.HomeApproach or FlightPhase.Outbound or FlightPhase.Parked or FlightPhase.Boarding);
+        bool ready=false,valid=office.Editable(round,inv);
         bool editable=valid;
         for(int i=0;i<2;i++){
             int slot=i;

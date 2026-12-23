@@ -9,6 +9,7 @@
   <RR_BayPartsRequired>Requires Advanced racing components research and the car parked in its assigned racing workshop.</RR_BayPartsRequired>
   <RR_BayWorkshopRequired>Requires an available racing workshop and Race workshop engineering research.</RR_BayWorkshopRequired>
   <RR_BayRequired>Place at the centre of a free garage parking bay with clear space.</RR_BayRequired>
+  <RR_BayCrop>Harvest or remove the crops in the garage area first.</RR_BayCrop>
   <RR_BayUnavailable>Check the parking space, vehicle availability, and upgrade supplies in the home area.</RR_BayUnavailable>
   <RR_BayPark>Return car to bay</RR_BayPark>
 </LanguageData>

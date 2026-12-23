@@ -34,6 +34,10 @@ Racing Press works without RimTalk. With a compatible version installed and acti
 
 Exit the game and back up your saves. Install into a fresh folder to avoid mixing in older DLLs and livery files. Enable only one copy of RimRacing. An updated guide appears once when you start or load a game. You can continue existing colonies. Check the calendar, line-up and travelling drivers, then save to a new slot. Keep the original save and game log if a race cannot be verified. An aborted race does not award points based on provisional positions.
 
+本版保留已付合同与预签、永久研发、现有赛车和已记录的赛果。读取旧档不会立即重排车手。原有六名自由车手从下一次正常换季起每季两人加入共用市场，以后可能加入其他车队或退役。旧记录没有注明的投资方可能显示为未知。
+
+This build keeps paid contracts and advance bookings, permanent research, existing cars and recorded results. Loading a save keeps the current line-up. Two of the six original free agents join the shared market at each of the next three regular season changes. They may later sign elsewhere or retire. Older records may show an unknown owner if the save did not record one.
+
 [Asset credits / 素材署名](CREDITS.md)
 
 ### 跨平台迁移 / Changing platforms

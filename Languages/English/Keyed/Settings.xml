@@ -25,7 +25,7 @@
   <RR_SettingsEnginesHelp>Plays engine audio on the map you are watching, including practice and timed laps.</RR_SettingsEnginesHelp>
   <RR_SettingsMaster>RimRacing master volume</RR_SettingsMaster>
   <RR_SettingsMasterHelp>Sets the overall level of RimRacing engines and starting signals.</RR_SettingsMasterHelp>
-  <RR_SettingsEngineHelp>Adjusts the engine mix within the master volume.</RR_SettingsEngineHelp>
+  <RR_SettingsEngineHelp>Adjust engine volume relative to the master volume, up to 300%.</RR_SettingsEngineHelp>
   <RR_SettingsDistance>Audible distance</RR_SettingsDistance>
   <RR_SettingsDistanceHelp>Sets the distance at which the engine mix fades to silence. Zooming out increases the effective distance.</RR_SettingsDistanceHelp>
   <RR_SettingsMetres>{0} m</RR_SettingsMetres>
@@ -59,4 +59,18 @@
   <RR_SettingsEffectsHelp>Wheel gun volume during tyre service. Set to zero to mute.</RR_SettingsEffectsHelp>
   <RR_SettingsTalkResults>Share recent race results with RimTalk</RR_SettingsTalkResults>
   <RR_SettingsTalkResultsHelp>Off by default. Driver results, roles, traits and family links may reach your configured RimTalk provider.</RR_SettingsTalkResultsHelp>
+  <RR_SettingsWheelSize>Steering wheel size</RR_SettingsWheelSize>
+  <RR_SettingsWheelSizeHelp>Adjust the size of the steering wheel dashboard. The game’s UI scale also applies.</RR_SettingsWheelSizeHelp>
+  <RR_SettingsWheelSizeLimited>Dashboard scale limited to {0} to fit this screen.</RR_SettingsWheelSizeLimited>
+  <RR_SettingsWheelSizeFolded>There isn’t room to expand the dashboard on this screen.</RR_SettingsWheelSizeFolded>
+  <RR_SettingsWheelTurns>Steering wheel animation</RR_SettingsWheelTurns>
+  <RR_SettingsWheelTurnsHelp>The wheel on the 2D dashboard turns as the car steers. Turn this off to keep it centred.</RR_SettingsWheelTurnsHelp>
+  <RR_SettingsRadioTalk>Team radio chatter</RR_SettingsRadioTalk>
+  <RR_SettingsRadioTalkHelp>While the race dashboard is open, the driver and the pit wall talk about the race. Off: only your orders are answered.</RR_SettingsRadioTalkHelp>
+  <RR_SettingsRadioEnglish>Show team radio in English</RR_SettingsRadioEnglish>
+  <RR_SettingsRadioEnglishHelp>Team radio will be in English from the next exchange. Your interface language won’t change. No restart needed.</RR_SettingsRadioEnglishHelp>
+  <RR_SettingsPitTimes>Tyre change alerts</RR_SettingsPitTimes>
+  <RR_SettingsPitTimesHelp>Show the driver’s name and time at the top left after each tyre change. The fastest change still appears in the results if alerts are off.</RR_SettingsPitTimesHelp>
+  <RR_SettingsCooldownLap>Show cool-down lap</RR_SettingsCooldownLap>
+  <RR_SettingsCooldownLapHelp>Watch the cool-down lap before the results appear. Positions, points and prizes are decided at the finish line.</RR_SettingsCooldownLapHelp>
 </LanguageData>

@@ -6,4 +6,34 @@
   <RR_FlagSafe>红旗 · 正在确认赛道安全</RR_FlagSafe>
   <RR_FlagRestart>黄旗 · 恢复比赛，减速起步</RR_FlagRestart>
   <RR_FlagFinished>方格旗 · 本节结束</RR_FlagFinished>
+  <RR_StewardsOpen>裁判记录 {0}</RR_StewardsOpen>
+  <RR_StewardsTitle>FRA 竞赛规则 · 裁判记录</RR_StewardsTitle>
+  <RR_StewardsNote>裁判记录仅供查阅，不影响赛果、排名或积分。</RR_StewardsNote>
+  <RR_StewardsCount>共 {0} 条记录，其中 {1} 条无适用例外</RR_StewardsCount>
+  <RR_StewardsAll>显示全部</RR_StewardsAll>
+  <RR_StewardsClear>隐藏有例外的记录</RR_StewardsClear>
+  <RR_StewardsNone>暂无符合条件的记录。</RR_StewardsNone>
+  <RR_StewardsTime>时间</RR_StewardsTime>
+  <RR_StewardsLap>圈</RR_StewardsLap>
+  <RR_StewardsBend>弯</RR_StewardsBend>
+  <RR_StewardsCar>车手</RR_StewardsCar>
+  <RR_StewardsRival>对手</RR_StewardsRival>
+  <RR_StewardsRule>规则</RR_StewardsRule>
+  <RR_StewardsMetres>米</RR_StewardsMetres>
+  <RR_StewardsGap>秒差</RR_StewardsGap>
+  <RR_StewardsExcuse>例外</RR_StewardsExcuse>
+  <RR_StewardsBrakingMove>制动时变线</RR_StewardsBrakingMove>
+  <RR_StewardsSecondDefence>二次防守变线</RR_StewardsSecondDefence>
+  <RR_StewardsCarWidth>未留足一车宽</RR_StewardsCarWidth>
+  <RR_StewardsBrakingMoveTip>制动时偏离赛车线，向后车一侧变线</RR_StewardsBrakingMoveTip>
+  <RR_StewardsSecondDefenceTip>对手同一次进攻期间，第二次变线封堵</RR_StewardsSecondDefenceTip>
+  <RR_StewardsCarWidthTip>并排过弯时，对手有权占位，但得到的空间不足一车宽</RR_StewardsCarWidthTip>
+  <RR_StewardsEarlyMove>制动前已变线</RR_StewardsEarlyMove>
+  <RR_StewardsCarAhead>避让前车</RR_StewardsCarAhead>
+  <RR_StewardsEmergency>沿原路线无法刹停</RR_StewardsEmergency>
+  <RR_StewardsMarshals>黄旗或蓝旗</RR_StewardsMarshals>
+  <RR_StewardsRecovery>失控或正在恢复</RR_StewardsRecovery>
+  <RR_StewardsStraight>车身未横移</RR_StewardsStraight>
+  <RR_StewardsTip>{0} 对 {1}：{2}。\n横向偏移 {3} 米，两车相差 {4} 秒。适用例外：{5}</RR_StewardsTip>
+  <RR_StewardsRoomTip>{0} 对 {1}：{2}。\n留给对手的宽度为 {3} 米，两车相差 {4} 秒。适用例外：{5}</RR_StewardsRoomTip>
 </LanguageData>

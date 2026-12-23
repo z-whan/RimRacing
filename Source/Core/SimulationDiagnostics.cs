@@ -13,7 +13,7 @@ public enum DecisionReason
 {
     Locked, NoOpportunity, Ineligible, NoBend, NoRival, NoRoom, Gap, Occupied, Forecast,
     Score, Sweep, Profile, Baseline, Replaced, Accepted, RoadClipped, RoadBlocked,
-    ContactTruncated, ContactHalt, RecoveryStarted, RecoveryEnded, RetreatStarted, RealignmentStarted, ContactGlide
+    ContactTruncated, ContactHalt, RecoveryStarted, RecoveryEnded, RetreatStarted, RealignmentStarted, ContactGlide, Conduct
 }
 
 public readonly record struct DriveDiagnostic(int Tick,int Car,double Station,double Speed,double Target,

@@ -16,13 +16,14 @@ internal sealed class PressWindow : PitWallWindow
 {
     static readonly Color Paper=TeamRegistry.Tint(0xF2F0E7),Type=TeamRegistry.Tint(0x182731),
         Slate=TeamRegistry.Tint(0x4B5D63),GreenInk=TeamRegistry.Tint(0x08665D),Line=TeamRegistry.Tint(0xC4CCC5),
-        Stop=TeamRegistry.Tint(0xAC352A),Graph=TeamRegistry.Tint(0x172934),Amber=TeamRegistry.Tint(0xFFB959);
+        Stop=TeamRegistry.Tint(0xAC352A),Graph=TeamRegistry.Tint(0x172934),Amber=TeamRegistry.Tint(0xFFB959),Pick=TeamRegistry.Tint(0xE4E7DC);
     readonly RaceArchive archive=Current.Game.GetComponent<RaceArchive>();
     readonly FraOffice office=FraOffice.Current;
     int[] years;
     int year,revision,annuals,shelfRevision;
     PressEdition issue;
-    bool local;
+    bool local,book;
+    (PressRecord record,string tag,string value,string body)[] records=Array.Empty<(PressRecord,string,string,string)>();
     PressRace[] reports;
     string[] headlines;
     PressRace selected;
@@ -37,6 +38,8 @@ internal sealed class PressWindow : PitWallWindow
     internal string SelectedEvent=>selected?.Id;
     internal int Year=>year;
     internal bool IsLocal=>local;
+    internal bool IsRecords=>book;
+    internal int RecordCount=>records.Length;
     void Mark(string name,Rect r){if(Event.current.type==EventType.Repaint)Layout[name]=r;}
 
     internal static void Open(int? year=null,string focus=null)
@@ -64,6 +67,7 @@ internal sealed class PressWindow : PitWallWindow
 
     void Load(int? requested,string focus)
     {
+        bool keep=book && focus==RecordBook;
         revision=archive.EventCount;annuals=office.Championships.Count;
         shelfRevision=archive.Annuals.Revision;
         years=archive.Annuals.Years.Where(y=>y<=FraOffice.Year).Append(FraOffice.Year).Distinct().OrderBy(y=>y).ToArray();
@@ -74,12 +78,25 @@ internal sealed class PressWindow : PitWallWindow
         headlines=reports.Select(RaceTitle).ToArray();
         var target=reports.FirstOrDefault(r=>r.Id==focus);
         if(target==null && (local || !issue.Closed && focus!="summary"))target=reports.FirstOrDefault();
-        list=default;Read(target);
+        list=default;
+        if(keep)ReadRecords();else Read(target);
+    }
+
+    // All years at once. The numbers follow the archive, see PressLedger.Records.
+    const string RecordBook="records";
+    void ReadRecords()
+    {
+        scroll=default;Layout.Clear();selected=null;book=true;
+        var careers=archive.Careers();
+        records=(careers?.Records()??Array.Empty<PressRecord>()).Select(r=>{var e=Entry(r);return (r,e.tag,e.value,e.body);}).ToArray();
+        title=L("Records");notes=new();top=Array.Empty<FinishRow>();
+        kicker=careers?.RecordsSince>0?L("RecordsSpan",careers.RecordsSince,FraOffice.Year):"";
+        source=careers?.RecordsComplete==false?L("RecordsGap"):L("Source");
     }
 
     void Read(PressRace race)
     {
-        scroll=default;Layout.Clear();selected=race;
+        book=false;scroll=default;Layout.Clear();selected=race;
         title=race==null?local?L("Waiting"):SeasonTitle(issue):RaceTitle(race);
         top=race?.Rows.Where(PressRace.Classified).Take(4).ToArray()??Array.Empty<FinishRow>();
         if(race==null){
@@ -99,7 +116,7 @@ internal sealed class PressWindow : PitWallWindow
         if(!RacingCareer.Local){Close(false);return;}
         if(revision!=archive.EventCount || shelfRevision!=archive.Annuals.Revision || annuals!=office.Championships.Count || years[^1]!=FraOffice.Year ||
             !local && issue.Closed!=(office.Championships.GetValueOrDefault(year)?.Final!=null))
-            Load(local?0:year,selected?.Id??"summary");
+            Load(local?0:year,book?RecordBook:selected?.Id??"summary");
         Fill(r,Surface);
         float x=WindowHeader(new(0,0,r.width,44),null,true,fixedLogoSlot:true);
         FitLabel(new(x,0,r.width-x-369,44),L("Name"),Ink,GameFont.Medium,true);
@@ -127,12 +144,20 @@ internal sealed class PressWindow : PitWallWindow
             y+=38;
             var cover=new Rect(9,y,side-18,48);
             Mark("annual",cover);
-            Fill(cover,selected==null?Selected:Mouse.IsOver(cover)?Hover:Control);
+            bool open=selected==null && !book;
+            Fill(cover,open?Selected:Mouse.IsOver(cover)?Hover:Control);
             Fill(new(9,y,4,48),Accent);
             FitLabel(new(21,y+2,side-38,24),L(issue.Closed?"Annual":"Update"),Accent,GameFont.Small,true);
             TinyFit(new(21,y+24,side-38,20),L("ArchiveNote",issue.Races.Length,issue.Scheduled),Muted);
             if(Widgets.ButtonInvisible(cover))Read(null);
-            y+=55;
+            y+=52;
+            var volume=new Rect(9,y,side-18,30);
+            Mark("records",volume);
+            Fill(volume,book?Selected:Mouse.IsOver(volume)?Hover:Control);
+            Fill(new(9,y,4,30),Accent);
+            FitLabel(new(21,y,side-38,30),L("Records"),Accent,GameFont.Small,true);
+            if(Widgets.ButtonInvisible(volume))ReadRecords();
+            y+=37;
         }
         SectionBar(new(0,y,side,24),L("News"),reports.Length.ToString());
         y+=24;
@@ -167,15 +192,16 @@ internal sealed class PressWindow : PitWallWindow
         float tagWidth=Math.Min(width*.22f,134);
         float lineWidth=width-tagWidth-12;
         float NoteHeight(string note)=>Math.Max(32,WrappedHeight(note,lineWidth,GameFont.Small)+14);
-        bool empty=selected==null && (local || issue.Drivers.Length==0 && notes.Count==0);
-        float graphHeight=selected!=null?58+top.Length*28:issue?.Duel==true?180:0;
-        float desired=68+titleHeight+graphHeight+(empty?118:notes.Sum(n=>NoteHeight(n.body)))+24;
+        float RecordHeight(string body)=>34+WrappedHeight(body,width-12,GameFont.Small)+13;
+        bool empty=book?records.Length==0:selected==null && (local || issue.Drivers.Length==0 && notes.Count==0);
+        float graphHeight=book?0:selected!=null?58+top.Length*28:issue?.Duel==true?180:0;
+        float desired=68+titleHeight+graphHeight+(empty?118:book?records.Sum(n=>RecordHeight(n.body)):notes.Sum(n=>NoteHeight(n.body)))+24;
         BeginScroll(new Rect(area.x,area.y,area.width,area.height-47),ref scroll,desired);
         try{
             float x=margin,y=13;
             var stamp=new Rect(x,y,Math.Min(154,width*.42f),23);
             Fill(stamp,selected!=null?Stop:GreenInk);
-            FitLabel(stamp.ContractedBy(2),L(selected!=null?"News":issue?.Closed==true?"Annual":"Summary"),Color.white,GameFont.Tiny,true,TextAnchor.MiddleCenter);
+            FitLabel(stamp.ContractedBy(2),L(book?"RecordsStamp":selected!=null?"News":issue?.Closed==true?"Annual":"Summary"),Color.white,GameFont.Tiny,true,TextAnchor.MiddleCenter);
             FitLabel(new(stamp.xMax+9,y,width-stamp.width-9,23),kicker,Slate,GameFont.Small,true,TextAnchor.MiddleRight);
             y+=29;
             Label(new(x,y,width,titleHeight),title,Type,TextAnchor.MiddleLeft,GameFont.Medium,true);
@@ -183,6 +209,18 @@ internal sealed class PressWindow : PitWallWindow
             if(empty){
                 Label(new(x,y,width,100),L("Empty"),Slate,TextAnchor.MiddleLeft,GameFont.Small,true);
                 return;
+            }
+            if(book)foreach(var (record,tag,value,body) in records){
+                var row=new Rect(x,y,width,RecordHeight(body));
+                if(Mouse.IsOver(row))Fill(row,Pick);
+                FitLabel(new(x+6,y+5,width*.44f-10,27),tag,GreenInk,GameFont.Small,true);
+                FitLabel(new(x+width*.44f,y+5,width*.56f-6,27),value,Type,GameFont.Small,true,TextAnchor.MiddleRight);
+                Label(new(x+6,y+34,width-12,row.height-42),body,Type,TextAnchor.UpperLeft,GameFont.Small,true);
+                Fill(new(x,row.yMax-1,width,1),Line);
+                Mark("record"+record.Kind,row);
+                TooltipHandler.TipRegion(row,L(record.Last!=null && record.Row!=null || record.Kind==RecordKind.Comeback?"RecordOpenRace":"RecordOpenDriver"));
+                if(Widgets.ButtonInvisible(row))Follow(record);
+                y+=row.height;
             }
             void Note(int i){
                 var note=notes[i];
@@ -204,9 +242,19 @@ internal sealed class PressWindow : PitWallWindow
         Actions(new Rect(area.x,area.yMax-47,area.width,47));
     }
 
+    static void Follow(PressRecord record)
+    {
+        if(record.Last!=null && record.Row!=null || record.Kind==RecordKind.Comeback)Find.WindowStack.Add(new HistoryWindow(eventId:record.Last.Id));
+        else RaceWindows.Career(record.Holder.Id,record.Holder.Name);
+    }
+
     void Actions(Rect r)
     {
         Fill(r,TitleBar);
+        if(book){
+            FitLabel(new(r.x+12,r.y,r.width-24,r.height),L("RecordsHelp"),Muted,GameFont.Small,false,TextAnchor.MiddleCenter);
+            return;
+        }
         var race=selected;
         var driver=race?.Winner.CompetitorKey??issue?.Drivers.FirstOrDefault()?.Id;
         var team=race?.Winner.TeamId??issue?.Teams.FirstOrDefault()?.Id;
@@ -217,7 +265,8 @@ internal sealed class PressWindow : PitWallWindow
         if(Button(At(0),L("ViewDriver"),driver==null?Style.Disabled:Style.Default))
             RaceWindows.Career(driver,race?.Winner.DriverName??issue?.Drivers.FirstOrDefault()?.Name);
         if(Button(At(1),L("ViewTeam"),team==null?Style.Disabled:Style.Default))
-            Find.WindowStack.Add(new HistoryWindow(team:team));
+            Find.WindowStack.Add(new HistoryWindow(team:team,eventId:race?.Id??
+                issue?.Races.LastOrDefault(r=>r.Rows.Any(x=>x.TeamId==team))?.Id));
         if(Button(At(2),L(race==null?"Closest":"ViewResult"),target==null?Style.Disabled:Style.Primary)){
             if(race==null)Read(target);else Find.WindowStack.Add(new HistoryWindow(eventId:target.Id));
         }

@@ -24,7 +24,7 @@ public sealed partial class RaceManager {
     void UpdateWeekendWindows(){
         var w=Weekend;
         if(w!=null && Find.WindowStack.WindowOfType<RaceControlBar>()==null)Find.WindowStack.Add(new RaceControlBar(this));
-        if(displayedWeekend==w && displayedPhase==w?.Data.Phase)return;
+        if(Lingering || displayedWeekend==w && displayedPhase==w?.Data.Phase)return;
         displayedWeekend=w;displayedPhase=w?.Data.Phase;
         if(displayedPhase==WeekendPhase.QualifyingResults)ShowTiming();
         else if(displayedPhase==WeekendPhase.Complete)Find.WindowStack.Add(new ResultsWindow(this));
@@ -44,7 +44,15 @@ internal sealed class RaceControlBar:PitWallWindow {
     }
     float lastActive=Time.realtimeSinceStartup;
     static bool Vertical=>RimRacingMod.Audio.VerticalRaceBar;
-    const float Height=64;
+    static bool Folded=>RimRacingMod.Audio.FoldedRaceBar;
+    const float Height=64,ClickRoom=4;
+    static float TitleWidth{get{
+        var font=Text.Font;Text.Font=GameFont.Tiny;
+        try{return Mathf.Ceil(16+Text.CalcSize(RaceUI.T("RaceControl")).x+8);}finally{Text.Font=font;}
+    }}
+    // Where the title was pressed, and where the bar stood then. A click folds or opens the bar, a drag moves it.
+    (Vector2 At,Rect Bar)? pressed;
+    bool wish;
     internal static Rect ReportArea{
         get{
             var area=new Rect(8,75,UI.screenWidth-16,UI.screenHeight-126);
@@ -58,12 +66,22 @@ internal sealed class RaceControlBar:PitWallWindow {
             return area;
         }
     }
-    public override Vector2 InitialSize=>Vertical?new(200,(manager.WeekendGate==null?203:265)+(weekend.StrategyAvailable?30:0)):new(Mathf.Min(730,UI.screenWidth-16),Height);
+    public override Vector2 InitialSize=>Folded?new(TitleWidth,22):FullSize;
+    Vector2 FullSize=>Vertical?new(200,(manager.WeekendGate==null?203:265)+(weekend.StrategyAvailable?30:0)):new(Mathf.Min(730,UI.screenWidth-16),Height);
     protected override void SetInitialSizeAndPosition(){
-        var size=InitialSize;windowRect=new(Vertical?UI.screenWidth-8-size.x:(UI.screenWidth-size.x)/2,UI.screenHeight-43-size.y,size.x,size.y);
+        var size=FullSize;windowRect=new(Vertical?UI.screenWidth-8-size.x:(UI.screenWidth-size.x)/2,UI.screenHeight-43-size.y,size.x,size.y);
+        if(Folded)windowRect.size=InitialSize;
     }
     public override void WindowUpdate(){
         base.WindowUpdate();
+        // Here and not on the click itself: the game sets the window back to its old place after drawing it.
+        if(wish){
+            wish=false;RimRacingMod.Audio.FoldedRaceBar=!Folded;
+            LoadedModManager.GetMod<RimRacingMod>().WriteSettings();
+            // The words stay where they were clicked.
+            var full=InitialSize;
+            windowRect=new(Mathf.Clamp(windowRect.x,0,UI.screenWidth-full.x),Mathf.Clamp(windowRect.y,0,UI.screenHeight-full.y),full.x,full.y);
+        }
         var size=InitialSize;
         if(windowRect.size!=size)
             windowRect=new(Mathf.Clamp(windowRect.center.x-size.x/2,0,UI.screenWidth-size.x),Mathf.Clamp(windowRect.center.y-size.y/2,0,UI.screenHeight-size.y),size.x,size.y);
@@ -85,16 +103,30 @@ internal sealed class RaceControlBar:PitWallWindow {
         RaceUI.Opacity=Alpha;
         try{Draw(r);}finally{RaceUI.Opacity=1;}
     }
+    void Title(Rect r){
+        Widgets.DrawHighlightIfMouseover(r);
+        TooltipHandler.TipRegion(r,(Folded?"RR_BarOpen":"RR_BarFold").Translate());
+        var ev=Event.current;
+        if(ev.type==EventType.MouseDown && ev.button==0 && Mouse.IsOver(r))pressed=(UI.MousePositionOnUIInverted,windowRect);
+        else if(ev.rawType==EventType.MouseUp && ev.button==0 && pressed is {} p){
+            if((UI.MousePositionOnUIInverted-p.At).magnitude<ClickRoom)wish=true;
+            pressed=null;
+        }
+    }
     void Draw(Rect r){
         var phase=weekend.Data.Phase;var gate=manager.WeekendGate;
         bool closed=phase is WeekendPhase.Complete or WeekendPhase.Aborted;
         bool live=weekend.Active;
         RaceUI.Fill(r,RaceUI.Panel);RaceUI.Fill(new(0,0,r.width,22),RaceUI.TitleBar);
         RaceUI.Fill(new(6,5,4,12),RaceUI.Accent);RaceUI.Tiny(new(16,0,105,22),RaceUI.T("RaceControl"),RaceUI.Ink);
+        Title(new(0,0,Folded?r.width:Mathf.Min(TitleWidth,Vertical && live?78:120),22));
+        if(Folded)return;
         if(live && manager.Pack!=null && RaceUI.Button(new(r.width-120,1,84,20),"RR_Standings".Translate())){
             var tower=Find.WindowStack.WindowOfType<StandingsWindow>();
             if(tower!=null)tower.ToggleMode();else manager.ShowTiming();
         }
+        bool home=manager.Lingering;
+        if(home && gate==null && RaceUI.Button(new(r.width-120,1,84,20),"RR_CooldownSkip".Translate(),RaceUI.Style.Primary))manager.EndCooldown();
         if(weekend.StrategyAvailable && TyreStrategyWindow.Link(Vertical?
            new Rect(6,r.height-30,r.width-12,25):new Rect(r.width-218,1,94,20)))TyreStrategyWindow.Open(manager);
         if(!Vertical)RaceUI.TinyFit(new(115,0,r.width-(weekend.StrategyAvailable?337:240),22),WeekendReport.Meeting(weekend),RaceUI.Muted);
@@ -119,8 +151,8 @@ internal sealed class RaceControlBar:PitWallWindow {
             string info=weekend.IsQualifying?TimeSpan.FromSeconds(weekend.Remaining/60d).ToString(@"mm\:ss"):
                 RaceUI.T("Lap")+" "+Math.Min(weekend.Run.Laps,weekend.Order().First().Laps+1)+" / "+weekend.Run.Laps;
             RaceUI.Tiny(action,RaceUI.T("Live")+" · "+info,RaceUI.Muted,TextAnchor.MiddleCenter);
-        }else if(RaceUI.Button(action,(closed?"RR_CloseWeekend":"RR_Next_"+phase).Translate(),RaceUI.Style.Primary)){
-            if(closed)manager.Cancel(gate);else manager.AdvanceWeekend();
+        }else if(RaceUI.Button(action,(home?"RR_CooldownSkip":closed?"RR_CloseWeekend":"RR_Next_"+phase).Translate(),RaceUI.Style.Primary)){
+            if(home)manager.EndCooldown();else if(closed)manager.Cancel(gate);else manager.AdvanceWeekend();
         }
         if(!closed && RaceUI.Button(Vertical?new Rect(6,233,r.width-12,26):new Rect(r.width-88,29,82,28),RaceUI.T("AbortShort")))
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("RR_AbortPrompt".Translate(),()=>{

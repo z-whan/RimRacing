@@ -6,7 +6,8 @@ Add-Type -Path "$PSHOME/Microsoft.CodeAnalysis.dll"
 Add-Type -Path "$PSHOME/Microsoft.CodeAnalysis.CSharp.dll"
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $own="$PSScriptRoot/Assemblies/RimRacing.IsoRim.dll"
-$paths=@(Get-ChildItem "$PSHOME/ref/*.dll" | ForEach-Object FullName)
+$paths=@(Get-ChildItem "$PSHOME/ref/*.dll" | ForEach-Object { Join-Path $GamePath $_.Name } | Where-Object { Test-Path $_ })
+$paths += @(Get-ChildItem "$GamePath/System.Private.*.dll" | ForEach-Object FullName)
 foreach($name in 'Assembly-CSharp','UnityStubs','Waylith','Waylith.UnityCompat'){$paths+=Join-Path $GamePath "$name.dll"}
 $paths+=Join-Path $HarmonyPath '1.7/Assemblies/0Harmony.dll'
 $paths+=Join-Path $IsoRimPath '1.7/Assemblies/IsoRim.dll'

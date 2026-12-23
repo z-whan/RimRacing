@@ -25,6 +25,8 @@ internal sealed class EnginePlan(EngineTone[] tones, double farShare=0, EnginePe
 // The planner owns slot assignment and crossfades. The callback only sees mix targets.
 internal sealed class EngineScene {
     internal const int Near=5, Layers=3, Count=Near+Layers;
+    // Full volume leaves a lot of room: a whole grid peaks near a quarter of the scale.
+    internal const double MaxVolume=3;
     readonly int[] near=new int[Near];
     readonly double[] share=new double[Near];
     internal EngineScene()=>Array.Fill(near,-1);
@@ -126,7 +128,7 @@ internal sealed class EngineScene {
                 crowdGain*Math.Sqrt(l.Power),.66*l.Pan/l.Power,1);
         }
         // The gain depends on the unsplit field. LOD changes cannot change the bus compressor.
-        double master=.84*Math.Clamp(volume,0,1)/Math.Sqrt(1+Count*total);
+        double master=.84*Math.Clamp(volume,0,MaxVolume)/Math.Sqrt(1+Count*total);
         for(int n=0;n<Count;n++)plan[n]=plan[n] with {Level=master*plan[n].Level};
         return new EnginePlan(plan,total>0?Math.Clamp(distant/total,0,1):0,perspective);
     }
@@ -178,8 +180,14 @@ internal sealed class EngineMix {
         var frame=snapshot.Tones;
         int? cab=snapshot.Perspective.Mic==EngineMic.Cockpit?snapshot.Perspective.Focus:null;
         for(int i=0;i<voices.Length;i++)voices[i].Add(stereo,bank,frame[i],i>=EngineScene.Near,cab);
+        // Above full volume the loudest peaks bend instead of breaking off.
+        for(int i=0;i<stereo.Length;i++){
+            float x=Math.Abs(stereo[i]);
+            if(x>Knee)stereo[i]=MathF.CopySign(Knee+(1-Knee)*MathF.Tanh((x-Knee)/(1-Knee)),stereo[i]);
+        }
         return snapshot;
     }
+    const float Knee=.75f;
     internal int ActiveNear {
         get{
             int count=0;

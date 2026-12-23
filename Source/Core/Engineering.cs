@@ -206,6 +206,10 @@ public static class Engineering {
 // A small persistent team budget. No pawns or per-tick worker simulation for rivals.
 public sealed record RaceDepartment(string Engineer,int Grade,int Since,int Funds,int Unit,int Strategy,
     int SeasonMetres=0,int Changes=0,string Previous=null,string Reason=null) {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public DevelopmentPlan Development {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public TechnicalChief Chief {get;init;}
     // Keep the full season distance for accounting. Servicing only moves the
     // wear baseline. Legacy departments may already be below the threshold.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]

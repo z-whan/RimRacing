@@ -71,7 +71,7 @@ internal static class RaceAudio {
         var race=manager?.Pack;
         var weekend=manager?.Weekend;
         object session=null;
-        if(race is {Finished:false} && (weekend==null || weekend.Active || weekend.Data.Phase==WeekendPhase.Grid))session=race;
+        if(race is {Finished:false} && (weekend==null || weekend.Active || weekend.Data.Phase==WeekendPhase.Grid) || manager?.Lingering==true)session=race;
         var trial=manager?.Trial;
         if(race==null && trial is {Finished:false} && trial is not TrackedTrial {Blocked:true})session=trial;
         bool pitAvailable=race?.Course.Pit!=null;
@@ -112,7 +112,7 @@ internal static class RaceAudio {
             }
             if(race==null)SampleTrial(trial);
             else foreach(var c in race.Cars)
-                if(manager.TryTelemetry(c.Id,out var t))cars[c.Id]=new(t,c.Pose.F);
+                if(manager.TryTelemetry(c.Id,out var t))cars[c.Id]=new(t,manager.Heading(c));
             var camera=Find.CameraDriver;
             var view=camera.ViewSpacePosition;
             var listener=new V(view.x*map.Size.x,view.y*map.Size.z);

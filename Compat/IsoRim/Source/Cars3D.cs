@@ -91,6 +91,7 @@ public static class Cars3D
             Prepare();
             try{Wheels();CarMotion.Install(harmony);}catch(Exception e){StillWheels(e);}
             try{Onboard.Install(harmony);}catch(Exception e){Log.Warning("[RimRacing 3D] No onboard camera: "+e);}
+            try{Shuttle3D.Fly(harmony);}catch(Exception e){Log.Warning("[RimRacing 3D] The shuttle flies as a picture: "+e.Message);}
             harmony.Patch(AccessTools.Method(typeof(Verse.Profile.MemoryUtility),"ClearAllMapsAndWorld"),prefix:new HarmonyMethod(typeof(Cars3D),nameof(Release)));
             Log.Message("[RimRacing 3D] Ready, IsoRim Api "+IsoRim.Api.Version);
         }

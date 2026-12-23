@@ -92,7 +92,7 @@ public sealed partial class RaceManager
     {
         testLog?.Dispose();testLog=null;frozenTest=null;
         if(Weekend!=null && Weekend.Data.Phase is not (WeekendPhase.Complete or WeekendPhase.Aborted))AbortWeekend();
-        ClearHost();odometerCars=null;ReleaseAll();Members.Clear();packGate=null;Weekend=null;weekendData=null;quickPack=null;packState=null;
+        ClearHost();odometerCars=null;ReleaseAll();Radio?.Forget();Members.Clear();packGate=null;Weekend=null;weekendData=null;quickPack=null;packState=null;
     }
     // Presentation lags the leading sample by at most .75 of a fixed step.
     // Never write interpolated position, grip or speed into the simulation.
@@ -106,7 +106,9 @@ public sealed partial class RaceManager
         if(renderHistory==null || renderHistory.Length!=w.Run.Cars.Length)renderHistory=new BodyPose[w.Run.Cars.Length];
         foreach(var c in w.Run.Cars)renderHistory[c.Id]=c.Pose;
     }
-    internal BodyPose RenderPose(RaceEntry car){
+    // The place of a car after the last tick.
+    BodyPose TickPose(RaceEntry car){
+        if(Cooling && cooldown.Out(car.Id))return cooldown.Pose(car.Id);
         var current=car.Pose;
         if(renderRace==null || renderRace!=Pack || renderTick!=renderRace.Ticks ||
             Weekend?.Accelerated!=true)return current;
@@ -119,7 +121,7 @@ public sealed partial class RaceManager
         if(Pack==null || Find.CurrentMap!=map)return;
         foreach(var c in Pack.Cars)
         {
-            if(c.Inactive || Weekend!=null && !Weekend.Active && Weekend.Data.Phase!=WeekendPhase.Grid)continue;
+            if(!Driven(c) || Weekend!=null && !Weekend.Active && Weekend.Data.Phase!=WeekendPhase.Grid && !Lingering)continue;
             int id=c.Id;
             var paint=Color.HSVToRGB((float)(((teamGrid?c.Model:id)*0.61803398875)%1),0.65f,c.Driver?.Profile.Id%2==1?0.80f:1f);
             var seat=Weekend?.Data.Seats[id];
@@ -134,13 +136,15 @@ public sealed partial class RaceManager
             var visiting=away!=null&&seat?.TeamId==ColonyTeam.Id?away.StudioSeat(id):default;
             var owned=visiting.car??odometerCars?.ElementAtOrDefault(id);
             var visual=seat?.TeamId==ColonyTeam.Id?(owned?.CustomPaint??TeamRegistry.Current.DefaultPaint):
-                seat?.TeamId!=null?TeamRegistry.Current.External(seat.TeamId,seat.TeamColor??0x85919a):sprites.Rival(seat?.TeamColor??((int)(paint.r*255)<<16|(int)(paint.g*255)<<8|(int)(paint.b*255)),seat?.TeamId??c.Model.ToString());
+                seat?.TeamId!=null?TeamRegistry.Current.External(seat.Origin?.PaintKey??seat.TeamId,seat.TeamColor??0x85919a):sprites.Rival(seat?.TeamColor??((int)(paint.r*255)<<16|(int)(paint.g*255)<<8|(int)(paint.b*255)),seat?.TeamId??c.Model.ToString());
             int? helmet=PackHelmet(c.Driver?.Profile.Id,visiting.pawn,seat?.CompetitorKey);
             string chassis=StudioPaint.Model(owned?.Chassis.defName??Pack.Models[c.Model].Id,c.Model);
             if(sprites.TimedDraw(chassis,visual,c.Tyre?.Compound??Compound.Medium,helmet,pos,Quaternion.AngleAxis(yaw,Vector3.up),owned?.SurfaceModel))continue;
             Graphics.DrawMesh(g.MeshAt(Rot4.North),pos,Quaternion.AngleAxis(yaw,Vector3.up),g.MatSingle,0);
         }
     }
+    // The colony's own car behind a seat of this race, at home or away.
+    internal GarageCar RacingCar(int id)=>map.Parent is AwayVenue venue?venue.StudioSeat(id).car:odometerCars?.ElementAtOrDefault(id);
     internal int? PackHelmet(int? driver,Pawn visitor,string competitor){
         if(driver==null)return null;
         if(visitor!=null)return visitor.Dead||visitor.Downed?null:visitor.TryGetComp<DriverCardCommand>()?.Helmet;
@@ -204,6 +208,11 @@ public sealed partial class RaceManager
                 if(frozenGeometry==null){
                     FreezeCourse(packGate);
                     frozenGeometry=frozenGeometry with {Design=null};
+                    // An old race can resume without a pit certified after it began. Freeze the road it
+                    // really runs on, or the next save and reload no longer matches.
+                    if(Weekend.Run.Course.Pit==null)frozenGeometry=frozenGeometry with {
+                        Pit=Array.Empty<int>(),Service=Array.Empty<TrackMark>(),PitVersion=0,
+                        Gravel=Weekend.Run.Course.Gravel==null?null:frozenGeometry.Gravel};
                 }
                 BindOdometers();
                 return;

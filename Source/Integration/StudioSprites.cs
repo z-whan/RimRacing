@@ -30,7 +30,7 @@ public sealed class StudioSprites : GameComponent
     public StudioSprites(Game game){}
     bool failed;
     static StudioSprites owner;
-    internal static void ReleaseGame(){owner?.Clear();owner=null;FlatRaceEffects.Release();}
+    internal static void ReleaseGame(){owner?.Clear();owner=null;FlatRaceEffects.Release();ReplayWindow.Release();}
     internal static StudioSprites Current=>Verse.Current.Game.GetComponent<StudioSprites>();
     internal StudioPaint Rival(int color,string team){
         var key=(color,team);

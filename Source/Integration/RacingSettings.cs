@@ -35,7 +35,13 @@ public sealed class RaceAudioSettings : ModSettings {
         Write();
     }
     internal float Master=1,Level=DefaultEngineLevel,Distance=EngineListening.DefaultRange,StereoWidth=1,Effects=DefaultEffectsLevel;
-    internal bool VerticalRaceBar;
+    internal bool VerticalRaceBar,FoldedRaceBar;
+    internal float WheelScale=1;
+    internal bool WheelTurns=true;
+    internal bool RadioTalk=true;   // orders are answered either way
+    internal bool RadioEnglish;     // offered where the interface has another language
+    internal bool PitTimes=true;   // a message with the time of every tyre change
+    internal bool CooldownLap=true;   // cars stay on screen for a slow lap after the flag
     internal float InactiveRaceBar=.5f;
     internal int NearVoices=EngineScene.Near;
     internal EngineListening Listening=>new(Distance,NearVoices,StereoWidth);
@@ -46,7 +52,8 @@ public sealed class RaceAudioSettings : ModSettings {
     }
     internal void Sanitize(){
         static float Bound(float value,float min,float max,float fallback)=>float.IsFinite(value)?Math.Clamp(value,min,max):fallback;
-        InactiveRaceBar=Bound(InactiveRaceBar,0,1,.5f);Master=Bound(Master,0,1,1);Level=Bound(Level,0,1,DefaultEngineLevel);
+        WheelScale=Bound(WheelScale,.75f,1.5f,1);
+        InactiveRaceBar=Bound(InactiveRaceBar,0,1,.5f);Master=Bound(Master,0,1,1);Level=Bound(Level,0,(float)EngineScene.MaxVolume,DefaultEngineLevel);
         Distance=Bound(Distance,EngineListening.MinRange,EngineListening.MaxRange,EngineListening.DefaultRange);
         Effects=Bound(Effects,0,1,DefaultEffectsLevel);
         StereoWidth=Bound(StereoWidth,0,1,1);
@@ -71,7 +78,13 @@ public sealed class RaceAudioSettings : ModSettings {
         if(Scribe.mode==LoadSaveMode.Saving)studioPresets=LiveryColors.Save(presetSlots);
         Scribe_Collections.Look(ref studioPresets,"rrStudioPresets",LookMode.Value);
         Scribe_Values.Look(ref QuickStart,"quickStart",false);
-        Scribe_Values.Look(ref VerticalRaceBar,"rrVerticalRaceBar");
+        Scribe_Values.Look(ref VerticalRaceBar,"rrVerticalRaceBar");Scribe_Values.Look(ref FoldedRaceBar,"rrFoldedRaceBar");
+        Scribe_Values.Look(ref WheelScale,"rrWheelScale",1f);
+        Scribe_Values.Look(ref WheelTurns,"rrWheelTurns",true);
+        Scribe_Values.Look(ref RadioTalk,"rrRadioTalk",true);
+        Scribe_Values.Look(ref RadioEnglish,"rrRadioEnglish",false);
+        Scribe_Values.Look(ref PitTimes,"rrPitTimes",true);
+        Scribe_Values.Look(ref CooldownLap,"rrCooldownLap",true);
         Scribe_Values.Look(ref InactiveRaceBar,"rrIdleBarOpacity",.5f);
         Scribe_Values.Look(ref Enabled,"engineSound",true);
         Scribe_Values.Look(ref Level,"engineVolume",DefaultEngineLevel);
@@ -139,6 +152,7 @@ public sealed class RimRacingMod : Mod {
     const double SpeedMultiplier=3.0;
     public static bool RealisticSpeed=>Audio?.RealisticSpeed!=false;
     public static double SpeedKmh(double metresPerSecond)=>Math.Abs(metresPerSecond)*3.6*(RealisticSpeed?SpeedMultiplier:1);
+    internal static float WheelScale=>Audio?.WheelScale??1;
     public static bool ShowTailLights=>Audio?.TailLights!=false;
     public static bool ShowSparks=>Audio?.BrakeSparks!=false;
     public static bool RaceEffects=>ShowTailLights || ShowSparks;
@@ -177,7 +191,7 @@ public sealed class RimRacingMod : Mod {
             }
         }
         var outer=new Rect(0,72,r.width,Math.Max(1,r.height-117));
-        float height=page switch{0=>RacingTalk.Available?514:457,1=>238,2=>507,3=>399,_=>285};
+        float height=page switch{0=>RacingTalk.Available?514:457,1=>TeamRadio.Foreign?593:536,2=>507,3=>399,_=>285};
         if(page<GlobalPages || play!=null){
             float width=RaceUI.BeginScroll(outer,ref scroll,height);
             try{DrawCategory(width,play);}
@@ -187,8 +201,8 @@ public sealed class RimRacingMod : Mod {
         RaceUI.Fill(new(0,footer,r.width,44),RaceUI.TitleBar);
         if(RaceUI.Button(new(r.width-157,footer+7,149,30),T("Reset"),page<GlobalPages || play!=null?RaceUI.Style.Default:RaceUI.Style.Disabled)){
             switch(page){
-                case 0:Audio.InactiveRaceBar=.5f;Audio.VerticalRaceBar=false;Audio.CycleCircuitPresets=Audio.mainButtonFr=Audio.mainButtonFra=true;Audio.QuickStart=false;Audio.ShowGuide=true;Audio.RacingMoods=true;SetTalkResults(false);RacingMainButton.ApplyVisibility();break;
-                case 1:Audio.RealisticSpeed=Audio.TailLights=Audio.BrakeSparks=Audio.SmoothCircuitEdges=true;CircuitEdges.SettingsChanged();break;
+                case 0:Audio.InactiveRaceBar=.5f;Audio.VerticalRaceBar=Audio.FoldedRaceBar=false;Audio.CycleCircuitPresets=Audio.mainButtonFr=Audio.mainButtonFra=true;Audio.QuickStart=false;Audio.ShowGuide=true;Audio.RacingMoods=true;SetTalkResults(false);RacingMainButton.ApplyVisibility();break;
+                case 1:Audio.WheelScale=1;Audio.RadioEnglish=false;Audio.CooldownLap=Audio.PitTimes=Audio.RadioTalk=Audio.WheelTurns=Audio.RealisticSpeed=Audio.TailLights=Audio.BrakeSparks=Audio.SmoothCircuitEdges=true;CircuitEdges.SettingsChanged();break;
                 case 2:Audio.ResetAudio();break;
                 case 3:play.AutomaticLocalStrategy=true;play.SpectatorWeight=1;play.ImmediateSeat=false;
                     play.LicenceFinishes=Authority.DefaultFinishes;play.LicenceMetres=(int)Authority.DefaultMetres;break;
@@ -207,11 +221,11 @@ public sealed class RimRacingMod : Mod {
     void DrawCategory(float width,RacePlaySettings play){
         const float inset=14;
         float y=3,w=width-inset*2;
-        void Description(string help,float top){
+        void Description(string help,float top,string note=null){
             var font=Text.Font;var color=GUI.color;bool wrap=Text.WordWrap;
             try{
                 Text.Font=GameFont.Tiny;GUI.color=RaceUI.Muted;Text.WordWrap=true;
-                Widgets.Label(new Rect(inset,top,w,30),T(help));
+                Widgets.Label(new Rect(inset,top,w,30),note??T(help));
             }finally{Text.Font=font;GUI.color=color;Text.WordWrap=wrap;}
         }
         bool Toggle(string label,string help,bool value){
@@ -222,11 +236,11 @@ public sealed class RimRacingMod : Mod {
             y+=57;
             return value;
         }
-        float Slider(string label,string help,float value,float min,float max,float step,string formatted){
+        float Slider(string label,string help,float value,float min,float max,float step,string formatted,string note=null){
             RaceUI.FitLabel(new(inset,y,w-100,26),label,RaceUI.Ink);
             RaceUI.Tiny(new(width-inset-95,y,95,26),formatted,RaceUI.Accent,TextAnchor.MiddleRight);
             float result=Widgets.HorizontalSlider(new(inset,y+25,w,17),value,min,max,roundTo:step);
-            Description(help,y+43);
+            Description(help,y+43,note);
             y+=74;
             return result;
         }
@@ -251,11 +265,20 @@ public sealed class RimRacingMod : Mod {
                 Audio.TailLights=Toggle(T("TailLights"),"TailLightsHelp",Audio.TailLights);
                 Audio.BrakeSparks=Toggle(T("BrakeSparks"),"BrakeSparksHelp",Audio.BrakeSparks);
                 Audio.RealisticSpeed=Toggle(T("RealisticSpeed"),"RealisticSpeedHelp",Audio.RealisticSpeed);
+                // The wheel never leaves the screen, so a small screen may hold it below the size asked for.
+                float fits=DriverDashboard.Limit(Audio.WheelScale);
+                Audio.WheelScale=Slider(T("WheelSize"),"WheelSizeHelp",Audio.WheelScale,.75f,1.5f,.05f,Audio.WheelScale.ToStringPercent(),
+                    fits>=Audio.WheelScale-.004f?null:fits<.75f?T("WheelSizeFolded"):"RR_SettingsWheelSizeLimited".Translate(fits.ToStringPercent()).ToString());
+                Audio.WheelTurns=Toggle(T("WheelTurns"),"WheelTurnsHelp",Audio.WheelTurns);
+                Audio.RadioTalk=Toggle(T("RadioTalk"),"RadioTalkHelp",Audio.RadioTalk);
+                if(TeamRadio.Foreign)Audio.RadioEnglish=Toggle(T("RadioEnglish"),"RadioEnglishHelp",Audio.RadioEnglish);
+                Audio.PitTimes=Toggle(T("PitTimes"),"PitTimesHelp",Audio.PitTimes);
+                Audio.CooldownLap=Toggle(T("CooldownLap"),"CooldownLapHelp",Audio.CooldownLap);
                 break;
             case 2:
                 Audio.Enabled=Toggle("RR_EnginesOn".Translate(),"EnginesHelp",Audio.Enabled);
                 Audio.Master=Slider(T("Master"),"MasterHelp",Audio.Master,0,1,.01f,Audio.Master.ToStringPercent());
-                Audio.Level=Slider("RR_EngineVolume".Translate(),"EngineHelp",Audio.Level,0,1,.01f,Audio.Level.ToStringPercent());
+                Audio.Level=Slider("RR_EngineVolume".Translate(),"EngineHelp",Audio.Level,0,(float)EngineScene.MaxVolume,.01f,Audio.Level.ToStringPercent());
                 Audio.Distance=Slider(T("Distance"),"DistanceHelp",Audio.Distance,EngineListening.MinRange,EngineListening.MaxRange,5,
                     "RR_SettingsMetres".Translate(Audio.Distance.ToString("F0")));
                 Audio.NearVoices=(int)Slider(T("Near"),"NearHelp",Audio.NearVoices,0,EngineScene.Near,1,Audio.NearVoices.ToString());

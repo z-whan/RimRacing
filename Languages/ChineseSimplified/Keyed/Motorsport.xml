@@ -87,6 +87,16 @@
   <RR9_Policy1>均衡</RR9_Policy1>
   <RR9_Policy2>倾向早进攻</RR9_Policy2>
   <RR9_Since>自 {0} 年起任职 · 已更替 {1} 次</RR9_Since>
+  <RR9_Retired>退役</RR9_Retired>
+  <RR9_Standing>品牌声望 {0} · 近期竞争力 {1}</RR9_Standing>
+  <RR9_Income>{0} 年 · 参赛收入 {1}，奖金 {2}，赞助 {3}，出资方支持 {4}</RR9_Income>
+  <RR9_Spending>运营 {0}，车手薪资 {1}，工程师薪资 {2}，维护 {3}</RR9_Spending>
+  <RR9_Winter>研发支出 {0}，其中下赛季赛车 {1} · 招募 {2}</RR9_Winter>
+  <RR9_Agreement>车队合同至 {0} 年 · 年薪 {1}</RR9_Agreement>
+  <RR9_OnMarket>自由车手</RR9_OnMarket>
+  <RR9_Out>{0} 年离开围场</RR9_Out>
+  <RR9_Capital>注资 {0} · 转会收入 {1}</RR9_Capital>
+  <RR9_CashFlow>期初余额 {0}，周转援助 {1}，分红 {2}，期末余额 {3}</RR9_CashFlow>
   <RR9_Death>去世</RR9_Death>
   <RR9_Left>离职</RR9_Left>
   <RR9_Ledger>年费 / 溢价 / 补偿 / 退款</RR9_Ledger>
@@ -149,10 +159,10 @@
   <RR9_FrSpec>前三级为常规动力，第 4–6 级为 FR 规格。每一级都需要安装套件。</RR9_FrSpec>
   <RR9_BrakeForce>制动力</RR9_BrakeForce>
   <RR9_Performance>动力 {0} kW　磨耗 {1}　风阻 {2}　下压力 {3}</RR9_Performance>
-  <RR9_AutoTune>大奖赛前自动应用推荐调校  ·  {0}</RR9_AutoTune>
+  <RR9_AutoTune>大奖赛报名时自动使用推荐调校  ·  {0}</RR9_AutoTune>
   <RR9_AutoBadge>自动推荐</RR9_AutoBadge>
-  <RR9_AutoHelp>仅对本车生效。确认分站报名时按实际赛道重新调校。需要可履职的工程师和空闲工程车库，不会自动安装配件。</RR9_AutoHelp>
-  <RR9_AutoWarning>自动推荐已开。下次确认分站报名时将按该站赛道覆盖手动调校。</RR9_AutoWarning>
+  <RR9_AutoHelp>仅对本车生效，默认开启。确认大奖赛报名时，本站推荐调校只写入报名表。车库调校不变，也不会自动安装配件。需要一名能工作的工程师和一间空闲的工程车库。</RR9_AutoHelp>
+  <RR9_AutoWarning>自动推荐已开启。推荐调校只用于大奖赛报名，车库调校不变。</RR9_AutoWarning>
   <RR9_PresetHelp>按本车已解锁的前后翼范围应用预设，其他调校恢复默认。可直接点击下方各档微调。</RR9_PresetHelp>
   <RR9_Upgrade>改装 · {0} 零部件</RR9_Upgrade>
   <RR9_NotOpen>未解锁</RR9_NotOpen>

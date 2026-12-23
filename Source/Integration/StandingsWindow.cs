@@ -213,7 +213,7 @@ public sealed class StandingsWindow : PitWallWindow
                         case "Gap":case "Interval":
                             if(n==0){val=Full?"—":RaceUI.T(q?"Pole":"Leader");tiny=true;ink=RaceUI.Muted;}
                             else if(q){if(best[c.Id]!=null && best[leader.Id]!=null)val=$"+{best[c.Id].Seconds-best[leader.Id].Seconds:F3}";}
-                            else val=Gap(c,key=="Interval"?order[n-1]:leader,seat?.Status==EntryStatus.Lapped && key=="Gap");
+                            else val=Gap(race,c,key=="Interval"?order[n-1]:leader,seat?.Status==EntryStatus.Lapped && key=="Gap");
                             break;
                         case "Best":val=Seconds(best?[c.Id]);if(c.Id==fastest)ink=RaceUI.Purple;break;
                         case "Last":var last=seat.Qualifying.LastOrDefault(l=>l.Number>1);val=last?.Valid==false?RaceUI.T("Invalid"):Seconds(last);if(last?.Valid==false)ink=RaceUI.Bad;break;
@@ -263,7 +263,7 @@ public sealed class StandingsWindow : PitWallWindow
         }
         if(Widgets.CloseButtonFor(rect))Close();
     }
-    string Gap(RaceEntry c,RaceEntry ahead,bool classifiedLapped){
+    internal static string Gap(PackRace race,RaceEntry c,RaceEntry ahead,bool classifiedLapped){
         double distance=ahead.S-c.S;
         if(distance>=race.Course.Track.Length || classifiedLapped)return "+"+Math.Max(1,(int)(distance/race.Course.Track.Length))+"L";
         int gate=c.NextGate-1;

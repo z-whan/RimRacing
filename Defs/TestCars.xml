@@ -23,7 +23,7 @@
     </endurance>
     <grandPrix>
       <driveForce>8380</driveForce><wheelPower>111500</wheelPower><racingDrag>3.78</racingDrag><brakeForce>14400</brakeForce>
-      <lateralGrip>1.724</lateralGrip><downforce>3.82</downforce><maxYawRate>3.1</maxYawRate>
+      <lateralGrip>1.732</lateralGrip><downforce>3.82</downforce><maxYawRate>3.1</maxYawRate>
     </grandPrix>
   </RimRacing.Integration.RacingCarDef>
   <RimRacing.Integration.RacingCarDef>
@@ -36,7 +36,7 @@
     </endurance>
     <grandPrix>
       <driveForce>11500</driveForce><wheelPower>139000</wheelPower><racingDrag>3.41</racingDrag><brakeForce>13000</brakeForce>
-      <lateralGrip>1.64</lateralGrip><downforce>2.14</downforce><maxYawRate>3.0</maxYawRate>
+      <lateralGrip>1.655</lateralGrip><downforce>2.14</downforce><maxYawRate>3.0</maxYawRate>
     </grandPrix>
   </RimRacing.Integration.RacingCarDef>
 </Defs>

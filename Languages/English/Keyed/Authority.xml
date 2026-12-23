@@ -78,4 +78,6 @@
   <RR_FraTeamChampion>Teams’ champion</RR_FraTeamChampion>
   <RR_FraTitleCount>Titles</RR_FraTitleCount>
   <RR_FraDriverFitness>Fitness</RR_FraDriverFitness>
+  <RR_OpenEntry>Open entry form</RR_OpenEntry>
+  <RR_EntryClosed>Entries closed</RR_EntryClosed>
 </LanguageData>

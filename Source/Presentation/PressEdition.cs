@@ -9,7 +9,37 @@ namespace RimRacing.Presentation;
 
 // A report is a projection of the classification, never a second race simulation. It can be rebuilt for
 // old games. In particular, an ordinal in the archive alone doesn't mean its holder finished.
-internal enum RaceAngle { Finish, FirstPodiumWin, Recovery, OneTwo, Streak, Home, Gain, Win }
+// In order of priority. The two colony stories are only used as notes.
+internal enum RaceAngle {
+    TitleEarly, TitleFinal,
+    DebutWin, YoungestWin, RookieWin, FirstWin, WinsRecord, FactionFirstWin, ChampionLowerTeamWin, TeamFirstWin, DriverDrought, TeamDrought,
+    Finish, FirstPodiumWin, Recovery, OneTwo, Streak, Home, Win,
+    ColonyPodium, ColonyPath }
+internal enum SeasonAngle {
+    RookieCrown, YoungestCrown, TitlesRecord, EraEnds, ReignEnds, FirstAfterSeconds, Regained, LateFirst, ZeroWins,
+    Countback, Finale, Again, Return, By, Podiums, Crown, First, FirstOnRecord, Nth }
+internal enum SeasonExtra { Era, MostWinsLost, SplitTitles, TeammatesOneTwo, ChampionSlump }
+
+// Editorial thresholds in one place. They only select stories.
+internal static class PressRules
+{
+    internal const double CloseFinish=.5,FlashFinish=.2;
+    internal const int WinPoints=25,Comeback=25,NarrowTitle=5;
+    internal const int RecordSeasons=5;         // full seasons on file before a record is news
+    internal const int Drought=40,LowerTeam=7;  // races without a win, place of a team in the lower ranks
+    internal const int LongGap=5,LateSeason=10; // years between two titles, season of a late first title
+    internal const int EraSeasons=4,EraAnniversary=5,Reign=3; // two drivers sharing the titles, titles in a row that end
+    internal const int SecondPlaces=2,Slump=8;  // earlier runner-up seasons, last year's champion far down
+    internal const int Uncrowned=8,Pairings=2,Exits=3; // wins without a title, seasons in the top two together, winter stories
+    internal const int MoreStories=2;           // notes besides the one of the headline
+}
+
+// The one round that settles the drivers' title. Rounds left are the later dates in the calendar, cancelled or not.
+internal sealed record TitleCall(FinishRow Champion,FinishRow Rival,int Points,int RivalPoints,int Left)
+{
+    internal int Lead=>Points-RivalPoints;
+    internal int Available=>Left*PressRules.WinPoints;
+}
 
 internal sealed class PressRace
 {
@@ -20,14 +50,37 @@ internal sealed class PressRace
     internal readonly double? Margin;
     internal readonly int EarlierStarts,Streak,PreviousBest;
     internal readonly bool FirstSeasonWin;
-    internal readonly RaceAngle Angle;
+    internal RaceAngle Angle {get;private set;}
+    internal TitleCall Title {get;private set;}
     internal string Id=>Winner.EventId;
     internal bool Local=>Round==null;
-    internal bool Close=>Margin is >0 and <=.5;
+    internal bool Close=>Margin is >0 and <=PressRules.CloseFinish;
+    // Whether the result is worth a message as well as a report.
+    internal bool Newsworthy=>Title!=null || Margin is >0 and <=PressRules.FlashFinish || Winner.Grid is >=7 and <=20 ||
+        Home?.Rank==1 || !Local && (Streak==3 || Home?.Rank<=3) || Stories.Any(s=>
+        s.Kind<=RaceAngle.DriverDrought && s.Kind!=RaceAngle.FactionFirstWin);
     internal bool Double=>Second!=null && !string.IsNullOrEmpty(Winner.TeamId) && Second.TeamId==Winner.TeamId;
     internal static bool Classified(FinishRow row)=>row?.Rank is >=1 and <=20 && row.Status is EntryStatus.Finished or EntryStatus.Lapped;
     internal static int Gain(FinishRow row)=>row.Grid is >=1 and <=20 && Classified(row)?row.Grid-row.Rank.Value:0;
     internal static bool Timed(FinishRow row)=>row.Best is >0 && double.IsFinite(row.Best.Value);
+
+    internal PressStory[] Stories {get;private set;}=Array.Empty<PressStory>();
+    internal void Attach(PressStory[] stories)
+    {
+        Stories=stories;
+        if(stories.Length>0 && stories[0].Kind<RaceAngle.Finish)Angle=stories[0].Kind;
+    }
+    // The story of the headline, then two more at most. A colonist's milestones take these places first.
+    internal IEnumerable<PressStory> StoryNotes()
+    {
+        var lead=Stories.FirstOrDefault(s=>s.Kind==Angle);
+        var others=Stories.Where(s=>s!=lead).OrderBy(s=>s.Kind<RaceAngle.Win).Take(PressRules.MoreStories);
+        return lead==null?others:others.Prepend(lead);
+    }
+    internal void Decide(TitleCall call)
+    {
+        Title=call;Angle=call.Left>0?RaceAngle.TitleEarly:RaceAngle.TitleFinal;
+    }
 
     internal static PressRace Read(FinishRow[] rows,string home,CalendarRound round=null,int number=0,List<PressRace> earlier=null)
     {
@@ -57,7 +110,7 @@ internal sealed class PressRace
         if(earlier!=null && !string.IsNullOrEmpty(Winner.CompetitorKey)){
             if(earlier.Count==number-1){
                 var previous=earlier.SelectMany(e=>e.Rows).Where(r=>r.CompetitorKey==Winner.CompetitorKey).ToArray();
-                EarlierStarts=previous.Count(r=>r.Grid>0);
+                EarlierStarts=previous.Count(r=>r.Started);
                 FirstSeasonWin=EarlierStarts>0 && !previous.Any(r=>r.Rank==1 && r.Status==EntryStatus.Finished);
                 PreviousBest=previous.Where(Classified).Select(r=>r.Rank.Value).DefaultIfEmpty(0).Min();
             }
@@ -68,8 +121,7 @@ internal sealed class PressRace
             Winner.Grid is >=5 and <=20?RaceAngle.Recovery:
             Double?RaceAngle.OneTwo:
             Streak>=2?RaceAngle.Streak:
-            Home?.Rank<=3?RaceAngle.Home:
-            Climber!=null && Gain(Climber)>=5?RaceAngle.Gain:RaceAngle.Win;
+            Home?.Rank is 2 or 3?RaceAngle.Home:RaceAngle.Win;
     }
 }
 
@@ -88,11 +140,16 @@ internal sealed class PressEdition
     internal readonly PressRace Closest,Turn;
     internal readonly Rise? Breakthrough;
     internal readonly GridRecord? FrontRow;
+    // The deciding race, during the season as well. After the last round the table must have one winner.
     internal readonly PressRace Clinched;
-    internal readonly int Cushion,Available;
+    internal int Cushion=>Clinched?.Title.Lead??0;
+    internal int Available=>Clinched?.Title.Available??0;
     readonly Dictionary<string,FrontPair> front=new(StringComparer.Ordinal);
     internal readonly Standing Home;
     internal readonly bool Retained;
+    // The champion's career. Null without a ledger, or without a single champion.
+    internal readonly SeasonFacts Facts;
+    internal int TitleRun=>Facts?.Run??2;
     internal readonly int HomeRank;
     internal bool Duel=>Chart.Length>1;
     internal bool Joint=>Champions.Length>1;
@@ -101,8 +158,55 @@ internal sealed class PressEdition
     internal bool Countback=>Closed && !Joint && Champions.Length==1 && Drivers.Length>=2 && Drivers[0].Points==Drivers[1].Points;
     internal bool LastRoundSwing=>Closed && !Partial && !Joint && Duel && Chart[^2].Leader<Chart[^2].Challenger && Chart[^1].Leader>Chart[^1].Challenger;
 
+    // Every headline that fits a closed season with one champion. The first one is printed.
+    internal IEnumerable<SeasonAngle> Angles()
+    {
+        if(!Closed || Champions.Length!=1)yield break;
+        bool career=Facts?.Complete==true;
+        int titles=Facts?.Titles.Length??0;
+        if(career){
+            if(Facts.Known && Facts.FirstYear==Year)yield return SeasonAngle.RookieCrown;
+            if(Facts.Youngest!=null)yield return SeasonAngle.YoungestCrown;
+            if(Facts.MostTitles!=null)yield return SeasonAngle.TitlesRecord;
+            if(Facts.EraEnds)yield return SeasonAngle.EraEnds;
+            if(Facts.ReignEnds)yield return SeasonAngle.ReignEnds;
+            if(titles==0 && Facts.Seconds>=PressRules.SecondPlaces)yield return SeasonAngle.FirstAfterSeconds;
+            if(titles>0 && Year-Facts.Titles[^1]>=PressRules.LongGap)yield return SeasonAngle.Regained;
+            if(titles==0 && Facts.Known && Facts.Seasons>=PressRules.LateSeason)yield return SeasonAngle.LateFirst;
+            if(Facts.SeasonWins==0)yield return SeasonAngle.ZeroWins;
+        }
+        if(Countback)yield return SeasonAngle.Countback;
+        if(LastRoundSwing)yield return SeasonAngle.Finale;
+        if(Retained)yield return SeasonAngle.Again;
+        if(Duel && !Partial && !LastRoundSwing && Deficit>=PressRules.Comeback)yield return SeasonAngle.Return;
+        if(career){
+            yield return titles>0?SeasonAngle.Nth:Facts.Known?SeasonAngle.First:SeasonAngle.FirstOnRecord;
+            yield break;
+        }
+        // Without a complete archive only this season is certain.
+        if(Drivers.Length>1 && Drivers[0].Points-Drivers[1].Points<=PressRules.NarrowTitle)yield return SeasonAngle.By;
+        if(PerfectPodiums)yield return SeasonAngle.Podiums;
+        yield return SeasonAngle.Crown;
+    }
+
+    // The team of a driver's last start this season.
+    internal FinishRow LastStart(string driver)=>Races.SelectMany(r=>r.Rows).LastOrDefault(r=>r.CompetitorKey==driver && r.Started);
+    internal (Standing driver,int wins) MostWins {get;private set;}
+    // Notes on the season besides the headline, in order. The page prints two.
+    internal IEnumerable<SeasonExtra> Extras()
+    {
+        if(!Closed || Facts?.Complete!=true || Drivers.Length<2)yield break;
+        if(Facts.EraNote)yield return SeasonExtra.Era;
+        if(MostWins.wins>Facts.SeasonWins)yield return SeasonExtra.MostWinsLost;
+        string team=LastStart(Champions[0].Id)?.TeamId;
+        if(team!=null && Constructors.Length==1 && Constructors[0].Id!=team)yield return SeasonExtra.SplitTitles;
+        if(team!=null && LastStart(Drivers[1].Id)?.TeamId==team)yield return SeasonExtra.TeammatesOneTwo;
+        if(Facts.Last!=null && LastStart(Facts.Last.Id)!=null && PlaceOf(Facts.Last.Id)>=PressRules.Slump)yield return SeasonExtra.ChampionSlump;
+    }
+    internal int PlaceOf(string driver)=>Drivers.FirstOrDefault(d=>d.Id==driver) is {} s?Place(Drivers,s):0;
+
     internal PressEdition(int year,ChampionshipSeason season,CalendarRound[] rounds,Func<string,FinishRow[]> read,
-        string colony,AnnualResult previous=null)
+        string colony,AnnualResult previous=null,PressLedger ledger=null)
     {
         Year=year;Scheduled=rounds.Length;Closed=season?.Final!=null;
         var home=season?.Admission?.Application?.Team??colony;
@@ -114,7 +218,9 @@ internal sealed class PressEdition
             if(season?.Decisions?.GetValueOrDefault(round.Id)!="Complete")continue;
             received++;
             var race=PressRace.Read(read(round.Id),home,round,i+1,results);
-            if(race!=null)results.Add(race);
+            if(race==null)continue;
+            if(ledger!=null)race.Attach(ledger.Race(race.Id));
+            results.Add(race);
         }
         Races=results.ToArray();
         CompleteLedger=received==results.Count && received==(season?.Decisions?.Values.Count(d=>d=="Complete")??0);
@@ -130,7 +236,10 @@ internal sealed class PressEdition
         Drivers=Table(false);Teams=Table(true);
         Champions=Closed?AnnualResult.Champions(Drivers).ToArray():Array.Empty<Standing>();
         Constructors=Closed?AnnualResult.Champions(Teams).ToArray():Array.Empty<Standing>();
-        Retained=Champions.Length==1 && previous?.Drivers!=null && AnnualResult.Champions(previous.Drivers).Any(s=>s.Id==Champions[0].Id);
+        if(Champions.Length==1)Facts=ledger?.Season(year);
+        if(Closed && Drivers.Length>0)
+            MostWins=Drivers.Select(d=>(d,d.Places.FirstOrDefault())).OrderByDescending(d=>d.Item2).First();
+        Retained=Facts!=null?Facts.Run>1:Champions.Length==1 && previous?.Drivers!=null && AnnualResult.Champions(previous.Drivers).Any(s=>s.Id==Champions[0].Id);
         Home=Teams.FirstOrDefault(t=>t.Id==home && t.Places.Any(p=>p>0));
         HomeRank=Home==null?0:Place(Teams,Home);
         Closest=Races.Where(r=>r.Margin.HasValue).OrderBy(r=>r.Margin).FirstOrDefault();
@@ -183,16 +292,17 @@ internal sealed class PressEdition
                 .GroupBy(f=>f.CompetitorKey).OrderByDescending(g=>g.Count()).FirstOrDefault();
             if(starts!=null && starts.Count()>=3 && starts.Count(f=>f.Rank==1)<starts.Count())
                 FrontRow=new GridRecord(starts.First(),starts.Count(),starts.Count(f=>f.Rank==1));
-            if(Champions.Length==1){
-                int perWin=ChampionshipSeason.RoundPoints(Races[0].Winner);
-                foreach(var race in Races){
-                    int left=(Scheduled-race.Number)*perWin;
-                    if(left>0 && front.TryGetValue(race.Id,out var table) &&
-                        table.Leader.CompetitorKey==Champions[0].Id && table.Gap>left){
-                        Clinched=race;Cushion=table.Gap;Available=left;break;
-                    }
-                }
-            }
+        }
+        foreach(var race in Races){
+            int left=Scheduled-race.Number;
+            if(left==0){
+                var table=AnnualResult.Champions(Drivers).ToArray();
+                if(table.Length==1 && table[0]==Drivers[0] && names.ContainsKey(Drivers[1].Id))
+                    race.Decide(new(names[Drivers[0].Id],names[Drivers[1].Id],Drivers[0].Points,Drivers[1].Points,0));
+            }else if(front.TryGetValue(race.Id,out var pair) && pair.Gap>left*PressRules.WinPoints)
+                race.Decide(new(pair.Leader,pair.Other,pair.Points,pair.Points-pair.Gap,left));
+            if(race.Title==null)continue;
+            Clinched=race;break;
         }
         foreach(var point in Chart){
             var race=point.Race;

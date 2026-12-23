@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Text.Json.Serialization;
 
 namespace RimRacing.Core;
 
@@ -12,6 +13,11 @@ public sealed class RaceControl {
     public int RedClear {get;set;}
     public int Restart {get;set;}
     public int[] SectorHold {get;set;}=new int[3];
+    // Policy 10. Clearances closer together than this belong to one incident.
+    internal const int CooldownTicks=3600;
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int IncidentCooldown {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int IncidentReturns {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool IncidentRetired {get;set;}
     public bool Red=>Occupied || ClearanceCar>=0 || RedClear>0;
     internal bool Caution=>Restart>0 || SectorHold[0]>0 || SectorHold[1]>0 || SectorHold[2]>0;
     public MarshalFlag Flag=>Red?MarshalFlag.Red:Caution?MarshalFlag.Yellow:MarshalFlag.Green;
@@ -19,8 +25,12 @@ public sealed class RaceControl {
     internal bool Hold(RaceWeekend w){
         if(!Red)return false;
         if(ClearanceCar>=0 && ++ClearanceTicks>=180){
-            w.Run.Diagnostics?.PitEvent?.Invoke(w.Run.Ticks,ClearanceCar,"controlled retirement",-1);
-            w.Retire(ClearanceCar);ClearanceCar=-1;ClearanceTicks=0;
+            if(w.Run.WeekendPolicy>=10)w.Run.ClearIncident(w,ClearanceCar);
+            else{
+                w.Run.Diagnostics?.PitEvent?.Invoke(w.Run.Ticks,ClearanceCar,"controlled retirement",-1);
+                w.Retire(ClearanceCar);
+            }
+            ClearanceCar=-1;ClearanceTicks=0;
         }
         if(Occupied || ClearanceCar>=0)RedClear=60;
         else if(--RedClear==0)Restart=120;
@@ -30,6 +40,7 @@ public sealed class RaceControl {
         var run=w.Run;
         for(int i=0;i<3;i++)if(SectorHold[i]>0)SectorHold[i]--;
         if(Restart>0)Restart--;
+        if(IncidentCooldown>0 && --IncidentCooldown==0){IncidentReturns=0;IncidentRetired=false;}
         if(run.Version>=SimulationVersion.PitLane2){run.ObserveIncidents(w);return;}
         foreach(var c in run.Cars){
             if(c.Inactive || c.Pit>=PitPhase.Inbound || run.Ticks<c.Launch+120){c.IncidentTicks=0;continue;}

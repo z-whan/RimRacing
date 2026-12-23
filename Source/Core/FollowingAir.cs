@@ -25,7 +25,7 @@ public readonly record struct FollowingAir(double DragLoss,double DownforceLoss)
 public sealed partial class PackRace {
     bool AirActive=>Version>=SimulationVersion.RaceDynamics && !Qualifying &&
         (TestRules==null || TestRules.Slipstream || TestRules.DirtyAir);
-    FollowingAir AirFrom(double w)=>new(TestRules?.Slipstream==false?0:.19*w,TestRules?.DirtyAir==false?0:.07*w);
+    FollowingAir AirFrom(double w)=>new(TestRules?.Slipstream==false?0:(WeekendPolicy>=8?.19*RaceMoves.Tow:.19)*w,TestRules?.DirtyAir==false?0:.07*w);
     double WakeWeight(Motion ego,Motion lead)=>FollowingAir.Weight(ego.Pose,ego.Speed,lead.Pose,lead.Speed,
         Delta(lead.S-ego.S),Course.Track.BodyWidth,Course.Track.BodyLength);
     void SampleAir(){

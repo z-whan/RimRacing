@@ -146,6 +146,7 @@ internal sealed class GridWindow:WeekendReport {
 internal sealed class ResultsWindow:WeekendReport {
     readonly Pawn[] podium;
     readonly string fastestService;
+    internal Rect StewardsButton {get;private set;}
     internal ResultsWindow(RaceManager manager):base(manager,WeekendPhase.Complete){
         var bestStop=order.Where(c=>c.PitHistory?.Count>0).OrderBy(c=>c.PitHistory.Min(p=>p.Service)).FirstOrDefault();
         if(bestStop!=null)fastestService="RR_PitFastest".Translate(Name(bestStop),(bestStop.PitHistory.Min(p=>p.Service)/60d).ToString("F2"));
@@ -177,7 +178,8 @@ internal sealed class ResultsWindow:WeekendReport {
         }
         Table(new(0,124,r.width,r.height-172),false);
         float y=r.height-48;RaceUI.Fill(new(0,y,r.width,48),RaceUI.TitleBar);
-        if(fastest>=0){var car=weekend.Run.Cars[fastest];RaceUI.Label(new(12,y,r.width-307,48),T("Fastest")+" · "+Name(car)+" · "+Seat(car).TeamCode+"   "+TimeFor(car),RaceUI.Purple);}
+        if(fastest>=0){var car=weekend.Run.Cars[fastest];RaceUI.Label(new(12,y,r.width-(StewardsWindow.Has(weekend)?447:307),48),T("Fastest")+" · "+Name(car)+" · "+Seat(car).TeamCode+"   "+TimeFor(car),RaceUI.Purple);}
+        if(StewardsWindow.Has(weekend) && RaceUI.Button(StewardsButton=new(r.width-417,y+9,134,30),"RR_StewardsOpen".Translate(weekend.Data.Stewards.Cases.Count),RaceUI.Style.Default,"RR_StewardsNote".Translate()))StewardsWindow.Open(manager);
         if(RaceUI.Button(new(r.width-277,y+9,132,30),"RR_History".Translate()))Find.WindowStack.Add(new HistoryWindow(eventId:weekend.Data.EventId));
         if(RaceUI.Button(new(r.width-139,y+9,130,30),manager.WeekendGate==null?"Close".Translate(): "RR_CloseWeekend".Translate(),RaceUI.Style.Primary)){
             if(manager.WeekendGate is {} gate)manager.Cancel(gate);Close(false);

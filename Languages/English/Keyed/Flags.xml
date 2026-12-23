@@ -6,4 +6,34 @@
   <RR_FlagSafe>Red · checking the road before restart</RR_FlagSafe>
   <RR_FlagRestart>Yellow · controlled restart</RR_FlagRestart>
   <RR_FlagFinished>Chequered flag</RR_FlagFinished>
+  <RR_StewardsOpen>Stewards {0}</RR_StewardsOpen>
+  <RR_StewardsTitle>FRA Sporting Rules · Stewards’ log</RR_StewardsTitle>
+  <RR_StewardsNote>These observations do not affect race results, standings or points.</RR_StewardsNote>
+  <RR_StewardsCount>Entries: {0}   ·   Without exceptions: {1}</RR_StewardsCount>
+  <RR_StewardsAll>Show all</RR_StewardsAll>
+  <RR_StewardsClear>Hide exceptions</RR_StewardsClear>
+  <RR_StewardsNone>No matching entries.</RR_StewardsNone>
+  <RR_StewardsTime>Time</RR_StewardsTime>
+  <RR_StewardsLap>Lap</RR_StewardsLap>
+  <RR_StewardsBend>Turn</RR_StewardsBend>
+  <RR_StewardsCar>Driver</RR_StewardsCar>
+  <RR_StewardsRival>Rival</RR_StewardsRival>
+  <RR_StewardsRule>Rule</RR_StewardsRule>
+  <RR_StewardsMetres>m</RR_StewardsMetres>
+  <RR_StewardsGap>Gap (s)</RR_StewardsGap>
+  <RR_StewardsExcuse>Exception</RR_StewardsExcuse>
+  <RR_StewardsBrakingMove>Move under braking</RR_StewardsBrakingMove>
+  <RR_StewardsSecondDefence>Second move</RR_StewardsSecondDefence>
+  <RR_StewardsCarWidth>Too little room</RR_StewardsCarWidth>
+  <RR_StewardsBrakingMoveTip>moved off the racing line towards the car behind under braking</RR_StewardsBrakingMoveTip>
+  <RR_StewardsSecondDefenceTip>changed line twice to defend against the same attack</RR_StewardsSecondDefenceTip>
+  <RR_StewardsCarWidthTip>left less than a car’s width for a rival entitled to room in the corner</RR_StewardsCarWidthTip>
+  <RR_StewardsEarlyMove>Move began before braking</RR_StewardsEarlyMove>
+  <RR_StewardsCarAhead>Avoiding the car ahead</RR_StewardsCarAhead>
+  <RR_StewardsEmergency>Couldn’t stop on line</RR_StewardsEmergency>
+  <RR_StewardsMarshals>Yellow or blue flag</RR_StewardsMarshals>
+  <RR_StewardsRecovery>Loss of control or recovery</RR_StewardsRecovery>
+  <RR_StewardsStraight>No lateral movement</RR_StewardsStraight>
+  <RR_StewardsTip>{0} vs {1}: {2}.\nLateral movement {3} m. Gap {4} s. Exception: {5}</RR_StewardsTip>
+  <RR_StewardsRoomTip>{0} vs {1}: {2}.\nRoom left for the other car {3} m. Gap {4} s. Exception: {5}</RR_StewardsRoomTip>
 </LanguageData>

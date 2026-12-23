@@ -118,12 +118,13 @@ internal sealed partial class FraWindow {
                 }
                 RaceUI.Tiny(Row(25),T("Kits"),RaceUI.Muted);Section(T("Professionals"));
                 parts=new[]{.31f,.10f,.23f,.14f,.14f,.08f};Header(new[]{RaceUI.T("Driver"),T("Age"),RaceUI.T("State"),T("QualifyingKm"),"RR_ProfileRaceKm".Translate().ToString(),T("TitleCount")},parts);
-                foreach(var p in office.Evolution.Drivers.Values.OrderBy(d=>d.Retired.HasValue || d.Departed.HasValue).ThenBy(d=>d.Name)){
+                var free=(office.CurrentSeason?.Applicants??[]).Select(a=>a.Pilot.Talent.Id).ToHashSet();
+                foreach(var p in office.Evolution.Drivers.Values.OrderBy(d=>d.Retired.HasValue || d.Departed.HasValue || d.Inactive.HasValue).ThenBy(d=>d.Name)){
                     string id="rr-driver-"+p.Innate.Id;
                     bool legend=p.Innate.Id==DriverMarket.Legend;
                     string name=legend?"RR9_Legend".Translate().ToString():DriverText.Show(p);
                     int age=legend?DriverMarket.CalendarAge(FraOffice.Year,FraOffice.Day):(p.Died??FraOffice.Year)-p.Born;
-                    Line(n++,new[]{name,age.ToString(),office.Market.Protected(p.Innate.Id,FraOffice.Year)?ColonyTeam.Name:p.Died.HasValue?"RR_FraDeceased".Translate(p.Died.Value).ToString():p.Departed.HasValue?"RR_FraJoinedColony".Translate(p.Departed.Value).ToString():p.Retired.HasValue?"RR_FraRetiredYear".Translate(p.Retired.Value).ToString():T("Active"),(p.Experience.PracticeMetres/1000d).ToString("F1"),(p.Experience.RaceMetres/1000d).ToString("F1"),Titles(id,false).ToString()},parts,()=>RaceWindows.Career(id),disabled:p.Retired.HasValue || p.Departed.HasValue);
+                    Line(n++,new[]{name,age.ToString(),office.Market.Protected(p.Innate.Id,FraOffice.Year)?ColonyTeam.Name:p.Died.HasValue?"RR_FraDeceased".Translate(p.Died.Value).ToString():p.Departed.HasValue?"RR_FraJoinedColony".Translate(p.Departed.Value).ToString():p.Retired.HasValue?"RR_FraRetiredYear".Translate(p.Retired.Value).ToString():p.Inactive.HasValue?"RR9_Out".Translate(p.Inactive.Value).ToString():free.Contains(p.Innate.Id)?"RR9_OnMarket".Translate().ToString():T("Active"),(p.Experience.PracticeMetres/1000d).ToString("F1"),(p.Experience.RaceMetres/1000d).ToString("F1"),Titles(id,false).ToString()},parts,()=>RaceWindows.Career(id),disabled:p.Retired.HasValue || p.Departed.HasValue || p.Inactive.HasValue);
                 }
             }
         }finally{RaceUI.EndScroll(ref scroll);}

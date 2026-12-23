@@ -84,16 +84,18 @@ public sealed partial class RaceManager : MapComponent,IWeekendObserver
             if(signalTick!=Weekend.Data.SignalElapsed && (before!=Weekend.RedLights || Weekend.Holding && Weekend.Data.FirstLightAt==0 && Weekend.Data.SignalElapsed==1))
                 packGate.PlaySignal(Weekend.RedLights==0);
             if(!Weekend.Active){
-                if(map==Find.CurrentMap && Weekend.Data.Phase is (WeekendPhase.Complete or WeekendPhase.QualifyingResults))Find.TickManager.Pause();
+                if(!Lingering && map==Find.CurrentMap && Weekend.Data.Phase is (WeekendPhase.Complete or WeekendPhase.QualifyingResults))Find.TickManager.Pause();
                 if(Weekend.Data.Phase==WeekendPhase.Complete)Archive();
-                if(Weekend.Data.Phase==WeekendPhase.QualifyingResults)BeginStandby();else ReleaseAll();
+                if(Weekend.Data.Phase==WeekendPhase.QualifyingResults)BeginStandby();else if(!Lingering)ReleaseAll();
             }
-            if(!Weekend.Active)Messages.Message(("RR_W_"+Weekend.Data.Phase).Translate(),packGate,RimWorld.MessageTypeDefOf.TaskCompletion,false);
+            if(!Weekend.Active && !Lingering)Messages.Message(("RR_W_"+Weekend.Data.Phase).Translate(),packGate,RimWorld.MessageTypeDefOf.TaskCompletion,false);
             return;
         }
+        if(TickCooldown())return;
         SampleTelemetry();
     }
 
+    internal TeamRadio Radio;   // silent while no dashboard is open
     void IWeekendObserver.BeforeStep(RaceWeekend weekend){
         if(map.Parent is AwayVenue venue)venue.SampleVehiclePositions(weekend);
         else SampleVehiclePositions();
@@ -102,8 +104,10 @@ public sealed partial class RaceManager : MapComponent,IWeekendObserver
     void IWeekendObserver.AfterStep(RaceWeekend weekend,int before){
         if(map.Parent is AwayVenue venue)venue.CreditVehicleMotion(weekend);
         else CreditVehicleMotion();
+        CoolDown(weekend,before);
         SampleTelemetry();
-        if(weekend.Run.Ticks==before || before!=weekend.Run.LastServiceTick)return;
+        (Radio??=new(this)).AfterStep(weekend);
+        if(!RimRacingMod.Audio.PitTimes || weekend.Run.Ticks==before || before!=weekend.Run.LastServiceTick)return;
         foreach(var c in weekend.Run.Cars){
             if(c.Visit is not {Service:>0} v || v.ServiceStart+v.Service!=before)continue;
             Messages.Message("RR_PitServiceTime".Translate(DriverName(weekend.Data.Seats[c.Id].Driver.Id),(v.Service/60d).ToString("F2")),RimWorld.MessageTypeDefOf.NeutralEvent,false);

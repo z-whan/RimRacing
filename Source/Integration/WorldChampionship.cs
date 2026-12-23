@@ -71,7 +71,8 @@ public sealed partial class FraOffice {
                 var models=ModelsFor(y+1);
                 var results=Verse.Current.Game.GetComponent<RaceArchive>().History().ToArray();
                 int rookieStart=Evolution.NextDriver;
-                var next=Evolution.Close(y,worldSeed,seasonAt,rounds,results,models,Championships.ContainsKey(y+1),Market);
+                var next=Evolution.Close(y,worldSeed,seasonAt,rounds,results,models,Championships.ContainsKey(y+1),Market,
+                    seasonAt.Teams.All(t=>t.Owner!=null)?FactionSeats.Investors():null);
                 AnnualPayment(y,seasonAt);
                 if(seasonAt.Final!=null)Verse.Current.Game.GetComponent<RaceArchive>().QueueAnnual(y,y==Year-1);
                 if(next!=null){
@@ -120,7 +121,7 @@ public sealed partial class FraOffice {
         if(lost.Length==0)return;
         registry.SetRivals(next);
         foreach(var season in Championships.Values.Where(s=>s.Final==null && s.Teams!=null))
-            season.Teams=FactionTeams.Orphans(season.Teams,FactionSeats.Alive,fictional,out _);
+            TeamLineage.Change(season,FactionTeams.Orphans(season.Teams,FactionSeats.Alive,fictional,out _),Day,OwnershipReason.Custody);
         foreach(var id in lost){
             var before=known.First(t=>t.Id==id);var after=next.First(t=>t.Id==id);
             Log.Message("[RimRacing] Team "+id+" lost its faction "+before.Owner+"; now FRA "+after.Code);

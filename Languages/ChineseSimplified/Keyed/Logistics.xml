@@ -62,4 +62,14 @@
   <RR_EarlyFlight>已提前起飞 · 距抵达还有 {0}</RR_EarlyFlight>
   <RR_FlightETA>飞行中 · 距抵达还有 {0}</RR_FlightETA>
   <RR_ReturnRoster>返航集合中 · 已登船 {0} / {1} 人</RR_ReturnRoster>
+  <RR_AlertShuttle>车队穿梭机：登船还剩 {0}</RR_AlertShuttle>
+  <RR_AlertShuttleHelp>前往{0}的 FRA 穿梭机正在等候车手。登船截止时，未登船的车手将错过本站比赛。\n\n{1}\n\n开启自动登船后，全员到齐即可提前起飞。</RR_AlertShuttleHelp>
+  <RR_AlertReturn>返程登船还剩 {0}</RR_AlertReturn>
+  <RR_AlertReturnLate>返程穿梭机还在等候车手</RR_AlertReturnLate>
+  <RR_AlertReturnHelp>{0}的比赛已结束。车手正在登船返程，人到齐就起飞。倒计时结束后，仍在赶路的车手最多还有一小时。届时还没到的车手会被直接送上船。</RR_AlertReturnHelp>
+  <RR_AlertRest>客场正赛：休息还剩 {0}</RR_AlertRest>
+  <RR_AlertGrid>客场正赛：车手正前往发车格</RR_AlertGrid>
+  <RR_AlertGridHelp>{0}的排位赛已结束。车手休息后会前往发车格上车，正赛将自动开始。</RR_AlertGridHelp>
+  <RR_AlertRestNow>车手还可休息 {0}。</RR_AlertRestNow>
+  <RR_AlertGridNow>车手到齐即可发车。最多再等 {0}，还没上车的车手将错过发车。</RR_AlertGridNow>
 </LanguageData>

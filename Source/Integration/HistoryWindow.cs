@@ -65,6 +65,7 @@ internal sealed class HistoryWindow : PitWallWindow {
     Meeting selected;
     CareerTotals totals;
     FinishRow identity;
+    internal Rect LineageButton {get;private set;}
     Vector2 listScroll,resultScroll;
     bool Filtered=>driver!=null || team!=null || car!=null;
     static string R(string key)=>("RR_"+key).Translate();
@@ -116,12 +117,19 @@ internal sealed class HistoryWindow : PitWallWindow {
         if(Widgets.ButtonInvisible(titleRect))Reset();
         if(Filtered){
             x=titleRect.xMax;Tiny(new(x,0,12,40),"/",Muted);x+=14;
-            string name=driver!=null?driverLabel??DriverText.Show(identity)??driver:team!=null?identity?.TeamName??team:Vehicle(car);
+            var viewed=selected!=null?matches.GetValueOrDefault(selected)??identity:identity;
+            string name=driver!=null?driverLabel??DriverText.Show(viewed)??driver:team!=null?viewed?.TeamName??team:Vehicle(car);
             float w=Math.Min(Math.Max(64,Text.CalcSize(name).x+34),r.width*.26f);
-            var chip=new Rect(x,8,w,24);Fill(chip,Home);Border(chip,TeamRegistry.Tint(0x2F6A63));Fill(new(x,8,3,24),TeamColor(identity));
+            var chip=new Rect(x,8,w,24);Fill(chip,Home);Border(chip,TeamRegistry.Tint(0x2F6A63));Fill(new(x,8,3,24),TeamColor(viewed));
             FitLabel(new(x+7,8,w-26,24),name,Ink);Label(new(x+w-19,8,18,24),"×",Ink);
-            string kind=driver!=null?"RR_HistKindDriver".Translate(identity?.TeamName??"—").ToString():R(team!=null?"HistKindTeam":"HistKindCar");
-            FitLabel(new(chip.xMax+6,0,Math.Max(0,r.width-chip.xMax-(person==null?126:222)),40),kind,Muted,GameFont.Tiny);
+            float space=Math.Max(0,r.width-chip.xMax-(person==null?144:234));
+            if(team!=null && team!=ColonyTeam.Id && viewed?.Meeting==MeetingType.FraGrandPrix){
+                LineageButton=new(chip.xMax+8,6,Math.Min(164,space),28);
+                if(Button(LineageButton,PressText.L("Lineage"),Style.Primary))Find.WindowStack.Add(new LineageWindow(team,all,layer));
+            }else{
+                string kind=driver!=null?"RR_HistKindDriver".Translate(viewed?.TeamName??"—").ToString():R(team!=null?"HistKindTeam":"HistKindCar");
+                FitLabel(new(chip.xMax+6,0,space,40),kind,Muted,GameFont.Tiny);
+            }
             if(person!=null && Button(new(r.width-226,8,88,24),R("HistPerson"),false))Find.WindowStack.Add(new Dialog_InfoCard(person));
             if(Widgets.ButtonInvisible(chip))Reset();
         }
@@ -181,12 +189,12 @@ internal sealed class HistoryWindow : PitWallWindow {
             FitLabel(new(6,y+22,split-8,25),m.Circuit,Ink);
             var hit=matches[m];string upper,lower;Color upperInk=Ink,lowerInk=Muted;
             if(Filtered){
-                upper=hit.Rank.HasValue?"P"+hit.Rank:hit.Status==EntryStatus.DNS?R("HistDNS"):"DNF";
+                upper=hit.Status==EntryStatus.DNS?R("HistDNS"):hit.Rank.HasValue?"P"+hit.Rank:"DNF";
                 lower=(hit.Grid>0?R("ProfileGrid")+" P"+hit.Grid:"—")+" · "+Clock(hit.Best);
                 if(hit.Rank==1)upperInk=Accent;if(hit.Best.HasValue && hit.Best==m.Best)lowerInk=Purple;
             }else{
                 upper=f.Meeting==MeetingType.TimeTrial && m.Best.HasValue?Clock(m.Best)+" s":m.Winner;
-                lower=m.Home==null?"RR_HistNoOwn".Translate(ColonyTeam.Code).ToString():m.Home.Rank.HasValue?"RR_HistOwnBest".Translate(m.Home.Rank.Value,ColonyTeam.Code).ToString():R("Hist"+m.Home.Status);
+                lower=m.Home==null?"RR_HistNoOwn".Translate(ColonyTeam.Code).ToString():m.Home.Status!=EntryStatus.DNS && m.Home.Rank.HasValue?"RR_HistOwnBest".Translate(m.Home.Rank.Value,ColonyTeam.Code).ToString():R("Hist"+m.Home.Status);
                 if(m.Home?.Rank<=3)lowerInk=Accent;
             }
             FitLabel(new(split,y,row.width-split-6,24),upper,upperInk,GameFont.Small,Filtered,TextAnchor.MiddleRight);
@@ -201,6 +209,15 @@ internal sealed class HistoryWindow : PitWallWindow {
         Tag(new(x+w*.48f,y+8,w*.32f,20),TypeName(f.Meeting),TypeColor(f.Meeting));
         FitLabel(new(x+w*.80f,y,w*.2f,35),f.EventId,Muted,GameFont.Tiny,false,TextAnchor.MiddleRight);
         string day=f.Day.HasValue?RDay(f.Day.Value)+" · ":"";
+        var archive=Current.Game.GetComponent<RaceArchive>();
+        if(archive.Replay(f.EventId) is {} key){
+            // The newest races go when others follow, so what holds on to one is right beside it.
+            bool kept=archive.ReplayKept;var hold=new Rect(x+w-300,y+38,112,30);
+            if(Button(hold,R(kept?"ReplayIsKept":"ReplayKeep"),kept?Style.Disabled:Style.Default) && !kept && !RaceArchive.KeepFilm(f.EventId,key))ReplayWindow.Refused();
+            TooltipHandler.TipRegion(hold,R(kept?"ReplayIsKeptTip":"ReplayNote"));
+            if(Button(new(x+w-180,y+38,180,30),R("Replay")))ReplayWindow.Open(f.EventId,key,circuit+(f.Day.HasValue?" · "+FraWindow.DayLabel(f.Day.Value):""),layer);
+            w-=308;
+        }
         FitLabel(new(x,y+33,w,20),day+"RR_MeetingInfo".Translate(circuit,m.Rows.Length,m.Rows.Max(v=>v.CompletedLaps)?.ToString()??"—"),Muted,GameFont.Tiny);
         if(f.Circuit!=null && records.TryGetValue(f.Circuit,out var record))FitLabel(new(x,y+53,w,20),"RR_CircuitRecord".Translate(DriverText.Show(record)??"—",Clock(RecordTime(record))),Purple,GameFont.Tiny);
         var body=new Rect(area.x,y+100,area.width,area.height-100);
@@ -217,10 +234,10 @@ internal sealed class HistoryWindow : PitWallWindow {
             var row=m.Rows[i];var line=new Rect(0,i*28,width,27);bool home=row.TeamId==ColonyTeam.Id;
             RowBackground(line,i,home,Filtered && Match(row));x=0;int col=0;
             Rect Cell(){float v=widths[col++];var b=new Rect(x+2,line.y,v-4,27);x+=v;return b;}
-            FitLabel(Cell(),row.Rank.HasValue?"P"+row.Rank:"—",Ink,GameFont.Small,true);
+            FitLabel(Cell(),row.Status!=EntryStatus.DNS && row.Rank.HasValue?"P"+row.Rank:"—",Ink,GameFont.Small,true);
             var grid=Cell();int change=row.Grid-(row.Rank??row.Grid);
             Tiny(grid,row.Grid>0?"P"+row.Grid:"—",Muted);
-            if(row.Grid>0 && change!=0)Tiny(grid,(change>0?"▲":"▼")+Math.Abs(change),change>0?Good:Bad,TextAnchor.MiddleRight);
+            if(row.Started && change!=0)Tiny(grid,(change>0?"▲":"▼")+Math.Abs(change),change>0?Good:Bad,TextAnchor.MiddleRight);
             void Link(Rect b,string name,Action action,bool enabled,Color color,bool bold=false,GameFont font=GameFont.Tiny){
                 FitLabel(b,name,color,font,bold);
                 if(enabled && Widgets.ButtonInvisible(b))action();

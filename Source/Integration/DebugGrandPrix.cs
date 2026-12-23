@@ -43,7 +43,9 @@ internal static class DebugGrandPrix
     // The colony's regular lineup as entry seats, checked like an official nomination.
     static EntrySeat[] Lineup(FraOffice office,CalendarRound round){
         var t=TeamRegistry.Current;
-        return Enumerable.Range(0,2).Select(i=>t.Pilots[i]==-1 || t.Vehicles[i]<0?null:office.NominateForRound(t.Pilots[i],t.Vehicles[i],round)).ToArray();
+        var seats=Enumerable.Range(0,2).Select(i=>t.Pilots[i]==-1 || t.Vehicles[i]<0?null:office.NominateForRound(t.Pilots[i],t.Vehicles[i],round)).ToArray();
+        office.Tune(seats,round);
+        return seats;
     }
     static ChampionshipSeason Copy(ChampionshipSeason s)=>new(){Teams=s.Teams,Packages=s.Packages,Admission=s.Admission,FirstDay=s.FirstDay};
     static int Seed(CalendarRound r)=>unchecked(Find.World.info.Seed*397 ^ FraOffice.Year*61+r.Day ^ r.Id.GetHashCode());

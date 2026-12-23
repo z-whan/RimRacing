@@ -42,6 +42,10 @@ public static class Onboard
         harmony.Patch(AccessTools.Method(typeof(RimWorld.MapInterface),"HandleMapClicks"),prefix:new HarmonyMethod(typeof(Onboard),nameof(Click)));
         harmony.Patch(AccessTools.Method(typeof(RaceManager),"DrawPack"),postfix:new HarmonyMethod(typeof(Onboard),nameof(Screen)));
         try{OnboardSound.Install(harmony);}catch(Exception e){Log.Warning("[RimRacing 3D] The onboard camera hears from the map view: "+e);}
+        CockpitView.Riding=m=>m==manager && Current==View.Cockpit?car:null;
+        CockpitView.Ride=(m,c)=>{if(m==manager && Current!=View.Off)Choose(m,c);};
+        CockpitView.Bar=m=>!ready || Find.CurrentMap!=m.map || !Cars3D.Active || !IsoRim.Api.View3DActive?null:car!=null && m==manager;
+        CockpitView.ToggleBar=(m,c)=>{if(car!=null && m==manager)Release();else if(m.Driven(c))Choose(m,c);};
         ready=true;
     }
     // Where the camera's ears are on the map, which way it faces (radians) and how it moves. False off the cars.
@@ -50,7 +54,7 @@ public static class Onboard
         race=manager;ear=motion=default;facing=0;perspective=default;
         if(held==null || !Running || !manager.TryTelemetry(car.Id,out var t))return false;
         perspective=new(view==View.Cockpit?EngineMic.Cockpit:EngineMic.Chase,car.Id);
-        var f=car.Pose.F;double speed=t.State==MotorState.Reverse?-t.Speed:t.Speed;
+        var f=race.Heading(car);double speed=t.State==MotorState.Reverse?-t.Speed:t.Speed;
         motion=new V(f.X*speed,f.Z*speed);ear=t.Position;
         if(view==View.TCam)ear=new V(ear.X-f.X*RoofOffset,ear.Z-f.Z*RoofOffset);
         if(view!=View.Chase || !settled){facing=Math.Atan2(f.X,f.Z);return true;}
@@ -74,7 +78,7 @@ public static class Onboard
     }
     // For the test probe: how far the car is now from where the camera took it to be.
     public static float Drift()=>held==null || !Running?0:(Place(manager,car).pos-LookedFrom).magnitude;
-    static bool Running=>manager?.Pack is {} race && !car.Inactive && Find.CurrentMap==manager.map && Array.IndexOf(race.Cars,car)>=0 && Cars3D.Active && IsoRim.Api.View3DActive;
+    static bool Running=>manager?.Pack is {} race && manager.Driven(car) && Find.CurrentMap==manager.map && Array.IndexOf(race.Cars,car)>=0 && Cars3D.Active && IsoRim.Api.View3DActive;
 
     public static void Choose(RaceManager m,RaceEntry c){manager=m;car=c;settled=false;}
     public static void Look(View wanted)
@@ -121,7 +125,7 @@ public static class Onboard
         {
             if(held!=null || !Cars3D.Active || !IsoRim.Api.ModelsOn || Find.DesignatorManager.SelectedDesignator!=null || Find.Targeter.IsTargeting)return;
             var m=Find.CurrentMap?.GetComponent<RaceManager>();
-            var hit=m?.Pack==null?null:m.Pack.Cars.Where(c=>!c.Inactive).Select(c=>(c,d:Reach(m,c,UI.MouseMapPosition()))).Where(x=>x.d<1).OrderBy(x=>x.d).Select(x=>x.c).FirstOrDefault();
+            var hit=m?.Pack==null?null:m.Pack.Cars.Where(m.Driven).Select(c=>(c,d:Reach(m,c,UI.MouseMapPosition()))).Where(x=>x.d<1).OrderBy(x=>x.d).Select(x=>x.c).FirstOrDefault();
             if(hit==null){if(car!=null)Release();return;}
             Choose(m,hit);
             Event.current.Use();
@@ -147,7 +151,7 @@ public static class Onboard
             // Keep lifecycle/Cancel handling live while the player hides the game's interface.
             if(Find.UIRoot.screenshotMode.Active)return;
             const float Gap=6,H=30;
-            float W=Math.Min(96,(UI.screenWidth-20-5*Gap)/6f),width=6*W+5*Gap+20;
+            float W=Math.Min(96,(UI.screenWidth-20-6*Gap)/7f),width=7*W+6*Gap+20;
             var r=new Rect((UI.screenWidth-width)/2,112,width,H+34);   // below the colonists; the race control bar has the bottom
             Widgets.DrawWindowBackground(r);
             Text.Anchor=TextAnchor.MiddleCenter;
@@ -166,6 +170,7 @@ public static class Onboard
             if(Button("RR3D_Chase",Current==View.Chase))Look(View.Chase);
             if(Button("RR3D_Ahead"))Step(-1);
             if(Button("RR3D_Behind"))Step(1);
+            if(Button("RR3D_Dashboard",CockpitView.DashboardOpen(manager)))CockpitView.ToggleDashboard(manager,car);
             if(Button("RR3D_Leave"))Release();
         }
         catch(Exception e){Fail(e);}
@@ -173,7 +178,7 @@ public static class Onboard
     // The next car up or down the order of the road.
     public static void Step(int by)
     {
-        var order=manager.Pack.Cars.Where(c=>!c.Inactive).OrderByDescending(c=>c.S).ToArray();
+        var order=manager.Pack.Cars.Where(manager.Driven).OrderByDescending(c=>c.S).ToArray();
         int i=Array.IndexOf(order,car);
         if(i>=0)Choose(manager,order[(i+by+order.Length)%order.Length]);
     }

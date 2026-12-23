@@ -20,6 +20,7 @@ public sealed record Professional(string Name,DriverProfile Innate,int Born,int 
     // F2.1: the year the driver left FR without retiring (joined the colony). The career, abilities and history stay.
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public int? Departed {get;set;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] public DriverProfile Fixed {get;set;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public int? Inactive {get;set;}
     public DriverProfile Effective(int year){
         if(Fixed!=null)return Fixed;
         var profile=Experience.Apply(Innate,null);
@@ -63,6 +64,8 @@ public sealed record TeamPackage(int Model,bool Power,bool Aero,int Wing){
 }
 public sealed class WorldEvolution {
     public Dictionary<int,Professional> Drivers {get;set;}=new();
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string,int> Brands {get;set;}
     public int NextDriver {get;set;}=1000000;
     public void Prepare(ChampionshipSeason season,int year,int seed){
         season.Packages??=Enumerable.Range(0,season.Teams.Length).Select(i=>season.Teams[i].Tier!=null?
@@ -84,6 +87,16 @@ public sealed class WorldEvolution {
         var name=DriverNames.Pick(seed,id,Drivers.Values);
         return new Professional(name.Name,talent,year-career.Next(minAge,maxAge),career.Next(37,44)){ChineseName=name.Chinese};
     }
+    internal RivalDriver Prospect(int year,int seed){
+        int id=NextDriver++;
+        var r=Paddock.Draw(seed,year,id.ToString(System.Globalization.CultureInfo.InvariantCulture),"academy");
+        var raw=DriverTalent.Professional(id,seed);
+        var first=raw with {Pace=raw.Pace-.018,Consistency=raw.Consistency-.012,Racecraft=raw.Racecraft-.02,
+            TrainedTyreManagement=raw.TyreManagement-.012};
+        var pro=Rookie(id,seed,r,first,year,18,23);
+        pro.Fixed=first;Drivers.Add(id,pro);
+        return new(pro.Name,first);
+    }
     // F2 (Q24 A): a driver who died or stayed unfit leaves the open season; a new professional takes the seat from the next round.
     // Results already raced stay with the departed driver. Returns the new driver, or null when the seat is not on this roster.
     public const string Joined="Joined";
@@ -103,12 +116,12 @@ public sealed class WorldEvolution {
         season.Teams=season.Teams.Select((t,k)=>k==i?t with {Drivers=pair}:t).ToArray();
         return pair[slot];
     }
-    public ChampionshipSeason Close(int year,int seed,ChampionshipSeason old,CalendarRound[] rounds,FinishRow[] archive,CarSpec[] chassis,bool successorExists=false,DriverMarket market=null){
+    public ChampionshipSeason Close(int year,int seed,ChampionshipSeason old,CalendarRound[] rounds,FinishRow[] archive,CarSpec[] chassis,bool successorExists=false,DriverMarket market=null,FactionInfo[] investors=null){
         if(old.Final!=null || old.Due(rounds,60)!=null)return null;
         Prepare(old,year,seed);
         foreach(var r in rounds)if(!old.Decisions.ContainsKey(r.Id))old.Decisions[r.Id]=r.Home?"NotHeld":"Skipped";
         var rows=archive.Where(r=>r.Meeting==MeetingType.FraGrandPrix && old.Decisions.GetValueOrDefault(r.EventId)=="Complete").ToArray();
-        var final=new AnnualResult(old.Table(rows,false),old.Table(rows,true),rounds.Any(r=>old.Decisions[r.Id]!="Complete"));
+        var final=new AnnualResult(old.Table(rows,false),TeamLineage.Attribute(old.Table(rows,true),rows),rounds.Any(r=>old.Decisions[r.Id]!="Complete"));
         var lengths=new Dictionary<string,double>();
         foreach(var row in rows){
             if(!Drivers.TryGetValue(row.DriverId,out var driver))continue;
@@ -130,14 +143,31 @@ public sealed class WorldEvolution {
         }
         if(successorExists){old.Final=final;return null;} // Keep an existing 8B.1 roster frozen.
         var seat=EntryOffice.AcquisitionSeat(old.Teams);
-        var next=new ChampionshipSeason{FirstDay=1,Teams=new RivalTeam[old.Teams.Length],Packages=new TeamPackage[old.Teams.Length]};
+        var next=new ChampionshipSeason{FirstDay=1,Teams=new RivalTeam[old.Teams.Length],Packages=new TeamPackage[old.Teams.Length],Applicants=old.Applicants?.ToArray(),AgencyJoined=old.AgencyJoined};
         for(int i=0;i<old.Teams.Length;i++){
             var team=market?.Returned(old.Teams[i],year)??old.Teams[i];var previous=old.Packages[i];
             var rng=new Random(unchecked(seed*397+year*997+i*53));
-            var package=next.Packages[i]=team.Tier is int tier?previous.Grow(rng,tier):previous.Develop(rng);
+            var department=team.Department;
+            bool modern=chassis[0].Version>=SimulationVersion.GrandPrix;
+            bool acquisition=team.Id==seat?.Id;
+            TeamPackage package;
+            if(modern && !acquisition){
+                department??=RaceDepartment.Create(i,team.Tier??1,seed,year,false);
+                (department,package)=Paddock.Invest(team with {Department=department},previous,seed,year,final,Brands??=new(),old,rows);
+            }else{
+                package=team.Tier is int tier?previous.Grow(rng,tier):previous.Develop(rng);
+                if(modern){
+                    department??=RaceDepartment.Create(i,team.Tier??1,seed,year,true);
+                    int income=final.Teams.Any(s=>s.Id==team.Id)?Motorsport.Prize(year,final,team.Id)?.Total??500:900;
+                    department=department.Renew(year+1,seed,i,income,true);
+                }
+            }
+            next.Packages[i]=package;
             var cars=package.Model==previous.Model?team.Cars:Enumerable.Range(0,2).Select(j=>new RivalCar($"{team.Id}-{year+1}-{j+1}")).ToArray();
-            var pair=new RivalDriver[2];
-            for(int j=0;j<2;j++){
+            // Keep all incumbents in their original slots until the entire active field is ready to negotiate.
+            bool review=modern && !acquisition && department?.Development?.Accounts.Year==year;
+            var pair=team.Drivers.ToArray();
+            for(int j=0;!review && j<2;j++){
                 var driver=Drivers[team.Drivers[j].Talent.Id];
                 if(year+1-driver.Born>=driver.RetirementAge && market?.Protected(driver.Innate.Id,year+1)!=true){
                     driver.Retired=year+1;
@@ -153,19 +183,17 @@ public sealed class WorldEvolution {
                     if(chassis[0].Version>=SimulationVersion.GrandPrix)driver.Fixed=talent;
                     Drivers.Add(id,driver);
                 }
-                pair[j]=new(driver.Name,driver.Effective(year+1));
+                pair[j]=new(driver.Name,driver.Effective(year+1)){Deal=pair[j].Talent.Id==driver.Innate.Id?pair[j].Deal:null};
             }
             var spec=CarDevelopment.Compose(chassis[package.Model],package.Power,package.Aero,(WingSetup)package.Wing,1);
-            var department=team.Department;
-            if(chassis[0].Version>=SimulationVersion.GrandPrix){
-                bool acquisition=team.Id==seat?.Id;
-                department??=RaceDepartment.Create(i,team.Tier??1,seed,year,acquisition);
-                int place=Array.FindIndex(final.Teams,s=>s.Id==team.Id);
-                int income=place<0?900:Motorsport.Prize(year,final,team.Id)?.Total??500;
-                department=department.Renew(year+1,seed,i,income,acquisition);
-            }
             next.Teams[i]=team with {Drivers=pair,Cars=cars,Department=department,Specification=department==null?
                 FrozenCar.From(spec):CompetitionTeams.Package(chassis[package.Model],package,department.Unit)};
+        }
+        if(chassis[0].Version>=SimulationVersion.GrandPrix){
+            if(investors!=null && next.Teams.All(t=>t.Owner!=null))
+                OwnershipMarket.Review(next,year+1,seed,seat?.Id,investors,chassis,Brands);
+            TechnicalMarket.Recruit(next.Teams,year+1,seed,seat?.Id);
+            DriverAppointments.Recruit(this,next,year+1,seed,seat?.Id,market,rows);
         }
         old.Final=final;return next;
     }

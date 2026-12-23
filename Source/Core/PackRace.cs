@@ -47,6 +47,8 @@ public sealed class RaceEntry
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int BlueFor;
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int BlueHoldUntil;
     [JsonIgnore] internal bool BlueLift;
+    // Policy 9. Nobody in front within the distance this car needs to stop.
+    [JsonIgnore] internal bool RoadClear;
     public int NextCornerCheck;
     public double LastCorner=-1e8,ObservedAcceleration;
     // Previous 60 Hz sample in m/s². Unlike the smoothed pace observation
@@ -68,6 +70,20 @@ public sealed class RaceEntry
     public double WindowS,WindowX,WindowZ,WindowTravel,WindowYaw;
     [JsonIgnore] public bool Disturbed=>OnGravel || Realigning || Reversing || Recovering;
 
+    // Policy 10. One blow counts as one contact until this tick.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int ImpactUntil;
+    // Policy 11. The bend this car has already covered once, and its last change of line
+    // made because the present one could not be kept.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public double CoveredTo;
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int ForcedAt;
+    // Policy 11. The rival this car was level with at the last apex, and which of them has
+    // to leave room until RoomUntil.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public double NextApex,RoomUntil;
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int RoomWith;
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool RoomOwed;
+    // Policy 10. Ticks spent within a few metres of StallAt, moving to and fro or not.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int StallTicks;
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public double StallAt;
     public double RetreatTo;
     public bool OnGravel;
     public int Excursions;
@@ -75,6 +91,11 @@ public sealed class RaceEntry
     public RecoveryPoint[] Trail=new RecoveryPoint[12];
     public int TrailHead,TrailCount;
     public int LastDecision=-180, DefendedAgainst=-1;
+    // Policy 8. What the last late-braking attempt costs, between two stations.
+    // Kept on the car, so that another change of line cannot escape it.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public double DiveFrom,DiveTo,DiveLoss,DiveMiss;
+    // Policy 8. Holds a covered inside line until this station.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public double GuardTo;
     [JsonIgnore] public BodyPose Pose;
     public double Lane(double s)
     {
@@ -168,8 +189,8 @@ public sealed partial class PackRace
         plans=models.Select((car,i)=>references[i].Final?.Plan??new SpeedPlan(course.Track,car,2)).ToArray();
         if(Version>=SimulationVersion.Racecraft){
             roads=models.Select((car,i)=>references[i].Road??=new RacecraftRoad(course,references[i],car)).ToArray();
-            opponentForecasts=Enumerable.Range(0,count).Select(_=>new Motion[Horizon+1]).ToArray();
-            forecastTicks=new int[count];nearby=new int[count];
+            opponentForecasts=Enumerable.Range(0,count).Select(_=>new Motion[LongHorizon+1]).ToArray();
+            forecastTicks=new int[count];forecastDepth=new int[count];nearby=new int[count];rivalReply=new Motion[LongHorizon+1];
         }
         else trafficSpeeds=models.Select((car,i)=>car.Version>=SimulationVersion.Corridor
             ? references[i].LaneLimits??=new TrafficSpeed(course,car) : new TrafficSpeed(course,car)).ToArray();
@@ -205,6 +226,7 @@ public sealed partial class PackRace
         }
         Signature=hash;
         Cars=new RaceEntry[count];moves=new Motion[count];halted=new bool[count];straightened=new bool[count];roadStopped=new bool[count];
+        impactTries=new int[count];struck=new bool[count];stoppedBy=new int[count];ranInto=new int[count];
         clearOrder=new int[count*count];crossedOnLeft=new bool[count*count];
         for(int i=0;i<count;i++)
         {
@@ -915,7 +937,7 @@ public sealed partial class PackRace
     private void BrakeAtContact(int rear,int front)
     {
         var c=Cars[rear];var proposed=moves[rear];
-        if(halted[rear]){Halt(rear);return;}
+        if(halted[rear]){if(!AbsorbContact(rear,front))Halt(rear);return;}
         if(roads!=null && !c.Disturbed && c.Pit<PitPhase.Inbound && c.Speed>1 && moves[front].Speed>1 &&
             c.Pose.F.Dot(Cars[front].Pose.F)>.97 && Math.Abs(c.Speed-moves[front].Speed)<2){
             // Keep the common forward component for a grazing same-direction
@@ -935,6 +957,7 @@ public sealed partial class PackRace
                 return;
             }
         }
+        if(AbsorbContact(rear,front))return;
         double lo=0,hi=1;
         BodyPose AtFraction(double t)=>new(c.Pose.P+(proposed.Pose.P-c.Pose.P)*t,
             (c.Pose.F+(proposed.Pose.F-c.Pose.F)*t).Unit);
@@ -954,7 +977,7 @@ public sealed partial class PackRace
         PrepareGrip();
         if(testSeats!=null)ReviewStrategy(testSeats,true);
         if(Ticks%30==0 && pitRoutes!=null && Array.Exists(Cars,c=>c.Visit?.Until>0))RefreshWindows();
-        Array.Clear(halted);Array.Clear(straightened);
+        Array.Clear(halted);Array.Clear(straightened);Array.Clear(impactTries);Array.Clear(struck);Array.Fill(stoppedBy,Nobody);Array.Fill(ranInto,Nobody);
         Array.Clear(roadStopped);
         if(fullyInPit!=null)foreach(var car in Cars){
             fullyInPit[car.Id]=car.Pit>=PitPhase.Inbound && (car.Pit!=PitPhase.Outbound ||
@@ -962,6 +985,7 @@ public sealed partial class PackRace
                 Course.Pit.PitSurface.Fits(car.Pose.P,car.Pose.F,Course.Track.BodyWidth,Course.Track.BodyLength);
         }
         if(AirActive)SampleAir();
+        if(WeekendPolicy>=9 && roads!=null)SampleQueues();
 #if S8_TIMING
         Meter?.Phase(LabPhase.AI);
 #endif
@@ -1038,14 +1062,14 @@ public sealed partial class PackRace
                 int rear=TrafficGap(a,b)>=0 ? i : j,front=i+j-rear;
                 Trace?.Invoke(Cars[rear],0,0,0,Cars[front].Id,"contact");
                 if(!Cars[rear].Recovering && !halted[rear])Diagnostics?.PitEvent?.Invoke(Ticks,rear,"contact",front);
-                if(moves[rear].Pose!=Cars[rear].Pose){BrakeAtContact(rear,front);changed=true;}
+                if(moves[rear].Pose!=Cars[rear].Pose){Meet(stoppedBy,rear,front);BrakeAtContact(rear,front);changed=true;}
                 if(moves[front].Pose!=Cars[front].Pose && Hit()){
                     var lead=Cars[front];var tail=Cars[rear];var proposal=moves[front];
                     bool clear=false;
                     bool visiting=Version>=SimulationVersion.GrandPrix && lead.Pit is PitPhase.Inbound or PitPhase.Outbound;
                     if(!straightened[front] && (lead.Pit<PitPhase.Inbound || visiting) && !lead.Reversing &&
                         proposal.Speed>0 && (lead.Pose.P-tail.Pose.P).Dot(lead.Pose.F)>0 &&
-                        lead.Pose.F.Dot(tail.Pose.F)>.8 && moves[rear].Speed==0){
+                        lead.Pose.F.Dot(tail.Pose.F)>.8 && (moves[rear].Speed==0 || WeekendPolicy>=10)){
                         straightened[front]=true;
                         // Unwind steering for one physical step if rotating the
                         // rear corner would catch the stationary car behind.
@@ -1067,7 +1091,7 @@ public sealed partial class PackRace
                             clear=!Hit();
                         }
                     }
-                    if(!clear)Halt(front);
+                    if(!clear){Meet(stoppedBy,front,rear);HoldAtContact(front,rear);}
                     changed=true;
                 }
             }
@@ -1111,6 +1135,7 @@ public sealed partial class PackRace
             if(Cars[i].Inactive && Version>=SimulationVersion.PitMerge && Cars[i].Visit!=null)EndVisit(Cars[i]);
             else if(Cars[i].BayId!=null && Cars[i].Inactive)ReleaseBay(Cars[i]);
         }
+        if(WeekendPolicy>=11 && !Qualifying && roads!=null)NoteRoom();
         Ticks++;
     }
 
@@ -1157,7 +1182,7 @@ public sealed partial class PackRace
         if(TestRules?.FreezeWear!=true && c.Tyre!=null && m.Speed>=0 && c.Speed>=0){
             double dt=TimeTrial.StepSeconds;
             double mean=(m.Speed+c.Speed)*0.5;
-            double longitudinal=contact?0:(m.Speed-c.Speed)/dt+c.Handling.DragDeceleration(mean,c.Air);
+            double longitudinal=contact || struck[c.Id]?0:(m.Speed-c.Speed)/dt+c.Handling.DragDeceleration(mean,c.Air);
             double yaw=Math.Atan2(c.Pose.F.Cross(m.Pose.F),c.Pose.F.Dot(m.Pose.F));
             c.Tyre.Roll((m.Pose.P-c.Pose.P).Norm,longitudinal,mean*yaw/dt,c.Handling.Grip(mean,1,c.Air),
                 Version>=SimulationVersion.DriverBalance?c.Driver:null,c.Join is {Side: not 0}?c.Driver?.Profile.Aggression??0:0,c.PaceMode,Version>=SimulationVersion.GrandPrix,c.Handling.ScrubPercent);
@@ -1170,8 +1195,12 @@ public sealed partial class PackRace
             int i=(c.TrailHead+c.Trail.Length-1)%c.Trail.Length;
             if(m.S<=c.Trail[i].S+1e-9){c.TrailHead=i;c.TrailCount--;}
         }
+        if(struck[c.Id] && !contact){
+            if(Ticks>=c.ImpactUntil){c.Contacts++;NoteTouch(c,ranInto);}
+            c.ImpactUntil=Ticks+60;
+        }
         if(contact && !c.Recovering){
-            c.Recovering=true;c.ContactAt=c.S;c.Contacts++;
+            c.Recovering=true;c.ContactAt=c.S;c.Contacts++;NoteTouch(c,struck[c.Id]?ranInto:stoppedBy);
             Diagnostics?.Decision?.Invoke(new(Ticks,c.Id,-1,"motion",0,DecisionReason.RecoveryStarted));
         }
         if(Course.Gravel!=null && c.Pit<PitPhase.Inbound){
@@ -1286,11 +1315,11 @@ public sealed partial class PackRace
         {
             var c=snapshot.Cars[i];
             var p=snapshot.Poses[i];
-            if(c!=null && (c.BlueFor<0 || c.BlueFor>n || c.BlueFor==i+1 || c.BlueHoldUntil<0 ||
+            if(c!=null && (c.BlueFor<0 || c.BlueFor>n || c.BlueFor==i+1 || c.BlueHoldUntil<0 || c.ImpactUntil<0 || c.StallTicks<0 || !double.IsFinite(c.StallAt+c.CoveredTo+c.NextApex+c.RoomUntil) || c.ForcedAt<0 || c.RoomWith<0 || c.RoomWith>n ||
                 Version<SimulationVersion.RaceDynamics && (c.BlueFor!=0 || c.BlueHoldUntil!=0)))
                 throw new System.IO.InvalidDataException("Invalid blue flag target");
             var join=c?.Join;
-            bool invalidJoin=join!=null && (roads==null || !join.Valid ||
+            bool invalidJoin=join!=null && (roads==null || !join.Valid || c.DiveMiss is not (>=0 and <=1) || c.DiveLoss is not (>=0 and <1) || !double.IsFinite(c.DiveFrom+c.DiveTo+c.GuardTo) ||
                 Version<SimulationVersion.RaceStart && (join.Grid!=null || join.Approach?.Grid!=null));
             if(c?.YieldingTraffic==true && (Version<SimulationVersion.DriverStyles || c.Join==null ||
                 c.DefendedAgainst<0 || c.DefendedAgainst==i))throw new System.IO.InvalidDataException("Invalid traffic yield");

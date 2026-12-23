@@ -82,7 +82,7 @@ public sealed partial class GarageCar : Building, IRenameable
         if(Faction==Faction.OfPlayer)yield return RepaintCommand();
     }
     // V3: the paint and service commands are shared by the car and its garage bay, so both show the same icon.
-    internal Command_Action RepaintCommand()=>RaceUI.Command("RR_StudioCarTitle".Translate(),RaceUI.Icon("Repaint"),()=>Find.WindowStack.Add(new CarStudio(this)));
+    internal Command_Action RepaintCommand()=>RaceUI.Command("RR_StudioCarTitle".Translate(),RaceUI.Icon("Repaint"),()=>Find.WindowStack.Add(new CarStudio(this,engineering:true)));
     public override void ExposeData(){
         base.ExposeData();ExposeMaintenance();Scribe_Values.Look(ref modelNumber,"rrModelNumber");Scribe_Values.Look(ref customName,"rrCarName");Scribe_Values.Look(ref PaintIndex,"rrPaint");
         StudioPaint.Expose(ref CustomPaint,"rrCarLivery");
@@ -124,15 +124,21 @@ public sealed partial class RaceArchive : GameComponent
         // A released regular may already be competing again for their parent team.
         var present=results.Select(r=>r.CompetitorKey).Where(k=>k!=null).ToHashSet();
         var rows=absences==null?results:results.Concat(absences.Where(a=>a.CompetitorKey==null || present.Add(a.CompetitorKey))).ToArray();
+        // Only colonists: a professional's birth year is on file.
+        var people=PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Concat(FraOffice.Colonists())
+            .DistinctBy(p=>p.thingIDNumber).ToLookup(ColonyDrivers.Key);
+        rows=rows.Select(r=>r.CompetitorKey!=null && people[r.CompetitorKey].FirstOrDefault()?.ageTracker is {} age?
+            r with {Age=age.AgeBiologicalYears}:r).ToArray();
         events.Add(w.Data.EventId,JsonSerializer.Serialize(rows));
         RacingMoods.Classified(w,rows);
         if(w.Data.Phase==WeekendPhase.Complete)FraOffice.Current?.CheckBeacon(rows);
         if(w.Data.Meeting!=MeetingType.FraGrandPrix && course!=null && w.Data.Phase==WeekendPhase.Complete)
             Current.Game.GetComponent<ColonyDrivers>().Credit(w,course);
         if(w.Data.Phase==WeekendPhase.Complete)QueueNews(w.Data.EventId,w.Data.Meeting);
+        KeepReplay(w);
     }
     public override void ExposeData(){
-        ExposePress();
+        ExposePress();ExposeReplays();
         if(Scribe.mode==LoadSaveMode.LoadingVars)decoded.Clear();
         Scribe_Collections.Look(ref events,"rrClassifications",LookMode.Value,LookMode.Value);events??=new();
     }

@@ -18,7 +18,7 @@ public static class FactionTeams
     static readonly int[] Open={4,5,7,8};
     public const int FraMidfield=6,FraBottom=9;
 
-    public static bool Eligible(FactionInfo f)=>f.Humanlike && !f.PermanentEnemy && (!f.Hidden || f.Def==Ancients);
+    public static bool Eligible(FactionInfo f)=>f!=null && !string.IsNullOrWhiteSpace(f.Key) && f.Key!=Fra && !string.IsNullOrWhiteSpace(f.Def) && !string.IsNullOrWhiteSpace(f.Name) && f.Humanlike && !f.PermanentEnemy && (!f.Hidden || f.Def==Ancients);
 
     public static ulong Hash(string key,int seed){
         ulong h=1469598103934665603UL^(uint)seed;
@@ -58,11 +58,14 @@ public static class FactionTeams
         var used=new HashSet<string>(taken??Array.Empty<string>(),StringComparer.Ordinal);
         string Fit(string c){
             if(!used.Contains(c))return c;
-            for(int n=2;n<10;n++){var alt=c.Substring(0,Math.Min(c.Length,2))+n;if(!used.Contains(alt))return alt;}
-            return c;
+            for(int n=2;;n++){
+                string number=n.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                var alt=c.Substring(0,Math.Min(c.Length,Math.Max(0,3-number.Length)))+number;
+                if(!used.Contains(alt))return alt;
+            }
         }
         name=(name??"").Trim();
-        if(name.Length==0)return Fit("FAC");
+        if(!name.Any(char.IsLetterOrDigit))return Fit("FAC");
         if(name.Any(c=>c>0x2E7F)){
             var glyphs=name.Where(char.IsLetterOrDigit).ToArray();
             return Fit(new string(glyphs.Take(glyphs.Length>=3?3:glyphs.Length).ToArray()));
@@ -83,8 +86,8 @@ public static class FactionTeams
     // Original fictional identity of an rr-team-1X seat, used whenever the FRA holds it.
     public static RivalTeam Independent(RivalTeam team,RivalTeam[] fictional){
         var origin=fictional.FirstOrDefault(t=>t.Id==team.Id);
-        if(origin==null)return team with {Owner=Fra,OwnerDef=null};
-        return team with {Name=origin.Name,Code=origin.Code,Color=origin.Color,Owner=Fra,OwnerDef=null};
+        if(origin==null)return team with {Owner=Fra,OwnerDef=null,Investor=null,BrandId=team.Origin().Brand};
+        return team with {Name=origin.Name,Code=origin.Code,Color=origin.Color,Owner=Fra,OwnerDef=null,BrandId=null,Investor=null,PaintKey=null};
     }
     // rank[i] is the team-strength rank of teams[i]; arrays keep their order and IDs.
     public static RivalTeam[] Brand(RivalTeam[] teams,int[] rank,FactionInfo[] seats,RivalTeam[] fictional){
@@ -99,7 +102,7 @@ public static class FactionTeams
             if(result[i]!=null)continue;
             var f=seats[rank[i]];
             var code=Code(f.Name,codes);codes.Add(code);
-            result[i]=teams[i] with {Name=f.Name,Code=code,Color=f.Color<0?teams[i].Color:f.Color,Owner=f.Key,OwnerDef=f.Def};
+            result[i]=teams[i] with {Name=f.Name,Code=code,Color=f.Color<0?teams[i].Color:f.Color,Owner=f.Key,OwnerDef=f.Def,BrandId=null,Investor=null,PaintKey=null};
         }
         return result;
     }
@@ -116,8 +119,13 @@ public static class FactionTeams
         var gone=new List<string>();
         var result=teams.Select(t=>{
             if(t.Owner==null || t.Owner==Fra || alive(t.Owner))return t;
-            gone.Add(t.Id);return Independent(t,fictional);
+            gone.Add(t.Id);
+            return Independent(t,fictional) with {Board=new TeamBoard(0,0,0,ControlKind.Trust)};
         }).ToArray();
+        for(int i=0;i<result.Length;i++)if(gone.Contains(result[i].Id)){
+            var others=result.Where(t=>t.Id!=result[i].Id).Select(t=>t.Code);
+            if(others.Contains(result[i].Code))result[i]=result[i] with {Code=Code(result[i].Name,others)};
+        }
         lost=gone.ToArray();
         return result;
     }

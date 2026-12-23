@@ -76,6 +76,9 @@ public sealed partial class RaceManager
         c.GetDangerFor(p,map)==Danger.None && p.CanReserveAndReach(c,PathEndMode.OnCell,Danger.None);
 
     internal bool Gathering=>gathering;
+    // What a round away from home is waiting for between qualifying and the race.
+    internal int RestLeft=>StandingBy?standbyUntil-Find.TickManager.TicksGame:0;
+    internal int GatherLeft=>gathering?Math.Max(0,2500-gatherTicks):0;
     private static HediffDef Cockpit=>DefDatabase<HediffDef>.GetNamed("RR_InCockpit");
     internal bool Eligible(Pawn p)=>p!=null && p.Spawned && p.Map==map && p.IsFreeColonist && !p.Dead && !p.Downed &&
         !p.InMentalState && !p.Drafted && p.health.capacities.CapableOf(PawnCapacityDefOf.Moving);
@@ -219,7 +222,7 @@ public sealed partial class RaceManager
             if(p.Map==map && p.CurJobDef?.defName=="RR_WatchRace")p.jobs.EndCurrentJob(JobCondition.Succeeded);
     }
     private void ReleaseAll(){
-        OpenCourse();gathering=false;standbyUntil=0;
+        cooldown=null;OpenCourse();gathering=false;standbyUntil=0;
         foreach(var m in Members.ToArray())Release(m);
         EndVoluntaryViewing();ClearEmptyCockpit();
     }
@@ -342,7 +345,11 @@ public sealed partial class RaceManager
             }
             gathering=false;standbyUntil=0;StartSession(Weekend,s=>Members.FirstOrDefault(m=>m.Id==s.Driver.Id)?.Pawn);Array.Clear(liveries);
         }
-        if(!Weekend.Active)return;
+        if(!Weekend.Active){
+            // Loaded from a save made during the cool-down lap: straight to the results.
+            if(Weekend.Data.Phase==WeekendPhase.Complete && !Lingering && Members.Any(m=>m.Assigned))ReleaseAll();
+            return;
+        }
         Weekend.SetOccupied(TrackOccupied(Find.TickManager.TicksGame%120==0) || courseObstructed || threatSince>=0);
         foreach(var m in Members.ToArray()){
             var p=m.Pawn;

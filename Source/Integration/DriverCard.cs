@@ -254,7 +254,7 @@ internal sealed class DriverCard:ProfileWindow<Pawn> {
             string circuit=Circuits.Resolve(row.Circuit);
             Cell(HistoryWindow.TypeName(row.Meeting)+(string.IsNullOrEmpty(circuit)?"":" · "+circuit),row.Meeting==MeetingType.FraGrandPrix?RaceUI.Accent:RaceUI.Ink);
             Cell(row.TeamCode??row.TeamId,RaceUI.Muted);Cell(row.VehicleId!=null && vehicles.TryGetValue(row.VehicleId,out var car) && car.Spawned?car.VehicleName:"—",RaceUI.Muted);Cell(row.Grid>0?"P"+row.Grid:"—",RaceUI.Ink);
-            Cell(row.Rank.HasValue?"P"+row.Rank:"—",row.Rank==1?RaceUI.Yellow:row.Rank<=3?RaceUI.Ink:RaceUI.TeamInk,TextAnchor.MiddleRight,true);
+            Cell(row.Status!=EntryStatus.DNS && row.Rank.HasValue?"P"+row.Rank:"—",row.Rank==1?RaceUI.Yellow:row.Rank<=3?RaceUI.Ink:RaceUI.TeamInk,TextAnchor.MiddleRight,true);
             Cell(row.Best.HasValue?TimeSpan.FromSeconds(row.Best.Value).ToString(@"m\:ss\.fff"):"—",row.Best.HasValue && record.Best[row.EventId]==row.Best?RaceUI.Purple:RaceUI.Ink);
             Cell(("RR_Hist"+row.Status).Translate(),row.Status is EntryStatus.Finished or EntryStatus.Lapped?RaceUI.Muted:RaceUI.Bad);
             if(Widgets.ButtonInvisible(box))Find.WindowStack.Add(new HistoryWindow(eventId:row.EventId));
