@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Dashboard.xml -->
+  <RR_DashBrake>Brake</RR_DashBrake>
+  <RR_DashFinished>Finished</RR_DashFinished>
+  <RR_DashGear>Gear</RR_DashGear>
+  <RR_DashIdle>Idle</RR_DashIdle>
+  <RR_DashLaunch>Launch</RR_DashLaunch>
+  <RR_DashPit>Pit lane</RR_DashPit>
+  <RR_DashRacing>Racing</RR_DashRacing>
+  <RR_DashRed>Red flag</RR_DashRed>
+  <RR_DashRequested>BOX</RR_DashRequested>
+  <RR_DashRetired>Retired</RR_DashRetired>
+  <RR_DashReverse>Reverse</RR_DashReverse>
+  <RR_DashSteer>Steer request</RR_DashSteer>
+  <RR_DashThrottle>Throttle</RR_DashThrottle>
+  <!-- RacingPress.xml -->
+  <RR_PressAgain>{0} retains the crown</RR_PressAgain>
+  <RR_PressGain>{0} gains {1} places from the grid</RR_PressGain>
+  <RR_PressHome>{0} brings P{1} home for the colony team</RR_PressHome>
+</LanguageData>

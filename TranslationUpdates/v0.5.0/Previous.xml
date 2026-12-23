@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Dashboard.xml -->
+  <RR_DashService>Service</RR_DashService>
+  <RR_DashSwitch>Switch driver</RR_DashSwitch>
+  <!-- Motorsport.xml -->
+  <RR9_AutoHelp>For this car only. When confirming a Grand Prix entry, retune for the actual track. Requires an available engineer and an idle workshop. No parts will be fitted.</RR9_AutoHelp>
+  <RR9_AutoTune>Auto-apply before each Grand Prix  ·  {0}</RR9_AutoTune>
+  <RR9_AutoWarning>Auto setup is on. Confirming a Grand Prix entry replaces manual settings for that circuit.</RR9_AutoWarning>
+  <!-- RacingPress.xml -->
+  <RR_PressEra>Changing of the guard</RR_PressEra>
+  <RR_PressReturn>{0} overturns a {1}-point deficit</RR_PressReturn>
+  <!-- Settings.xml -->
+  <RR_SettingsEngineHelp>Adjusts the engine mix within the master volume.</RR_SettingsEngineHelp>
+</LanguageData>

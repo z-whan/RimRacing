@@ -11,6 +11,13 @@ Version | Added | Changed | Removed | Total
 [v0.3.0](v0.3.0/) | 241 | 17 | 5 | 1579
 [v0.3.1](v0.3.1/) | 14 | 8 | 0 | 1593
 [v0.4.0](v0.4.0/) | 163 | 1 | 0 | 1756
+[v0.5.0](v0.5.0/) | 705 | 8 | 16 | 2445
+
+### v0.5.0 translation notes / 翻译提示
+
+Starting from v0.4.0, merge [Added](v0.5.0/Added.xml), apply [Changed](v0.5.0/Changed.xml), and remove the 16 keys in [Removed](v0.5.0/Removed.xml). Use [Previous](v0.5.0/Previous.xml) for comparison only. The 2,437 base keys include 446 lines in TeamRadio.xml. Keep the 8 optional RR3D_ keys in the IsoRim module’s Onboard.xml. The bilingual [gameplay guide](../Guides/) is separate from these XML counts.
+
+从 v0.4.0 更新时，合并 Added，应用 Changed，并删除 Removed 中的 16 个键。Previous 仅供对照。主模组共 2,437 个键，含 TeamRadio.xml 的 446 句无线电对话。可选模块的 8 个 RR3D_ 键请单独放在 IsoRim 的 Onboard.xml 中。中英文游戏指南另见 Guides，不计入 XML 统计。
 
 ### v0.4.0 translation notes / 翻译提示
 

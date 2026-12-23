@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <!-- Dashboard.xml -->
+  <RR_DashService>Tyre change</RR_DashService>
+  <RR_DashSwitch>Switch</RR_DashSwitch>
+  <!-- Motorsport.xml -->
+  <RR9_AutoHelp>On by default for this car. Confirming a Grand Prix entry applies the track’s recommended setup to that entry only. Your garage setup stays unchanged and no parts are fitted. Requires an available engineer and a free workshop.</RR9_AutoHelp>
+  <RR9_AutoTune>Auto setup on Grand Prix entry  ·  {0}</RR9_AutoTune>
+  <RR9_AutoWarning>Auto setup is on. It applies only to the Grand Prix entry, leaving your garage setup unchanged.</RR9_AutoWarning>
+  <!-- RacingPress.xml -->
+  <RR_PressEra>Team title runs</RR_PressEra>
+  <RR_PressReturn>{0} overturns a {1}-point deficit to win the world title</RR_PressReturn>
+  <!-- Settings.xml -->
+  <RR_SettingsEngineHelp>Adjust engine volume relative to the master volume, up to 300%.</RR_SettingsEngineHelp>
+</LanguageData>
