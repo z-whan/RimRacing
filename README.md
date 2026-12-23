@@ -79,9 +79,9 @@ FR锦标赛现在有了更丰富的生态，车手转会、车队兴衰，每年
 
 **Q：会影响游戏性能吗？**
 
-A：理论上很小，但也希望你能帮忙验证。
-在开发测试环境（Intel Core i9-13900H）中，经过三场 20 车完整大奖赛模拟测试，赛事模拟平均每个游戏 Tick 耗时约 0.092 毫秒，99% 的采样低于 0.46 毫秒。按正常游戏速度 60 TPS 换算，赛车模拟平均占用约 0.55% 的单线程时间预算。
-需注意……这不代表……也不能说明……
+A：在我的测试机上，比赛模拟本身的开销较小。也欢迎告诉我你那边的实际表现。
+用 v0.5.0 在游戏内跑了三场 20 车大奖赛（Intel Core i9-13900H），全程开启回放录制。三场正赛共 99,631 个模拟步，平均每步耗时 0.102 毫秒，99% 的模拟步在 0.67 毫秒内完成。按每秒 60 步换算，平均约占单线程时间预算的 0.61%。
+这里只统计比赛模拟和回放录制。实际帧率还受画面渲染、殖民地规模和其他模组影响。
 
 **Q：我完全不了解 F1，可以玩这个模组吗？**
 
@@ -197,9 +197,9 @@ A full gameplay guide is available in-game. If you'd rather skip the early stage
 
 **Q: Will this mod affect game performance?**
 
-A: In theory, very little. I'd love your help testing that, though.
-Across three full 20-car Grand Prix simulations on my development machine (Intel Core i9-13900H), the race simulation averaged about 0.092 ms per game tick, with 99% of samples below 0.46 ms. At normal game speed (60 TPS), that works out to about 0.55% of the time budget of a single thread.
-It is important to note that... this does not necessarily mean... nor does it imply...
+A: The race simulation had a small impact on my test machine. I’d love to hear how it runs on yours.
+I ran three full 20-car Grands Prix in RimWorld with v0.5.0 on an Intel Core i9-13900H, with replay recording enabled throughout. Across 99,631 race simulation steps, the average was 0.102 ms per step and 99% finished within 0.67 ms. At 60 steps per second, that works out to about 0.61% of one thread’s time budget on average.
+These figures cover race simulation and replay recording only. Rendering, colony size and other mods also affect frame rates.
 
 **Q: I know absolutely nothing about F1. Can I still play this mod?**
 
