@@ -9,7 +9,7 @@
 
 ![RimRacing race start](Workshop/race_start.gif)
 
-<img src="Workshop/footprint_en.png" width="800" alt="RimRacing v0.5.0 installed size by category — 9.998 MB across 305 files, including 0.918 MB for the preview image.">
+<img src="Workshop/footprint_en.png" width="800" alt="RimRacing v0.5.1 installed size by category — 9.567 MB across 305 files, including 0.485 MB for the preview image.">
 
 ## 简体中文
 
